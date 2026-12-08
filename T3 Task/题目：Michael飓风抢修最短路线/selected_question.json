@@ -1,0 +1,160 @@
+{
+  "question_id": "hurricane_michael_00000023__xbd_agent_benchv1_road_routine__r002_task0",
+  "task_scoped_question_id": "t3_operational_planning::hurricane_michael_00000023__xbd_agent_benchv1_road_routine__r002_task0",
+  "task_category": "t3_operational_planning",
+  "task_category_code": "T3",
+  "sample_id": "hurricane_michael_00000023__xbd_agent_benchv1_road_routine__r002",
+  "question": "Hurricane Michael's Category 5 winds have toppled trees and utility poles across roadways in the Florida Panhandle; determine the shortest navigable route from pixel location (row=92, col=783) to pixel location (row=834, col=91) so that power-restoration crews can reach the affected substation. Route only along centerlines of intact road pixels (flooded and debris-blocked roads are impassable) and convert pixel lengths to meters at 0.8 m per pixel.",
+  "context": "\n            Sample Metadata:\n            {\n  \"sample_id\": \"hurricane_michael_00000023__xbd_agent_benchv1_road_routine__r002\",\n  \"disaster_type\": \"hurricane\",\n  \"location\": \"Florida Panhandle, USA\",\n  \"input_data\": {\n    \"pre_image\": {\n      \"image_path\": \"/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/road_routine/hurricane_michael_00000023/pre.png\",\n      \"modality\": \"optical\"\n    },\n    \"post_image\": {\n      \"image_path\": \"/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/road_routine/hurricane_michael_00000023/post.png\",\n      \"modality\": \"optical\"\n    }\n  }\n}\n            \n            ",
+  "input_data": {
+    "pre_image": {
+      "image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/road_routine/hurricane_michael_00000023/pre.png",
+      "modality": "optical"
+    },
+    "post_image": {
+      "image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/road_routine/hurricane_michael_00000023/post.png",
+      "modality": "optical"
+    }
+  },
+  "eval_spec": {
+    "route_distance_m": "scalar_continuous",
+    "route_distance_px": "scalar_continuous",
+    "route_start_col": "ignore",
+    "route_start_row": "ignore",
+    "route_end_col": "ignore",
+    "route_end_row": "ignore",
+    "route_path": "ignore"
+  },
+  "answer_format": {},
+  "tools": [
+    {
+      "name": "seg.road_damage",
+      "purpose": "Segment road damage from the pre/post optical image pair.",
+      "inputs": {
+        "pre_image_path": "xbd_agent_benchv1/road_routine/hurricane_michael_00000023/pre.png",
+        "post_image_path": "xbd_agent_benchv1/road_routine/hurricane_michael_00000023/post.png"
+      }
+    },
+    {
+      "name": "vec.road_centerline_extraction",
+      "purpose": "Extract road centerlines from the damage mask (class 1 = intact, classes 2-3 = damaged).",
+      "inputs": {
+        "mask_path": "<mask_path> from trajectory[0].obs",
+        "intact_classes": [
+          1
+        ],
+        "damaged_classes": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "name": "vec.build_graph",
+      "purpose": "Build a road graph from the centerline vectors.",
+      "inputs": {
+        "centerline_path": "<centerline_path> from trajectory[1].obs"
+      }
+    },
+    {
+      "name": "vec.graph_shortest_path",
+      "purpose": "Compute the shortest intact path between the two specified points.",
+      "inputs": {
+        "graph_path": "<graph_path> from trajectory[2].obs",
+        "start": [
+          92,
+          783
+        ],
+        "end": [
+          834,
+          91
+        ],
+        "pixel_size_m": 0.8
+      }
+    }
+  ],
+  "expected_trajectory": [
+    {
+      "call": "seg.road_damage",
+      "args": {
+        "pre_image_path": "xbd_agent_benchv1/road_routine/hurricane_michael_00000023/pre.png",
+        "post_image_path": "xbd_agent_benchv1/road_routine/hurricane_michael_00000023/post.png"
+      },
+      "obs": {
+        "tool": "seg.road_damage",
+        "mask_path": "xbd_agent_benchv1/road_routine/hurricane_michael_00000023/road_vis.png",
+        "classes": {
+          "1": "intact",
+          "2": "flooded",
+          "3": "debris blocked"
+        }
+      }
+    },
+    {
+      "call": "vec.road_centerline_extraction",
+      "args": {
+        "mask_path": "xbd_agent_benchv1/road_routine/hurricane_michael_00000023/road_vis.png",
+        "intact_classes": [
+          1
+        ],
+        "damaged_classes": [
+          2,
+          3
+        ]
+      },
+      "obs": {
+        "tool": "vec.road_centerline_extraction",
+        "centerline_path": "xbd_agent_benchv1/road_routine/hurricane_michael_00000023/road_run_20251218_123723/road_centerline.geojson",
+        "input_mask": "xbd_agent_benchv1/road_routine/hurricane_michael_00000023/road_vis.png",
+        "edge_count": 199
+      }
+    },
+    {
+      "call": "vec.build_graph",
+      "args": {
+        "centerline_path": "xbd_agent_benchv1/road_routine/hurricane_michael_00000023/road_run_20251218_123723/road_centerline.geojson"
+      },
+      "obs": {
+        "tool": "vec.build_graph",
+        "graph_path": "xbd_agent_benchv1/road_routine/hurricane_michael_00000023/road_run_20251218_123723/road_graph.graphml",
+        "node_count": 173,
+        "edge_count": 195,
+        "input_centerline": "xbd_agent_benchv1/road_routine/hurricane_michael_00000023/road_run_20251218_123723/road_centerline.geojson"
+      }
+    },
+    {
+      "call": "vec.graph_shortest_path",
+      "args": {
+        "graph_path": "xbd_agent_benchv1/road_routine/hurricane_michael_00000023/road_run_20251218_123723/road_graph.graphml",
+        "start": [
+          92,
+          783
+        ],
+        "end": [
+          834,
+          91
+        ],
+        "pixel_size_m": 0.8
+      },
+      "obs": {
+        "tool": "vec.graph_shortest_path",
+        "distance_px": 1427.7106781184996,
+        "distance_m": 1142.17,
+        "path_geojson": "xbd_agent_benchv1/road_routine/hurricane_michael_00000023/road_run_20251218_123723/road_path.geojson"
+      }
+    }
+  ],
+  "question_zh": "为飓风后的电力抢修人员，从像素起点[92,783]到终点[834,91]寻找沿完好道路中心线的最短路线；淹没和碎屑阻断道路不可通行，按0.8米/像素换算。",
+  "source_reading": "../../../DORA_T3路径任务精读与填空练习.md",
+  "model_config": "dora/experiments/t1_opencode_go/configs/opencode-go-deepseek-v4.1-flash-max.json",
+  "mode": "if",
+  "requested_start": [
+    92,
+    783
+  ],
+  "requested_end": [
+    834,
+    91
+  ],
+  "pixel_size_m": 0.8
+}

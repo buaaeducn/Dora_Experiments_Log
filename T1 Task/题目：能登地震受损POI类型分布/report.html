@@ -1,74 +1,103 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>T1 能登地震受损POI类型分布</title><style>body{max-width:1250px;margin:40px auto;padding:0 24px;font-family:system-ui,'Microsoft YaHei',sans-serif;color:#172634;line-height:1.7}h1{font-size:30px}img{width:100%;height:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;border-bottom:1px solid #dce3e9;padding:10px}th{width:210px}pre{overflow:auto;background:#f2f5f8;padding:16px;font-size:12px}a{color:#006b9c}.grid th,.grid td{text-align:center;width:auto}.hi{background:#fff4d6;font-weight:700}.muted{color:#637381}</style><h1>T1 POI设施评估：能登地震受损 POI 数量与类型分布</h1>
-<p>本报告属于 T1「感知与评估」任务。题目要求统计能登地震中受损 POI 的数量与类型分布，并找出占比最高的类型。结论由 DeepSeek V4.1 Flash Max 在 IF 流程下实际调用建筑损伤分割、坐标转换、点位采样与分组统计工具得到。</p>
-<table>
-<tr><th>题目</th><td>统计能登地震中受损 POI 的数量与类型分布，找出占比最高的类型。</td></tr>
-<tr><th>原始英文题目</th><td>Within the damaged-building subset, which POI type has the highest percentage?</td></tr>
-<tr><th>数据</th><td>能登半岛地震（轮岛周边）灾前/灾后影像；建筑损伤掩膜分 3 类（1 完好、2 部分损坏、3 完全损毁）；POI 点 386 个，像元 0.8 m，影像 2818 × 2404。</td></tr>
-<tr><th>运行</th><td>DeepSeek V4.1 Flash Max · IF · 93.6 秒 · 5 次工具调用</td></tr>
-<tr><th>最终答案</th><td>{"damaged_poi_count": 13, "damaged_poi_type_counts": {"restaurant": 8, "point_of_interest": 2, "cafe": 1, "museum": 1, "bar": 1}, "top_damaged_poi_type_count": 8, "top_damaged_poi_type_pct": 61.54}</td></tr>
-<tr><th>参考答案</th><td>{"damaged_poi_count": 13, "damaged_poi_type_counts": {"restaurant": 3, "cafe": 1, "point_of_interest": 3, "museum": 1, "food": 1, "lodging": 1, "church": 1, "hair_care": 1, "bar": 1}, "top_damaged_poi_type_count": 3, "top_damaged_poi_type_pct": 23.08}</td></tr>
-<tr><th>单题得分</th><td>0.3611（受损数量 1.000；类型分布 0.444；最高类型计数 0；最高类型占比 0）</td></tr>
-<tr><th>评估指标</th><td>t_any=1 · t_ord=1 · t_em=1 · par_acc=0.5833 · eff=1</td></tr>
-<tr><th>数据检查</th><td>12/12 项通过</td></tr>
-</table>
-<h2>方法：怎样用工具得到答案</h2>
-<ol>
-<li>seg.building_damage(pre_image_path, post_image_path)：对比灾前、灾后影像，输出建筑损伤掩膜（1 完好 / 2 部分损坏 / 3 完全损毁）。</li>
-<li>poi.world_to_pixel(geojson_path, raster_path)：把 386 个 POI 的经纬度转成像元坐标；240 个落在影像范围内。</li>
-<li>tool_loop(ras.sample_point, loop_over=POI 点位)：逐个采样每个 POI 所在像元的建筑损伤类别。</li>
-<li>poi.filter_by_damage(data, min_damage_class=2)：保留类别 2 或 3 的 POI，得到 13 个受损 POI。</li>
-<li>poi.group_by(data, group_field=item.properties.types)：按类型分组，得到 restaurant 8、point_of_interest 2、cafe 1、museum 1、bar 1。</li>
-</ol>
-<h2>中间流程总览</h2>
-<p><a href="visualizations/workflow.png"><img src="visualizations/workflow.png"></a></p>
-<h2>结果</h2>
-<table>
-<tr><th>输入 POI 数</th><td>386</td></tr>
-<tr><th>落在影像内的 POI</th><td>240</td></tr>
-<tr><th>受损 POI 数</th><td><strong>13</strong>（与参考答案一致）</td></tr>
-<tr><th>模型给出的最高类型</th><td>restaurant：8 个，占 61.54%</td></tr>
-<tr><th>参考答案的最高类型</th><td>restaurant：3 个，占 23.08%</td></tr>
-</table>
-<p>类型分布对比：</p>
-<table class="grid">
-<tr><th>类型</th><th>模型计数</th><th>参考计数</th></tr>
-<tr class="hi"><td>restaurant</td><td>8</td><td>3</td></tr>
-<tr><td>point_of_interest</td><td>2</td><td>3</td></tr>
-<tr><td>cafe</td><td>1</td><td>1</td></tr>
-<tr><td>museum</td><td>1</td><td>1</td></tr>
-<tr><td>bar</td><td>1</td><td>1</td></tr>
-<tr><td>food</td><td>0</td><td>1</td></tr>
-<tr><td>lodging</td><td>0</td><td>1</td></tr>
-<tr><td>church</td><td>0</td><td>1</td></tr>
-<tr><td>hair_care</td><td>0</td><td>1</td></tr>
-<tr><th>合计</th><th>13</th><th>13</th></tr>
-</table>
-<p><a href="visualizations/damage_classes.png"><img src="visualizations/damage_classes.png"></a></p>
-<h2>独立验证</h2>
-<ul>
-<li>所有 POI 的坐标转换与影像范围一致。</li>
-<li>POI 数量与参与映射的要素数一致。</li>
-<li>损伤类别图与原始掩膜逐像素一致。</li>
-<li>所有落在影像内的 POI 都完成了像元采样。</li>
-<li>采样得到的损伤类别与原始掩膜一致。</li>
-<li>受损计数与筛选结果一致；类型计数与分组结果一致。</li>
-<li>最终答案的总数、类型分布、最高类型计数与占比均与中间结果一致。</li>
-<li>源掩膜未被修改。</li>
-</ul>
-<h2>结果的含义</h2>
-<ul>
-<li>受损判据是“设施点落到建筑损伤类别 2 或 3”，不代表已现场核实该设施受损。</li>
-<li>types 只取第一项、每个设施只计入一个类型（例如 "restaurant, food, point_of_interest, establishment" 计为 restaurant），因此 restaurant 被高估，food / lodging / church / hair_care 被并入其他类型。</li>
-<li>受损总数 13 与参考一致，所以数量字段得分 1.000；但类型分布与最高类型的计数、占比和参考不一致，导致单题得分 0.3611。</li>
-<li>口径披露：首次运行只给出计划性文字，完整结果来自 poi_retry_06 的单独补跑；为避免大列表截断，实验适配层用 JSON 文件传递采样与筛选列表，在调用原工具前加载；另修正了 tool.loop 既有文件路径输入的参数声明（14 项测试通过）。此结果不应视作完全未经适配的原始协议运行；题目与模型配置未改动。</li>
-</ul>
-<h2>实际运行记录</h2>
-<p>附件：<a href="poi_damage_samples.csv">poi_damage_samples.csv</a> · <a href="single_question_report.json">结果与验证 JSON</a> · <a href="actual_trajectory.json">原始运行记录</a></p>
-<details><summary>展开精简工具链</summary><pre>[
-  {"call": "seg_building_damage(pre_image_path, post_image_path)", "obs": {"tool": "seg.building_damage", "classes": {"1": "intact", "2": "partially damaged", "3": "totally destroyed"}}},
-  {"call": "poi_world_to_pixel(geojson_path, raster_path)", "obs": {"tool": "poi.world_to_pixel", "total_points": 386, "valid_points": 240}},
-  {"call": "tool_loop(ras_sample_point, loop_over=POI points, return_all=true)", "obs": {"tool": "ras.sample_point", "sampled": 240}},
-  {"call": "poi_filter_by_damage(data, min_damage_class=2)", "obs": {"tool": "poi.filter_by_damage", "total_input": 240, "total_damaged": 13}},
-  {"call": "poi_group_by(data, group_field=item.properties.types)", "obs": {"tool": "poi.group_by", "total_items": 13, "total_groups": 5, "groups": {"restaurant": 8, "point_of_interest": 2, "cafe": 1, "museum": 1, "bar": 1}}}
-]</pre></details>
-</html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>受损 POI 的数量与类型分布 · DORA T1 实跑报告</title>
+<style>
+:root{--paper:#f7fafc;--ink:#172c40;--muted:#647789;--green:#087f67;--gold:#e4a527;--red:#bb455d;--line:rgba(23,44,64,.13)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:26px}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;font-size:15px;line-height:1.8}a{color:var(--green);text-underline-offset:4px}button,input{font:inherit}button,a,input{-webkit-tap-highlight-color:transparent}:focus-visible{outline:3px solid var(--gold);outline-offset:4px}button{cursor:pointer}img{max-width:100%;height:auto;display:block}pre,code,.mono{font-family:"Cascadia Code",Consolas,"DejaVu Sans Mono",monospace}pre{margin:12px 0;padding:18px;background:#edf2f6;overflow:auto;font-size:12px;line-height:1.7;border-radius:6px}code{font-size:.9em}h1,h2,h3,p{margin-top:0}h1,h2{font-family:Georgia,"Noto Serif CJK SC","Songti SC",serif}h1{font-size:clamp(31px,3.2vw,48px);font-weight:650;line-height:1.3;letter-spacing:-.025em;margin-bottom:18px}h2{font-size:28px;line-height:1.45;margin-bottom:18px}h3{font-size:17px;line-height:1.5;margin-bottom:10px}p{margin-bottom:14px}.subtle{color:var(--muted)}.eyebrow{font:12px/1.5 Consolas,monospace;letter-spacing:.08em;color:var(--muted);margin-bottom:14px}.shell{display:grid;grid-template-columns:210px minmax(0,1fr);max-width:1550px;margin:auto}.sidebar{padding:36px 24px;border-right:1px solid var(--line)}.side-inner{position:sticky;top:30px}.brand{font-family:Georgia,serif;font-size:32px;letter-spacing:.06em;line-height:1}.brand span{font:12px/1.5 system-ui;color:var(--muted);letter-spacing:.01em;display:block;margin:10px 0 28px}.toc a{display:block;text-decoration:none;color:var(--muted);font-size:13px;padding:8px 0;border-bottom:1px solid transparent}.toc a:hover{color:var(--green);border-color:var(--line)}.toc b{font:11px Consolas,monospace;margin-right:8px;color:var(--green)}.side-note{font-size:11px;color:var(--muted);margin-top:36px;line-height:1.8}.main{padding:44px clamp(22px,4vw,62px) 60px;min-width:0}.intro{max-width:900px;margin-bottom:28px}.intro p{max-width:800px;color:var(--muted);font-size:16px}.status{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:650;color:var(--green);padding:6px 10px;border:1px solid rgba(8,127,103,.3);border-radius:5px;margin-bottom:20px}.status:before{content:"";height:7px;width:7px;border-radius:50%;background:var(--green)}.result-strip{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:20px;margin-bottom:28px;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.metric small{display:block;color:var(--muted);font-size:12px}.metric strong{font:600 26px/1.4 Consolas,monospace;display:block;margin:7px 0}.metric:first-child strong{font-size:35px;letter-spacing:-.06em}.metric em{font-style:normal;font-size:12px;color:var(--muted)}.map-layout{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:22px;align-items:start}.map-frame{position:relative;overflow:hidden;background:#182630;border:1px solid var(--line);border-radius:7px;aspect-ratio:1}.map-frame svg{width:100%;height:100%;display:block;touch-action:none;cursor:grab;user-select:none}.map-frame svg.dragging{cursor:grabbing}.map-tools{position:absolute;right:12px;top:12px;display:flex;gap:5px}.map-tools button{border:1px solid rgba(255,255,255,.3);background:rgba(23,44,64,.86);color:#fff;border-radius:4px;min-width:33px;height:33px;font-size:16px;line-height:1}.map-tools button:last-child{font-size:11px;padding:0 10px}.map-readout{position:absolute;bottom:10px;left:10px;color:white;background:rgba(23,44,64,.84);border-radius:4px;padding:4px 9px;font:11px/1.6 Consolas,monospace;pointer-events:none}.controls{font-size:13px}.controls h3{font-size:13px;margin:0 0 10px}.base-switch{display:flex;gap:5px;margin-bottom:20px}.base-switch button{background:white;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:5px 11px;font-size:12px}.base-switch button[aria-pressed="true"]{border-color:var(--green);color:var(--green);font-weight:650}.layer-label{display:flex;align-items:center;gap:8px;margin:10px 0;cursor:pointer}.layer-label input{accent-color:var(--green);width:15px;height:15px}.swatch{width:17px;height:3px;background:var(--green);display:inline-block;flex-shrink:0}.swatch.gold{background:var(--gold)}.swatch.red{background:var(--red)}.map-legend{border-top:1px solid var(--line);margin-top:20px;padding-top:16px;font-size:12px;color:var(--muted)}.map-legend p{margin-bottom:8px}.note{font-size:12px;line-height:1.75;color:var(--muted);margin-top:18px}.caption{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.8}.section{margin-top:64px;padding-top:30px;border-top:1px solid var(--line)}.section-number{font:11px Consolas,monospace;color:var(--green);letter-spacing:.12em;margin-bottom:9px}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:26px}.fact-list{margin:0;display:grid;grid-template-columns:100px minmax(0,1fr);gap:12px 15px;font-size:13px}.fact-list dt{color:var(--muted)}.fact-list dd{margin:0}.pair-images{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}.pair-images figure{margin:0}.pair-images img{border-radius:6px}.pair-images figcaption{font-size:12px;color:var(--muted);margin-top:7px}.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:6px;margin:22px 0;overflow:hidden}.flow-item{padding:17px 14px;background:#fff;min-width:0;border-right:1px solid var(--line)}.flow-item:last-child{border:0}.flow-item .order{font:11px Consolas,monospace;color:var(--green)}.flow-item strong{display:block;font-size:14px;margin:6px 0}.flow-item small{display:block;font-size:12px;color:var(--muted)}.method{margin-bottom:20px}.table-scroll{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:13px;background:white}th,td{text-align:left;padding:13px 15px;vertical-align:top;border-bottom:1px solid var(--line)}thead th{font-size:12px;color:var(--muted);background:#f0f5f8}tbody th{font-weight:500}tr:last-child td,tr:last-child th{border-bottom:0}.data-table td,.data-table th{white-space:nowrap}.pass{color:var(--green);font-size:12px;font-weight:650}.finding{border-left:3px solid var(--red);padding:15px 20px;background:rgba(187,69,93,.045);margin:24px 0}.finding p:last-child{margin-bottom:0}.finding strong{color:var(--red)}.reading-tip{background:#edf4f5;padding:20px 22px;border-radius:6px;margin-top:22px}.reading-tip h3{color:var(--green);font-size:15px}.reading-tip p{font-size:13px;margin-bottom:0}.figure-link{display:block;margin-top:22px}.figure-link img{border:1px solid var(--line);border-radius:6px}details{margin:12px 0;border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer;font-size:13px;font-weight:650;overflow-wrap:anywhere}details h4{font-size:12px;margin:15px 0 0}.files{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.files a{text-decoration:none;padding:14px 16px;background:white;border:1px solid var(--line);border-radius:6px;min-width:0}.files a strong{display:block;font-size:12px}.files a span{display:block;color:var(--muted);font:11px/1.6 Consolas,monospace;overflow-wrap:anywhere;margin-top:6px}.download-links{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin-top:20px}.footer{border-top:1px solid var(--line);margin-top:55px;padding-top:20px;font-size:11px;color:var(--muted)}
+@media(max-width:1150px){.shell{grid-template-columns:175px minmax(0,1fr)}.sidebar{padding:30px 18px}.main{padding:36px 25px}.map-layout{grid-template-columns:minmax(0,1fr) 190px}.flow-item{padding:14px 10px}}
+@media(max-width:850px){.shell{display:block}.sidebar{padding:20px 22px;border-right:0;border-bottom:1px solid var(--line)}.side-inner{position:static}.brand{font-size:24px;display:inline-block}.brand span{display:inline;margin-left:12px;font-size:11px}.toc{display:flex;flex-wrap:wrap;gap:3px 15px;margin-top:15px}.toc a{padding:2px 0;font-size:12px}.side-note{display:none}.main{padding:28px 22px 45px}.map-layout{grid-template-columns:minmax(0,1fr) 180px}.section{margin-top:45px}.two-col{gap:20px}.result-strip{gap:12px}.metric:first-child strong{font-size:29px}.metric strong{font-size:22px}}
+@media(max-width:600px){.main{padding:26px 16px 35px}.sidebar{padding:18px 16px}h1{font-size:31px}h2{font-size:24px}.intro p{font-size:14px}.result-strip{grid-template-columns:1fr 1fr;gap:20px}.metric:first-child{grid-column:1/-1}.metric:first-child strong{font-size:36px}.map-layout{display:block}.controls{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;margin-top:18px}.controls>h3,.controls>.base-switch{grid-column:1/-1}.base-switch{margin-bottom:10px}.map-legend,.controls>.note{grid-column:1/-1}.layer-label{font-size:12px}.two-col{grid-template-columns:1fr}.fact-list{grid-template-columns:90px minmax(0,1fr)}.flow{grid-template-columns:1fr 1fr}.flow-item:nth-child(2){border-right:0}.flow-item:nth-child(-n+2){border-bottom:1px solid var(--line)}.pair-images{gap:10px}.files{grid-template-columns:1fr}.section{padding-top:24px;margin-top:38px}th,td{padding:11px;font-size:12px}.finding{padding:14px 15px}.metric em{font-size:11px}pre{font-size:11px}.toc b{margin-right:4px}.caption{font-size:11px}.figure-link{margin-left:-6px;margin-right:-6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.sidebar,.controls,.map-tools,.map-readout{display:none}.shell{display:block}.main{padding:0}.map-layout{display:block;max-width:570px}.section{break-inside:avoid;margin-top:25px}body{background:white}.figure-link img{max-height:700px;object-fit:contain}}
+
+.hi{background:#fdf3d7;font-weight:700}
+.fail{color:var(--red);font-weight:700}
+</style></head>
+<body><div class="shell">
+<aside class="sidebar"><div class="side-inner"><div class="brand">DORA<span>T1 感知与评估 · 实跑报告</span></div>
+<nav class="toc" aria-label="报告目录"><a href="#result"><b>结果</b> 答案与得分</a><a href="#task"><b>01</b> 题目与输入</a><a href="#pipeline"><b>02</b> 工具执行过程</a><a href="#audit"><b>03</b> 独立验证</a><a href="#meaning"><b>04</b> 结果解读</a><a href="#files"><b>05</b> 文件与复现</a></nav>
+<p class="side-note">Noto Earthquake<br>disasterm3 · polygon3<br><br>影像：2818 × 2404 px<br>POI：386 → 240 → 13<br>模型：DeepSeek · IF<br><br>本页在本地打开即可使用。</p></div></aside>
+<main class="main">
+<header class="intro" id="result"><div class="eyebrow">NOTO EARTHQUAKE / POI DAMAGE / POLYGON3 SAMPLE 00000001</div><h1>受损 POI 的数量与类型分布</h1><p>统计能登地震中受损 POI 的数量与类型分布，找出占比最高的类型。受损判据是设施点落到建筑损伤类别 2 或 3。受损总数与参考一致，但类型口径不同导致分布得分偏低。</p><div class="status">12/12 项数据复核通过 · 单题得分 0.3611（类型口径差异）</div></header>
+<div class="result-strip"><div class="metric"><small>模型最终答案</small><strong>13 <em>个</em></strong><em>受损 POI；restaurant 8 个 · 占 61.54%</em></div><div class="metric"><small>参考答案</small><strong>13 <em>个</em></strong><em>数量一致；参考 restaurant 3 个 · 占 23.08%</em></div><div class="metric"><small>单题答案得分</small><strong>0.3611 <em>/ 1</em></strong><em>数量 1.0 · 分布 0.444 · 最高类型计数/占比 0</em></div></div>
+<section class="section" id="task"><div class="section-number">01 / 题目与输入</div><h2>这道题要回答什么</h2>
+<div class="two-col"><div><p>题目要求统计<strong>受损 POI 的数量与类型分布</strong>，并找出占比最高的类型。</p><p>受损判据：设施点落到建筑损伤类别 2（部分损坏）或 3（完全损毁），不代表已现场核实该设施受损。</p></div><dl class="fact-list"><dt>维度</dt><dd>T1 · 感知与评估</dd><dt>数据</dt><dd>能登半岛地震（轮岛周边）灾前 / 灾后影像；2818 × 2404 px</dd><dt>POI</dt><dd>386 个设施点，240 个落在影像范围内</dd><dt>像元尺度</dt><dd><code>0.8 m/px</code>；损伤掩膜 1 完好 / 2 部分损坏 / 3 完全损毁</dd><dt>运行</dt><dd>DeepSeek V4.1 Flash Max · IF · 93.6 秒 · 5 次工具调用</dd></dl></div>
+<details><summary>英文原题与题目记录</summary><p>Within the damaged-building subset, which POI type has the highest percentage?</p><pre>question_id: noto_earthquake_polygon3_00000001__disasterm3_disasterm3_executed__r012_task0</pre></details>
+</section>
+<section class="section" id="pipeline"><div class="section-number">02 / 工具执行过程</div><h2>模型实际调用了哪些工具</h2>
+<p class="method">建筑损伤分割 → 坐标转换 → 逐点采样 → 受损筛选 → 类型分组，五步串接，全程 <strong>93.6 秒</strong>。完整结果来自 poi_retry_06 的单独补跑（见结果解读）。</p><div class="flow"><div class="flow-item"><span class="order">1 / PERCEIVE</span><strong>建筑损伤分割</strong><small>1 / 2 / 3 三类掩膜</small></div><div class="flow-item"><span class="order">2 / LOCATE</span><strong>POI 坐标转换</strong><small>386 → 240 个在影像内</small></div><div class="flow-item"><span class="order">3 / SAMPLE</span><strong>逐点采样损伤类别</strong><small>ras.sample_point ×240</small></div><div class="flow-item"><span class="order">4 / FILTER</span><strong>筛选类别 ≥ 2</strong><small>13 个受损 POI</small></div><div class="flow-item"><span class="order">5 / GROUP</span><strong>按类型分组</strong><small>5 个类型 · restaurant 8</small></div></div><div class="table-scroll"><table><thead><tr><th>工具</th><th>参数与关键返回</th></tr></thead><tbody><tr><th><code>seg.building_damage</code></th><td>对比灾前、灾后影像，输出建筑损伤掩膜（1 完好 / 2 部分损坏 / 3 完全损毁）。</td></tr><tr><th><code>poi.world_to_pixel</code></th><td>把 386 个 POI 的经纬度转成像元坐标；240 个落在影像范围内（EPSG:4326）。</td></tr><tr><th><code>tool.loop + ras.sample_point</code></th><td>对 240 个影像内 POI 逐个采样所在像元的损伤类别。</td></tr><tr><th><code>poi.filter_by_damage</code></th><td><code>min_damage_class=2</code>；240 → 13 个受损 POI。</td></tr><tr><th><code>poi.group_by</code></th><td><code>group_field=item.properties.types</code>；restaurant 8 · point_of_interest 2 · cafe 1 · museum 1 · bar 1。</td></tr></tbody></table></div><a class="figure-link" href="visualizations/workflow.png"><img src="visualizations/workflow.png" alt="POI 受损评估流程总览" loading="lazy"></a><p class="caption">从损伤掩膜到坐标转换、采样、筛选与分组统计。</p><a class="figure-link" href="visualizations/damage_classes.png"><img src="visualizations/damage_classes.png" alt="建筑损伤类别图" loading="lazy"></a><p class="caption">模型输出的损伤类别分布（非参考标注）。</p>
+<details><summary>展开本次实际工具轨迹（摘要）</summary><pre>[
+  {
+    "call": "seg_building_damage(pre_image_path, post_image_path)",
+    "obs": {
+      "tool": "seg.building_damage",
+      "classes": {
+        "1": "intact",
+        "2": "partially damaged",
+        "3": "totally destroyed"
+      }
+    }
+  },
+  {
+    "call": "poi_world_to_pixel(geojson_path, raster_path)",
+    "obs": {
+      "tool": "poi.world_to_pixel",
+      "total_points": 386,
+      "valid_points": 240
+    }
+  },
+  {
+    "call": "tool_loop(ras_sample_point, loop_over=POI points, return_all=true)",
+    "obs": {
+      "tool": "ras.sample_point",
+      "sampled": 240
+    }
+  },
+  {
+    "call": "poi_filter_by_damage(data, min_damage_class=2)",
+    "obs": {
+      "tool": "poi.filter_by_damage",
+      "total_input": 240,
+      "total_damaged": 13
+    }
+  },
+  {
+    "call": "poi_group_by(data, group_field=item.properties.types)",
+    "obs": {
+      "tool": "poi.group_by",
+      "total_items": 13,
+      "total_groups": 5,
+      "groups": {
+        "restaurant": 8,
+        "point_of_interest": 2,
+        "cafe": 1,
+        "museum": 1,
+        "bar": 1
+      }
+    }
+  }
+]</pre><p class="subtle">完整原始记录见附件 JSON；路径串接与返回值均保留原样。</p></details>
+</section>
+<section class="section" id="audit"><div class="section-number">03 / 独立验证</div><h2>答案之外，还核对过什么</h2>
+<p>核对全部 POI 坐标转换、映射要素数、损伤类别图、逐点采样、筛选与分组计数，以及最终答案四个字段与中间结果的一致性；源掩膜未被修改。</p>
+<div class="two-col"><div><div class="table-scroll"><table><thead><tr><th>独立检查项</th><th>结果</th></tr></thead><tbody><tr><td>全部 POI 坐标转换一致</td><td><span class="pass">通过</span></td></tr><tr><td>POI 数与参与映射的要素数一致</td><td><span class="pass">通过</span></td></tr><tr><td>损伤类别图与原始掩膜逐像素一致</td><td><span class="pass">通过</span></td></tr><tr><td>影像内 POI 全部完成像元采样</td><td><span class="pass">通过</span></td></tr><tr><td>采样损伤类别与原始掩膜一致</td><td><span class="pass">通过</span></td></tr><tr><td>受损计数与筛选结果一致</td><td><span class="pass">通过</span></td></tr><tr><td>类型计数与分组结果一致</td><td><span class="pass">通过</span></td></tr><tr><td>最终总数与中间结果一致</td><td><span class="pass">通过</span></td></tr><tr><td>最终类型分布与中间结果一致</td><td><span class="pass">通过</span></td></tr><tr><td>最终最高类型计数一致</td><td><span class="pass">通过</span></td></tr><tr><td>最终最高类型占比一致</td><td><span class="pass">通过</span></td></tr><tr><td>原始掩膜 SHA256 未变</td><td><span class="pass">通过</span></td></tr></tbody></table></div><p class="subtle">轨迹指标：t_any 1 · t_ord 1 · t_em 1 · par_acc 0.5833 · eff 1</p></div><div><h3>类型分布对比（模型 vs 参考）</h3><div class="table-scroll"><table class="data-table"><thead><tr><th>类型</th><th>模型计数</th><th>参考计数</th></tr></thead><tbody><tr class="hi"><td>restaurant</td><td>8</td><td>3</td></tr><tr><td>point_of_interest</td><td>2</td><td>3</td></tr><tr><td>bar</td><td>1</td><td>1</td></tr><tr><td>cafe</td><td>1</td><td>1</td></tr><tr><td>museum</td><td>1</td><td>1</td></tr><tr><td>food</td><td>0</td><td>1</td></tr><tr><td>hair_care</td><td>0</td><td>1</td></tr><tr><td>church</td><td>0</td><td>1</td></tr><tr><td>lodging</td><td>0</td><td>1</td></tr><tr><th>合计</th><th>13</th><th>13</th></tr></tbody></table></div><p class="caption">模型对 types 只取第一项，restaurant 被高估；food / lodging / church / hair_care 被并入其他类型。</p><h3>关键中间量</h3><pre>{
+  "input_poi_count": 386,
+  "in_image_poi_count": 240,
+  "damaged_poi_count": 13,
+  "tied_top_types": [
+    "restaurant"
+  ],
+  "top_type_pct": 61.53846153846154,
+  "source_mask_sha256": "6f6d19a503af3f7bcacf8ca6a4f93257ee8cf778b8179332736e2eb8735c0fe0"
+}</pre></div></div>
+</section>
+<section class="section" id="meaning"><div class="section-number">04 / 结果解读</div><h2>这个数字意味着什么</h2><div class="finding"><p><strong>为什么得分只有 0.3611？</strong>受损总数 13 与参考一致（数量字段 1.0）；但模型对 types 只取第一项、每个设施只计入一个类型（例如 “restaurant, food, point_of_interest, establishment” 计为 restaurant），因此 restaurant 被高估为 8 个（61.54%），参考按多类型展开为 3 个（23.08%），最高类型的计数与占比字段不得分。</p></div><ul><li>受损判据是设施点落到建筑损伤类别 2 或 3，不代表已现场核实该设施受损。</li><li>types 只取第一项，每个设施只计入一个类型。</li><li>最高计数为 8，对应 61.54%；并列类型：restaurant。</li><li>口径披露：首次运行只给出计划性文字，完整结果来自单独补跑；为避免大列表截断，实验适配层以 JSON 文件传递采样和筛选列表，在调用原工具前加载；另修正了 tool.loop 既有文件路径输入的参数声明（14 项测试通过）。此结果不应视作完全未经适配的原始协议运行；题目与模型配置未改动。</li></ul>
+</section>
+<section class="section" id="files"><div class="section-number">05 / 文件与复现</div><h2>每一步都可以追到实际文件</h2><div class="download-links"><a href="poi_damage_samples.csv">受损 POI 采样明细 CSV</a><a href="single_question_report.json">结果与验证 JSON</a><a href="actual_trajectory.json">原始运行记录</a></div>
+<p class="subtle"><a href="../../index.html">返回总目录</a></p>
+</section>
+<footer class="footer">DORA v1.1 · Noto polygon3 00000001 · 本地实际推理 / IF · 补跑与适配层口径已在正文披露。</footer>
+</main></div>
+</body></html>

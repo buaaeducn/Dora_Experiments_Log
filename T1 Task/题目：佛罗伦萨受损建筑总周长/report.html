@@ -1,76 +1,121 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>T1 建筑周长评估例题</title>
-<style>body{max-width:1250px;margin:40px auto;padding:0 24px;font-family:system-ui,'Microsoft YaHei',sans-serif;color:#172634;line-height:1.7}h1{font-size:30px}img{width:100%;height:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;border-bottom:1px solid #dce3e9;padding:10px}th{width:210px}pre{overflow:auto;background:#f2f5f8;padding:16px;font-size:12px}a{color:#006b9c}</style>
-<h1>T1 建筑评估：受损建筑总周长</h1><p>按道路中心线例题的方式，完成一次真实的“感知 → 分析 → 回答”运行。先选题，再推理；保留原始工具轨迹与中间产物。</p>
-<table><tr><th>题目</th><td>识别部分受损或完全摧毁、面积大于20平方米的建筑斑块，计算其总周长。</td></tr><tr><th>输入</th><td>灾前 / 灾后影像，1024 × 1024；0.8 m/px</td></tr><tr><th>运行</th><td>DeepSeek V4.1 Flash Max · IF · 31.9 秒</td></tr><tr><th>受损面积（筛选前）</th><td>20,034.56 m²</td></tr><tr><th>面积筛选</th><td>42 → 41 个多边形；剔除 1 个</td></tr><tr><th>总周长（实测）</th><td>4,028.80 m</td></tr><tr><th>参考答案</th><td>4,270.40 m</td></tr><tr><th>相对误差</th><td>5.66%</td></tr><tr><th>单题答案得分</th><td>1.000（原评估器默认20%相对容差 / 1.0绝对容差）</td></tr></table><h2>中间流程总览</h2><a href="visualizations/building_assessment_workflow.png"><img src="visualizations/building_assessment_workflow.png"></a>
-<h2>怎样从影像得到周长</h2><ol><li>seg.building_damage：输入灾前、灾后影像，生成0背景、1完好、2部分受损、3完全摧毁的类别掩膜。</li>
-<li>ras.vectorize：只提取类别2、3，得到像素坐标下的多边形。面积 = 像素数 × 0.8²。</li>
-<li>vec.filter_by_area：保留面积大于20平方米的多边形，减少小斑块影响。</li>
-<li>vec.perimeter：逐多边形计算像素边界长度 × 0.8，累计得到 4,028.80 米。</li></ol>
-<a href="visualizations/05_filtering_comparison.png"><img src="visualizations/05_filtering_comparison.png"></a>
-<h2>独立验证</h2><p>已检查：多边形栅格化与受损掩膜逐像素一致；面积与像素数一致；面积筛选条件一致；CSV、几何复算、工具返回值和最终答案一致；原始掩膜未修改。</p>
-<h2>结果的含义</h2><ul><li>分割类别和指标是模型预测。</li><li>多边形数量是类别连通斑块数，不代表独立建筑栋数。</li><li>周长是各多边形全部环边界之和，含孔洞；像素阶梯边界未平滑。类别2、3相邻处可能分别计入。</li><li>原筛选工具用&gt;=20；0.64平方米/像素下恰好20平方米不可能出现，本题与&gt;20一致。</li><li>评分只对应本题；原eval.json对完整T1汇总，不能作为本题分数。</li></ul><h2>实际工具调用</h2><ol><li><b>seg_building_damage(pre_image_path, post_image_path)</b><pre>{
-  &quot;call&quot;: &quot;seg_building_damage(pre_image_path, post_image_path)&quot;,
-  &quot;args&quot;: {
-    &quot;pre_image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/hurricane_florence_00000384_pre.png&quot;,
-    &quot;post_image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_florence_00000384_post.png&quot;
-  },
-  &quot;obs&quot;: {
-    &quot;tool&quot;: &quot;seg.building_damage&quot;,
-    &quot;mask_path&quot;: &quot;outputs/t1_florence384_building_perimeter_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/hurricane_florence_00000384__xbd_agent_benchv1_xbd_agent_benchv2_executed__r016_task0/seg_building_damage_mask_30a756.png&quot;,
-    &quot;classes&quot;: {
-      &quot;1&quot;: &quot;intact&quot;,
-      &quot;2&quot;: &quot;partially damaged&quot;,
-      &quot;3&quot;: &quot;totally destroyed&quot;
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>受损建筑斑块的总周长 · DORA T1 实跑报告</title>
+<style>
+:root{--paper:#f7fafc;--ink:#172c40;--muted:#647789;--green:#087f67;--gold:#e4a527;--red:#bb455d;--line:rgba(23,44,64,.13)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:26px}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;font-size:15px;line-height:1.8}a{color:var(--green);text-underline-offset:4px}button,input{font:inherit}button,a,input{-webkit-tap-highlight-color:transparent}:focus-visible{outline:3px solid var(--gold);outline-offset:4px}button{cursor:pointer}img{max-width:100%;height:auto;display:block}pre,code,.mono{font-family:"Cascadia Code",Consolas,"DejaVu Sans Mono",monospace}pre{margin:12px 0;padding:18px;background:#edf2f6;overflow:auto;font-size:12px;line-height:1.7;border-radius:6px}code{font-size:.9em}h1,h2,h3,p{margin-top:0}h1,h2{font-family:Georgia,"Noto Serif CJK SC","Songti SC",serif}h1{font-size:clamp(31px,3.2vw,48px);font-weight:650;line-height:1.3;letter-spacing:-.025em;margin-bottom:18px}h2{font-size:28px;line-height:1.45;margin-bottom:18px}h3{font-size:17px;line-height:1.5;margin-bottom:10px}p{margin-bottom:14px}.subtle{color:var(--muted)}.eyebrow{font:12px/1.5 Consolas,monospace;letter-spacing:.08em;color:var(--muted);margin-bottom:14px}.shell{display:grid;grid-template-columns:210px minmax(0,1fr);max-width:1550px;margin:auto}.sidebar{padding:36px 24px;border-right:1px solid var(--line)}.side-inner{position:sticky;top:30px}.brand{font-family:Georgia,serif;font-size:32px;letter-spacing:.06em;line-height:1}.brand span{font:12px/1.5 system-ui;color:var(--muted);letter-spacing:.01em;display:block;margin:10px 0 28px}.toc a{display:block;text-decoration:none;color:var(--muted);font-size:13px;padding:8px 0;border-bottom:1px solid transparent}.toc a:hover{color:var(--green);border-color:var(--line)}.toc b{font:11px Consolas,monospace;margin-right:8px;color:var(--green)}.side-note{font-size:11px;color:var(--muted);margin-top:36px;line-height:1.8}.main{padding:44px clamp(22px,4vw,62px) 60px;min-width:0}.intro{max-width:900px;margin-bottom:28px}.intro p{max-width:800px;color:var(--muted);font-size:16px}.status{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:650;color:var(--green);padding:6px 10px;border:1px solid rgba(8,127,103,.3);border-radius:5px;margin-bottom:20px}.status:before{content:"";height:7px;width:7px;border-radius:50%;background:var(--green)}.result-strip{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:20px;margin-bottom:28px;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.metric small{display:block;color:var(--muted);font-size:12px}.metric strong{font:600 26px/1.4 Consolas,monospace;display:block;margin:7px 0}.metric:first-child strong{font-size:35px;letter-spacing:-.06em}.metric em{font-style:normal;font-size:12px;color:var(--muted)}.map-layout{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:22px;align-items:start}.map-frame{position:relative;overflow:hidden;background:#182630;border:1px solid var(--line);border-radius:7px;aspect-ratio:1}.map-frame svg{width:100%;height:100%;display:block;touch-action:none;cursor:grab;user-select:none}.map-frame svg.dragging{cursor:grabbing}.map-tools{position:absolute;right:12px;top:12px;display:flex;gap:5px}.map-tools button{border:1px solid rgba(255,255,255,.3);background:rgba(23,44,64,.86);color:#fff;border-radius:4px;min-width:33px;height:33px;font-size:16px;line-height:1}.map-tools button:last-child{font-size:11px;padding:0 10px}.map-readout{position:absolute;bottom:10px;left:10px;color:white;background:rgba(23,44,64,.84);border-radius:4px;padding:4px 9px;font:11px/1.6 Consolas,monospace;pointer-events:none}.controls{font-size:13px}.controls h3{font-size:13px;margin:0 0 10px}.base-switch{display:flex;gap:5px;margin-bottom:20px}.base-switch button{background:white;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:5px 11px;font-size:12px}.base-switch button[aria-pressed="true"]{border-color:var(--green);color:var(--green);font-weight:650}.layer-label{display:flex;align-items:center;gap:8px;margin:10px 0;cursor:pointer}.layer-label input{accent-color:var(--green);width:15px;height:15px}.swatch{width:17px;height:3px;background:var(--green);display:inline-block;flex-shrink:0}.swatch.gold{background:var(--gold)}.swatch.red{background:var(--red)}.map-legend{border-top:1px solid var(--line);margin-top:20px;padding-top:16px;font-size:12px;color:var(--muted)}.map-legend p{margin-bottom:8px}.note{font-size:12px;line-height:1.75;color:var(--muted);margin-top:18px}.caption{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.8}.section{margin-top:64px;padding-top:30px;border-top:1px solid var(--line)}.section-number{font:11px Consolas,monospace;color:var(--green);letter-spacing:.12em;margin-bottom:9px}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:26px}.fact-list{margin:0;display:grid;grid-template-columns:100px minmax(0,1fr);gap:12px 15px;font-size:13px}.fact-list dt{color:var(--muted)}.fact-list dd{margin:0}.pair-images{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}.pair-images figure{margin:0}.pair-images img{border-radius:6px}.pair-images figcaption{font-size:12px;color:var(--muted);margin-top:7px}.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:6px;margin:22px 0;overflow:hidden}.flow-item{padding:17px 14px;background:#fff;min-width:0;border-right:1px solid var(--line)}.flow-item:last-child{border:0}.flow-item .order{font:11px Consolas,monospace;color:var(--green)}.flow-item strong{display:block;font-size:14px;margin:6px 0}.flow-item small{display:block;font-size:12px;color:var(--muted)}.method{margin-bottom:20px}.table-scroll{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:13px;background:white}th,td{text-align:left;padding:13px 15px;vertical-align:top;border-bottom:1px solid var(--line)}thead th{font-size:12px;color:var(--muted);background:#f0f5f8}tbody th{font-weight:500}tr:last-child td,tr:last-child th{border-bottom:0}.data-table td,.data-table th{white-space:nowrap}.pass{color:var(--green);font-size:12px;font-weight:650}.finding{border-left:3px solid var(--red);padding:15px 20px;background:rgba(187,69,93,.045);margin:24px 0}.finding p:last-child{margin-bottom:0}.finding strong{color:var(--red)}.reading-tip{background:#edf4f5;padding:20px 22px;border-radius:6px;margin-top:22px}.reading-tip h3{color:var(--green);font-size:15px}.reading-tip p{font-size:13px;margin-bottom:0}.figure-link{display:block;margin-top:22px}.figure-link img{border:1px solid var(--line);border-radius:6px}details{margin:12px 0;border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer;font-size:13px;font-weight:650;overflow-wrap:anywhere}details h4{font-size:12px;margin:15px 0 0}.files{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.files a{text-decoration:none;padding:14px 16px;background:white;border:1px solid var(--line);border-radius:6px;min-width:0}.files a strong{display:block;font-size:12px}.files a span{display:block;color:var(--muted);font:11px/1.6 Consolas,monospace;overflow-wrap:anywhere;margin-top:6px}.download-links{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin-top:20px}.footer{border-top:1px solid var(--line);margin-top:55px;padding-top:20px;font-size:11px;color:var(--muted)}
+@media(max-width:1150px){.shell{grid-template-columns:175px minmax(0,1fr)}.sidebar{padding:30px 18px}.main{padding:36px 25px}.map-layout{grid-template-columns:minmax(0,1fr) 190px}.flow-item{padding:14px 10px}}
+@media(max-width:850px){.shell{display:block}.sidebar{padding:20px 22px;border-right:0;border-bottom:1px solid var(--line)}.side-inner{position:static}.brand{font-size:24px;display:inline-block}.brand span{display:inline;margin-left:12px;font-size:11px}.toc{display:flex;flex-wrap:wrap;gap:3px 15px;margin-top:15px}.toc a{padding:2px 0;font-size:12px}.side-note{display:none}.main{padding:28px 22px 45px}.map-layout{grid-template-columns:minmax(0,1fr) 180px}.section{margin-top:45px}.two-col{gap:20px}.result-strip{gap:12px}.metric:first-child strong{font-size:29px}.metric strong{font-size:22px}}
+@media(max-width:600px){.main{padding:26px 16px 35px}.sidebar{padding:18px 16px}h1{font-size:31px}h2{font-size:24px}.intro p{font-size:14px}.result-strip{grid-template-columns:1fr 1fr;gap:20px}.metric:first-child{grid-column:1/-1}.metric:first-child strong{font-size:36px}.map-layout{display:block}.controls{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;margin-top:18px}.controls>h3,.controls>.base-switch{grid-column:1/-1}.base-switch{margin-bottom:10px}.map-legend,.controls>.note{grid-column:1/-1}.layer-label{font-size:12px}.two-col{grid-template-columns:1fr}.fact-list{grid-template-columns:90px minmax(0,1fr)}.flow{grid-template-columns:1fr 1fr}.flow-item:nth-child(2){border-right:0}.flow-item:nth-child(-n+2){border-bottom:1px solid var(--line)}.pair-images{gap:10px}.files{grid-template-columns:1fr}.section{padding-top:24px;margin-top:38px}th,td{padding:11px;font-size:12px}.finding{padding:14px 15px}.metric em{font-size:11px}pre{font-size:11px}.toc b{margin-right:4px}.caption{font-size:11px}.figure-link{margin-left:-6px;margin-right:-6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.sidebar,.controls,.map-tools,.map-readout{display:none}.shell{display:block}.main{padding:0}.map-layout{display:block;max-width:570px}.section{break-inside:avoid;margin-top:25px}body{background:white}.figure-link img{max-height:700px;object-fit:contain}}
+
+.hi{background:#fdf3d7;font-weight:700}
+.fail{color:var(--red);font-weight:700}
+</style></head>
+<body><div class="shell">
+<aside class="sidebar"><div class="side-inner"><div class="brand">DORA<span>T1 感知与评估 · 实跑报告</span></div>
+<nav class="toc" aria-label="报告目录"><a href="#result"><b>结果</b> 答案与得分</a><a href="#task"><b>01</b> 题目与输入</a><a href="#pipeline"><b>02</b> 工具执行过程</a><a href="#audit"><b>03</b> 独立验证</a><a href="#meaning"><b>04</b> 结果解读</a><a href="#files"><b>05</b> 文件与复现</a></nav>
+<p class="side-note">Hurricane Florence<br>xbd_agent_benchv1 · 00000384<br><br>影像：1024 × 1024 px<br>尺度：0.8 m/px<br>模型：DeepSeek · IF<br><br>本页在本地打开即可使用。</p></div></aside>
+<main class="main">
+<header class="intro" id="result"><div class="eyebrow">HURRICANE FLORENCE / BUILDING PERIMETER / SAMPLE 00000384</div><h1>受损建筑斑块的总周长</h1><p>按“感知 → 分析 → 回答”完成一次真实运行：分割建筑损伤类别，矢量化受损斑块，按面积阈值筛选，再逐多边形累计周长。原始工具轨迹与中间产物全部保留。</p><div class="status">7/7 项数据与几何复核通过 · 单题得分 1.0</div></header>
+<div class="result-strip"><div class="metric"><small>模型最终答案</small><strong>4,028.80 <em>m</em></strong><em>41 个保留多边形的全部环边界总长</em></div><div class="metric"><small>参考答案</small><strong>4,270.40 <em>m</em></strong><em>相对误差 5.66%，在评估容差内</em></div><div class="metric"><small>单题答案得分</small><strong>1.0 <em>/ 1</em></strong><em>原评估器：20% 相对容差 + 1.0 绝对容差</em></div></div>
+<section class="section" id="task"><div class="section-number">01 / 题目与输入</div><h2>这道题要回答什么</h2>
+<div class="two-col"><div><p>题目要求识别<strong>部分受损或完全摧毁、面积大于 20 m²</strong> 的建筑斑块，并计算其总周长。</p><p>周长是各多边形全部环边界之和（含孔洞）；多边形数量是类别连通斑块数，不代表独立建筑栋数。</p></div><dl class="fact-list"><dt>维度</dt><dd>T1 · 感知与评估</dd><dt>影像</dt><dd>hurricane_florence_00000384；灾前 / 灾后，1024 × 1024 px</dd><dt>像元尺度</dt><dd><code>0.8 m/px</code>，单像元 0.64 m²</dd><dt>运行</dt><dd>DeepSeek V4.1 Flash Max · IF · 31.9 秒 · 4 次工具调用</dd><dt>计算链</dt><dd><code>seg.building_damage → ras.vectorize → vec.filter_by_area → vec.perimeter</code></dd></dl></div>
+<details><summary>英文原题与题目记录</summary><p>Identify significant damaged building footprints (partially damaged or totally destroyed, area &gt; 20 m^2) and calculate their total perimeter length.</p><pre>question_id: hurricane_florence_00000384__xbd_agent_benchv1_xbd_agent_benchv2_executed__r016_task0</pre><p><a href="selected_question.json">查看题目与输入记录</a></p></details>
+</section>
+<section class="section" id="pipeline"><div class="section-number">02 / 工具执行过程</div><h2>模型实际调用了哪些工具</h2>
+<p class="method">先选题，再推理；分割、矢量化、筛选、量算四步串接，每一步的输入都是上一步的实际输出文件。全程 <strong>31.9 秒</strong>。</p><div class="flow"><div class="flow-item"><span class="order">1 / PERCEIVE</span><strong>建筑损伤分割</strong><small>1 完好 · 2 部分受损 · 3 完全摧毁</small></div><div class="flow-item"><span class="order">2 / VECTORIZE</span><strong>受损斑块矢量化</strong><small>42 个多边形 · 20,034.56 m²</small></div><div class="flow-item"><span class="order">3 / FILTER</span><strong>面积 &gt; 20 m² 筛选</strong><small>42 → 41 个，剔除 1 个</small></div><div class="flow-item"><span class="order">4 / MEASURE</span><strong>逐多边形量周长</strong><small>累计 4,028.80 m</small></div></div><div class="table-scroll"><table><thead><tr><th>工具</th><th>参数与关键返回</th></tr></thead><tbody><tr><th><code>seg.building_damage</code></th><td>输入灾前、灾后影像，生成 0 背景 / 1 完好 / 2 部分受损 / 3 完全摧毁的类别掩膜；推理耗时 2927.21 ms。</td></tr><tr><th><code>ras.vectorize</code></th><td><code>classes=[2,3]</code>、<code>pixel_size_m=0.8</code>；42 个多边形、31,304 像元、总面积 20,034.56 m²。</td></tr><tr><th><code>vec.filter_by_area</code></th><td><code>min_area_m2=20</code>；保留 41 个多边形（面积合计 20,033.28 m²），剔除 1 个小斑块。</td></tr><tr><th><code>vec.perimeter</code></th><td>逐多边形计算像素边界长度 × 0.8，累计 <strong>4,028.80 m</strong>，并输出逐多边形周长 CSV。</td></tr></tbody></table></div><a class="figure-link" href="visualizations/building_assessment_workflow.png"><img src="visualizations/building_assessment_workflow.png" alt="建筑周长评估流程总览" loading="lazy"></a><p class="caption">从影像到损伤掩膜、矢量化、面积筛选与周长量算的完整流程。</p><a class="figure-link" href="visualizations/05_filtering_comparison.png"><img src="visualizations/05_filtering_comparison.png" alt="面积筛选前后对比" loading="lazy"></a><p class="caption">左：类别 2、3 全部斑块（42 个）；右：青色保留（41 个）、紫色剔除。</p>
+<details><summary>展开本次实际工具轨迹（摘要）</summary><pre>[
+  {
+    "call": "seg_building_damage(pre_image_path, post_image_path)",
+    "args": {
+      "pre_image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/hurricane_florence_00000384_pre.png",
+      "post_image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_florence_00000384_post.png"
     },
-    &quot;_meta&quot;: {
-      &quot;question_id&quot;: &quot;hurricane_florence_00000384__xbd_agent_benchv1_xbd_agent_benchv2_executed__r016_task0&quot;,
-      &quot;worker_id&quot;: 0,
-      &quot;pid&quot;: 3475,
-      &quot;gpu_slot&quot;: 0,
-      &quot;lock_wait_ms&quot;: 0.0,
-      &quot;forward_ms&quot;: 2927.21
+    "obs": {
+      "tool": "seg.building_damage",
+      "mask_path": "outputs/t1_florence384_building_perimeter_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/hurricane_florence_00000384__xbd_agent_benchv1_xbd_agent_benchv2_executed__r016_task0/seg_building_damage_mask_30a756.png",
+      "classes": {
+        "1": "intact",
+        "2": "partially damaged",
+        "3": "totally destroyed"
+      },
+      "_meta": {
+        "question_id": "hurricane_florence_00000384__xbd_agent_benchv1_xbd_agent_benchv2_executed__r016_task0",
+        "worker_id": 0,
+        "pid": 3475,
+        "gpu_slot": 0,
+        "lock_wait_ms": 0.0,
+        "forward_ms": 2927.21
+      }
+    }
+  },
+  {
+    "call": "ras_vectorize(mask_path, classes, pixel_size_m)",
+    "args": {
+      "mask_path": "outputs/t1_florence384_building_perimeter_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/hurricane_florence_00000384__xbd_agent_benchv1_xbd_agent_benchv2_executed__r016_task0/seg_building_damage_mask_30a756.png",
+      "classes": [
+        2,
+        3
+      ],
+      "pixel_size_m": 0.8
+    },
+    "obs": {
+      "tool": "ras.vectorize",
+      "vector_path": "outputs/t1_florence384_building_perimeter_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/hurricane_florence_00000384__xbd_agent_benchv1_xbd_agent_benchv2_executed__r016_task0/seg_building_damage_mask_30a756_class_2_3_6f4d26.geojson",
+      "count": 42,
+      "total_pixels": 31304,
+      "total_area_m2": 20034.559999999998
+    }
+  },
+  {
+    "call": "vec_filter_by_area(vector_path, min_area_m2, pixel_size_m)",
+    "args": {
+      "vector_path": "outputs/t1_florence384_building_perimeter_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/hurricane_florence_00000384__xbd_agent_benchv1_xbd_agent_benchv2_executed__r016_task0/seg_building_damage_mask_30a756_class_2_3_6f4d26.geojson",
+      "min_area_m2": 20,
+      "pixel_size_m": 0.8
+    },
+    "obs": {
+      "tool": "vec.filter_by_area",
+      "vector_path": "outputs/t1_florence384_building_perimeter_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/hurricane_florence_00000384__xbd_agent_benchv1_xbd_agent_benchv2_executed__r016_task0/filtered_by_area_f5f5d6.geojson",
+      "min_area_m2": 20.0
+    }
+  },
+  {
+    "call": "vec_perimeter(vector_path, pixel_size_m)",
+    "args": {
+      "vector_path": "outputs/t1_florence384_building_perimeter_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/hurricane_florence_00000384__xbd_agent_benchv1_xbd_agent_benchv2_executed__r016_task0/filtered_by_area_f5f5d6.geojson",
+      "pixel_size_m": 0.8
+    },
+    "obs": {
+      "tool": "vec.perimeter",
+      "total_perimeter_m": 4028.8,
+      "table_path": "outputs/t1_florence384_building_perimeter_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/hurricane_florence_00000384__xbd_agent_benchv1_xbd_agent_benchv2_executed__r016_task0/vec_perimeter_table_78323f.csv",
+      "input_vector": "outputs/t1_florence384_building_perimeter_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/hurricane_florence_00000384__xbd_agent_benchv1_xbd_agent_benchv2_executed__r016_task0/filtered_by_area_f5f5d6.geojson"
     }
   }
-}</pre></li><li><b>ras_vectorize(mask_path, classes, pixel_size_m)</b><pre>{
-  &quot;call&quot;: &quot;ras_vectorize(mask_path, classes, pixel_size_m)&quot;,
-  &quot;args&quot;: {
-    &quot;mask_path&quot;: &quot;outputs/t1_florence384_building_perimeter_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/hurricane_florence_00000384__xbd_agent_benchv1_xbd_agent_benchv2_executed__r016_task0/seg_building_damage_mask_30a756.png&quot;,
-    &quot;classes&quot;: [
-      2,
-      3
-    ],
-    &quot;pixel_size_m&quot;: 0.8
-  },
-  &quot;obs&quot;: {
-    &quot;tool&quot;: &quot;ras.vectorize&quot;,
-    &quot;vector_path&quot;: &quot;outputs/t1_florence384_building_perimeter_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/hurricane_florence_00000384__xbd_agent_benchv1_xbd_agent_benchv2_executed__r016_task0/seg_building_damage_mask_30a756_class_2_3_6f4d26.geojson&quot;,
-    &quot;count&quot;: 42,
-    &quot;total_pixels&quot;: 31304,
-    &quot;total_area_m2&quot;: 20034.559999999998
-  }
-}</pre></li><li><b>vec_filter_by_area(vector_path, min_area_m2, pixel_size_m)</b><pre>{
-  &quot;call&quot;: &quot;vec_filter_by_area(vector_path, min_area_m2, pixel_size_m)&quot;,
-  &quot;args&quot;: {
-    &quot;vector_path&quot;: &quot;outputs/t1_florence384_building_perimeter_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/hurricane_florence_00000384__xbd_agent_benchv1_xbd_agent_benchv2_executed__r016_task0/seg_building_damage_mask_30a756_class_2_3_6f4d26.geojson&quot;,
-    &quot;min_area_m2&quot;: 20,
-    &quot;pixel_size_m&quot;: 0.8
-  },
-  &quot;obs&quot;: {
-    &quot;tool&quot;: &quot;vec.filter_by_area&quot;,
-    &quot;vector_path&quot;: &quot;outputs/t1_florence384_building_perimeter_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/hurricane_florence_00000384__xbd_agent_benchv1_xbd_agent_benchv2_executed__r016_task0/filtered_by_area_f5f5d6.geojson&quot;,
-    &quot;min_area_m2&quot;: 20.0
-  }
-}</pre></li><li><b>vec_perimeter(vector_path, pixel_size_m)</b><pre>{
-  &quot;call&quot;: &quot;vec_perimeter(vector_path, pixel_size_m)&quot;,
-  &quot;args&quot;: {
-    &quot;vector_path&quot;: &quot;outputs/t1_florence384_building_perimeter_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/hurricane_florence_00000384__xbd_agent_benchv1_xbd_agent_benchv2_executed__r016_task0/filtered_by_area_f5f5d6.geojson&quot;,
-    &quot;pixel_size_m&quot;: 0.8
-  },
-  &quot;obs&quot;: {
-    &quot;tool&quot;: &quot;vec.perimeter&quot;,
-    &quot;total_perimeter_m&quot;: 4028.8,
-    &quot;table_path&quot;: &quot;outputs/t1_florence384_building_perimeter_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/hurricane_florence_00000384__xbd_agent_benchv1_xbd_agent_benchv2_executed__r016_task0/vec_perimeter_table_78323f.csv&quot;,
-    &quot;input_vector&quot;: &quot;outputs/t1_florence384_building_perimeter_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/hurricane_florence_00000384__xbd_agent_benchv1_xbd_agent_benchv2_executed__r016_task0/filtered_by_area_f5f5d6.geojson&quot;
-  }
-}</pre></li></ol>
-<p><a href="selected_question.json">题目与输入记录</a> · <a href="single_question_report.json">结果与验证 JSON</a> · <a href="visualize_example.py">本地绘图与复核脚本</a></p></html>
+]</pre><p class="subtle">完整原始记录见附件 JSON；路径串接与返回值均保留原样。</p></details>
+</section>
+<section class="section" id="audit"><div class="section-number">03 / 独立验证</div><h2>答案之外，还核对过什么</h2>
+<p>对多边形栅格化往返、面积换算、筛选阈值、CSV 与几何复算、工具返回值和最终答案逐项核对；原始掩膜未被修改。</p>
+<div class="two-col"><div><div class="table-scroll"><table><thead><tr><th>独立检查项</th><th>结果</th></tr></thead><tbody><tr><td>矢量与栅格往返转换逐像素一致</td><td><span class="pass">通过</span></td></tr><tr><td>面积与像元数换算一致</td><td><span class="pass">通过</span></td></tr><tr><td>面积筛选符合题目 &gt;20 m² 阈值</td><td><span class="pass">通过</span></td></tr><tr><td>CSV 周长与几何复算一致</td><td><span class="pass">通过</span></td></tr><tr><td>答案与工具及独立几何复算一致</td><td><span class="pass">通过</span></td></tr><tr><td>保存的掩膜像元位置精确</td><td><span class="pass">通过</span></td></tr><tr><td>原始掩膜 SHA256 未变</td><td><span class="pass">通过</span></td></tr></tbody></table></div><p class="subtle">轨迹指标：t_any 1 · t_ord 1 · t_em 1 · par_acc 0.7917 · eff 1</p></div><div><h3>关键中间量</h3><pre>{
+  "damaged_pixel_count": 31304,
+  "all_damaged_area_m2": 20034.560000000005,
+  "all_damaged_polygon_count": 42,
+  "kept_polygon_count": 41,
+  "removed_polygon_count": 1,
+  "kept_polygon_area_m2": 20033.280000000002,
+  "independent_perimeter_m": 4028.8
+}</pre></div></div>
+</section>
+<section class="section" id="meaning"><div class="section-number">04 / 结果解读</div><h2>这个数字意味着什么</h2><ul><li>分割类别和指标是模型预测。</li><li>多边形数量是类别连通斑块数，不代表独立建筑栋数。</li><li>周长是各多边形全部环边界之和，含孔洞；像素阶梯边界未平滑。类别 2、3 相邻处可能分别计入。</li><li>原筛选工具用 &gt;=20；0.64 m²/像素下恰好 20 m² 不可能出现，本题与 &gt;20 一致。</li><li>评分只对应本题；原 eval.json 对完整 T1 汇总，不能作为本题分数。</li></ul>
+</section>
+<section class="section" id="files"><div class="section-number">05 / 文件与复现</div><h2>每一步都可以追到实际文件</h2><div class="download-links"><a href="selected_question.json">题目与输入记录</a><a href="single_question_report.json">结果与验证 JSON</a><a href="visualize_example.py">本地绘图与复核脚本</a></div>
+<p class="subtle"><a href="../../index.html">返回总目录</a></p>
+</section>
+<footer class="footer">DORA v1.1 · Hurricane Florence 00000384 · 本地实际推理 / IF · 周长仅代表本次模型预测斑块。</footer>
+</main></div>
+</body></html>

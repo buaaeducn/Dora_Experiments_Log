@@ -1,54 +1,77 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>T1 下普纳火山新增熔岩体积</title><style>body{max-width:1250px;margin:40px auto;padding:0 24px;font-family:system-ui,'Microsoft YaHei',sans-serif;color:#172634;line-height:1.7}h1{font-size:30px}img{width:100%;height:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;border-bottom:1px solid #dce3e9;padding:10px}th{width:210px}pre{overflow:auto;background:#f2f5f8;padding:16px;font-size:12px}a{color:#006b9c}.grid th,.grid td{text-align:center;width:auto}.hi{background:#fff4d6;font-weight:700}.muted{color:#637381}</style><h1>T1 熔岩评估：下普纳火山新增熔岩体积</h1>
-<p>本报告属于 T1「感知与评估」任务。题目要求通过对比灾前/灾后影像提取新增熔岩，并按 5 m 均匀厚度估算体积。结论由 DeepSeek V4.1 Flash Max 在 IF 流程下实际调用分割与面积工具得到。</p>
-<table>
-<tr><th>题目</th><td>提取新增熔岩面积，按 5 m 假定厚度估算体积。</td></tr>
-<tr><th>原始英文题目</th><td>Calculate the total volume of lava (i.e., newly formed volcanic lava detected by comparing pre- and post-disaster imagery) in cubic meters, assuming a uniform depth of 5 meters.</td></tr>
-<tr><th>数据</th><td>XBD 下普纳火山样本 lower_puna_volcano_00000115 的灾前/灾后光学影像；像元 0.8 m；掩膜 255 = 新增熔岩。</td></tr>
-<tr><th>运行</th><td>DeepSeek V4.1 Flash Max · IF · 26.1 秒 · 3 次工具调用</td></tr>
-<tr><th>最终答案</th><td>{"lava_volume_m3": 577158.4}</td></tr>
-<tr><th>参考答案</th><td>{"lava_volume_m3": 577228.8}</td></tr>
-<tr><th>单题得分</th><td>1.0000（字段得分：lava_volume_m3 = 1）</td></tr>
-<tr><th>评估指标</th><td>t_any=1 · t_ord=1 · t_em=1 · par_acc=1 · eff=1</td></tr>
-<tr><th>数据检查</th><td>9/9 项通过</td></tr>
-</table>
-<h2>方法：怎样用工具得到答案</h2>
-<ol>
-<li>seg.lava(pre_image_path, post_image_path)：对比灾前、灾后影像，输出新增熔岩掩膜（255 = 熔岩）。</li>
-<li>ras.area(mask_path, classes=[255], pixel_size_m=0.8)：统计前景像元 180,362 个，面积 115,431.68 m²。</li>
-<li>calc.volume(area_m2=115431.68, depth_m=5)：按题目假定厚度计算体积，得到 577,158.4 m³。</li>
-</ol>
-<h2>中间流程总览</h2>
-<p><a href="visualizations/workflow.png"><img src="visualizations/workflow.png"></a></p>
-<h2>结果</h2>
-<table>
-<tr><th>新增熔岩像元</th><td>180,362</td></tr>
-<tr><th>像元尺寸</th><td>0.8 m</td></tr>
-<tr><th>新增熔岩面积</th><td>115,431.68 m²</td></tr>
-<tr><th>题目假定厚度</th><td>5 m</td></tr>
-<tr><th>估算体积</th><td><strong>577,158.4 m³</strong></td></tr>
-<tr><th>参考答案</th><td>577,228.8 m³（相对偏差 0.012%）</td></tr>
-</table>
-<p><a href="visualizations/mask_color.png"><img src="visualizations/mask_color.png"></a></p>
-<h2>独立验证</h2>
-<ul>
-<li>掩膜类别与输入影像尺寸合法。</li>
-<li>可视化像元与原始掩膜逐像素一致。</li>
-<li>面积与原始掩膜的像元计数一致，且目标类别正确。</li>
-<li>厚度等于题目假定的 5 m。</li>
-<li>体积等于独立复算的“面积 × 厚度”。</li>
-<li>最终答案与体积一致；源掩膜未被修改。</li>
-</ul>
-<h2>结果的含义</h2>
-<ul>
-<li>体积 = 影像平面面积 × 题目假定厚度；5 m 均匀厚度是题目设定，不是实测熔岩厚度。</li>
-<li>熔岩掩膜来自灾前/灾后双时相推理，目标是“新增熔岩”，不是历史熔岩范围。</li>
-<li>与参考答案 0.012% 的差异来自分割掩膜边缘，本题判定通过。</li>
-</ul>
-<h2>实际运行记录</h2>
-<p>附件：<a href="single_question_report.json">结果与验证 JSON</a> · <a href="actual_trajectory.json">原始运行记录</a></p>
-<details><summary>展开精简工具链</summary><pre>[
-  {"call": "seg_lava(pre_image_path, post_image_path)", "obs": {"tool": "seg.lava", "classes": {"0": "non-lava", "255": "lava"}}},
-  {"call": "ras_area(mask_path, pixel_size_m=0.8, classes=[255])", "obs": {"tool": "ras.area", "pixel_count": 180362, "area_m2": 115431.68}},
-  {"call": "calc_volume(area_m2=115431.68, depth_m=5)", "obs": {"tool": "calc.volume", "volume_m3": 577158.4}}
-]</pre></details>
-</html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>新增熔岩的体积 · DORA T1 实跑报告</title>
+<style>
+:root{--paper:#f7fafc;--ink:#172c40;--muted:#647789;--green:#087f67;--gold:#e4a527;--red:#bb455d;--line:rgba(23,44,64,.13)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:26px}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;font-size:15px;line-height:1.8}a{color:var(--green);text-underline-offset:4px}button,input{font:inherit}button,a,input{-webkit-tap-highlight-color:transparent}:focus-visible{outline:3px solid var(--gold);outline-offset:4px}button{cursor:pointer}img{max-width:100%;height:auto;display:block}pre,code,.mono{font-family:"Cascadia Code",Consolas,"DejaVu Sans Mono",monospace}pre{margin:12px 0;padding:18px;background:#edf2f6;overflow:auto;font-size:12px;line-height:1.7;border-radius:6px}code{font-size:.9em}h1,h2,h3,p{margin-top:0}h1,h2{font-family:Georgia,"Noto Serif CJK SC","Songti SC",serif}h1{font-size:clamp(31px,3.2vw,48px);font-weight:650;line-height:1.3;letter-spacing:-.025em;margin-bottom:18px}h2{font-size:28px;line-height:1.45;margin-bottom:18px}h3{font-size:17px;line-height:1.5;margin-bottom:10px}p{margin-bottom:14px}.subtle{color:var(--muted)}.eyebrow{font:12px/1.5 Consolas,monospace;letter-spacing:.08em;color:var(--muted);margin-bottom:14px}.shell{display:grid;grid-template-columns:210px minmax(0,1fr);max-width:1550px;margin:auto}.sidebar{padding:36px 24px;border-right:1px solid var(--line)}.side-inner{position:sticky;top:30px}.brand{font-family:Georgia,serif;font-size:32px;letter-spacing:.06em;line-height:1}.brand span{font:12px/1.5 system-ui;color:var(--muted);letter-spacing:.01em;display:block;margin:10px 0 28px}.toc a{display:block;text-decoration:none;color:var(--muted);font-size:13px;padding:8px 0;border-bottom:1px solid transparent}.toc a:hover{color:var(--green);border-color:var(--line)}.toc b{font:11px Consolas,monospace;margin-right:8px;color:var(--green)}.side-note{font-size:11px;color:var(--muted);margin-top:36px;line-height:1.8}.main{padding:44px clamp(22px,4vw,62px) 60px;min-width:0}.intro{max-width:900px;margin-bottom:28px}.intro p{max-width:800px;color:var(--muted);font-size:16px}.status{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:650;color:var(--green);padding:6px 10px;border:1px solid rgba(8,127,103,.3);border-radius:5px;margin-bottom:20px}.status:before{content:"";height:7px;width:7px;border-radius:50%;background:var(--green)}.result-strip{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:20px;margin-bottom:28px;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.metric small{display:block;color:var(--muted);font-size:12px}.metric strong{font:600 26px/1.4 Consolas,monospace;display:block;margin:7px 0}.metric:first-child strong{font-size:35px;letter-spacing:-.06em}.metric em{font-style:normal;font-size:12px;color:var(--muted)}.map-layout{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:22px;align-items:start}.map-frame{position:relative;overflow:hidden;background:#182630;border:1px solid var(--line);border-radius:7px;aspect-ratio:1}.map-frame svg{width:100%;height:100%;display:block;touch-action:none;cursor:grab;user-select:none}.map-frame svg.dragging{cursor:grabbing}.map-tools{position:absolute;right:12px;top:12px;display:flex;gap:5px}.map-tools button{border:1px solid rgba(255,255,255,.3);background:rgba(23,44,64,.86);color:#fff;border-radius:4px;min-width:33px;height:33px;font-size:16px;line-height:1}.map-tools button:last-child{font-size:11px;padding:0 10px}.map-readout{position:absolute;bottom:10px;left:10px;color:white;background:rgba(23,44,64,.84);border-radius:4px;padding:4px 9px;font:11px/1.6 Consolas,monospace;pointer-events:none}.controls{font-size:13px}.controls h3{font-size:13px;margin:0 0 10px}.base-switch{display:flex;gap:5px;margin-bottom:20px}.base-switch button{background:white;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:5px 11px;font-size:12px}.base-switch button[aria-pressed="true"]{border-color:var(--green);color:var(--green);font-weight:650}.layer-label{display:flex;align-items:center;gap:8px;margin:10px 0;cursor:pointer}.layer-label input{accent-color:var(--green);width:15px;height:15px}.swatch{width:17px;height:3px;background:var(--green);display:inline-block;flex-shrink:0}.swatch.gold{background:var(--gold)}.swatch.red{background:var(--red)}.map-legend{border-top:1px solid var(--line);margin-top:20px;padding-top:16px;font-size:12px;color:var(--muted)}.map-legend p{margin-bottom:8px}.note{font-size:12px;line-height:1.75;color:var(--muted);margin-top:18px}.caption{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.8}.section{margin-top:64px;padding-top:30px;border-top:1px solid var(--line)}.section-number{font:11px Consolas,monospace;color:var(--green);letter-spacing:.12em;margin-bottom:9px}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:26px}.fact-list{margin:0;display:grid;grid-template-columns:100px minmax(0,1fr);gap:12px 15px;font-size:13px}.fact-list dt{color:var(--muted)}.fact-list dd{margin:0}.pair-images{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}.pair-images figure{margin:0}.pair-images img{border-radius:6px}.pair-images figcaption{font-size:12px;color:var(--muted);margin-top:7px}.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:6px;margin:22px 0;overflow:hidden}.flow-item{padding:17px 14px;background:#fff;min-width:0;border-right:1px solid var(--line)}.flow-item:last-child{border:0}.flow-item .order{font:11px Consolas,monospace;color:var(--green)}.flow-item strong{display:block;font-size:14px;margin:6px 0}.flow-item small{display:block;font-size:12px;color:var(--muted)}.method{margin-bottom:20px}.table-scroll{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:13px;background:white}th,td{text-align:left;padding:13px 15px;vertical-align:top;border-bottom:1px solid var(--line)}thead th{font-size:12px;color:var(--muted);background:#f0f5f8}tbody th{font-weight:500}tr:last-child td,tr:last-child th{border-bottom:0}.data-table td,.data-table th{white-space:nowrap}.pass{color:var(--green);font-size:12px;font-weight:650}.finding{border-left:3px solid var(--red);padding:15px 20px;background:rgba(187,69,93,.045);margin:24px 0}.finding p:last-child{margin-bottom:0}.finding strong{color:var(--red)}.reading-tip{background:#edf4f5;padding:20px 22px;border-radius:6px;margin-top:22px}.reading-tip h3{color:var(--green);font-size:15px}.reading-tip p{font-size:13px;margin-bottom:0}.figure-link{display:block;margin-top:22px}.figure-link img{border:1px solid var(--line);border-radius:6px}details{margin:12px 0;border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer;font-size:13px;font-weight:650;overflow-wrap:anywhere}details h4{font-size:12px;margin:15px 0 0}.files{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.files a{text-decoration:none;padding:14px 16px;background:white;border:1px solid var(--line);border-radius:6px;min-width:0}.files a strong{display:block;font-size:12px}.files a span{display:block;color:var(--muted);font:11px/1.6 Consolas,monospace;overflow-wrap:anywhere;margin-top:6px}.download-links{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin-top:20px}.footer{border-top:1px solid var(--line);margin-top:55px;padding-top:20px;font-size:11px;color:var(--muted)}
+@media(max-width:1150px){.shell{grid-template-columns:175px minmax(0,1fr)}.sidebar{padding:30px 18px}.main{padding:36px 25px}.map-layout{grid-template-columns:minmax(0,1fr) 190px}.flow-item{padding:14px 10px}}
+@media(max-width:850px){.shell{display:block}.sidebar{padding:20px 22px;border-right:0;border-bottom:1px solid var(--line)}.side-inner{position:static}.brand{font-size:24px;display:inline-block}.brand span{display:inline;margin-left:12px;font-size:11px}.toc{display:flex;flex-wrap:wrap;gap:3px 15px;margin-top:15px}.toc a{padding:2px 0;font-size:12px}.side-note{display:none}.main{padding:28px 22px 45px}.map-layout{grid-template-columns:minmax(0,1fr) 180px}.section{margin-top:45px}.two-col{gap:20px}.result-strip{gap:12px}.metric:first-child strong{font-size:29px}.metric strong{font-size:22px}}
+@media(max-width:600px){.main{padding:26px 16px 35px}.sidebar{padding:18px 16px}h1{font-size:31px}h2{font-size:24px}.intro p{font-size:14px}.result-strip{grid-template-columns:1fr 1fr;gap:20px}.metric:first-child{grid-column:1/-1}.metric:first-child strong{font-size:36px}.map-layout{display:block}.controls{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;margin-top:18px}.controls>h3,.controls>.base-switch{grid-column:1/-1}.base-switch{margin-bottom:10px}.map-legend,.controls>.note{grid-column:1/-1}.layer-label{font-size:12px}.two-col{grid-template-columns:1fr}.fact-list{grid-template-columns:90px minmax(0,1fr)}.flow{grid-template-columns:1fr 1fr}.flow-item:nth-child(2){border-right:0}.flow-item:nth-child(-n+2){border-bottom:1px solid var(--line)}.pair-images{gap:10px}.files{grid-template-columns:1fr}.section{padding-top:24px;margin-top:38px}th,td{padding:11px;font-size:12px}.finding{padding:14px 15px}.metric em{font-size:11px}pre{font-size:11px}.toc b{margin-right:4px}.caption{font-size:11px}.figure-link{margin-left:-6px;margin-right:-6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.sidebar,.controls,.map-tools,.map-readout{display:none}.shell{display:block}.main{padding:0}.map-layout{display:block;max-width:570px}.section{break-inside:avoid;margin-top:25px}body{background:white}.figure-link img{max-height:700px;object-fit:contain}}
+
+.hi{background:#fdf3d7;font-weight:700}
+.fail{color:var(--red);font-weight:700}
+</style></head>
+<body><div class="shell">
+<aside class="sidebar"><div class="side-inner"><div class="brand">DORA<span>T1 感知与评估 · 实跑报告</span></div>
+<nav class="toc" aria-label="报告目录"><a href="#result"><b>结果</b> 答案与得分</a><a href="#task"><b>01</b> 题目与输入</a><a href="#pipeline"><b>02</b> 工具执行过程</a><a href="#audit"><b>03</b> 独立验证</a><a href="#meaning"><b>04</b> 结果解读</a><a href="#files"><b>05</b> 文件与复现</a></nav>
+<p class="side-note">Lower Puna Volcano<br>xbd_agent_benchv1 · 00000115<br><br>尺度：0.8 m/px<br>假定厚度：5 m<br>模型：DeepSeek · IF<br><br>本页在本地打开即可使用。</p></div></aside>
+<main class="main">
+<header class="intro" id="result"><div class="eyebrow">LOWER PUNA VOLCANO / LAVA VOLUME / SAMPLE 00000115</div><h1>新增熔岩的体积</h1><p>通过对比灾前/灾后影像提取新增熔岩，按题目假定的 5 m 均匀厚度估算体积。结果与参考答案几乎一致（偏差 0.012%）。</p><div class="status">9/9 项数据与几何复核通过 · 单题得分 1.0</div></header>
+<div class="result-strip"><div class="metric"><small>模型最终答案</small><strong>577,158.4 <em>m³</em></strong><em>115,431.68 m² × 5 m 假定厚度</em></div><div class="metric"><small>参考答案</small><strong>577,228.8 <em>m³</em></strong><em>相对偏差 0.012%</em></div><div class="metric"><small>单题答案得分</small><strong>1.0 <em>/ 1</em></strong><em>字段得分：lava_volume_m3 = 1</em></div></div>
+<section class="section" id="task"><div class="section-number">01 / 题目与输入</div><h2>这道题要回答什么</h2>
+<div class="two-col"><div><p>题目要求计算<strong>新增熔岩</strong>（灾前/灾后对比检出的新形成熔岩）的总体积，假定均匀厚度 5 m。</p><p>目标是“新增熔岩”，不是历史熔岩范围；5 m 是题目设定，不是实测厚度。</p></div><dl class="fact-list"><dt>维度</dt><dd>T1 · 感知与评估</dd><dt>影像</dt><dd>lower_puna_volcano_00000115；灾前 / 灾后光学影像</dd><dt>像元尺度</dt><dd><code>0.8 m/px</code>；掩膜 255 = 新增熔岩</dd><dt>运行</dt><dd>DeepSeek V4.1 Flash Max · IF · 26.1 秒 · 3 次工具调用</dd><dt>计算链</dt><dd><code>seg.lava → ras.area → calc.volume</code></dd></dl></div>
+<details><summary>英文原题与题目记录</summary><p>Calculate the total volume of lava (i.e., newly formed volcanic lava detected by comparing pre- and post-disaster imagery) in cubic meters, assuming a uniform depth of 5 meters.</p><pre>question_id: lower_puna_volcano_00000115__xbd_agent_benchv1_xbd_agent_benchv2_executed__r053_task0</pre></details>
+</section>
+<section class="section" id="pipeline"><div class="section-number">02 / 工具执行过程</div><h2>模型实际调用了哪些工具</h2>
+<p class="method">双时相分割 → 面积统计 → 体积换算，三步串接，全程 <strong>26.1 秒</strong>。</p><div class="flow"><div class="flow-item"><span class="order">1 / PERCEIVE</span><strong>新增熔岩分割</strong><small>0=非熔岩 · 255=熔岩</small></div><div class="flow-item"><span class="order">2 / MEASURE</span><strong>栅格面积统计</strong><small>180,362 像元</small></div><div class="flow-item"><span class="order">3 / CALC</span><strong>面积 × 厚度</strong><small>577,158.4 m³</small></div></div><div class="table-scroll"><table><thead><tr><th>工具</th><th>参数与关键返回</th></tr></thead><tbody><tr><th><code>seg.lava</code></th><td>对比灾前、灾后影像，输出新增熔岩掩膜（0=非熔岩、255=熔岩）。</td></tr><tr><th><code>ras.area</code></th><td><code>classes=[255]</code>、<code>pixel_size_m=0.8</code>；180,362 像元，面积 115,431.68 m²。</td></tr><tr><th><code>calc.volume</code></th><td><code>area_m2=115431.68</code>、<code>depth_m=5</code>；体积 577,158.4 m³。</td></tr></tbody></table></div><a class="figure-link" href="visualizations/workflow.png"><img src="visualizations/workflow.png" alt="熔岩体积评估流程总览" loading="lazy"></a><p class="caption">从双时相影像到熔岩掩膜、面积与体积换算。</p><a class="figure-link" href="visualizations/mask_color.png"><img src="visualizations/mask_color.png" alt="熔岩掩膜彩色图" loading="lazy"></a><p class="caption">模型输出的新增熔岩范围（非参考标注）。</p>
+<details><summary>展开本次实际工具轨迹（摘要）</summary><pre>[
+  {
+    "call": "seg_lava(pre_image_path, post_image_path)",
+    "obs": {
+      "tool": "seg.lava",
+      "classes": {
+        "0": "non-lava",
+        "255": "lava"
+      }
+    }
+  },
+  {
+    "call": "ras_area(mask_path, pixel_size_m=0.8, classes=[255])",
+    "obs": {
+      "tool": "ras.area",
+      "pixel_count": 180362,
+      "area_m2": 115431.68
+    }
+  },
+  {
+    "call": "calc_volume(area_m2=115431.68, depth_m=5)",
+    "obs": {
+      "tool": "calc.volume",
+      "volume_m3": 577158.4
+    }
+  }
+]</pre><p class="subtle">完整原始记录见附件 JSON；路径串接与返回值均保留原样。</p></details>
+</section>
+<section class="section" id="audit"><div class="section-number">03 / 独立验证</div><h2>答案之外，还核对过什么</h2>
+<p>核对掩膜类别与输入尺寸、可视化像元、面积与原始掩膜计数、目标类别、假定厚度、体积复算与最终答案；源掩膜未被修改。</p>
+<div class="two-col"><div><div class="table-scroll"><table><thead><tr><th>独立检查项</th><th>结果</th></tr></thead><tbody><tr><td>掩膜类别与输入影像尺寸合法</td><td><span class="pass">通过</span></td></tr><tr><td>可视化像元与原始掩膜逐像素一致</td><td><span class="pass">通过</span></td></tr><tr><td>面积与原始掩膜像元计数一致</td><td><span class="pass">通过</span></td></tr><tr><td>面积像元数一致</td><td><span class="pass">通过</span></td></tr><tr><td>面积统计目标类别正确</td><td><span class="pass">通过</span></td></tr><tr><td>深度/厚度等于题目假定值</td><td><span class="pass">通过</span></td></tr><tr><td>体积 = 独立复算面积 × 深度</td><td><span class="pass">通过</span></td></tr><tr><td>最终答案与体积计算一致</td><td><span class="pass">通过</span></td></tr><tr><td>原始掩膜 SHA256 未变</td><td><span class="pass">通过</span></td></tr></tbody></table></div><p class="subtle">轨迹指标：t_any 1 · t_ord 1 · t_em 1 · par_acc 1 · eff 1</p></div><div><h3>关键中间量</h3><pre>{
+  "target_pixel_count": 180362,
+  "pixel_size_m": 0.8,
+  "assumed_depth_m": 5.0,
+  "total_lava_area_m2": 115431.68000000002,
+  "independent_volume_m3": 577158.4000000001,
+  "source_mask_sha256": "1c2b3f60187122739c7d441b30b445e048e2909b56f9b87adb13e53875f8da90"
+}</pre></div></div>
+</section>
+<section class="section" id="meaning"><div class="section-number">04 / 结果解读</div><h2>这个数字意味着什么</h2><ul><li>体积 = 影像平面面积 × 题目假定厚度；5 m 均匀厚度是题目设定，不是实测熔岩厚度。</li><li>熔岩掩膜来自灾前/灾后双时相推理，目标是新增熔岩。</li><li>与参考答案 0.012% 的差异来自分割掩膜边缘，本题判定通过。</li></ul>
+</section>
+<section class="section" id="files"><div class="section-number">05 / 文件与复现</div><h2>每一步都可以追到实际文件</h2><div class="download-links"><a href="single_question_report.json">结果与验证 JSON</a><a href="actual_trajectory.json">原始运行记录</a></div>
+<p class="subtle"><a href="../../index.html">返回总目录</a></p>
+</section>
+<footer class="footer">DORA v1.1 · Lower Puna 00000115 · 本地实际推理 / IF · 体积基于题目假定厚度。</footer>
+</main></div>
+</body></html>

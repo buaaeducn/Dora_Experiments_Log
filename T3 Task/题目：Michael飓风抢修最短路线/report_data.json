@@ -1,0 +1,224 @@
+{
+  "question_id": "hurricane_michael_00000023__xbd_agent_benchv1_road_routine__r002_task0",
+  "sample_id": "hurricane_michael_00000023__xbd_agent_benchv1_road_routine__r002",
+  "mode": "IF",
+  "model_config": "dora/experiments/t1_opencode_go/configs/opencode-go-deepseek-v4.1-flash-max.json",
+  "question_zh": "为飓风后的电力抢修人员，从像素起点[92,783]到终点[834,91]寻找沿完好道路中心线的最短路线；淹没和碎屑阻断道路不可通行，按0.8米/像素换算。",
+  "pixel_size_m": 0.8,
+  "reference_answer": {
+    "route_distance_px": 1427.7106781184996,
+    "route_distance_m": 1142.17,
+    "route_start_col": 92,
+    "route_start_row": 783,
+    "route_end_col": 834,
+    "route_end_row": 91,
+    "route_path": "outputs/artifacts/hurricane_michael_00000023__xbd_agent_benchv1_road_routine__r002/road_path.geojson"
+  },
+  "original_run": {
+    "predicted_answer": {
+      "route_distance_m": 1165.401846943032,
+      "route_distance_px": 1456.75230867879
+    },
+    "elapsed_time_s": 35.37057147699943,
+    "mask_class_counts": {
+      "0": 992272,
+      "1": 56304,
+      "2": 0,
+      "3": 0
+    },
+    "source_mask_sha256": "7ee4a9b4598a0447e41b9af17f24ef77dfd7a3a96377c56b244f44e838b7cbc1",
+    "centerline_count": 180,
+    "graph_nodes": 180,
+    "graph_edges": 180,
+    "damaged_edges": 0,
+    "intact_graph_components": 9,
+    "requested_start": [
+      92,
+      783
+    ],
+    "requested_end": [
+      834,
+      91
+    ],
+    "snapped_start": [
+      92,
+      775
+    ],
+    "snapped_end": [
+      839,
+      91
+    ],
+    "snap_start_offset_px": 8.0,
+    "snap_end_offset_px": 5.0,
+    "path_point_count": 1430,
+    "sampled_class_counts": {
+      "0": 0,
+      "1": 1430,
+      "2": 0,
+      "3": 0
+    },
+    "geometry_length_px": 1471.783528220879,
+    "geometry_length_m": 1177.4268225767032,
+    "actual_route_start": [
+      92,
+      775
+    ],
+    "actual_route_end": [
+      839,
+      48
+    ],
+    "end_error_from_reported_snap_px": 43.0,
+    "jump_count": 1,
+    "jumps": [
+      {
+        "index": 1386,
+        "from": [
+          838,
+          106
+        ],
+        "to": [
+          839,
+          90
+        ],
+        "length_px": 16.0312195418814
+      }
+    ],
+    "independent_distance_px": 1429.166522241371,
+    "checks": {
+      "four_expected_tools_executed": true,
+      "input_paths_and_units_match_question": true,
+      "source_to_output_path_chaining_valid": true,
+      "valid_route_flags": true,
+      "snap_distances_within_default_10px": true,
+      "route_starts_at_reported_snap": true,
+      "route_ends_at_reported_snap": false,
+      "all_steps_are_8_neighbor_continuous": false,
+      "all_sampled_pixels_are_original_intact_class_1": true,
+      "no_sampled_flooded_or_blocked_pixels": true,
+      "geometry_length_matches_tool_distance": false,
+      "meters_equal_pixels_times_point8": true,
+      "distance_matches_independent_dijkstra": false,
+      "geojson_matches_returned_path_pixels": true,
+      "final_answer_matches_tool_distances": true,
+      "source_mask_unchanged": true
+    },
+    "all_checks_pass": false,
+    "answer_score": 1.0,
+    "field_scores": {
+      "route_distance_m": 1.0,
+      "route_distance_px": 1.0
+    },
+    "trajectory_metrics": {
+      "t_any": 1.0,
+      "t_ord": 1.0,
+      "t_em": 1.0,
+      "par_acc": 0.6875,
+      "eff": 1.0
+    }
+  },
+  "corrected_run": {
+    "predicted_answer": {
+      "route_distance_m": 1143.333217792928,
+      "route_distance_px": 1429.16652224116
+    },
+    "elapsed_time_s": 34.42100375900009,
+    "mask_class_counts": {
+      "0": 992272,
+      "1": 56304,
+      "2": 0,
+      "3": 0
+    },
+    "source_mask_sha256": "7ee4a9b4598a0447e41b9af17f24ef77dfd7a3a96377c56b244f44e838b7cbc1",
+    "centerline_count": 180,
+    "graph_nodes": 180,
+    "graph_edges": 180,
+    "damaged_edges": 0,
+    "intact_graph_components": 9,
+    "requested_start": [
+      92,
+      783
+    ],
+    "requested_end": [
+      834,
+      91
+    ],
+    "snapped_start": [
+      92,
+      775
+    ],
+    "snapped_end": [
+      839,
+      91
+    ],
+    "snap_start_offset_px": 8.0,
+    "snap_end_offset_px": 5.0,
+    "path_point_count": 1402,
+    "sampled_class_counts": {
+      "0": 0,
+      "1": 1402,
+      "2": 0,
+      "3": 0
+    },
+    "geometry_length_px": 1429.1665222413706,
+    "geometry_length_m": 1143.3332177930965,
+    "actual_route_start": [
+      92,
+      775
+    ],
+    "actual_route_end": [
+      839,
+      91
+    ],
+    "end_error_from_reported_snap_px": 0.0,
+    "jump_count": 0,
+    "jumps": [],
+    "independent_distance_px": 1429.166522241371,
+    "checks": {
+      "four_expected_tools_executed": true,
+      "input_paths_and_units_match_question": true,
+      "source_to_output_path_chaining_valid": true,
+      "valid_route_flags": true,
+      "snap_distances_within_default_10px": true,
+      "route_starts_at_reported_snap": true,
+      "route_ends_at_reported_snap": true,
+      "all_steps_are_8_neighbor_continuous": true,
+      "all_sampled_pixels_are_original_intact_class_1": true,
+      "no_sampled_flooded_or_blocked_pixels": true,
+      "geometry_length_matches_tool_distance": true,
+      "meters_equal_pixels_times_point8": true,
+      "distance_matches_independent_dijkstra": true,
+      "geojson_matches_returned_path_pixels": true,
+      "final_answer_matches_tool_distances": true,
+      "source_mask_unchanged": true
+    },
+    "all_checks_pass": true,
+    "answer_score": 1.0,
+    "field_scores": {
+      "route_distance_m": 1.0,
+      "route_distance_px": 1.0
+    },
+    "trajectory_metrics": {
+      "t_any": 1.0,
+      "t_ord": 1.0,
+      "t_em": 1.0,
+      "par_acc": 0.6875,
+      "eff": 1.0
+    }
+  },
+  "relative_distance_error": 0.0010184278985860078,
+  "same_mask_before_after_fix": true,
+  "code_fix": {
+    "function": "_split_edge_at_pixel",
+    "file": "dora/tools/analysis.py",
+    "cause": "Stored edge pixels can run from v to u; splitting assumed u to v and attached the two halves to the wrong endpoints.",
+    "change": "Orient the pixel sequence from u to v before both locating the split index and splitting the edge.",
+    "regression_suite_passed": 17
+  },
+  "interpretation": [
+    "图上距离仅覆盖吸附点之间，未加入请求端点到吸附点的接入距离。",
+    "完好/淹没/阻断均是模型预测，本次掩膜没有类别2、3。",
+    "本题的官方答案分只比较两个距离，不检查路径文件；原始错误路线也可得满分。",
+    "修正后使用同一题面、输入、模型与IF模式，单独保留原始运行。",
+    "原始参考答案的起终点行列字段颠倒，但这些字段标记为ignore；实际调用按题面[row,col]。"
+  ]
+}
