@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>T1 石门滑坡总面积</title>
+<style>body{max-width:1250px;margin:40px auto;padding:0 24px;font-family:system-ui,'Microsoft YaHei',sans-serif;color:#172634;line-height:1.7}h1{font-size:30px}img{width:100%;height:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;border-bottom:1px solid #dce3e9;padding:10px}th{width:220px}pre{overflow:auto;background:#f2f5f8;padding:16px;font-size:12px}a{color:#006b9c}</style>
+<h1>T1 滑坡总面积：中国石门</h1><p>沿用道路与建筑例题的 DeepSeek API 和 IF 流程，先选题，再执行真实模型推理与工具调用。面积直接从原尺寸掩膜统计。</p>
+<table><tr><th>题目</th><td>计算灾后影像中可见滑坡的总面积。</td></tr><tr><th>影像</th><td>中国石门；1861 × 1749 像素</td></tr><tr><th>运行</th><td>DeepSeek V4.1 Flash Max · IF · 17.2 秒</td></tr><tr><th>计算链</th><td>seg.landslide_bitemporal → ras.area</td></tr><tr><th>滑坡像素数</th><td>503,253（类别255）</td></tr><tr><th>单像素面积</th><td>0.59² = 0.3481 m²</td></tr><tr><th>实测滑坡总面积</th><td>175,182.37 m²（17.5182 公顷）</td></tr><tr><th>参考答案</th><td>173,261.55 m²</td></tr><tr><th>相对误差</th><td>1.11%</td></tr><tr><th>单题答案得分</th><td>1.000（原评估器默认20%相对容差 + 1.0绝对容差）</td></tr></table><h2>中间流程总览</h2><a href="visualizations/landslide_area_workflow.png"><img src="visualizations/landslide_area_workflow.png"></a>
+<h2>面积怎样计算</h2><ol><li>输入配准的灾前、灾后光学影像。</li><li>seg.landslide_bitemporal：输出0=非滑坡、255=滑坡的单通道掩膜。</li>
+<li>ras.area：选择classes=[255]，统计 503,253 个滑坡像素。</li><li>面积 = 503,253 × 0.59 × 0.59 = 175,182.3693 m²。</li></ol>
+<h2>灾后影像叠加</h2><a href="visualizations/03_post_overlay.png"><img src="visualizations/03_post_overlay.png"></a>
+<h2>独立验证</h2><p>已检查输入与掩膜尺寸、类别、工具路径串接、像素计数、面积复算、最终答案、保存后的彩色掩膜像素位置、叠加图背景，以及原始掩膜SHA256。全部检查通过。</p>
+<h2>结果的含义</h2><ul><li>掩膜来自本次实际模型推理，不是参考标注。</li><li>按题目给定的0.59米像素尺度计算影像平面面积；未按DEM修正坡面面积。</li><li>只计类别255，未做斑块筛选、孔洞填充或平滑。</li><li>单题得分使用原评估器；eval.json的汇总仍覆盖完整T1，不能作为本题分数。</li></ul><h2>实际工具调用</h2><ol><li><b>seg_landslide_bitemporal(pre_image_path, post_image_path)</b><pre>{
+  &quot;call&quot;: &quot;seg_landslide_bitemporal(pre_image_path, post_image_path)&quot;,
+  &quot;args&quot;: {
+    &quot;pre_image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/gvlm_cd/Shimen_China/im1.png&quot;,
+    &quot;post_image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/gvlm_cd/Shimen_China/im2.png&quot;
+  },
+  &quot;obs&quot;: {
+    &quot;tool&quot;: &quot;seg.landslide_bitemporal&quot;,
+    &quot;mask_path&quot;: &quot;outputs/t1_shimen_landslide_area_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/shimen_china_00000001__gvlm_cd_gvlm_cd_result_v1_executed__r008_task0/seg_landslide_bitemporal_mask_2832db.png&quot;,
+    &quot;classes&quot;: {
+      &quot;0&quot;: &quot;non-landslide&quot;,
+      &quot;255&quot;: &quot;landslide&quot;
+    },
+    &quot;_meta&quot;: {
+      &quot;question_id&quot;: &quot;shimen_china_00000001__gvlm_cd_gvlm_cd_result_v1_executed__r008_task0&quot;,
+      &quot;worker_id&quot;: 0,
+      &quot;pid&quot;: 4022,
+      &quot;gpu_slot&quot;: 0,
+      &quot;lock_wait_ms&quot;: 0.0,
+      &quot;forward_ms&quot;: 1750.58
+    }
+  }
+}</pre></li><li><b>ras_area(mask_path, pixel_size_m, classes)</b><pre>{
+  &quot;call&quot;: &quot;ras_area(mask_path, pixel_size_m, classes)&quot;,
+  &quot;args&quot;: {
+    &quot;mask_path&quot;: &quot;outputs/t1_shimen_landslide_area_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/shimen_china_00000001__gvlm_cd_gvlm_cd_result_v1_executed__r008_task0/seg_landslide_bitemporal_mask_2832db.png&quot;,
+    &quot;pixel_size_m&quot;: 0.59,
+    &quot;classes&quot;: [
+      255
+    ]
+  },
+  &quot;obs&quot;: {
+    &quot;tool&quot;: &quot;ras.area&quot;,
+    &quot;area_m2&quot;: 175182.3693,
+    &quot;pixel_count&quot;: 503253,
+    &quot;pixel_size_m&quot;: 0.59
+  }
+}</pre></li></ol>
+<p><a href="t1_perception_and_assessment/workers/w0/tmp/shimen_china_00000001__gvlm_cd_gvlm_cd_result_v1_executed__r008_task0/seg_landslide_bitemporal_mask_2832db.png">原始0/255掩膜</a> · <a href="area_statistics.csv">类别面积统计CSV</a> · <a href="single_question_report.json">结果与验证JSON</a> · <a href="selected_question.json">题目记录</a> · <a href="visualize_example.py">绘图与复核脚本</a> · <a href="run_example.sh">运行入口</a></p></html>

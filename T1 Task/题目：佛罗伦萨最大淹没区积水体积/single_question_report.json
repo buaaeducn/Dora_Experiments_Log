@@ -1,0 +1,51 @@
+{
+  "category": "洪水区域评估",
+  "question_id": "hurricane_florence_00000120__xbd_agent_benchv1_xbd_agent_benchv2_executed__r008_task0",
+  "question_zh": "提取最大连续淹没区域，按0.5米平均水深估算积水体积。",
+  "record_source": "t1_perception_and_assessment/benchmark.jsonl",
+  "predicted_answer": {
+    "largest_flood_volume_m3": 19423.36
+  },
+  "reference_answer": {
+    "largest_flood_volume_m3": 19697.28
+  },
+  "elapsed_time_s": 32.44649213599996,
+  "actual_tool_calls": 4,
+  "tool_errors": [],
+  "status": "complete",
+  "checks": {
+    "mask_labels_and_input_sizes_valid": true,
+    "native_visualization_pixels_exact": true,
+    "flood_mask_matches_post_minus_pre_water": true,
+    "vector_raster_roundtrip_exact": true,
+    "largest_area_matches_geometry": true,
+    "depth_matches_question_assumption": true,
+    "volume_matches_independent_area_times_depth": true,
+    "final_answer_matches_volume": true,
+    "source_mask_unchanged": true
+  },
+  "intermediate_statistics": {
+    "target_pixel_count": 134807,
+    "pixel_size_m": 0.8,
+    "assumed_depth_m": 0.5,
+    "polygon_count": 41,
+    "largest_area_m2": 38846.72000000001,
+    "independent_volume_m3": 19423.360000000004,
+    "source_mask_sha256": "48136f6ec952348016eaeba4bcb7b35bfe8c5eca42107e33ea79145b7cade234"
+  },
+  "single_question_answer_score": 1.0,
+  "field_scores": {
+    "largest_flood_volume_m3": 1.0
+  },
+  "trajectory_metrics": {
+    "t_any": 1.0,
+    "t_ord": 1.0,
+    "t_em": 1.0,
+    "par_acc": 0.9166666666666666,
+    "eff": 1.0
+  },
+  "interpretation": [
+    "体积=影像平面面积×题目假定深度；未估计真实水深或熔岩厚度。",
+    "本题选择最大连续淹没多边形。"
+  ]
+}

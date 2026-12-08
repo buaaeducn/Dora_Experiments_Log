@@ -1,0 +1,90 @@
+{
+  "category": "POI设施评估",
+  "question_id": "noto_earthquake_polygon3_00000001__disasterm3_disasterm3_executed__r012_task0",
+  "question_zh": "统计能登地震中受损POI的数量与类型分布，找出占比最高的类型。",
+  "record_source": "poi_retry_06/t1_perception_and_assessment/benchmark.jsonl",
+  "predicted_answer": {
+    "damaged_poi_count": 13,
+    "damaged_poi_type_counts": {
+      "restaurant": 8,
+      "point_of_interest": 2,
+      "cafe": 1,
+      "museum": 1,
+      "bar": 1
+    },
+    "top_damaged_poi_type_count": 8,
+    "top_damaged_poi_type_pct": 61.54
+  },
+  "reference_answer": {
+    "damaged_poi_count": 13,
+    "damaged_poi_type_counts": {
+      "restaurant": 3,
+      "cafe": 1,
+      "point_of_interest": 3,
+      "museum": 1,
+      "food": 1,
+      "lodging": 1,
+      "church": 1,
+      "hair_care": 1,
+      "bar": 1
+    },
+    "top_damaged_poi_type": "restaurant",
+    "top_damaged_poi_type_count": 3,
+    "top_damaged_poi_type_pct": 23.08
+  },
+  "elapsed_time_s": 93.60725462600021,
+  "actual_tool_calls": 5,
+  "tool_errors": [],
+  "status": "complete",
+  "checks": {
+    "all_poi_coordinate_conversions_match": true,
+    "poi_count_matches_mapped_features": true,
+    "native_damage_class_image_exact": true,
+    "all_mapped_poi_pixels_sampled": true,
+    "all_damage_samples_match_original_mask": true,
+    "damaged_count_matches_filter": true,
+    "type_counts_match_group_by": true,
+    "final_total_matches": true,
+    "final_type_distribution_matches": true,
+    "final_top_count_matches": true,
+    "final_top_percentage_matches": true,
+    "source_mask_unchanged": true
+  },
+  "intermediate_statistics": {
+    "input_poi_count": 386,
+    "in_image_poi_count": 240,
+    "damaged_poi_count": 13,
+    "independent_type_counts": {
+      "restaurant": 8,
+      "cafe": 1,
+      "point_of_interest": 2,
+      "museum": 1,
+      "bar": 1
+    },
+    "tied_top_types": [
+      "restaurant"
+    ],
+    "top_type_pct": 61.53846153846154,
+    "source_mask_sha256": "6f6d19a503af3f7bcacf8ca6a4f93257ee8cf778b8179332736e2eb8735c0fe0"
+  },
+  "single_question_answer_score": 0.3611111111111111,
+  "field_scores": {
+    "damaged_poi_count": 1.0,
+    "damaged_poi_type_counts": 0.4444444444444444,
+    "top_damaged_poi_type_count": 0.0,
+    "top_damaged_poi_type_pct": 0.0
+  },
+  "trajectory_metrics": {
+    "t_any": 1.0,
+    "t_ord": 1.0,
+    "t_em": 1.0,
+    "par_acc": 0.5833333333333334,
+    "eff": 1.0
+  },
+  "interpretation": [
+    "受损判据为设施点落到建筑损伤类别2或3，不代表已现场核实该设施受损。",
+    "types只取第一项，每个设施只计入一个类型。",
+    "最高计数为8，对应61.54%；并列类型：restaurant。",
+    "首次运行只给出计划性文字，完整结果来自单独补跑；题目与模型配置未改动。为避免大列表截断，实验适配层以JSON文件传递采样和筛选列表，在调用原工具前加载；完整设施坐标、原始掩膜和采样值保留。另修正了tool.loop既有文件路径输入的参数声明，14项测试通过。此结果不应当作完全未经适配的原始协议运行。"
+  ]
+}

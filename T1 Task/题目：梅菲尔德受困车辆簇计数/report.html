@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>T1 梅菲尔德受困车辆簇计数</title><style>body{max-width:1250px;margin:40px auto;padding:0 24px;font-family:system-ui,'Microsoft YaHei',sans-serif;color:#172634;line-height:1.7}h1{font-size:30px}img{width:100%;height:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;border-bottom:1px solid #dce3e9;padding:10px}th{width:210px}pre{overflow:auto;background:#f2f5f8;padding:16px;font-size:12px}a{color:#006b9c}.grid th,.grid td{text-align:center;width:auto}.hi{background:#fff4d6;font-weight:700}.muted{color:#637381}</style><h1>T1 其他：梅菲尔德受困车辆簇计数</h1>
+<p>本报告属于 T1「感知与评估」任务。题目要求统计 Mayfield 龙卷风 region_01 影像中受困车辆的空间连通簇数量。模型输出 1 个连通簇，参考答案为 5，单题得分 0；但 6/6 项数据检查通过，说明偏差来自分割掩膜本身，而不是计数环节。</p>
+<table>
+<tr><th>题目</th><td>提取受困车辆区域，统计空间连通的车辆簇数量。</td></tr>
+<tr><th>原始英文题目</th><td>How many trapped-vehicle clusters are visible in region_01?</td></tr>
+<tr><th>数据</th><td>Mayfield 龙卷风 region_01 灾后航拍影像；掩膜类别 10 = 受困车辆（前景 255）；像元 0.8 m。</td></tr>
+<tr><th>运行</th><td>DeepSeek V4.1 Flash Max · IF · 56.6 秒 · 3 次工具调用</td></tr>
+<tr><th>最终答案</th><td>{"vehicle_cluster_count": 1}</td></tr>
+<tr><th>参考答案</th><td>{"vehicle_cluster_count": 5}</td></tr>
+<tr><th>单题得分</th><td>0.0000（字段得分：vehicle_cluster_count = 0）</td></tr>
+<tr><th>评估指标</th><td>t_any=1 · t_ord=1 · t_em=1 · par_acc=0.6667 · eff=1</td></tr>
+<tr><th>数据检查</th><td>6/6 项通过</td></tr>
+</table>
+<h2>方法：怎样用工具得到答案</h2>
+<ol>
+<li>seg.vehicle_trapped_aerial(post_image_path)：在灾后航拍影像上分割受困车辆区域，输出掩膜（前景 255）。</li>
+<li>ras.vectorize(mask_path, classes=[255], pixel_size_m=0.8)：把掩膜矢量化，得到 1 个多边形，前景像元 263 个。</li>
+<li>vec.connected_components(vector_path)：统计矢量要素的连通分量数，得到 1。</li>
+</ol>
+<h2>中间流程总览</h2>
+<p><a href="visualizations/workflow.png"><img src="visualizations/workflow.png"></a></p>
+<h3>受困车辆区域放大图</h3>
+<p><a href="visualizations/vehicle_detection_zoom.png"><img src="visualizations/vehicle_detection_zoom.png"></a></p>
+<h2>结果</h2>
+<table>
+<tr><th>掩膜前景像元</th><td>263</td></tr>
+<tr><th>矢量化多边形数</th><td>1</td></tr>
+<tr><th>连通分量数（模型答案）</th><td><strong>1</strong></td></tr>
+<tr><th>参考答案</th><td>5</td></tr>
+<tr><th>单题得分</th><td>0.0000</td></tr>
+</table>
+<p><a href="visualizations/mask_color.png"><img src="visualizations/mask_color.png"></a></p>
+<h2>独立验证</h2>
+<ul>
+<li>原始掩膜的前景像元数与可视化一致。</li>
+<li>矢量 ↔ 栅格往返转换结果一致。</li>
+<li>独立 4 邻域标记得到的连通分量数与多边形数一致。</li>
+<li>工具输出的连通分量数与独立复算一致。</li>
+<li>最终答案与独立复算一致；源掩膜未被修改。</li>
+</ul>
+<h2>结果的含义</h2>
+<ul>
+<li>输出是“受困车辆区域的连通斑块数”，一个斑块可能包含多辆车，因此与“车辆数”不是同一个量。</li>
+<li>参考答案按 5 个车辆簇计数；模型的分割掩膜把相邻车辆区域连成一片，只得到 1 个连通斑块，答案偏小，本题不得分。</li>
+<li>6/6 项数据检查通过，说明差异来自分割掩膜本身，而不是矢量化或计数工具。</li>
+<li>可改进方向：在矢量化前按车辆尺寸做形态学分离或最小间距合并，或改用检测框替代像素掩膜，再统计簇数。</li>
+</ul>
+<h2>实际运行记录</h2>
+<p>附件：<a href="vehicle_clusters.csv">vehicle_clusters.csv</a> · <a href="single_question_report.json">结果与验证 JSON</a> · <a href="actual_trajectory.json">原始运行记录</a></p>
+<details><summary>展开精简工具链</summary><pre>[
+  {"call": "seg_vehicle_trapped_aerial(post_image_path)", "obs": {"tool": "seg.vehicle_trapped_aerial", "mask_value": 255, "classes": {"10": "vehicle_trapped"}}},
+  {"call": "ras_vectorize(mask_path, classes=[255], pixel_size_m=0.8)", "obs": {"tool": "ras.vectorize", "count": 1, "total_pixels": 263}},
+  {"call": "vec_connected_components(vector_path)", "obs": {"tool": "vec.connected_components", "count": 1}}
+]</pre></details>
+</html>

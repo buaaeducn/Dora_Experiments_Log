@@ -1,0 +1,74 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>T1 能登地震受损POI类型分布</title><style>body{max-width:1250px;margin:40px auto;padding:0 24px;font-family:system-ui,'Microsoft YaHei',sans-serif;color:#172634;line-height:1.7}h1{font-size:30px}img{width:100%;height:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;border-bottom:1px solid #dce3e9;padding:10px}th{width:210px}pre{overflow:auto;background:#f2f5f8;padding:16px;font-size:12px}a{color:#006b9c}.grid th,.grid td{text-align:center;width:auto}.hi{background:#fff4d6;font-weight:700}.muted{color:#637381}</style><h1>T1 POI设施评估：能登地震受损 POI 数量与类型分布</h1>
+<p>本报告属于 T1「感知与评估」任务。题目要求统计能登地震中受损 POI 的数量与类型分布，并找出占比最高的类型。结论由 DeepSeek V4.1 Flash Max 在 IF 流程下实际调用建筑损伤分割、坐标转换、点位采样与分组统计工具得到。</p>
+<table>
+<tr><th>题目</th><td>统计能登地震中受损 POI 的数量与类型分布，找出占比最高的类型。</td></tr>
+<tr><th>原始英文题目</th><td>Within the damaged-building subset, which POI type has the highest percentage?</td></tr>
+<tr><th>数据</th><td>能登半岛地震（轮岛周边）灾前/灾后影像；建筑损伤掩膜分 3 类（1 完好、2 部分损坏、3 完全损毁）；POI 点 386 个，像元 0.8 m，影像 2818 × 2404。</td></tr>
+<tr><th>运行</th><td>DeepSeek V4.1 Flash Max · IF · 93.6 秒 · 5 次工具调用</td></tr>
+<tr><th>最终答案</th><td>{"damaged_poi_count": 13, "damaged_poi_type_counts": {"restaurant": 8, "point_of_interest": 2, "cafe": 1, "museum": 1, "bar": 1}, "top_damaged_poi_type_count": 8, "top_damaged_poi_type_pct": 61.54}</td></tr>
+<tr><th>参考答案</th><td>{"damaged_poi_count": 13, "damaged_poi_type_counts": {"restaurant": 3, "cafe": 1, "point_of_interest": 3, "museum": 1, "food": 1, "lodging": 1, "church": 1, "hair_care": 1, "bar": 1}, "top_damaged_poi_type_count": 3, "top_damaged_poi_type_pct": 23.08}</td></tr>
+<tr><th>单题得分</th><td>0.3611（受损数量 1.000；类型分布 0.444；最高类型计数 0；最高类型占比 0）</td></tr>
+<tr><th>评估指标</th><td>t_any=1 · t_ord=1 · t_em=1 · par_acc=0.5833 · eff=1</td></tr>
+<tr><th>数据检查</th><td>12/12 项通过</td></tr>
+</table>
+<h2>方法：怎样用工具得到答案</h2>
+<ol>
+<li>seg.building_damage(pre_image_path, post_image_path)：对比灾前、灾后影像，输出建筑损伤掩膜（1 完好 / 2 部分损坏 / 3 完全损毁）。</li>
+<li>poi.world_to_pixel(geojson_path, raster_path)：把 386 个 POI 的经纬度转成像元坐标；240 个落在影像范围内。</li>
+<li>tool_loop(ras.sample_point, loop_over=POI 点位)：逐个采样每个 POI 所在像元的建筑损伤类别。</li>
+<li>poi.filter_by_damage(data, min_damage_class=2)：保留类别 2 或 3 的 POI，得到 13 个受损 POI。</li>
+<li>poi.group_by(data, group_field=item.properties.types)：按类型分组，得到 restaurant 8、point_of_interest 2、cafe 1、museum 1、bar 1。</li>
+</ol>
+<h2>中间流程总览</h2>
+<p><a href="visualizations/workflow.png"><img src="visualizations/workflow.png"></a></p>
+<h2>结果</h2>
+<table>
+<tr><th>输入 POI 数</th><td>386</td></tr>
+<tr><th>落在影像内的 POI</th><td>240</td></tr>
+<tr><th>受损 POI 数</th><td><strong>13</strong>（与参考答案一致）</td></tr>
+<tr><th>模型给出的最高类型</th><td>restaurant：8 个，占 61.54%</td></tr>
+<tr><th>参考答案的最高类型</th><td>restaurant：3 个，占 23.08%</td></tr>
+</table>
+<p>类型分布对比：</p>
+<table class="grid">
+<tr><th>类型</th><th>模型计数</th><th>参考计数</th></tr>
+<tr class="hi"><td>restaurant</td><td>8</td><td>3</td></tr>
+<tr><td>point_of_interest</td><td>2</td><td>3</td></tr>
+<tr><td>cafe</td><td>1</td><td>1</td></tr>
+<tr><td>museum</td><td>1</td><td>1</td></tr>
+<tr><td>bar</td><td>1</td><td>1</td></tr>
+<tr><td>food</td><td>0</td><td>1</td></tr>
+<tr><td>lodging</td><td>0</td><td>1</td></tr>
+<tr><td>church</td><td>0</td><td>1</td></tr>
+<tr><td>hair_care</td><td>0</td><td>1</td></tr>
+<tr><th>合计</th><th>13</th><th>13</th></tr>
+</table>
+<p><a href="visualizations/damage_classes.png"><img src="visualizations/damage_classes.png"></a></p>
+<h2>独立验证</h2>
+<ul>
+<li>所有 POI 的坐标转换与影像范围一致。</li>
+<li>POI 数量与参与映射的要素数一致。</li>
+<li>损伤类别图与原始掩膜逐像素一致。</li>
+<li>所有落在影像内的 POI 都完成了像元采样。</li>
+<li>采样得到的损伤类别与原始掩膜一致。</li>
+<li>受损计数与筛选结果一致；类型计数与分组结果一致。</li>
+<li>最终答案的总数、类型分布、最高类型计数与占比均与中间结果一致。</li>
+<li>源掩膜未被修改。</li>
+</ul>
+<h2>结果的含义</h2>
+<ul>
+<li>受损判据是“设施点落到建筑损伤类别 2 或 3”，不代表已现场核实该设施受损。</li>
+<li>types 只取第一项、每个设施只计入一个类型（例如 "restaurant, food, point_of_interest, establishment" 计为 restaurant），因此 restaurant 被高估，food / lodging / church / hair_care 被并入其他类型。</li>
+<li>受损总数 13 与参考一致，所以数量字段得分 1.000；但类型分布与最高类型的计数、占比和参考不一致，导致单题得分 0.3611。</li>
+<li>口径披露：首次运行只给出计划性文字，完整结果来自 poi_retry_06 的单独补跑；为避免大列表截断，实验适配层用 JSON 文件传递采样与筛选列表，在调用原工具前加载；另修正了 tool.loop 既有文件路径输入的参数声明（14 项测试通过）。此结果不应视作完全未经适配的原始协议运行；题目与模型配置未改动。</li>
+</ul>
+<h2>实际运行记录</h2>
+<p>附件：<a href="poi_damage_samples.csv">poi_damage_samples.csv</a> · <a href="single_question_report.json">结果与验证 JSON</a> · <a href="actual_trajectory.json">原始运行记录</a></p>
+<details><summary>展开精简工具链</summary><pre>[
+  {"call": "seg_building_damage(pre_image_path, post_image_path)", "obs": {"tool": "seg.building_damage", "classes": {"1": "intact", "2": "partially damaged", "3": "totally destroyed"}}},
+  {"call": "poi_world_to_pixel(geojson_path, raster_path)", "obs": {"tool": "poi.world_to_pixel", "total_points": 386, "valid_points": 240}},
+  {"call": "tool_loop(ras_sample_point, loop_over=POI points, return_all=true)", "obs": {"tool": "ras.sample_point", "sampled": 240}},
+  {"call": "poi_filter_by_damage(data, min_damage_class=2)", "obs": {"tool": "poi.filter_by_damage", "total_input": 240, "total_damaged": 13}},
+  {"call": "poi_group_by(data, group_field=item.properties.types)", "obs": {"tool": "poi.group_by", "total_items": 13, "total_groups": 5, "groups": {"restaurant": 8, "point_of_interest": 2, "cafe": 1, "museum": 1, "bar": 1}}}
+]</pre></details>
+</html>

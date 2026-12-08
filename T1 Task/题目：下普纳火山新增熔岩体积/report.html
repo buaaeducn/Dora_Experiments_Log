@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>T1 下普纳火山新增熔岩体积</title><style>body{max-width:1250px;margin:40px auto;padding:0 24px;font-family:system-ui,'Microsoft YaHei',sans-serif;color:#172634;line-height:1.7}h1{font-size:30px}img{width:100%;height:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;border-bottom:1px solid #dce3e9;padding:10px}th{width:210px}pre{overflow:auto;background:#f2f5f8;padding:16px;font-size:12px}a{color:#006b9c}.grid th,.grid td{text-align:center;width:auto}.hi{background:#fff4d6;font-weight:700}.muted{color:#637381}</style><h1>T1 熔岩评估：下普纳火山新增熔岩体积</h1>
+<p>本报告属于 T1「感知与评估」任务。题目要求通过对比灾前/灾后影像提取新增熔岩，并按 5 m 均匀厚度估算体积。结论由 DeepSeek V4.1 Flash Max 在 IF 流程下实际调用分割与面积工具得到。</p>
+<table>
+<tr><th>题目</th><td>提取新增熔岩面积，按 5 m 假定厚度估算体积。</td></tr>
+<tr><th>原始英文题目</th><td>Calculate the total volume of lava (i.e., newly formed volcanic lava detected by comparing pre- and post-disaster imagery) in cubic meters, assuming a uniform depth of 5 meters.</td></tr>
+<tr><th>数据</th><td>XBD 下普纳火山样本 lower_puna_volcano_00000115 的灾前/灾后光学影像；像元 0.8 m；掩膜 255 = 新增熔岩。</td></tr>
+<tr><th>运行</th><td>DeepSeek V4.1 Flash Max · IF · 26.1 秒 · 3 次工具调用</td></tr>
+<tr><th>最终答案</th><td>{"lava_volume_m3": 577158.4}</td></tr>
+<tr><th>参考答案</th><td>{"lava_volume_m3": 577228.8}</td></tr>
+<tr><th>单题得分</th><td>1.0000（字段得分：lava_volume_m3 = 1）</td></tr>
+<tr><th>评估指标</th><td>t_any=1 · t_ord=1 · t_em=1 · par_acc=1 · eff=1</td></tr>
+<tr><th>数据检查</th><td>9/9 项通过</td></tr>
+</table>
+<h2>方法：怎样用工具得到答案</h2>
+<ol>
+<li>seg.lava(pre_image_path, post_image_path)：对比灾前、灾后影像，输出新增熔岩掩膜（255 = 熔岩）。</li>
+<li>ras.area(mask_path, classes=[255], pixel_size_m=0.8)：统计前景像元 180,362 个，面积 115,431.68 m²。</li>
+<li>calc.volume(area_m2=115431.68, depth_m=5)：按题目假定厚度计算体积，得到 577,158.4 m³。</li>
+</ol>
+<h2>中间流程总览</h2>
+<p><a href="visualizations/workflow.png"><img src="visualizations/workflow.png"></a></p>
+<h2>结果</h2>
+<table>
+<tr><th>新增熔岩像元</th><td>180,362</td></tr>
+<tr><th>像元尺寸</th><td>0.8 m</td></tr>
+<tr><th>新增熔岩面积</th><td>115,431.68 m²</td></tr>
+<tr><th>题目假定厚度</th><td>5 m</td></tr>
+<tr><th>估算体积</th><td><strong>577,158.4 m³</strong></td></tr>
+<tr><th>参考答案</th><td>577,228.8 m³（相对偏差 0.012%）</td></tr>
+</table>
+<p><a href="visualizations/mask_color.png"><img src="visualizations/mask_color.png"></a></p>
+<h2>独立验证</h2>
+<ul>
+<li>掩膜类别与输入影像尺寸合法。</li>
+<li>可视化像元与原始掩膜逐像素一致。</li>
+<li>面积与原始掩膜的像元计数一致，且目标类别正确。</li>
+<li>厚度等于题目假定的 5 m。</li>
+<li>体积等于独立复算的“面积 × 厚度”。</li>
+<li>最终答案与体积一致；源掩膜未被修改。</li>
+</ul>
+<h2>结果的含义</h2>
+<ul>
+<li>体积 = 影像平面面积 × 题目假定厚度；5 m 均匀厚度是题目设定，不是实测熔岩厚度。</li>
+<li>熔岩掩膜来自灾前/灾后双时相推理，目标是“新增熔岩”，不是历史熔岩范围。</li>
+<li>与参考答案 0.012% 的差异来自分割掩膜边缘，本题判定通过。</li>
+</ul>
+<h2>实际运行记录</h2>
+<p>附件：<a href="single_question_report.json">结果与验证 JSON</a> · <a href="actual_trajectory.json">原始运行记录</a></p>
+<details><summary>展开精简工具链</summary><pre>[
+  {"call": "seg_lava(pre_image_path, post_image_path)", "obs": {"tool": "seg.lava", "classes": {"0": "non-lava", "255": "lava"}}},
+  {"call": "ras_area(mask_path, pixel_size_m=0.8, classes=[255])", "obs": {"tool": "ras.area", "pixel_count": 180362, "area_m2": 115431.68}},
+  {"call": "calc_volume(area_m2=115431.68, depth_m=5)", "obs": {"tool": "calc.volume", "volume_m3": 577158.4}}
+]</pre></details>
+</html>

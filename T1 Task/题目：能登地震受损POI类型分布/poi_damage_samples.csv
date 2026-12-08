@@ -1,0 +1,241 @@
+﻿name,type,row,col,damage_class,damaged
+Ikka,restaurant,1993,754,1,False
+Azuma Sushi,restaurant,2202,798,0,False
+Shinkoma,restaurant,2234,133,1,False
+Go Go Curry Wajima Shop,meal_takeaway,2366,836,1,False
+やぶかぶれ,restaurant,1459,118,1,False
+Kabulet,restaurant,1436,135,1,False
+Seikaisho,restaurant,2401,1003,0,False
+Mariners Cafe & Restaurant,cafe,1540,933,1,False
+Shimpuku,restaurant,1411,1289,1,False
+Onajimiya,restaurant,1360,2002,1,False
+L'Atelier de NOTO,restaurant,1170,520,3,True
+Suke Sushi,meal_takeaway,1199,437,1,False
+Aiuto!,restaurant,1458,553,1,False
+Notokichi,restaurant,1101,593,3,True
+Warashow,restaurant,879,324,1,False
+狸,restaurant,1237,498,1,False
+Jin,restaurant,1441,551,1,False
+Nakauraya,tourist_attraction,862,316,1,False
+大ちょうちん,restaurant,940,492,1,False
+わいちストアNAKAURAYA,cafe,1025,553,3,True
+輪島朝市むすび,meal_takeaway,795,456,0,False
+Orizzonte,restaurant,1086,744,1,False
+Ren,restaurant,1010,818,1,False
+Zuru Zuru,restaurant,634,647,1,False
+Toku,restaurant,969,889,1,False
+スナック ボン・リ・ブラン,meal_takeaway,1183,1023,0,False
+Izakaya Warashibe,restaurant,1279,1034,1,False
+Ramen Ibuki,restaurant,1147,1029,1,False
+Tokushin,restaurant,1220,1142,1,False
+Domburako,restaurant,1295,1136,3,True
+Miki Sushi,restaurant,1095,1068,3,True
+Chihara,restaurant,1289,1114,3,True
+Enka,restaurant,1123,1092,3,True
+Junsai,restaurant,1247,1291,1,False
+美喜寿司 焼肉部,restaurant,1095,1068,3,True
+居酒屋 いち富,restaurant,1120,1233,3,True
+Furatto,meal_takeaway,1305,1377,1,False
+焼肉みらい YAKINIKU,restaurant,906,1438,0,False
+Wajimon,restaurant,862,1441,0,False
+復興酒場,restaurant,878,1483,0,False
+Tori-iro,restaurant,887,1547,0,False
+Mebuki,restaurant,655,1137,0,False
+Hotel Koshuen,lodging,1142,2531,1,False
+Ramen Genkiya,restaurant,1163,2650,0,False
+Kawai Elementary School,primary_school,1752,375,1,False
+Wako Kindergarten,point_of_interest,1658,89,3,True
+Wajima High School,point_of_interest,2084,568,1,False
+Hokkokujukuwa Center Youshitsu,point_of_interest,2142,811,0,False
+塾 輪島 志学舎,point_of_interest,2141,814,0,False
+東進中学NET輪島校,point_of_interest,2047,832,1,False
+hapi hapy,point_of_interest,1730,706,1,False
+Uminohoshi Kindergarten,school,2152,1523,1,False
+Wajima Shiritsu Wajima Junior High School,school,2075,1931,0,False
+Hokkoku Bank Wajima,bank,1927,512,1,False
+Noto Kyoei Shinkin Bank Wajima,bank,2282,1045,1,False
+ＪＡのと 輪島支店 信用共済課,bank,1689,152,1,False
+Kono Shinkin Bank Wajima,bank,1358,206,0,False
+Hokuriku Bank Wajima Branch,bank,1408,528,1,False
+輪島商工復興センター,shopping_mall,1882,33,1,False
+六銘館 海の駅,shopping_mall,630,646,1,False
+輪島市観音町子ども広場前地区仮設商店街,shopping_mall,1194,1189,0,False
+Azumaya,park,2322,1054,0,False
+健康ふれあい広場,park,2268,1222,0,False
+Fujidana,park,2040,1365,0,False
+Ipponmatsu Park,park,1880,1348,0,False
+観音町子どもの広場,park,1193,1207,0,False
+Wajima Marine Town Park,park,704,1549,0,False
+マリンタウン,park,813,1856,0,False
+Wajimayayoicho Park,park,1347,2090,0,False
+輪島塗の稲忠,museum,1262,80,3,True
+漆 夢工房 清里,art_gallery,1405,1752,1,False
+Wajima Kiriko Art Museum,tourist_attraction,577,1139,0,False
+Wajima,locality,1955,187,0,False
+垣地椀木地所,point_of_interest,2303,531,1,False
+Beauty Salon Otani,hair_care,2156,939,1,False
+Mitsue Hair Salon,hair_care,1834,807,1,False
+セレモニー会館 おおぞら天翔輪島 ＪＡのと,point_of_interest,1756,104,1,False
+Wajimaseisho Church,church,2351,309,1,False
+Osaka Acupuncture,health,2017,48,1,False
+Sakashita,lodging,2290,649,1,False
+FamilyMart; Wajima Central,convenience_store,2048,22,1,False
+北陸電力(株) 輪島営業所 総務担当,point_of_interest,1687,153,1,False
+Hanayoshi Flowers,florist,1932,630,1,False
+Nobuta Orthopedic Clinic,health,2137,762,1,False
+Taya,point_of_interest,1794,584,1,False
+北國新聞社奥能登支社,point_of_interest,2142,811,0,False
+Yashiki Inn,lodging,1656,725,1,False
+花屋 卯さぎ,florist,1805,731,1,False
+わじまおみやげ館,store,2301,945,1,False
+Wajima Tax Collector,local_government_office,1942,1068,0,False
+"Wajima Branch, Kanazawa District Public Prosecutor Office",point_of_interest,1848,930,0,False
+Wajima Taxis,point_of_interest,2364,1020,1,False
+鳳珠酒造組合,point_of_interest,2020,1120,1,False
+Saradakanwajimaekimaeten,point_of_interest,2354,1086,1,False
+鳳珠小売酒販組合 移転,point_of_interest,2020,1120,1,False
+Catholic Wajima Church,church,2138,1463,1,False
+Wajimashi Shakaifukushikyogikai,point_of_interest,1670,1045,1,False
+浅見漆器店,point_of_interest,1685,856,0,False
+輪島あすなろふたばの会 ワークショップふたば,point_of_interest,1613,1132,1,False
+Kanazawa District Court Wajima Branch,courthouse,1586,810,1,False
+Wajimakanisaibansho,courthouse,1586,810,1,False
+手ばしや,point_of_interest,1525,1105,1,False
+小山箸店,point_of_interest,1525,1081,1,False
+Shokakuji,place_of_worship,1498,1010,0,False
+Taishiin,place_of_worship,1662,1554,1,False
+茶平 一斎,home_goods_store,1506,1100,1,False
+JASDF Wajima Sub Base 23rd AC&W Squadron,point_of_interest,2155,2426,0,False
+JSDF Ishikawa PCO Wajima office,point_of_interest,2155,2426,0,False
+防衛省共済組合輪島支部,point_of_interest,2165,2438,0,False
+Wajimatyugakkou,transit_station,1964,2041,0,False
+Kawaimachi,sublocality_level_2,1311,1043,1,False
+Ipponmatukoen,transit_station,1957,1985,0,False
+稲荷神社,place_of_worship,2388,1649,0,False
+Ise Shrine,place_of_worship,1999,2569,0,False
+堂の水,tourist_attraction,2103,2652,0,False
+伏原左官工業所,general_contractor,2315,1412,1,False
+Aobagaokadanti,transit_station,1712,2350,0,False
+厄除け地蔵尊,place_of_worship,1666,2405,0,False
+輪島市応急仮設住宅(健康ふれあい広場),point_of_interest,2251,1319,0,False
+公衆トイレ,point_of_interest,2104,1336,0,False
+一本松桜坂,tourist_attraction,1980,1386,0,False
+うるし工房 九尾,point_of_interest,1449,1950,1,False
+ニューパレス,point_of_interest,2400,1135,1,False
+LEGA,hair_care,1389,2087,1,False
+Health Fureaihiroba Parking Lot,parking,2148,1133,0,False
+NHK金沢ラジオ第一/NHKラジオ第二 輪島ラジオ中継放送所,point_of_interest,1807,1276,1,False
+ぷちショップかわぐち,pet_store,2342,1083,1,False
+シロー,hair_care,1082,5,1,False
+中濱与吉屋,food,1085,627,1,False
+シメノ仏壇 輪島工場,store,1355,155,1,False
+Honke Kamadoya Wajima,store,1344,120,1,False
+Kaigan-Dōri,lodging,824,518,1,False
+Secom Wajima,point_of_interest,1133,463,1,False
+（株）高出建築設計事務所,point_of_interest,1286,185,2,True
+藏口屋,food,1368,449,1,False
+（有）畝田屋,point_of_interest,1236,87,1,False
+うるしの匠,point_of_interest,1303,423,1,False
+Nihon Christ Kyodan Wajima Church,church,1176,395,1,False
+㈱まちづくり輪島,home_goods_store,1185,726,1,False
+washirosa/たたみ靴店,shoe_store,811,347,1,False
+能登ひばファクトリー（まんぷく丸）,food,907,529,1,False
+Nakatani Carpentry,point_of_interest,1421,721,1,False
+Post Office Pickup,point_of_interest,1399,783,1,False
+Wajima Post Office Chokin,post_office,1404,786,1,False
+惣領漆器店,point_of_interest,1079,746,1,False
+Yae Hair Salon,hair_care,1159,1486,1,False
+Sentoku Hair Salon,hair_care,1349,1640,1,False
+Iwasaka,point_of_interest,1307,983,1,False
+輪島市シルバー人材センター,point_of_interest,1418,839,1,False
+㈱ケイユーオ,point_of_interest,1318,899,1,False
+Daiwa Auto,car_dealer,1099,1607,1,False
+輪島塗塗師屋 大崎漆器店（大崎庄右ェ門）,general_contractor,1414,1218,1,False
+Hair Salon Taka,hair_care,1367,1221,1,False
+北陸綜合警備保障（株） 輪島事務所,point_of_interest,1318,899,1,False
+Wajima City Marine Town Arena,point_of_interest,894,1188,0,False
+大角武志税理士事務所,lawyer,995,895,1,False
+Liquor Market Shimohara,liquor_store,860,1498,0,False
+家づくり輪島,general_contractor,1024,1830,0,False
+エアシフト,car_repair,1264,2434,1,False
+株式会社データサポート,store,1246,2501,1,False
+輪島塗 太王,point_of_interest,1243,2578,1,False
+大畑せんべい店 河井店,store,1476,1228,0,False
+Umibe,lodging,1251,2347,1,False
+Hatoya Fisherman's Bed & breakfast,lodging,1172,1772,1,False
+尾山製作所,point_of_interest,1292,2198,0,False
+FamilyMart; Wajima Kawai,convenience_store,1235,2001,0,False
+Japan Post Bank ATM,atm,1216,2014,0,False
+Tukada,transit_station,1287,2274,0,False
+木戸瓦商会,roofing_contractor,1267,2323,1,False
+椿原正洋事務所,point_of_interest,1263,1894,1,False
+北村まきこ後援会事務所,point_of_interest,1283,1887,0,False
+農協牛乳,grocery_or_supermarket,1190,2322,1,False
+Hashimoto Iron Works,point_of_interest,1127,1911,1,False
+山嘉菓子舗,store,1173,1856,1,False
+宮地組,general_contractor,1259,1814,1,False
+Gigacrane,point_of_interest,1363,1800,1,False
+松下整体,point_of_interest,1087,2288,1,False
+塚田,transit_station,1214,2402,0,False
+EV充電スポット,point_of_interest,1237,2419,0,False
+スリースロープ開発（株）,general_contractor,1266,2435,1,False
+㈱里谷組,general_contractor,1266,2436,1,False
+Maigoromo,point_of_interest,1010,2104,0,False
+メゾネット 宮建 D,point_of_interest,1002,2100,0,False
+（合同会社）NANATU,general_contractor,986,1999,0,False
+Marine Town Parking Lot,parking,929,2061,0,False
+Tukada,transit_station,1206,2515,0,False
+Kosyudo,point_of_interest,946,1873,0,False
+BeautyStudio ラ・セクレット,point_of_interest,1025,1772,0,False
+金沢港湾空港工事事務所 輪島事務所,point_of_interest,269,72,1,False
+Moco Moco,cafe,627,679,0,False
+漆市番マリン店,point_of_interest,635,648,1,False
+Kado Dental Clinic,dentist,1052,317,1,False
+Wajima Morning Market,tourist_attraction,650,5,0,False
+Hotel Route-Inn Wajima,lodging,809,684,1,False
+藤田総本店,food,1032,47,1,False
+Fukasan,lodging,991,964,1,False
+Yurari Footbath,tourist_attraction,1243,749,1,False
+イオンタウン輪島店,real_estate_agency,441,963,0,False
+搬入場所,storage,608,965,0,False
+Boat Park,point_of_interest,523,793,0,False
+輪島SANGYO交流館,lodging,620,1205,0,False
+public toilets,point_of_interest,614,1219,0,False
+みなとオアシス 輪島マリンタウン,tourist_attraction,675,994,0,False
+Wajimakirikokaikan,transit_station,697,1105,0,False
+輪島市応急仮設住宅(マリンタウン第3団地),point_of_interest,706,834,0,False
+マリンタウン第3団地,point_of_interest,741,887,0,False
+輪島マリンタウン 観光交流施設,travel_agency,638,715,1,False
+Awabi Maturi,point_of_interest,725,1295,0,False
+北國新聞 輪島販売所,store,726,1296,0,False
+Rufi,point_of_interest,625,653,0,False
+スナック ルピナス,night_club,1185,1012,0,False
+Char Chan,food,631,640,0,False
+輪島市応急仮設住宅（マリンタウン第二団地）,point_of_interest,834,1120,0,False
+マリンタウン催事会場,point_of_interest,704,689,0,False
+コミセンマリンタウンBASE,point_of_interest,749,1373,0,False
+Enechange EV 充電スタンド,point_of_interest,877,823,0,False
+海山えがくＣａｆｅ,cafe,839,1458,0,False
+高木信治 建築研究所,point_of_interest,942,821,1,False
+素泊まり輪島 の宿 しもはら,liquor_store,857,1479,0,False
+Umitosora Group Home,point_of_interest,1005,933,1,False
+Wajima Art Studio Nagaya,tourist_attraction,1061,780,1,False
+わじま健康潮風ロード,park,858,2003,0,False
+apple,hair_care,927,1810,0,False
+Rapport du Pain,bakery,918,1758,0,False
+Seacret,store,905,1622,0,False
+Shift Plus Ishikawa,point_of_interest,1013,1715,0,False
+下原由佳ピアノ教室,point_of_interest,867,1511,0,False
+Susumu,lodging,1126,1683,1,False
+Atrevie,hair_care,966,1417,0,False
+おさかなやさん 中小路,food,980,1402,0,False
+Tukada,transit_station,1177,2615,0,False
+Okina,cafe,2178,1027,0,False
+Cafe KABULET,cafe,1502,124,1,False
+cafe S,cafe,1480,488,1,False
+中浦屋 輪島わいち本店,tourist_attraction,988,511,1,False
+Kalpa,cafe,835,274,0,False
+Hosi bosi coffee,cafe,1252,709,1,False
+Snack Luce Hostess Bar,bar,1276,1051,1,False
+スナック ボンリブラン,bar,1122,1196,3,True
+Wajima Post Office,post_office,1402,786,1,False

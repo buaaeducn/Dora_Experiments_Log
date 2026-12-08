@@ -1,0 +1,820 @@
+{
+  "question_id": "tokyo_heat_island_09LD1638__heatisland_heatisland_executed__r001_task0",
+  "task_scoped_question_id": "t1_perception_and_assessment::tokyo_heat_island_09LD1638__heatisland_heatisland_executed__r001_task0",
+  "task_category": "t1_perception_and_assessment",
+  "task_category_code": "T1",
+  "sample_id": "tokyo_heat_island_09LD1638__heatisland_heatisland_executed__r001",
+  "worker_id": 0,
+  "question": "Divide the mean radiant temperature (Tmrt) raster into a 3x3 grid. Which grid cell has the highest mean radiant temperature (Tmrt)?",
+  "predicted_answer": {
+    "hottest_grid_row": "1",
+    "hottest_grid_col": "0",
+    "hottest_grid_value_c": 22.541837692260746
+  },
+  "error": null,
+  "trajectory": [
+    {
+      "call": "ras_grid_windows(image_path, n)",
+      "args": {
+        "image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/heatisland/09LD1638/tmrt.tif",
+        "n": 3
+      },
+      "obs": {
+        "tool": "ras.grid_windows",
+        "windows": [
+          [
+            0,
+            472,
+            0,
+            626
+          ],
+          [
+            0,
+            472,
+            626,
+            1252
+          ],
+          [
+            0,
+            472,
+            1252,
+            1880
+          ],
+          [
+            472,
+            944,
+            0,
+            626
+          ],
+          [
+            472,
+            944,
+            626,
+            1252
+          ],
+          [
+            472,
+            944,
+            1252,
+            1880
+          ],
+          [
+            944,
+            1417,
+            0,
+            626
+          ],
+          [
+            944,
+            1417,
+            626,
+            1252
+          ],
+          [
+            944,
+            1417,
+            1252,
+            1880
+          ]
+        ],
+        "image_shape": [
+          1417,
+          1880
+        ],
+        "base_tile_px": [
+          472,
+          626
+        ],
+        "count": 9,
+        "note": "Row-major; last row/col expanded to image boundary."
+      }
+    },
+    {
+      "call": "tool_loop(calls, loop_over, bind, return_all)",
+      "args": {
+        "calls": [
+          {
+            "tool": "ras_clip",
+            "args": {
+              "image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/heatisland/09LD1638/tmrt.tif"
+            }
+          }
+        ],
+        "loop_over": [
+          {
+            "x1": 0,
+            "x2": 472,
+            "y1": 0,
+            "y2": 626
+          },
+          {
+            "x1": 0,
+            "x2": 472,
+            "y1": 626,
+            "y2": 1252
+          },
+          {
+            "x1": 0,
+            "x2": 472,
+            "y1": 1252,
+            "y2": 1880
+          },
+          {
+            "x1": 472,
+            "x2": 944,
+            "y1": 0,
+            "y2": 626
+          },
+          {
+            "x1": 472,
+            "x2": 944,
+            "y1": 626,
+            "y2": 1252
+          },
+          {
+            "x1": 472,
+            "x2": 944,
+            "y1": 1252,
+            "y2": 1880
+          },
+          {
+            "x1": 944,
+            "x2": 1417,
+            "y1": 0,
+            "y2": 626
+          },
+          {
+            "x1": 944,
+            "x2": 1417,
+            "y1": 626,
+            "y2": 1252
+          },
+          {
+            "x1": 944,
+            "x2": 1417,
+            "y1": 1252,
+            "y2": 1880
+          }
+        ],
+        "bind": {
+          "x1": "x1",
+          "x2": "x2",
+          "y1": "y1",
+          "y2": "y2"
+        },
+        "return_all": true
+      },
+      "obs": {
+        "tool": "tool.loop",
+        "status": "stub",
+        "note": "Replace this stub with a real model backend.",
+        "inputs": {
+          "error": "ras_clip() missing 4 required positional arguments: 'x1', 'x2', 'y1', and 'y2'",
+          "calls": [
+            {
+              "tool": "ras_clip",
+              "args": {
+                "image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/heatisland/09LD1638/tmrt.tif"
+              }
+            }
+          ],
+          "loop_over": [
+            {
+              "x1": 0,
+              "x2": 472,
+              "y1": 0,
+              "y2": 626
+            },
+            {
+              "x1": 0,
+              "x2": 472,
+              "y1": 626,
+              "y2": 1252
+            },
+            {
+              "x1": 0,
+              "x2": 472,
+              "y1": 1252,
+              "y2": 1880
+            },
+            {
+              "x1": 472,
+              "x2": 944,
+              "y1": 0,
+              "y2": 626
+            },
+            {
+              "x1": 472,
+              "x2": 944,
+              "y1": 626,
+              "y2": 1252
+            },
+            {
+              "x1": 472,
+              "x2": 944,
+              "y1": 1252,
+              "y2": 1880
+            },
+            {
+              "x1": 944,
+              "x2": 1417,
+              "y1": 0,
+              "y2": 626
+            },
+            {
+              "x1": 944,
+              "x2": 1417,
+              "y1": 626,
+              "y2": 1252
+            },
+            {
+              "x1": 944,
+              "x2": 1417,
+              "y1": 1252,
+              "y2": 1880
+            }
+          ],
+          "bind": {
+            "x1": "x1",
+            "x2": "x2",
+            "y1": "y1",
+            "y2": "y2"
+          },
+          "grid_n": null
+        },
+        "error": "ras_clip() missing 4 required positional arguments: 'x1', 'x2', 'y1', and 'y2'"
+      }
+    },
+    {
+      "call": "ras_clip(image_path, x1, x2, y1, y2)",
+      "args": {
+        "image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/heatisland/09LD1638/tmrt.tif",
+        "x1": 0,
+        "x2": 472,
+        "y1": 0,
+        "y2": 626
+      },
+      "obs": {
+        "tool": "ras.clip",
+        "output_path": "outputs/t1_remaining5_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/tokyo_heat_island_09LD1638__heatisland_heatisland_executed__r001_task0/clip_tmrt_f131ec.tif",
+        "window": {
+          "x1": 0,
+          "x2": 472,
+          "y1": 0,
+          "y2": 626
+        },
+        "out_shape": [
+          472,
+          626
+        ],
+        "bands": 1,
+        "dtype": "float32",
+        "crs": "EPSG:6677",
+        "transform": [
+          0.2,
+          0.0,
+          -12785.0,
+          0.0,
+          -0.2,
+          -33910.2,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "clamped": false
+      }
+    },
+    {
+      "call": "ras_clip(image_path, x1, x2, y1, y2)",
+      "args": {
+        "image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/heatisland/09LD1638/tmrt.tif",
+        "x1": 0,
+        "x2": 472,
+        "y1": 626,
+        "y2": 1252
+      },
+      "obs": {
+        "tool": "ras.clip",
+        "output_path": "outputs/t1_remaining5_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/tokyo_heat_island_09LD1638__heatisland_heatisland_executed__r001_task0/clip_tmrt_c6abf1.tif",
+        "window": {
+          "x1": 0,
+          "x2": 472,
+          "y1": 626,
+          "y2": 1252
+        },
+        "out_shape": [
+          472,
+          626
+        ],
+        "bands": 1,
+        "dtype": "float32",
+        "crs": "EPSG:6677",
+        "transform": [
+          0.2,
+          0.0,
+          -12659.8,
+          0.0,
+          -0.2,
+          -33910.2,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "clamped": false
+      }
+    },
+    {
+      "call": "ras_clip(image_path, x1, x2, y1, y2)",
+      "args": {
+        "image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/heatisland/09LD1638/tmrt.tif",
+        "x1": 0,
+        "x2": 472,
+        "y1": 1252,
+        "y2": 1880
+      },
+      "obs": {
+        "tool": "ras.clip",
+        "output_path": "outputs/t1_remaining5_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/tokyo_heat_island_09LD1638__heatisland_heatisland_executed__r001_task0/clip_tmrt_ad542e.tif",
+        "window": {
+          "x1": 0,
+          "x2": 472,
+          "y1": 1252,
+          "y2": 1880
+        },
+        "out_shape": [
+          472,
+          628
+        ],
+        "bands": 1,
+        "dtype": "float32",
+        "crs": "EPSG:6677",
+        "transform": [
+          0.2,
+          0.0,
+          -12534.6,
+          0.0,
+          -0.2,
+          -33910.2,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "clamped": false
+      }
+    },
+    {
+      "call": "ras_clip(image_path, x1, x2, y1, y2)",
+      "args": {
+        "image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/heatisland/09LD1638/tmrt.tif",
+        "x1": 472,
+        "x2": 944,
+        "y1": 0,
+        "y2": 626
+      },
+      "obs": {
+        "tool": "ras.clip",
+        "output_path": "outputs/t1_remaining5_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/tokyo_heat_island_09LD1638__heatisland_heatisland_executed__r001_task0/clip_tmrt_ef0153.tif",
+        "window": {
+          "x1": 472,
+          "x2": 944,
+          "y1": 0,
+          "y2": 626
+        },
+        "out_shape": [
+          472,
+          626
+        ],
+        "bands": 1,
+        "dtype": "float32",
+        "crs": "EPSG:6677",
+        "transform": [
+          0.2,
+          0.0,
+          -12785.0,
+          0.0,
+          -0.2,
+          -34004.6,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "clamped": false
+      }
+    },
+    {
+      "call": "ras_clip(image_path, x1, x2, y1, y2)",
+      "args": {
+        "image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/heatisland/09LD1638/tmrt.tif",
+        "x1": 472,
+        "x2": 944,
+        "y1": 626,
+        "y2": 1252
+      },
+      "obs": {
+        "tool": "ras.clip",
+        "output_path": "outputs/t1_remaining5_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/tokyo_heat_island_09LD1638__heatisland_heatisland_executed__r001_task0/clip_tmrt_034914.tif",
+        "window": {
+          "x1": 472,
+          "x2": 944,
+          "y1": 626,
+          "y2": 1252
+        },
+        "out_shape": [
+          472,
+          626
+        ],
+        "bands": 1,
+        "dtype": "float32",
+        "crs": "EPSG:6677",
+        "transform": [
+          0.2,
+          0.0,
+          -12659.8,
+          0.0,
+          -0.2,
+          -34004.6,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "clamped": false
+      }
+    },
+    {
+      "call": "ras_clip(image_path, x1, x2, y1, y2)",
+      "args": {
+        "image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/heatisland/09LD1638/tmrt.tif",
+        "x1": 472,
+        "x2": 944,
+        "y1": 1252,
+        "y2": 1880
+      },
+      "obs": {
+        "tool": "ras.clip",
+        "output_path": "outputs/t1_remaining5_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/tokyo_heat_island_09LD1638__heatisland_heatisland_executed__r001_task0/clip_tmrt_b4fd8b.tif",
+        "window": {
+          "x1": 472,
+          "x2": 944,
+          "y1": 1252,
+          "y2": 1880
+        },
+        "out_shape": [
+          472,
+          628
+        ],
+        "bands": 1,
+        "dtype": "float32",
+        "crs": "EPSG:6677",
+        "transform": [
+          0.2,
+          0.0,
+          -12534.6,
+          0.0,
+          -0.2,
+          -34004.6,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "clamped": false
+      }
+    },
+    {
+      "call": "ras_clip(image_path, x1, x2, y1, y2)",
+      "args": {
+        "image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/heatisland/09LD1638/tmrt.tif",
+        "x1": 944,
+        "x2": 1417,
+        "y1": 0,
+        "y2": 626
+      },
+      "obs": {
+        "tool": "ras.clip",
+        "output_path": "outputs/t1_remaining5_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/tokyo_heat_island_09LD1638__heatisland_heatisland_executed__r001_task0/clip_tmrt_e53526.tif",
+        "window": {
+          "x1": 944,
+          "x2": 1417,
+          "y1": 0,
+          "y2": 626
+        },
+        "out_shape": [
+          473,
+          626
+        ],
+        "bands": 1,
+        "dtype": "float32",
+        "crs": "EPSG:6677",
+        "transform": [
+          0.2,
+          0.0,
+          -12785.0,
+          0.0,
+          -0.2,
+          -34099.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "clamped": false
+      }
+    },
+    {
+      "call": "ras_clip(image_path, x1, x2, y1, y2)",
+      "args": {
+        "image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/heatisland/09LD1638/tmrt.tif",
+        "x1": 944,
+        "x2": 1417,
+        "y1": 626,
+        "y2": 1252
+      },
+      "obs": {
+        "tool": "ras.clip",
+        "output_path": "outputs/t1_remaining5_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/tokyo_heat_island_09LD1638__heatisland_heatisland_executed__r001_task0/clip_tmrt_c951a4.tif",
+        "window": {
+          "x1": 944,
+          "x2": 1417,
+          "y1": 626,
+          "y2": 1252
+        },
+        "out_shape": [
+          473,
+          626
+        ],
+        "bands": 1,
+        "dtype": "float32",
+        "crs": "EPSG:6677",
+        "transform": [
+          0.2,
+          0.0,
+          -12659.8,
+          0.0,
+          -0.2,
+          -34099.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "clamped": false
+      }
+    },
+    {
+      "call": "ras_clip(image_path, x1, x2, y1, y2)",
+      "args": {
+        "image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/heatisland/09LD1638/tmrt.tif",
+        "x1": 944,
+        "x2": 1417,
+        "y1": 1252,
+        "y2": 1880
+      },
+      "obs": {
+        "tool": "ras.clip",
+        "output_path": "outputs/t1_remaining5_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/tokyo_heat_island_09LD1638__heatisland_heatisland_executed__r001_task0/clip_tmrt_60cdf0.tif",
+        "window": {
+          "x1": 944,
+          "x2": 1417,
+          "y1": 1252,
+          "y2": 1880
+        },
+        "out_shape": [
+          473,
+          628
+        ],
+        "bands": 1,
+        "dtype": "float32",
+        "crs": "EPSG:6677",
+        "transform": [
+          0.2,
+          0.0,
+          -12534.6,
+          0.0,
+          -0.2,
+          -34099.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "clamped": false
+      }
+    },
+    {
+      "call": "ras_stats(image_path)",
+      "args": {
+        "image_path": "outputs/t1_remaining5_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/tokyo_heat_island_09LD1638__heatisland_heatisland_executed__r001_task0/clip_tmrt_f131ec.tif"
+      },
+      "obs": {
+        "tool": "ras.stats",
+        "image_path": "outputs/t1_remaining5_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/tokyo_heat_island_09LD1638__heatisland_heatisland_executed__r001_task0/clip_tmrt_f131ec.tif",
+        "band": 1,
+        "nodata": -9999.0,
+        "min": 21.948514938354492,
+        "max": 23.922809600830078,
+        "mean": 22.48821258544922,
+        "std": 0.15967318415641785,
+        "valid_pixels": 288659
+      }
+    },
+    {
+      "call": "ras_stats(image_path)",
+      "args": {
+        "image_path": "outputs/t1_remaining5_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/tokyo_heat_island_09LD1638__heatisland_heatisland_executed__r001_task0/clip_tmrt_c6abf1.tif"
+      },
+      "obs": {
+        "tool": "ras.stats",
+        "image_path": "outputs/t1_remaining5_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/tokyo_heat_island_09LD1638__heatisland_heatisland_executed__r001_task0/clip_tmrt_c6abf1.tif",
+        "band": 1,
+        "nodata": -9999.0,
+        "min": 21.975679397583008,
+        "max": 23.568092346191406,
+        "mean": 22.447071075439453,
+        "std": 0.09470959007740021,
+        "valid_pixels": 291648
+      }
+    },
+    {
+      "call": "ras_stats(image_path)",
+      "args": {
+        "image_path": "outputs/t1_remaining5_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/tokyo_heat_island_09LD1638__heatisland_heatisland_executed__r001_task0/clip_tmrt_ad542e.tif"
+      },
+      "obs": {
+        "tool": "ras.stats",
+        "image_path": "outputs/t1_remaining5_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/tokyo_heat_island_09LD1638__heatisland_heatisland_executed__r001_task0/clip_tmrt_ad542e.tif",
+        "band": 1,
+        "nodata": -9999.0,
+        "min": 21.971357345581055,
+        "max": 23.899045944213867,
+        "mean": 22.447084426879883,
+        "std": 0.14037948846817017,
+        "valid_pixels": 292884
+      }
+    },
+    {
+      "call": "ras_stats(image_path)",
+      "args": {
+        "image_path": "outputs/t1_remaining5_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/tokyo_heat_island_09LD1638__heatisland_heatisland_executed__r001_task0/clip_tmrt_ef0153.tif"
+      },
+      "obs": {
+        "tool": "ras.stats",
+        "image_path": "outputs/t1_remaining5_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/tokyo_heat_island_09LD1638__heatisland_heatisland_executed__r001_task0/clip_tmrt_ef0153.tif",
+        "band": 1,
+        "nodata": -9999.0,
+        "min": 21.948646545410156,
+        "max": 23.982463836669922,
+        "mean": 22.541837692260742,
+        "std": 0.26804229617118835,
+        "valid_pixels": 294184
+      }
+    },
+    {
+      "call": "ras_stats(image_path)",
+      "args": {
+        "image_path": "outputs/t1_remaining5_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/tokyo_heat_island_09LD1638__heatisland_heatisland_executed__r001_task0/clip_tmrt_034914.tif"
+      },
+      "obs": {
+        "tool": "ras.stats",
+        "image_path": "outputs/t1_remaining5_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/tokyo_heat_island_09LD1638__heatisland_heatisland_executed__r001_task0/clip_tmrt_034914.tif",
+        "band": 1,
+        "nodata": -9999.0,
+        "min": 21.94855308532715,
+        "max": 23.36920928955078,
+        "mean": 22.367538452148438,
+        "std": 0.1475253701210022,
+        "valid_pixels": 295472
+      }
+    },
+    {
+      "call": "ras_stats(image_path)",
+      "args": {
+        "image_path": "outputs/t1_remaining5_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/tokyo_heat_island_09LD1638__heatisland_heatisland_executed__r001_task0/clip_tmrt_b4fd8b.tif"
+      },
+      "obs": {
+        "tool": "ras.stats",
+        "image_path": "outputs/t1_remaining5_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/tokyo_heat_island_09LD1638__heatisland_heatisland_executed__r001_task0/clip_tmrt_b4fd8b.tif",
+        "band": 1,
+        "nodata": -9999.0,
+        "min": 21.950580596923828,
+        "max": 24.045751571655273,
+        "mean": 22.503742218017578,
+        "std": 0.28018295764923096,
+        "valid_pixels": 295019
+      }
+    },
+    {
+      "call": "ras_stats(image_path)",
+      "args": {
+        "image_path": "outputs/t1_remaining5_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/tokyo_heat_island_09LD1638__heatisland_heatisland_executed__r001_task0/clip_tmrt_e53526.tif"
+      },
+      "obs": {
+        "tool": "ras.stats",
+        "image_path": "outputs/t1_remaining5_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/tokyo_heat_island_09LD1638__heatisland_heatisland_executed__r001_task0/clip_tmrt_e53526.tif",
+        "band": 1,
+        "nodata": -9999.0,
+        "min": 21.94855308532715,
+        "max": 23.11506462097168,
+        "mean": 22.44801902770996,
+        "std": 0.1647316813468933,
+        "valid_pixels": 292421
+      }
+    },
+    {
+      "call": "ras_stats(image_path)",
+      "args": {
+        "image_path": "outputs/t1_remaining5_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/tokyo_heat_island_09LD1638__heatisland_heatisland_executed__r001_task0/clip_tmrt_c951a4.tif"
+      },
+      "obs": {
+        "tool": "ras.stats",
+        "image_path": "outputs/t1_remaining5_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/tokyo_heat_island_09LD1638__heatisland_heatisland_executed__r001_task0/clip_tmrt_c951a4.tif",
+        "band": 1,
+        "nodata": -9999.0,
+        "min": 21.956396102905273,
+        "max": 23.922765731811523,
+        "mean": 22.390512466430664,
+        "std": 0.29412421584129333,
+        "valid_pixels": 292014
+      }
+    },
+    {
+      "call": "ras_stats(image_path)",
+      "args": {
+        "image_path": "outputs/t1_remaining5_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/tokyo_heat_island_09LD1638__heatisland_heatisland_executed__r001_task0/clip_tmrt_60cdf0.tif"
+      },
+      "obs": {
+        "tool": "ras.stats",
+        "image_path": "outputs/t1_remaining5_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/tokyo_heat_island_09LD1638__heatisland_heatisland_executed__r001_task0/clip_tmrt_60cdf0.tif",
+        "band": 1,
+        "nodata": -9999.0,
+        "min": 21.954683303833008,
+        "max": 23.64720344543457,
+        "mean": 22.446073532104492,
+        "std": 0.2709740698337555,
+        "valid_pixels": 289846
+      }
+    },
+    {
+      "call": "tool_reduce(field, mode, values)",
+      "args": {
+        "field": "mean",
+        "mode": "max",
+        "values": [
+          {
+            "row": 0,
+            "col": 0,
+            "mean": 22.48821258544922
+          },
+          {
+            "row": 0,
+            "col": 1,
+            "mean": 22.447071075439453
+          },
+          {
+            "row": 0,
+            "col": 2,
+            "mean": 22.447084426879883
+          },
+          {
+            "row": 1,
+            "col": 0,
+            "mean": 22.541837692260746
+          },
+          {
+            "row": 1,
+            "col": 1,
+            "mean": 22.36753845214844
+          },
+          {
+            "row": 1,
+            "col": 2,
+            "mean": 22.503742218017575
+          },
+          {
+            "row": 2,
+            "col": 0,
+            "mean": 22.44801902770996
+          },
+          {
+            "row": 2,
+            "col": 1,
+            "mean": 22.390512466430664
+          },
+          {
+            "row": 2,
+            "col": 2,
+            "mean": 22.446073532104492
+          }
+        ]
+      },
+      "obs": {
+        "tool": "tool.reduce",
+        "mode": "max",
+        "best_value": 22.541837692260746,
+        "best_index": 3,
+        "best_item": {
+          "row": 1,
+          "col": 0,
+          "mean": 22.541837692260746
+        }
+      }
+    }
+  ],
+  "elapsed_time": 46.73127198600014,
+  "timestamp": "2026-12-08T14:15:57.702995"
+}

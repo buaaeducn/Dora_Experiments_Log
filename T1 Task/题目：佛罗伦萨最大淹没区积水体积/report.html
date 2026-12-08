@@ -1,0 +1,62 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>T1 佛罗伦萨最大淹没区积水体积</title><style>body{max-width:1250px;margin:40px auto;padding:0 24px;font-family:system-ui,'Microsoft YaHei',sans-serif;color:#172634;line-height:1.7}h1{font-size:30px}img{width:100%;height:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;border-bottom:1px solid #dce3e9;padding:10px}th{width:210px}pre{overflow:auto;background:#f2f5f8;padding:16px;font-size:12px}a{color:#006b9c}.grid th,.grid td{text-align:center;width:auto}.hi{background:#fff4d6;font-weight:700}.muted{color:#637381}</style><h1>T1 洪水区域评估：佛罗伦萨最大连续淹没区积水体积</h1>
+<p>本报告属于 T1「感知与评估」任务。题目要求从佛罗伦萨灾前/灾后影像中提取最大连续淹没区域，并按 0.5 m 平均水深估算积水体积。结论由 DeepSeek V4.1 Flash Max 在 IF 流程下实际调用分割、矢量化与体积计算工具得到。</p>
+<table>
+<tr><th>题目</th><td>提取最大连续淹没区域，按 0.5 m 平均水深估算积水体积。</td></tr>
+<tr><th>原始英文题目</th><td>Estimate the volume of water in the largest contiguous flooded region, assuming an average water depth of 0.5 meters.</td></tr>
+<tr><th>数据</th><td>XBD 佛罗伦萨样本 hurricane_florence_00000120 的灾前/灾后光学影像；像元 0.8 m；掩膜前景 255 = 洪水。</td></tr>
+<tr><th>运行</th><td>DeepSeek V4.1 Flash Max · IF · 32.4 秒 · 4 次工具调用</td></tr>
+<tr><th>最终答案</th><td>{"largest_flood_volume_m3": 19423.36}</td></tr>
+<tr><th>参考答案</th><td>{"largest_flood_volume_m3": 19697.28}</td></tr>
+<tr><th>单题得分</th><td>1.0000（字段得分：largest_flood_volume_m3 = 1）</td></tr>
+<tr><th>评估指标</th><td>t_any=1 · t_ord=1 · t_em=1 · par_acc=0.9167 · eff=1</td></tr>
+<tr><th>数据检查</th><td>9/9 项通过</td></tr>
+</table>
+<h2>方法：怎样用工具得到答案</h2>
+<ol>
+<li>seg.flood(pre_image_path, post_image_path)：对比灾前、灾后影像，输出洪水掩膜（255 = 洪水）。</li>
+<li>ras.vectorize(mask_path, classes=[255], pixel_size_m=0.8)：把掩膜矢量化，得到 41 个淹没多边形，前景像元 134,807 个，总面积 86,276.48 m²。</li>
+<li>vec.max_polygon(vector_path, pixel_size_m=0.8, topk=1)：取面积最大的连续多边形（id=36，60,698 像元，38,846.72 m²）。</li>
+<li>calc.volume(area_m2=38846.72, depth_m=0.5)：按题目假定水深计算体积，得到 19,423.36 m³。</li>
+</ol>
+<h2>中间流程总览</h2>
+<p><a href="visualizations/workflow.png"><img src="visualizations/workflow.png"></a></p>
+<h3>淹没区变化细节</h3>
+<p><a href="visualizations/water_change_detail.png"><img src="visualizations/water_change_detail.png"></a></p>
+<h2>结果</h2>
+<table>
+<tr><th>洪水前景像元</th><td>134,807</td></tr>
+<tr><th>像元尺寸</th><td>0.8 m</td></tr>
+<tr><th>淹没总面积</th><td>86,276.48 m²</td></tr>
+<tr><th>淹没多边形数</th><td>41</td></tr>
+<tr><th>最大连续多边形面积</th><td>38,846.72 m²（60,698 像元）</td></tr>
+<tr><th>题目假定水深</th><td>0.5 m</td></tr>
+<tr><th>估算积水体积</th><td><strong>19,423.36 m³</strong></td></tr>
+<tr><th>参考答案</th><td>19,697.28 m³（相对偏差 1.39%）</td></tr>
+</table>
+<p><a href="visualizations/mask_color.png"><img src="visualizations/mask_color.png"></a></p>
+<h2>独立验证</h2>
+<ul>
+<li>掩膜类别与输入影像尺寸合法。</li>
+<li>可视化像元与原始掩膜逐像素一致。</li>
+<li>洪水掩膜等于“灾后水体 − 灾前水体”。</li>
+<li>矢量 ↔ 栅格往返转换面积一致。</li>
+<li>最大多边形面积与几何计算一致。</li>
+<li>水深等于题目假定的 0.5 m。</li>
+<li>体积等于独立复算的“面积 × 水深”。</li>
+<li>最终答案与体积计算一致；源掩膜未被修改。</li>
+</ul>
+<h2>结果的含义</h2>
+<ul>
+<li>体积 = 影像平面面积 × 题目假定水深；没有估计真实水深，也没有做 DEM 修正。</li>
+<li>本题选择“最大连续淹没多边形”，不是全部淹没区域（全部面积为 86,276.48 m²）。</li>
+<li>与参考答案约 1.4% 的差异来自分割掩膜不同；本题按评估器容差判定为通过（得分 1.0000）。</li>
+</ul>
+<h2>实际运行记录</h2>
+<p>附件：<a href="polygon_areas.csv">polygon_areas.csv</a> · <a href="single_question_report.json">结果与验证 JSON</a> · <a href="actual_trajectory.json">原始运行记录</a></p>
+<details><summary>展开精简工具链</summary><pre>[
+  {"call": "seg_flood(pre_image_path, post_image_path)", "obs": {"tool": "seg.flood", "mask_value": 255}},
+  {"call": "ras_vectorize(mask_path, classes=[255], pixel_size_m=0.8)", "obs": {"tool": "ras.vectorize", "count": 41, "total_pixels": 134807, "total_area_m2": 86276.48}},
+  {"call": "vec_max_polygon(vector_path, pixel_size_m=0.8, topk=1)", "obs": {"tool": "vec.max_polygon", "max_area_m2": 38846.72, "max_pixel_count": 60698}},
+  {"call": "calc_volume(area_m2=38846.72, depth_m=0.5)", "obs": {"tool": "calc.volume", "volume_m3": 19423.36}}
+]</pre></details>
+</html>

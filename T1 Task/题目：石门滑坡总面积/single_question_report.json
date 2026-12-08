@@ -1,0 +1,98 @@
+{
+  "question_id": "shimen_china_00000001__gvlm_cd_gvlm_cd_result_v1_executed__r008_task0",
+  "question_zh": "计算灾后影像中可见滑坡的总面积。",
+  "execution_mode": "IF",
+  "model_config": "dora/experiments/t1_opencode_go/configs/opencode-go-deepseek-v4.1-flash-max.json",
+  "elapsed_time_s": 17.164828725000007,
+  "image_size": [
+    1861,
+    1749
+  ],
+  "pixel_size_m": 0.59,
+  "pixel_area_m2": 0.34809999999999997,
+  "class_pixel_counts": {
+    "0": 2751636,
+    "255": 503253
+  },
+  "independent_area_m2": 175182.3693,
+  "area_hectares": 17.51823693,
+  "predicted_answer": {
+    "landslide_area_m2": 175182.3693
+  },
+  "reference_answer": {
+    "landslide_area_m2": 173261.55
+  },
+  "relative_error": 0.011086241003846514,
+  "single_question_answer_score": 1.0,
+  "field_scores": {
+    "landslide_area_m2": 1.0
+  },
+  "trajectory_metrics": {
+    "t_any": 1.0,
+    "t_ord": 1.0,
+    "t_em": 1.0,
+    "par_acc": 1.0,
+    "eff": 1.0
+  },
+  "source_mask": "outputs/t1_shimen_landslide_area_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/shimen_china_00000001__gvlm_cd_gvlm_cd_result_v1_executed__r008_task0/seg_landslide_bitemporal_mask_2832db.png",
+  "source_mask_sha256": "3c2dbe15c1cebdfb80ab48dd323945b25fb06b2d57b2c0dc8e7c4869bdf64797",
+  "checks": {
+    "input_shapes_match": true,
+    "mask_labels_are_0_or_255": true,
+    "mask_path_chaining_matches": true,
+    "target_class_is_255": true,
+    "pixel_count_matches_tool": true,
+    "area_matches_independent_pixel_count": true,
+    "final_answer_matches_calculation": true,
+    "saved_mask_pixels_exact": true,
+    "overlay_background_pixels_unchanged": true,
+    "source_mask_unchanged": true
+  },
+  "actual_trajectory": [
+    {
+      "call": "seg_landslide_bitemporal(pre_image_path, post_image_path)",
+      "args": {
+        "pre_image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/gvlm_cd/Shimen_China/im1.png",
+        "post_image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/gvlm_cd/Shimen_China/im2.png"
+      },
+      "obs": {
+        "tool": "seg.landslide_bitemporal",
+        "mask_path": "outputs/t1_shimen_landslide_area_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/shimen_china_00000001__gvlm_cd_gvlm_cd_result_v1_executed__r008_task0/seg_landslide_bitemporal_mask_2832db.png",
+        "classes": {
+          "0": "non-landslide",
+          "255": "landslide"
+        },
+        "_meta": {
+          "question_id": "shimen_china_00000001__gvlm_cd_gvlm_cd_result_v1_executed__r008_task0",
+          "worker_id": 0,
+          "pid": 4022,
+          "gpu_slot": 0,
+          "lock_wait_ms": 0.0,
+          "forward_ms": 1750.58
+        }
+      }
+    },
+    {
+      "call": "ras_area(mask_path, pixel_size_m, classes)",
+      "args": {
+        "mask_path": "outputs/t1_shimen_landslide_area_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/shimen_china_00000001__gvlm_cd_gvlm_cd_result_v1_executed__r008_task0/seg_landslide_bitemporal_mask_2832db.png",
+        "pixel_size_m": 0.59,
+        "classes": [
+          255
+        ]
+      },
+      "obs": {
+        "tool": "ras.area",
+        "area_m2": 175182.3693,
+        "pixel_count": 503253,
+        "pixel_size_m": 0.59
+      }
+    }
+  ],
+  "interpretation": [
+    "掩膜来自本次实际模型推理，不是参考标注。",
+    "按题目给定的0.59米像素尺度计算影像平面面积；未按DEM修正坡面面积。",
+    "只计类别255，未做斑块筛选、孔洞填充或平滑。",
+    "单题得分使用原评估器；eval.json的汇总仍覆盖完整T1，不能作为本题分数。"
+  ]
+}

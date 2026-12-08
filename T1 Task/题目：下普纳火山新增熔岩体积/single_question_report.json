@@ -1,0 +1,50 @@
+{
+  "category": "熔岩评估",
+  "question_id": "lower_puna_volcano_00000115__xbd_agent_benchv1_xbd_agent_benchv2_executed__r053_task0",
+  "question_zh": "提取新增熔岩面积，按5米假定厚度估算体积。",
+  "record_source": "t1_perception_and_assessment/benchmark.jsonl",
+  "predicted_answer": {
+    "lava_volume_m3": 577158.4
+  },
+  "reference_answer": {
+    "lava_volume_m3": 577228.8
+  },
+  "elapsed_time_s": 26.077702115999728,
+  "actual_tool_calls": 3,
+  "tool_errors": [],
+  "status": "complete",
+  "checks": {
+    "mask_labels_and_input_sizes_valid": true,
+    "native_visualization_pixels_exact": true,
+    "area_matches_original_mask_count": true,
+    "area_pixel_count_matches": true,
+    "area_target_class_correct": true,
+    "depth_matches_question_assumption": true,
+    "volume_matches_independent_area_times_depth": true,
+    "final_answer_matches_volume": true,
+    "source_mask_unchanged": true
+  },
+  "intermediate_statistics": {
+    "target_pixel_count": 180362,
+    "pixel_size_m": 0.8,
+    "assumed_depth_m": 5.0,
+    "total_lava_area_m2": 115431.68000000002,
+    "independent_volume_m3": 577158.4000000001,
+    "source_mask_sha256": "1c2b3f60187122739c7d441b30b445e048e2909b56f9b87adb13e53875f8da90"
+  },
+  "single_question_answer_score": 1.0,
+  "field_scores": {
+    "lava_volume_m3": 1.0
+  },
+  "trajectory_metrics": {
+    "t_any": 1.0,
+    "t_ord": 1.0,
+    "t_em": 1.0,
+    "par_acc": 1.0,
+    "eff": 1.0
+  },
+  "interpretation": [
+    "体积=影像平面面积×题目假定深度；未估计真实水深或熔岩厚度。",
+    "熔岩掩膜来自灾前/灾后双时相推理，目标为新增熔岩。"
+  ]
+}

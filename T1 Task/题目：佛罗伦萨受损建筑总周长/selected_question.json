@@ -1,0 +1,127 @@
+{
+  "question_id": "hurricane_florence_00000384__xbd_agent_benchv1_xbd_agent_benchv2_executed__r016_task0",
+  "task_scoped_question_id": "t1_perception_and_assessment::hurricane_florence_00000384__xbd_agent_benchv1_xbd_agent_benchv2_executed__r016_task0",
+  "task_category": "t1_perception_and_assessment",
+  "task_category_code": "T1",
+  "sample_id": "hurricane_florence_00000384__xbd_agent_benchv1_xbd_agent_benchv2_executed__r016",
+  "question": "Identify significant damaged building footprints (partially damaged or totally destroyed, area > 20 m^2) and calculate their total perimeter length.",
+  "context": "\n            Sample Metadata:\n            {\n  \"sample_id\": \"hurricane_florence_00000384__xbd_agent_benchv1_xbd_agent_benchv2_executed__r016\",\n  \"disaster_type\": \"hurricane\",\n  \"input_data\": {\n    \"pre_image\": {\n      \"image_path\": \"/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/hurricane_florence_00000384_pre.png\",\n      \"modality\": \"optical\",\n      \"pixel_size_m\": 0.8,\n      \"spatial_coordinate_system\": null,\n      \"band_count\": 3,\n      \"band_info\": [\n        \"R\",\n        \"G\",\n        \"B\"\n      ]\n    },\n    \"post_image\": {\n      \"image_path\": \"/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_florence_00000384_post.png\",\n      \"modality\": \"optical\",\n      \"pixel_size_m\": 0.8,\n      \"spatial_coordinate_system\": null,\n      \"band_count\": 3,\n      \"band_info\": [\n        \"R\",\n        \"G\",\n        \"B\"\n      ]\n    }\n  },\n  \"classes\": {\n    \"buildings\": {\n      \"1\": \"intact\",\n      \"2\": \"partially damaged\",\n      \"3\": \"totally destroyed\"\n    },\n    \"roads\": {\n      \"1\": \"intact\",\n      \"2\": \"flooded\",\n      \"3\": \"blocked\"\n    },\n    \"building_damage\": {\n      \"1\": \"intact\",\n      \"2\": \"partially damaged\",\n      \"3\": \"totally destroyed\"\n    }\n  },\n  \"location\": {\n    \"name\": \"North Carolina Coast, USA\",\n    \"lat\": 34.23,\n    \"lon\": -77.94\n  }\n}\n            Road segmentation tool outputs classes 1/2/3 (intact/flooded/blocked).\n            ",
+  "input_data": {
+    "pre_image": {
+      "image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/hurricane_florence_00000384_pre.png",
+      "modality": "optical",
+      "pixel_size_m": 0.8,
+      "spatial_coordinate_system": null,
+      "band_count": 3,
+      "band_info": [
+        "R",
+        "G",
+        "B"
+      ]
+    },
+    "post_image": {
+      "image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_florence_00000384_post.png",
+      "modality": "optical",
+      "pixel_size_m": 0.8,
+      "spatial_coordinate_system": null,
+      "band_count": 3,
+      "band_info": [
+        "R",
+        "G",
+        "B"
+      ]
+    }
+  },
+  "eval_spec": {
+    "damaged_building_perimeter_m": "scalar_continuous"
+  },
+  "answer_format": {},
+  "tools": [
+    {
+      "name": "seg.building_damage",
+      "purpose": "",
+      "inputs": {}
+    },
+    {
+      "name": "ras.vectorize",
+      "purpose": "",
+      "inputs": {}
+    },
+    {
+      "name": "vec.filter_by_area",
+      "purpose": "",
+      "inputs": {}
+    },
+    {
+      "name": "vec.perimeter",
+      "purpose": "",
+      "inputs": {}
+    }
+  ],
+  "expected_trajectory": [
+    {
+      "call": "seg.building_damage",
+      "args": {
+        "pre_image_path": "xbd_agent_benchv1/pre_post/hurricane_florence_00000384_pre.png",
+        "post_image_path": "xbd_agent_benchv1/pre_post/hurricane_florence_00000384_post.png"
+      },
+      "obs": {
+        "tool": "seg.building_damage",
+        "mask_path": "outputs\\artifacts\\hurricane_florence_00000384\\identify_significant_damaged_building_footprints_area_20_m_2_and_calculate_their\\seg_building_damage_mask.png",
+        "classes": {
+          "1": "intact",
+          "2": "partially damaged",
+          "3": "totally destroyed"
+        }
+      }
+    },
+    {
+      "call": "ras.vectorize",
+      "args": {
+        "mask_path": "xbd/outputs/artifacts/hurricane_florence_00000384/identify_significant_damaged_building_footprints_area_20_m_2_and_calculate_their/seg_building_damage_mask.png",
+        "classes": [
+          2,
+          3
+        ],
+        "pixel_size_m": 0.8
+      },
+      "obs": {
+        "tool": "ras.vectorize",
+        "vector_path": "outputs\\artifacts\\hurricane_florence_00000384\\identify_significant_damaged_building_footprints_area_20_m_2_and_calculate_their\\seg_building_damage_mask_class_2_3.geojson",
+        "count": 41,
+        "total_pixels": 32562,
+        "total_area_m2": 20839.680000000004
+      }
+    },
+    {
+      "call": "vec.filter_by_area",
+      "args": {
+        "vector_path": "xbd/outputs/artifacts/hurricane_florence_00000384/identify_significant_damaged_building_footprints_area_20_m_2_and_calculate_their/seg_building_damage_mask_class_2_3.geojson",
+        "min_area_m2": 20.0,
+        "pixel_size_m": 0.8
+      },
+      "obs": {
+        "tool": "vec.filter_by_area",
+        "vector_path": "outputs\\artifacts\\hurricane_florence_00000384\\identify_significant_damaged_building_footprints_area_20_m_2_and_calculate_their\\filtered_by_area.geojson",
+        "min_area_m2": 20.0
+      }
+    },
+    {
+      "call": "vec.perimeter",
+      "args": {
+        "vector_path": "xbd/outputs/artifacts/hurricane_florence_00000384/identify_significant_damaged_building_footprints_area_20_m_2_and_calculate_their/filtered_by_area.geojson",
+        "pixel_size_m": 0.8
+      },
+      "obs": {
+        "tool": "vec.perimeter",
+        "total_perimeter_m": 4270.400000000001,
+        "table_path": "outputs\\artifacts\\hurricane_florence_00000384\\identify_significant_damaged_building_footprints_area_20_m_2_and_calculate_their\\vec_perimeter_table.csv",
+        "input_vector": "xbd/outputs/artifacts/hurricane_florence_00000384/identify_significant_damaged_building_footprints_area_20_m_2_and_calculate_their/filtered_by_area.geojson"
+      }
+    }
+  ],
+  "selection_reason": "建筑周长类例题，包含分割、矢量化、面积筛选、周长测量四个可展示阶段；运行前选定，不按结果重选。",
+  "question_zh": "识别部分受损或完全摧毁、面积大于20平方米的建筑斑块，计算其总周长。",
+  "model_config": "dora/experiments/t1_opencode_go/configs/opencode-go-deepseek-v4.1-flash-max.json",
+  "mode": "if"
+}

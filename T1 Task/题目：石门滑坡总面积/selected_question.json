@@ -1,0 +1,98 @@
+{
+  "question_id": "shimen_china_00000001__gvlm_cd_gvlm_cd_result_v1_executed__r008_task0",
+  "task_scoped_question_id": "t1_perception_and_assessment::shimen_china_00000001__gvlm_cd_gvlm_cd_result_v1_executed__r008_task0",
+  "task_category": "t1_perception_and_assessment",
+  "task_category_code": "T1",
+  "sample_id": "shimen_china_00000001__gvlm_cd_gvlm_cd_result_v1_executed__r008",
+  "question": "What is the total area of the landslide visible in the post-disaster image?",
+  "context": "\n            Sample Metadata:\n            {\n  \"sample_id\": \"shimen_china_00000001__gvlm_cd_gvlm_cd_result_v1_executed__r008\",\n  \"disaster_type\": \"landslide\",\n  \"input_data\": {\n    \"pre_image\": {\n      \"image_path\": \"/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/gvlm_cd/Shimen_China/im1.png\",\n      \"modality\": \"optical\",\n      \"pixel_size_m\": 0.59,\n      \"spatial_coordinate_system\": null,\n      \"band_count\": 3,\n      \"band_info\": [\n        \"R\",\n        \"G\",\n        \"B\"\n      ]\n    },\n    \"post_image\": {\n      \"image_path\": \"/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/gvlm_cd/Shimen_China/im2.png\",\n      \"modality\": \"optical\",\n      \"pixel_size_m\": 0.59,\n      \"spatial_coordinate_system\": null,\n      \"band_count\": 3,\n      \"band_info\": [\n        \"R\",\n        \"G\",\n        \"B\"\n      ]\n    }\n  },\n  \"classes\": {\n    \"landslide\": {\n      \"0\": \"non-landslide\",\n      \"255\": \"landslide\"\n    }\n  },\n  \"tool_manifest\": [\n    \"SegmentLandslide\",\n    \"CalculateArea\",\n    \"SegmentRoads\",\n    \"IntersectMasks\",\n    \"MeasureSkeletonLength\",\n    \"SegmentVegetation\"\n  ],\n  \"location\": {\n    \"name\": \"Shimen, China\",\n    \"lat\": 29.58,\n    \"lon\": 110.9\n  }\n}\n            \n            ",
+  "input_data": {
+    "pre_image": {
+      "image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/gvlm_cd/Shimen_China/im1.png",
+      "modality": "optical",
+      "pixel_size_m": 0.59,
+      "spatial_coordinate_system": null,
+      "band_count": 3,
+      "band_info": [
+        "R",
+        "G",
+        "B"
+      ]
+    },
+    "post_image": {
+      "image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/gvlm_cd/Shimen_China/im2.png",
+      "modality": "optical",
+      "pixel_size_m": 0.59,
+      "spatial_coordinate_system": null,
+      "band_count": 3,
+      "band_info": [
+        "R",
+        "G",
+        "B"
+      ]
+    }
+  },
+  "eval_spec": {
+    "landslide_area_m2": "scalar_continuous"
+  },
+  "answer_format": {},
+  "tools": [
+    {
+      "name": "seg.landslide_bitemporal",
+      "purpose": "Segment landslide areas using pre- and post-disaster images.",
+      "inputs": {
+        "pre_image_path": "Shimen_China/im1.png",
+        "post_image_path": "Shimen_China/im2.png"
+      }
+    },
+    {
+      "name": "ras.area",
+      "purpose": "Calculate the total area of the segmented landslide in square meters.",
+      "inputs": {
+        "mask_path": "<mask_path> from trajectory[0].obs",
+        "pixel_size_m": 0.59,
+        "classes": [
+          255
+        ]
+      }
+    }
+  ],
+  "expected_trajectory": [
+    {
+      "call": "seg.landslide_bitemporal",
+      "args": {
+        "pre_image_path": "gvlm_cd/SELECTED/Shimen_China/im1.png",
+        "post_image_path": "gvlm_cd/SELECTED/Shimen_China/im2.png"
+      },
+      "obs": {
+        "tool": "seg.landslide_bitemporal",
+        "mask_path": "outputs\\artifacts\\shimen_china_00000001\\what_is_the_total_area_of_the_landslide_visible_in_the_post_disaster_image\\seg_landslide_bitemporal_mask.png",
+        "classes": {
+          "0": "non-landslide",
+          "255": "landslide"
+        },
+        "source_mask": "gvlm_cd/SELECTED/Shimen_China/ref.png"
+      }
+    },
+    {
+      "call": "ras.area",
+      "args": {
+        "mask_path": "outputs\\artifacts\\shimen_china_00000001\\what_is_the_total_area_of_the_landslide_visible_in_the_post_disaster_image\\seg_landslide_bitemporal_mask.png",
+        "pixel_size_m": 0.59,
+        "classes": [
+          255
+        ]
+      },
+      "obs": {
+        "tool": "ras.area",
+        "area_m2": 173261.55349999998,
+        "pixel_count": 497735,
+        "pixel_size_m": 0.59
+      }
+    }
+  ],
+  "question_zh": "计算灾后影像中可见滑坡的总面积。",
+  "selection_reason": "选择中国石门的双时相滑坡面积题：输入文件齐全、影像大小适合单题流程展示；运行前选定，不按结果重选。",
+  "model_config": "dora/experiments/t1_opencode_go/configs/opencode-go-deepseek-v4.1-flash-max.json",
+  "mode": "if"
+}

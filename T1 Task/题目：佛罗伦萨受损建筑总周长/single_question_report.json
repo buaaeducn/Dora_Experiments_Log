@@ -1,0 +1,126 @@
+{
+  "question_id": "hurricane_florence_00000384__xbd_agent_benchv1_xbd_agent_benchv2_executed__r016_task0",
+  "question_zh": "识别部分受损或完全摧毁、面积大于20平方米的建筑斑块，计算其总周长。",
+  "execution_mode": "IF",
+  "model_config": "dora/experiments/t1_opencode_go/configs/opencode-go-deepseek-v4.1-flash-max.json",
+  "elapsed_time_s": 31.862178073999985,
+  "pixel_size_m": 0.8,
+  "class_pixel_counts": {
+    "0": 1017272,
+    "1": 0,
+    "2": 31304,
+    "3": 0
+  },
+  "damaged_pixel_count": 31304,
+  "all_damaged_area_m2": 20034.560000000005,
+  "all_damaged_polygon_count": 42,
+  "kept_polygon_count": 41,
+  "removed_polygon_count": 1,
+  "kept_polygon_area_m2": 20033.280000000002,
+  "predicted_answer": {
+    "damaged_building_perimeter_m": 4028.8
+  },
+  "independent_perimeter_m": 4028.8,
+  "reference_answer": {
+    "damaged_building_perimeter_m": 4270.4
+  },
+  "relative_error": 0.05657549644061434,
+  "single_question_answer_score": 1.0,
+  "field_scores": {
+    "damaged_building_perimeter_m": 1.0
+  },
+  "trajectory_metrics": {
+    "t_any": 1.0,
+    "t_ord": 1.0,
+    "t_em": 1.0,
+    "par_acc": 0.7916666666666666,
+    "eff": 1.0
+  },
+  "source_mask_sha256": "c7fc2edbef1b52e85e8562951cdeb633ebeeebe5d7023d63ab660064c79d1a38",
+  "checks": {
+    "vector_raster_roundtrip_exact": true,
+    "area_from_pixel_count_matches": true,
+    "area_filter_matches_strict_question_threshold": true,
+    "csv_perimeter_matches_geometry": true,
+    "answer_matches_tool_and_independent_geometry": true,
+    "saved_mask_pixels_exact": true,
+    "source_mask_unchanged": true
+  },
+  "actual_trajectory": [
+    {
+      "call": "seg_building_damage(pre_image_path, post_image_path)",
+      "args": {
+        "pre_image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/hurricane_florence_00000384_pre.png",
+        "post_image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_florence_00000384_post.png"
+      },
+      "obs": {
+        "tool": "seg.building_damage",
+        "mask_path": "outputs/t1_florence384_building_perimeter_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/hurricane_florence_00000384__xbd_agent_benchv1_xbd_agent_benchv2_executed__r016_task0/seg_building_damage_mask_30a756.png",
+        "classes": {
+          "1": "intact",
+          "2": "partially damaged",
+          "3": "totally destroyed"
+        },
+        "_meta": {
+          "question_id": "hurricane_florence_00000384__xbd_agent_benchv1_xbd_agent_benchv2_executed__r016_task0",
+          "worker_id": 0,
+          "pid": 3475,
+          "gpu_slot": 0,
+          "lock_wait_ms": 0.0,
+          "forward_ms": 2927.21
+        }
+      }
+    },
+    {
+      "call": "ras_vectorize(mask_path, classes, pixel_size_m)",
+      "args": {
+        "mask_path": "outputs/t1_florence384_building_perimeter_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/hurricane_florence_00000384__xbd_agent_benchv1_xbd_agent_benchv2_executed__r016_task0/seg_building_damage_mask_30a756.png",
+        "classes": [
+          2,
+          3
+        ],
+        "pixel_size_m": 0.8
+      },
+      "obs": {
+        "tool": "ras.vectorize",
+        "vector_path": "outputs/t1_florence384_building_perimeter_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/hurricane_florence_00000384__xbd_agent_benchv1_xbd_agent_benchv2_executed__r016_task0/seg_building_damage_mask_30a756_class_2_3_6f4d26.geojson",
+        "count": 42,
+        "total_pixels": 31304,
+        "total_area_m2": 20034.559999999998
+      }
+    },
+    {
+      "call": "vec_filter_by_area(vector_path, min_area_m2, pixel_size_m)",
+      "args": {
+        "vector_path": "outputs/t1_florence384_building_perimeter_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/hurricane_florence_00000384__xbd_agent_benchv1_xbd_agent_benchv2_executed__r016_task0/seg_building_damage_mask_30a756_class_2_3_6f4d26.geojson",
+        "min_area_m2": 20,
+        "pixel_size_m": 0.8
+      },
+      "obs": {
+        "tool": "vec.filter_by_area",
+        "vector_path": "outputs/t1_florence384_building_perimeter_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/hurricane_florence_00000384__xbd_agent_benchv1_xbd_agent_benchv2_executed__r016_task0/filtered_by_area_f5f5d6.geojson",
+        "min_area_m2": 20.0
+      }
+    },
+    {
+      "call": "vec_perimeter(vector_path, pixel_size_m)",
+      "args": {
+        "vector_path": "outputs/t1_florence384_building_perimeter_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/hurricane_florence_00000384__xbd_agent_benchv1_xbd_agent_benchv2_executed__r016_task0/filtered_by_area_f5f5d6.geojson",
+        "pixel_size_m": 0.8
+      },
+      "obs": {
+        "tool": "vec.perimeter",
+        "total_perimeter_m": 4028.8,
+        "table_path": "outputs/t1_florence384_building_perimeter_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/hurricane_florence_00000384__xbd_agent_benchv1_xbd_agent_benchv2_executed__r016_task0/vec_perimeter_table_78323f.csv",
+        "input_vector": "outputs/t1_florence384_building_perimeter_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/hurricane_florence_00000384__xbd_agent_benchv1_xbd_agent_benchv2_executed__r016_task0/filtered_by_area_f5f5d6.geojson"
+      }
+    }
+  ],
+  "interpretation": [
+    "分割类别和指标是模型预测。",
+    "多边形数量是类别连通斑块数，不代表独立建筑栋数。",
+    "周长是各多边形全部环边界之和，含孔洞；像素阶梯边界未平滑。类别2、3相邻处可能分别计入。",
+    "原筛选工具用>=20；0.64平方米/像素下恰好20平方米不可能出现，本题与>20一致。",
+    "评分只对应本题；原eval.json对完整T1汇总，不能作为本题分数。"
+  ]
+}

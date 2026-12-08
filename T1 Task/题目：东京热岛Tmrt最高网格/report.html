@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>T1 东京热岛Tmrt最高网格</title><style>body{max-width:1250px;margin:40px auto;padding:0 24px;font-family:system-ui,'Microsoft YaHei',sans-serif;color:#172634;line-height:1.7}h1{font-size:30px}img{width:100%;height:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;border-bottom:1px solid #dce3e9;padding:10px}th{width:210px}pre{overflow:auto;background:#f2f5f8;padding:16px;font-size:12px}a{color:#006b9c}.grid th,.grid td{text-align:center;width:auto}.hi{background:#fff4d6;font-weight:700}.muted{color:#637381}</style><h1>T1 热环境与高度：东京 Tmrt 3×3 网格最高格</h1>
+<p>本报告属于 T1「感知与评估」任务。题目把东京 09LD1638 的平均辐射温度（Tmrt）栅格划分成 3×3 网格，要求找出平均 Tmrt 最高的格子。结论由 DeepSeek V4.1 Flash Max 在 IF 流程下实际调用遥感工具完成，与参考答案一致。</p>
+<table>
+<tr><th>题目</th><td>将东京 Tmrt 栅格分为 3×3 网格，找出平均辐射温度最高的格子。</td></tr>
+<tr><th>原始英文题目</th><td>Divide the mean radiant temperature (Tmrt) raster into a 3x3 grid. Which grid cell has the highest mean radiant temperature (Tmrt)?</td></tr>
+<tr><th>数据</th><td>东京 09LD1638 的 Tmrt 栅格 tmrt.tif：1417 × 1880 像素，0.2 m 分辨率，EPSG:6677，单位 °C，NoData = -9999。</td></tr>
+<tr><th>运行</th><td>DeepSeek V4.1 Flash Max · IF · 46.7 秒 · 21 次工具调用</td></tr>
+<tr><th>最终答案</th><td>{"hottest_grid_row": "1", "hottest_grid_col": "0", "hottest_grid_value_c": 22.541837692260746}</td></tr>
+<tr><th>参考答案</th><td>{"hottest_grid_row": 1, "hottest_grid_col": 0, "hottest_grid_value_c": 22.5418}</td></tr>
+<tr><th>单题得分</th><td>1.0000（字段得分：row 1、col 1、value 1）</td></tr>
+<tr><th>评估指标</th><td>t_any=1 · t_ord=1 · t_em=1 · par_acc=1 · eff=0.0526</td></tr>
+<tr><th>数据检查</th><td>4/4 项通过</td></tr>
+</table>
+<h2>方法：怎样用工具得到答案</h2>
+<ol>
+<li>ras.grid_windows(image_path, n=3)：把 1417 × 1880 的 Tmrt 栅格切成 9 个窗口（行 472 / 472 / 473 像素，列 626 / 626 / 628 像素，最后一列扩展到影像边界）。</li>
+<li>ras.clip(...) ×9：按窗口逐个裁剪出 9 个子栅格。</li>
+<li>ras.stats(...) ×9：统计每个子栅格的均值，NoData（-9999）不参与计算。</li>
+<li>tool.reduce(field, mode="max", values)：在 9 个网格均值中取最大值，定位到行 1、列 0。</li>
+</ol>
+<p class="muted">说明：第一次尝试用 tool.loop 批量调用 ras_clip 时，因参数绑定方式不匹配报错（缺少 x1/x2/y1/y2）。随后改为显式裁剪 9 次完成；错误和恢复过程都保留在原始运行记录中，没有把失败调用当成成功。</p>
+<h2>中间流程总览</h2>
+<p><a href="visualizations/workflow.png"><img src="visualizations/workflow.png"></a></p>
+<h2>结果</h2>
+<p>9 个网格的平均 Tmrt（°C）：</p>
+<table class="grid">
+<tr><th>行 / 列</th><th>列 0</th><th>列 1</th><th>列 2</th></tr>
+<tr><th>行 0</th><td>22.4882</td><td>22.4471</td><td>22.4471</td></tr>
+<tr><th>行 1</th><td class="hi">22.5418 ★</td><td>22.3675</td><td>22.5037</td></tr>
+<tr><th>行 2</th><td>22.4480</td><td>22.3905</td><td>22.4461</td></tr>
+</table>
+<p>最高网格为 <strong>行 1、列 0</strong>，平均 Tmrt = <strong>22.5418 °C</strong>，与参考答案完全相同。</p>
+<h2>独立验证</h2>
+<ul>
+<li>9 个窗口完整覆盖整幅影像（各行列边界合计等于影像尺寸）。</li>
+<li>9 个网格的均值与有效像元数全部独立复算一致。</li>
+<li>取最大的网格与独立 argmax 结果一致。</li>
+<li>最高值 22.5418 °C 与参考答案一致。</li>
+</ul>
+<h2>结果的含义</h2>
+<ul>
+<li>这里的“最热”指网格平均 Tmrt 最高，不是某个单像素最大值。</li>
+<li>NoData 未计入均值；显示图的缩放不参与统计。</li>
+<li>结论只对本题给定的 3×3 划分负责，不能直接外推为整个东京的热岛结论。</li>
+</ul>
+<h2>实际运行记录</h2>
+<p>附件：<a href="single_question_report.json">结果与验证 JSON</a> · <a href="actual_trajectory.json">原始运行记录</a> · <a href="grid_statistics.csv">grid_statistics.csv</a></p>
+<details><summary>展开精简工具链</summary><pre>[
+  {"call": "ras_grid_windows(image_path, n=3)", "obs": {"tool": "ras.grid_windows", "count": 9, "image_shape": [1417, 1880]}},
+  {"call": "tool_loop(calls, loop_over, bind, return_all)", "obs": {"status": "error", "error": "ras_clip() missing 4 required positional arguments: x1, x2, y1, y2"}},
+  {"call": "ras_clip(image_path, x1, x2, y1, y2) ×9", "obs": {"tool": "ras.clip", "out_shape": "472-473 x 626-628"}},
+  {"call": "ras_stats(image_path) ×9", "obs": {"tool": "ras.stats", "means_c": [22.4882, 22.4471, 22.4471, 22.5418, 22.3675, 22.5037, 22.4480, 22.3905, 22.4461]}},
+  {"call": "tool_reduce(field, mode=max, values)", "obs": {"tool": "tool.reduce", "best_index": 3, "best_item": {"row": 1, "col": 0, "mean": 22.541837692260746}}}
+]</pre></details>
+</html>

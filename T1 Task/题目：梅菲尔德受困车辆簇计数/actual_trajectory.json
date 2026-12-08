@@ -1,0 +1,68 @@
+{
+  "question_id": "mayfield_region_01__mayfield_mayfield_samples_executed__r001_task0",
+  "task_scoped_question_id": "t1_perception_and_assessment::mayfield_region_01__mayfield_mayfield_samples_executed__r001_task0",
+  "task_category": "t1_perception_and_assessment",
+  "task_category_code": "T1",
+  "sample_id": "mayfield_region_01__mayfield_mayfield_samples_executed__r001",
+  "worker_id": 0,
+  "question": "How many trapped-vehicle clusters are visible in region_01?",
+  "predicted_answer": {
+    "vehicle_cluster_count": 1
+  },
+  "error": null,
+  "trajectory": [
+    {
+      "call": "seg_vehicle_trapped_aerial(post_image_path)",
+      "args": {
+        "post_image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/mayfield/region_01/image/20211214_mayfield.tif"
+      },
+      "obs": {
+        "mask_path": "outputs/t1_remaining5_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/mayfield_region_01__mayfield_mayfield_samples_executed__r001_task0/seg_vehicle_trapped_aerial_mask_cefeb2.png",
+        "classes": {
+          "10": "vehicle_trapped"
+        },
+        "mask_value": 255,
+        "_meta": {
+          "question_id": "mayfield_region_01__mayfield_mayfield_samples_executed__r001_task0",
+          "worker_id": 0,
+          "pid": 5074,
+          "gpu_slot": 0,
+          "lock_wait_ms": 0.0,
+          "forward_ms": 26080.9
+        },
+        "tool": "seg.vehicle_trapped_aerial"
+      }
+    },
+    {
+      "call": "ras_vectorize(mask_path, classes, pixel_size_m)",
+      "args": {
+        "mask_path": "outputs/t1_remaining5_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/mayfield_region_01__mayfield_mayfield_samples_executed__r001_task0/seg_vehicle_trapped_aerial_mask_cefeb2.png",
+        "classes": [
+          255
+        ],
+        "pixel_size_m": 0.031104991268464503
+      },
+      "obs": {
+        "tool": "ras.vectorize",
+        "vector_path": "outputs/t1_remaining5_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/mayfield_region_01__mayfield_mayfield_samples_executed__r001_task0/seg_vehicle_trapped_aerial_mask_cefeb2_class_255_9e5982.geojson",
+        "count": 1,
+        "total_pixels": 263,
+        "total_area_m2": 0.25
+      }
+    },
+    {
+      "call": "vec_connected_components(vector_path)",
+      "args": {
+        "vector_path": "outputs/t1_remaining5_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/mayfield_region_01__mayfield_mayfield_samples_executed__r001_task0/seg_vehicle_trapped_aerial_mask_cefeb2_class_255_9e5982.geojson"
+      },
+      "obs": {
+        "tool": "vec.connected_components",
+        "count": 1,
+        "vector_path": "outputs/t1_remaining5_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/mayfield_region_01__mayfield_mayfield_samples_executed__r001_task0/seg_vehicle_trapped_aerial_mask_cefeb2_class_255_9e5982.geojson",
+        "mode": "vector"
+      }
+    }
+  ],
+  "elapsed_time": 56.59568467500003,
+  "timestamp": "2026-12-08T14:17:01.155058"
+}

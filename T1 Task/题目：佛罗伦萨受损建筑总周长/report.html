@@ -1,0 +1,76 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>T1 建筑周长评估例题</title>
+<style>body{max-width:1250px;margin:40px auto;padding:0 24px;font-family:system-ui,'Microsoft YaHei',sans-serif;color:#172634;line-height:1.7}h1{font-size:30px}img{width:100%;height:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;border-bottom:1px solid #dce3e9;padding:10px}th{width:210px}pre{overflow:auto;background:#f2f5f8;padding:16px;font-size:12px}a{color:#006b9c}</style>
+<h1>T1 建筑评估：受损建筑总周长</h1><p>按道路中心线例题的方式，完成一次真实的“感知 → 分析 → 回答”运行。先选题，再推理；保留原始工具轨迹与中间产物。</p>
+<table><tr><th>题目</th><td>识别部分受损或完全摧毁、面积大于20平方米的建筑斑块，计算其总周长。</td></tr><tr><th>输入</th><td>灾前 / 灾后影像，1024 × 1024；0.8 m/px</td></tr><tr><th>运行</th><td>DeepSeek V4.1 Flash Max · IF · 31.9 秒</td></tr><tr><th>受损面积（筛选前）</th><td>20,034.56 m²</td></tr><tr><th>面积筛选</th><td>42 → 41 个多边形；剔除 1 个</td></tr><tr><th>总周长（实测）</th><td>4,028.80 m</td></tr><tr><th>参考答案</th><td>4,270.40 m</td></tr><tr><th>相对误差</th><td>5.66%</td></tr><tr><th>单题答案得分</th><td>1.000（原评估器默认20%相对容差 / 1.0绝对容差）</td></tr></table><h2>中间流程总览</h2><a href="visualizations/building_assessment_workflow.png"><img src="visualizations/building_assessment_workflow.png"></a>
+<h2>怎样从影像得到周长</h2><ol><li>seg.building_damage：输入灾前、灾后影像，生成0背景、1完好、2部分受损、3完全摧毁的类别掩膜。</li>
+<li>ras.vectorize：只提取类别2、3，得到像素坐标下的多边形。面积 = 像素数 × 0.8²。</li>
+<li>vec.filter_by_area：保留面积大于20平方米的多边形，减少小斑块影响。</li>
+<li>vec.perimeter：逐多边形计算像素边界长度 × 0.8，累计得到 4,028.80 米。</li></ol>
+<a href="visualizations/05_filtering_comparison.png"><img src="visualizations/05_filtering_comparison.png"></a>
+<h2>独立验证</h2><p>已检查：多边形栅格化与受损掩膜逐像素一致；面积与像素数一致；面积筛选条件一致；CSV、几何复算、工具返回值和最终答案一致；原始掩膜未修改。</p>
+<h2>结果的含义</h2><ul><li>分割类别和指标是模型预测。</li><li>多边形数量是类别连通斑块数，不代表独立建筑栋数。</li><li>周长是各多边形全部环边界之和，含孔洞；像素阶梯边界未平滑。类别2、3相邻处可能分别计入。</li><li>原筛选工具用&gt;=20；0.64平方米/像素下恰好20平方米不可能出现，本题与&gt;20一致。</li><li>评分只对应本题；原eval.json对完整T1汇总，不能作为本题分数。</li></ul><h2>实际工具调用</h2><ol><li><b>seg_building_damage(pre_image_path, post_image_path)</b><pre>{
+  &quot;call&quot;: &quot;seg_building_damage(pre_image_path, post_image_path)&quot;,
+  &quot;args&quot;: {
+    &quot;pre_image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/hurricane_florence_00000384_pre.png&quot;,
+    &quot;post_image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_florence_00000384_post.png&quot;
+  },
+  &quot;obs&quot;: {
+    &quot;tool&quot;: &quot;seg.building_damage&quot;,
+    &quot;mask_path&quot;: &quot;outputs/t1_florence384_building_perimeter_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/hurricane_florence_00000384__xbd_agent_benchv1_xbd_agent_benchv2_executed__r016_task0/seg_building_damage_mask_30a756.png&quot;,
+    &quot;classes&quot;: {
+      &quot;1&quot;: &quot;intact&quot;,
+      &quot;2&quot;: &quot;partially damaged&quot;,
+      &quot;3&quot;: &quot;totally destroyed&quot;
+    },
+    &quot;_meta&quot;: {
+      &quot;question_id&quot;: &quot;hurricane_florence_00000384__xbd_agent_benchv1_xbd_agent_benchv2_executed__r016_task0&quot;,
+      &quot;worker_id&quot;: 0,
+      &quot;pid&quot;: 3475,
+      &quot;gpu_slot&quot;: 0,
+      &quot;lock_wait_ms&quot;: 0.0,
+      &quot;forward_ms&quot;: 2927.21
+    }
+  }
+}</pre></li><li><b>ras_vectorize(mask_path, classes, pixel_size_m)</b><pre>{
+  &quot;call&quot;: &quot;ras_vectorize(mask_path, classes, pixel_size_m)&quot;,
+  &quot;args&quot;: {
+    &quot;mask_path&quot;: &quot;outputs/t1_florence384_building_perimeter_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/hurricane_florence_00000384__xbd_agent_benchv1_xbd_agent_benchv2_executed__r016_task0/seg_building_damage_mask_30a756.png&quot;,
+    &quot;classes&quot;: [
+      2,
+      3
+    ],
+    &quot;pixel_size_m&quot;: 0.8
+  },
+  &quot;obs&quot;: {
+    &quot;tool&quot;: &quot;ras.vectorize&quot;,
+    &quot;vector_path&quot;: &quot;outputs/t1_florence384_building_perimeter_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/hurricane_florence_00000384__xbd_agent_benchv1_xbd_agent_benchv2_executed__r016_task0/seg_building_damage_mask_30a756_class_2_3_6f4d26.geojson&quot;,
+    &quot;count&quot;: 42,
+    &quot;total_pixels&quot;: 31304,
+    &quot;total_area_m2&quot;: 20034.559999999998
+  }
+}</pre></li><li><b>vec_filter_by_area(vector_path, min_area_m2, pixel_size_m)</b><pre>{
+  &quot;call&quot;: &quot;vec_filter_by_area(vector_path, min_area_m2, pixel_size_m)&quot;,
+  &quot;args&quot;: {
+    &quot;vector_path&quot;: &quot;outputs/t1_florence384_building_perimeter_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/hurricane_florence_00000384__xbd_agent_benchv1_xbd_agent_benchv2_executed__r016_task0/seg_building_damage_mask_30a756_class_2_3_6f4d26.geojson&quot;,
+    &quot;min_area_m2&quot;: 20,
+    &quot;pixel_size_m&quot;: 0.8
+  },
+  &quot;obs&quot;: {
+    &quot;tool&quot;: &quot;vec.filter_by_area&quot;,
+    &quot;vector_path&quot;: &quot;outputs/t1_florence384_building_perimeter_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/hurricane_florence_00000384__xbd_agent_benchv1_xbd_agent_benchv2_executed__r016_task0/filtered_by_area_f5f5d6.geojson&quot;,
+    &quot;min_area_m2&quot;: 20.0
+  }
+}</pre></li><li><b>vec_perimeter(vector_path, pixel_size_m)</b><pre>{
+  &quot;call&quot;: &quot;vec_perimeter(vector_path, pixel_size_m)&quot;,
+  &quot;args&quot;: {
+    &quot;vector_path&quot;: &quot;outputs/t1_florence384_building_perimeter_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/hurricane_florence_00000384__xbd_agent_benchv1_xbd_agent_benchv2_executed__r016_task0/filtered_by_area_f5f5d6.geojson&quot;,
+    &quot;pixel_size_m&quot;: 0.8
+  },
+  &quot;obs&quot;: {
+    &quot;tool&quot;: &quot;vec.perimeter&quot;,
+    &quot;total_perimeter_m&quot;: 4028.8,
+    &quot;table_path&quot;: &quot;outputs/t1_florence384_building_perimeter_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/hurricane_florence_00000384__xbd_agent_benchv1_xbd_agent_benchv2_executed__r016_task0/vec_perimeter_table_78323f.csv&quot;,
+    &quot;input_vector&quot;: &quot;outputs/t1_florence384_building_perimeter_if_deepseek_v41_max_20261208_01/t1_perception_and_assessment/workers/w0/tmp/hurricane_florence_00000384__xbd_agent_benchv1_xbd_agent_benchv2_executed__r016_task0/filtered_by_area_f5f5d6.geojson&quot;
+  }
+}</pre></li></ol>
+<p><a href="selected_question.json">题目与输入记录</a> · <a href="single_question_report.json">结果与验证 JSON</a> · <a href="visualize_example.py">本地绘图与复核脚本</a></p></html>

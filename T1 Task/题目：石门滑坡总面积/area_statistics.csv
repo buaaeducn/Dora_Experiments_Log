@@ -1,0 +1,3 @@
+﻿class,description,pixel_count,pixel_size_m,pixel_area_m2,area_m2
+0,non-landslide,2751636,0.59,0.34809999999999997,957844.4916
+255,landslide,503253,0.59,0.34809999999999997,175182.3693

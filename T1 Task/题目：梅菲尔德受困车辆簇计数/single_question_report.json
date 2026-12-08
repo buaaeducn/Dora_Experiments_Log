@@ -1,0 +1,45 @@
+{
+  "category": "其他：受困车辆",
+  "question_id": "mayfield_region_01__mayfield_mayfield_samples_executed__r001_task0",
+  "question_zh": "提取受困车辆区域，统计空间连通的车辆簇数量。",
+  "record_source": "t1_perception_and_assessment/benchmark.jsonl",
+  "predicted_answer": {
+    "vehicle_cluster_count": 1
+  },
+  "reference_answer": {
+    "vehicle_cluster_count": 5
+  },
+  "elapsed_time_s": 56.59568467500003,
+  "actual_tool_calls": 3,
+  "tool_errors": [],
+  "status": "complete",
+  "checks": {
+    "native_mask_pixels_exact": true,
+    "vector_raster_roundtrip_exact": true,
+    "independent_4_connected_count_matches_polygons": true,
+    "component_count_matches_tool": true,
+    "answer_matches_independent_count": true,
+    "source_mask_unchanged": true
+  },
+  "intermediate_statistics": {
+    "target_pixel_count": 263,
+    "independent_cluster_count": 1,
+    "polygon_count": 1,
+    "source_mask_sha256": "465ba4de4e2356f2a0cee43b3041beefddfeb7aaf56a092b380ddf2491368b2d"
+  },
+  "single_question_answer_score": 0.0,
+  "field_scores": {
+    "vehicle_cluster_count": 0.0
+  },
+  "trajectory_metrics": {
+    "t_any": 1.0,
+    "t_ord": 1.0,
+    "t_em": 1.0,
+    "par_acc": 0.6666666666666666,
+    "eff": 1.0
+  },
+  "interpretation": [
+    "输出为受困车辆区域的连通斑块数；一个斑块可能包含多辆车。",
+    "vec.connected_components对矢量输入统计要素数；本次另用原掩膜4邻域标记验证。"
+  ]
+}

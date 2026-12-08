@@ -1,0 +1,298 @@
+{
+  "category": "热环境与高度",
+  "question_id": "tokyo_heat_island_09LD1638__heatisland_heatisland_executed__r001_task0",
+  "question_zh": "将东京Tmrt栅格分为3×3网格，找出平均辐射温度最高的格子。",
+  "record_source": "t1_perception_and_assessment/benchmark.jsonl",
+  "predicted_answer": {
+    "hottest_grid_row": "1",
+    "hottest_grid_col": "0",
+    "hottest_grid_value_c": 22.541837692260746
+  },
+  "reference_answer": {
+    "hottest_grid_row": 1,
+    "hottest_grid_col": 0,
+    "hottest_grid_value_c": 22.5418
+  },
+  "elapsed_time_s": 46.73127198600014,
+  "actual_tool_calls": 21,
+  "tool_errors": [
+    {
+      "call": "tool_loop(calls, loop_over, bind, return_all)",
+      "args": {
+        "calls": [
+          {
+            "tool": "ras_clip",
+            "args": {
+              "image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/heatisland/09LD1638/tmrt.tif"
+            }
+          }
+        ],
+        "loop_over": [
+          {
+            "x1": 0,
+            "x2": 472,
+            "y1": 0,
+            "y2": 626
+          },
+          {
+            "x1": 0,
+            "x2": 472,
+            "y1": 626,
+            "y2": 1252
+          },
+          {
+            "x1": 0,
+            "x2": 472,
+            "y1": 1252,
+            "y2": 1880
+          },
+          {
+            "x1": 472,
+            "x2": 944,
+            "y1": 0,
+            "y2": 626
+          },
+          {
+            "x1": 472,
+            "x2": 944,
+            "y1": 626,
+            "y2": 1252
+          },
+          {
+            "x1": 472,
+            "x2": 944,
+            "y1": 1252,
+            "y2": 1880
+          },
+          {
+            "x1": 944,
+            "x2": 1417,
+            "y1": 0,
+            "y2": 626
+          },
+          {
+            "x1": 944,
+            "x2": 1417,
+            "y1": 626,
+            "y2": 1252
+          },
+          {
+            "x1": 944,
+            "x2": 1417,
+            "y1": 1252,
+            "y2": 1880
+          }
+        ],
+        "bind": {
+          "x1": "x1",
+          "x2": "x2",
+          "y1": "y1",
+          "y2": "y2"
+        },
+        "return_all": true
+      },
+      "obs": {
+        "tool": "tool.loop",
+        "status": "stub",
+        "note": "Replace this stub with a real model backend.",
+        "inputs": {
+          "error": "ras_clip() missing 4 required positional arguments: 'x1', 'x2', 'y1', and 'y2'",
+          "calls": [
+            {
+              "tool": "ras_clip",
+              "args": {
+                "image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/heatisland/09LD1638/tmrt.tif"
+              }
+            }
+          ],
+          "loop_over": [
+            {
+              "x1": 0,
+              "x2": 472,
+              "y1": 0,
+              "y2": 626
+            },
+            {
+              "x1": 0,
+              "x2": 472,
+              "y1": 626,
+              "y2": 1252
+            },
+            {
+              "x1": 0,
+              "x2": 472,
+              "y1": 1252,
+              "y2": 1880
+            },
+            {
+              "x1": 472,
+              "x2": 944,
+              "y1": 0,
+              "y2": 626
+            },
+            {
+              "x1": 472,
+              "x2": 944,
+              "y1": 626,
+              "y2": 1252
+            },
+            {
+              "x1": 472,
+              "x2": 944,
+              "y1": 1252,
+              "y2": 1880
+            },
+            {
+              "x1": 944,
+              "x2": 1417,
+              "y1": 0,
+              "y2": 626
+            },
+            {
+              "x1": 944,
+              "x2": 1417,
+              "y1": 626,
+              "y2": 1252
+            },
+            {
+              "x1": 944,
+              "x2": 1417,
+              "y1": 1252,
+              "y2": 1880
+            }
+          ],
+          "bind": {
+            "x1": "x1",
+            "x2": "x2",
+            "y1": "y1",
+            "y2": "y2"
+          },
+          "grid_n": null
+        },
+        "error": "ras_clip() missing 4 required positional arguments: 'x1', 'x2', 'y1', and 'y2'"
+      }
+    }
+  ],
+  "status": "complete",
+  "checks": {
+    "nine_windows_cover_source": true,
+    "all_grid_means_and_valid_counts_match": true,
+    "winning_grid_matches_independent_argmax": true,
+    "winning_temperature_matches": true
+  },
+  "intermediate_statistics": {
+    "winning_row": 1,
+    "winning_col": 0,
+    "winning_mean_c": 22.541837692260742,
+    "grid_statistics": [
+      {
+        "row": 0,
+        "col": 0,
+        "r0": 0,
+        "r1": 472,
+        "c0": 0,
+        "c1": 626,
+        "valid_pixels": 288659,
+        "mean_tmrt_c": 22.48821258544922
+      },
+      {
+        "row": 0,
+        "col": 1,
+        "r0": 0,
+        "r1": 472,
+        "c0": 626,
+        "c1": 1252,
+        "valid_pixels": 291648,
+        "mean_tmrt_c": 22.447071075439453
+      },
+      {
+        "row": 0,
+        "col": 2,
+        "r0": 0,
+        "r1": 472,
+        "c0": 1252,
+        "c1": 1880,
+        "valid_pixels": 292884,
+        "mean_tmrt_c": 22.447084426879883
+      },
+      {
+        "row": 1,
+        "col": 0,
+        "r0": 472,
+        "r1": 944,
+        "c0": 0,
+        "c1": 626,
+        "valid_pixels": 294184,
+        "mean_tmrt_c": 22.541837692260742
+      },
+      {
+        "row": 1,
+        "col": 1,
+        "r0": 472,
+        "r1": 944,
+        "c0": 626,
+        "c1": 1252,
+        "valid_pixels": 295472,
+        "mean_tmrt_c": 22.367538452148438
+      },
+      {
+        "row": 1,
+        "col": 2,
+        "r0": 472,
+        "r1": 944,
+        "c0": 1252,
+        "c1": 1880,
+        "valid_pixels": 295019,
+        "mean_tmrt_c": 22.503742218017578
+      },
+      {
+        "row": 2,
+        "col": 0,
+        "r0": 944,
+        "r1": 1417,
+        "c0": 0,
+        "c1": 626,
+        "valid_pixels": 292421,
+        "mean_tmrt_c": 22.44801902770996
+      },
+      {
+        "row": 2,
+        "col": 1,
+        "r0": 944,
+        "r1": 1417,
+        "c0": 626,
+        "c1": 1252,
+        "valid_pixels": 292014,
+        "mean_tmrt_c": 22.390512466430664
+      },
+      {
+        "row": 2,
+        "col": 2,
+        "r0": 944,
+        "r1": 1417,
+        "c0": 1252,
+        "c1": 1880,
+        "valid_pixels": 289846,
+        "mean_tmrt_c": 22.446073532104492
+      }
+    ]
+  },
+  "single_question_answer_score": 1.0,
+  "field_scores": {
+    "hottest_grid_row": 1.0,
+    "hottest_grid_col": 1.0,
+    "hottest_grid_value_c": 1.0
+  },
+  "trajectory_metrics": {
+    "t_any": 1.0,
+    "t_ord": 1.0,
+    "t_em": 1.0,
+    "par_acc": 1.0,
+    "eff": 0.05263157894736842
+  },
+  "interpretation": [
+    "这里的最热指网格平均Tmrt最高，不是某个单像素最大值。",
+    "NoData未计入均值；显示图缩放不参与统计。",
+    "实际轨迹保留了工具错误及恢复过程；完整结果已独立复算，不把失败调用描述成成功。"
+  ]
+}
