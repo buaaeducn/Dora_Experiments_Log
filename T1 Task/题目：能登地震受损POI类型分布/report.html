@@ -96,7 +96,7 @@
 <section class="section" id="meaning"><div class="section-number">04 / 结果解读</div><h2>这个数字意味着什么</h2><div class="finding"><p><strong>为什么得分只有 0.3611？</strong>受损总数 13 与参考一致（数量字段 1.0）；但模型对 types 只取第一项、每个设施只计入一个类型（例如 “restaurant, food, point_of_interest, establishment” 计为 restaurant），因此 restaurant 被高估为 8 个（61.54%），参考按多类型展开为 3 个（23.08%），最高类型的计数与占比字段不得分。</p></div><ul><li>受损判据是设施点落到建筑损伤类别 2 或 3，不代表已现场核实该设施受损。</li><li>types 只取第一项，每个设施只计入一个类型。</li><li>最高计数为 8，对应 61.54%；并列类型：restaurant。</li><li>口径披露：首次运行只给出计划性文字，完整结果来自单独补跑；为避免大列表截断，实验适配层以 JSON 文件传递采样和筛选列表，在调用原工具前加载；另修正了 tool.loop 既有文件路径输入的参数声明（14 项测试通过）。此结果不应视作完全未经适配的原始协议运行；题目与模型配置未改动。</li></ul>
 </section>
 <section class="section" id="files"><div class="section-number">05 / 文件与复现</div><h2>每一步都可以追到实际文件</h2><div class="download-links"><a href="poi_damage_samples.csv">受损 POI 采样明细 CSV</a><a href="single_question_report.json">结果与验证 JSON</a><a href="actual_trajectory.json">原始运行记录</a></div>
-<p class="subtle"><a href="../../index.html">返回总目录</a></p>
+<p class="subtle"><a href="../index.html">返回 T1 目录</a> · <a href="../../index.html">首页</a></p>
 </section>
 <footer class="footer">DORA v1.1 · Noto polygon3 00000001 · 本地实际推理 / IF · 补跑与适配层口径已在正文披露。</footer>
 </main></div>

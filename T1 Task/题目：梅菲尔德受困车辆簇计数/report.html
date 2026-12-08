@@ -68,7 +68,7 @@
 <section class="section" id="meaning"><div class="section-number">04 / 结果解读</div><h2>这个数字意味着什么</h2><div class="finding"><p><strong>为什么不得分？</strong>参考答案按 5 个车辆簇计数；模型的分割掩膜把相邻车辆区域连成一片，只得到 1 个连通斑块。6/6 项数据检查通过，说明差异来自分割掩膜本身，而不是矢量化或计数工具。</p></div><ul><li>输出为受困车辆区域的连通斑块数；一个斑块可能包含多辆车。</li><li>vec.connected_components 对矢量输入统计要素数；本次另用原掩膜 4 邻域标记验证。</li><li>可改进方向：矢量化前按车辆尺寸做形态学分离或最小间距合并，或改用检测框替代像素掩膜，再统计簇数。</li></ul>
 </section>
 <section class="section" id="files"><div class="section-number">05 / 文件与复现</div><h2>每一步都可以追到实际文件</h2><div class="download-links"><a href="vehicle_clusters.csv">车辆簇 CSV</a><a href="single_question_report.json">结果与验证 JSON</a><a href="actual_trajectory.json">原始运行记录</a></div>
-<p class="subtle"><a href="../../index.html">返回总目录</a></p>
+<p class="subtle"><a href="../index.html">返回 T1 目录</a> · <a href="../../index.html">首页</a></p>
 </section>
 <footer class="footer">DORA v1.1 · Mayfield region_01 · 本地实际推理 / IF · 簇数仅代表本次模型预测掩膜。</footer>
 </main></div>
