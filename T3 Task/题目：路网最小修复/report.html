@@ -1,0 +1,389 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>路网最小修复 · T3</title><style>
+:root{--paper:#f7fafc;--ink:#172c40;--muted:#647789;--green:#087f67;--gold:#e4a527;--red:#bb455d;--line:#dbe4ea}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.85 "Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}a{color:var(--green);text-underline-offset:4px}.shell{max-width:1440px;margin:auto;display:grid;grid-template-columns:205px minmax(0,1fr)}aside{padding:40px 22px;border-right:1px solid var(--line)}nav{position:sticky;top:25px}nav a{display:block;font-size:13px;padding:7px 0;text-decoration:none}main{padding:42px 5vw 70px;min-width:0}h1,h2{font-family:Georgia,"Noto Serif CJK SC",serif;line-height:1.4}h1{font-size:34px;margin:15px 0}h2{font-size:25px}h3{font-size:17px}section{border-top:1px solid var(--line);padding-top:25px;margin-top:42px}.eyebrow,.muted,small{color:var(--muted)}.eyebrow{font-size:12px;letter-spacing:.1em}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;border-block:1px solid var(--line);padding:20px 0;margin:26px 0}.metrics strong{display:block;font:28px/1.5 Consolas,monospace}.table{overflow:auto}table{border-collapse:collapse;width:100%;background:white;font-size:13px}td,th{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:12px;overflow-wrap:anywhere}th{background:#edf3f6;white-space:nowrap}pre{padding:18px;background:#edf2f6;font:12px/1.7 Consolas,monospace;overflow:auto;max-height:500px}.pass{color:var(--green)}.fail{color:var(--red)}.note{border-left:3px solid var(--gold);padding:15px 20px;background:#faf3df;margin:20px 0}img{display:block;max-width:100%;height:auto;margin:18px 0;border:1px solid var(--line)}figure{margin:25px 0}figcaption{font-size:12px;color:var(--muted)}details{padding:10px 0;border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:600}.flow{font:13px/2 Consolas,monospace;overflow-wrap:anywhere}.bar{display:block;background:#19a383;height:7px;max-width:100%;margin-top:5px}.mono{font-family:Consolas,monospace;font-size:12px;overflow-wrap:anywhere}@media(max-width:850px){.shell{display:block}aside{padding:16px 20px;border-bottom:1px solid var(--line)}nav{position:static;display:flex;gap:12px;flex-wrap:wrap}main{padding:22px 18px}.metrics{grid-template-columns:1fr}h1{font-size:28px}}@media print{aside{display:none}.shell{display:block}main{padding:0}details{display:block}pre{max-height:none}section{break-inside:avoid}}
+</style></head><body><div class="shell"><aside><nav><strong>DORA</strong><small>　实跑报告</small><a href="#question">题目与实验设置</a><a href="#method">工具流程</a><a href="#results">结果与评分</a><a href="#figures">可视化</a><a href="#checks">独立复核</a><a href="#limits">问题与解释</a><a href="#files">原始证据</a></nav></aside><main><div class="eyebrow">T3 · REPRESENTATIVE CASE 12 · 2026-12-08</div>
+<p><a href="../典型样例总览/report.html">← 返回T3分类总报告</a> · <a href="../index.html">T3 目录</a> · <a href="../../index.html">首页</a></p><h1>路网最小修复：典型样例实跑</h1><p class="mono">beirut_road_repair_ext__extension__r006_task0</p>
+<div class="metrics"><div><small>本题答案分（0–1）</small><strong>0.4000</strong></div><div><small>实际工具调用 / 耗时</small><strong>4 / 62.0s</strong></div><div><small>独立检查未通过</small><strong>1 / 10</strong></div></div>
+<section id="question"><h2>01　题目与实验设置</h2><p><strong>从贝鲁特灾前后影像构建道路图，估算恢复全路网连通需要修复的最少道路边，并报告图规模和恢复路线长度。</strong></p><details><summary>英文原题</summary><p>Using the Beirut pre/post optical imagery, segment road damage, extract road centerlines, build a road graph, and determine the minimum set of edges to repair in order to restore full connectivity of the road network. Report the road-graph node and edge counts, the number of edges that need to be repaired, and the length of the restored route in metres.</p></details><p>选题依据：该类唯一题，图连通性与最小修复边集。</p><p>使用 DeepSeek V4.1 Flash Max，OpenCode Go，IF模式，单worker，本机RTX 4060 GPU。IF提供参考工具顺序；具体参数与答案由agent产生。该题运行记录与今天旧报告独立保存。为避免8GB显存竞争，本轮续跑对顶层感知工具加串行调度，工具实现和提示保持不变。</p><p>顶层异常：<span class="pass">无</span></p><div class="table"><table><tr><th>实际输入文件</th><th>本地文件元数据</th></tr><tr><td><span title="本地保留，不随报告提交">beriut_explosion_pre.tif</span></td><td>3220×3220，3波段；CRS=EPSG:32636；仿射分辨率=0.5×0.5</td></tr><tr><td><span title="本地保留，不随报告提交">beriut_explosion_post.tif</span></td><td>3220×3220，4波段；CRS=EPSG:32636；仿射分辨率=0.5×0.5</td></tr></table></div></section>
+<section id="method"><h2>02　参考流程与实际轨迹</h2><p>题面全图连通与现有工具的单对节点通路目标不同。报告独立统计修复后的连通分量，不用单条路线存在代替全网连通。</p><p class="flow">seg.road_damage → vec.road_centerline_extraction → vec.build_graph → vec.repair_min_edges</p><p>以下为实际调用，包括错误尝试、重试和额外检查；完整观测可展开查看。</p><details><summary>01　seg_road_damage(pre_image_path, post_image_path)</summary><h4>实际参数</h4><pre>{
+  &quot;pre_image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_pre.tif&quot;,
+  &quot;post_image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_post.tif&quot;
+}</pre><h4>实际返回</h4><pre>{
+  &quot;tool&quot;: &quot;seg.road_damage&quot;,
+  &quot;mask_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/beirut_road_repair_ext__extension__r006_task0/seg_road_damage_mask_829de6.tif&quot;,
+  &quot;classes&quot;: {
+    &quot;1&quot;: &quot;intact&quot;,
+    &quot;2&quot;: &quot;flooded&quot;,
+    &quot;3&quot;: &quot;debris blocked&quot;
+  },
+  &quot;_meta&quot;: {
+    &quot;question_id&quot;: &quot;beirut_road_repair_ext__extension__r006_task0&quot;,
+    &quot;worker_id&quot;: 0,
+    &quot;pid&quot;: 6413,
+    &quot;gpu_slot&quot;: 0,
+    &quot;lock_wait_ms&quot;: 0.0,
+    &quot;forward_ms&quot;: 14823.47
+  }
+}</pre></details><details><summary>02　vec_road_centerline_extraction(mask_path, intact_classes, damaged_classes)</summary><h4>实际参数</h4><pre>{
+  &quot;mask_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/beirut_road_repair_ext__extension__r006_task0/seg_road_damage_mask_829de6.tif&quot;,
+  &quot;intact_classes&quot;: [
+    1
+  ],
+  &quot;damaged_classes&quot;: [
+    2,
+    3
+  ]
+}</pre><h4>实际返回</h4><pre>{
+  &quot;tool&quot;: &quot;vec.road_centerline_extraction&quot;,
+  &quot;centerline_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/beirut_road_repair_ext__extension__r006_task0/road_centerline_6dac1d.geojson&quot;,
+  &quot;input_mask&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/beirut_road_repair_ext__extension__r006_task0/seg_road_damage_mask_829de6.tif&quot;,
+  &quot;edge_count&quot;: 9918
+}</pre></details><details><summary>03　vec_build_graph(centerline_path)</summary><h4>实际参数</h4><pre>{
+  &quot;centerline_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/beirut_road_repair_ext__extension__r006_task0/road_centerline_6dac1d.geojson&quot;
+}</pre><h4>实际返回</h4><pre>{
+  &quot;tool&quot;: &quot;vec.build_graph&quot;,
+  &quot;graph_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/beirut_road_repair_ext__extension__r006_task0/road_graph_37fb01.graphml&quot;,
+  &quot;node_count&quot;: 9510,
+  &quot;edge_count&quot;: 9918,
+  &quot;input_centerline&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/beirut_road_repair_ext__extension__r006_task0/road_centerline_6dac1d.geojson&quot;
+}</pre></details><details><summary>04　vec_repair_min_edges(graph_path, blocked_attr)</summary><h4>实际参数</h4><pre>{
+  &quot;graph_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/beirut_road_repair_ext__extension__r006_task0/road_graph_37fb01.graphml&quot;,
+  &quot;blocked_attr&quot;: &quot;damaged&quot;
+}</pre><h4>实际返回</h4><pre>{
+  &quot;tool&quot;: &quot;vec.repair_min_edges&quot;,
+  &quot;repair_edges&quot;: [
+    [
+      4669,
+      4670
+    ],
+    [
+      4670,
+      4671
+    ],
+    [
+      4671,
+      4672
+    ],
+    [
+      4672,
+      4673
+    ],
+    [
+      4673,
+      4674
+    ],
+    [
+      4674,
+      4675
+    ],
+    [
+      4675,
+      4676
+    ],
+    [
+      4676,
+      4677
+    ],
+    [
+      4677,
+      4678
+    ],
+    [
+      4678,
+      4679
+    ],
+    [
+      4679,
+      4680
+    ],
+    [
+      4680,
+      4681
+    ],
+    [
+      4681,
+      4682
+    ],
+    [
+      4682,
+      4683
+    ],
+    [
+      4683,
+      4684
+    ],
+    [
+      4684,
+      4685
+    ],
+    [
+      4685,
+      477
+    ],
+    [
+      477,
+      478
+    ],
+    [
+      478,
+      479
+    ],
+    [
+      479,
+      481
+    ],
+    [
+      481,
+      483
+    ],
+    [
+      483,
+      4905
+    ],
+    [
+      4905,
+      4906
+    ],
+    [
+      4906,
+      4907
+    ],
+    [
+      4907,
+      4908
+    ],
+    [
+      4908,
+      4909
+    ],
+    [
+      4909,
+      4910
+    ],
+    [
+      4910,
+      4911
+    ],
+    [
+      4911,
+      4912
+    ],
+    [
+      4912,
+      4913
+    ],
+    [
+      4913,
+      4914
+    ],
+    [
+      4915,
+      4916
+    ],
+    [
+      4916,
+      4917
+    ],
+    [
+      4917,
+      4918
+    ],
+    [
+      4918,
+      4919
+    ],
+    [
+      4919,
+      4920
+    ],
+    [
+      4920,
+      4921
+    ],
+    [
+      4921,
+      4922
+    ],
+    [
+      4922,
+      4923
+    ],
+    [
+      4923,
+      4924
+    ],
+    [
+      4924,
+      4925
+    ],
+    [
+      4925,
+      4926
+    ],
+    [
+      4926,
+      4927
+    ],
+    [
+      4927,
+      4928
+    ],
+    [
+      4928,
+      4929
+    ],
+    [
+      4929,
+      4930
+    ],
+    [
+      4930,
+      4931
+    ],
+    [
+      4931,
+      4932
+    ],
+    [
+      4932,
+      4933
+    ],
+    [
+      4933,
+      589
+    ],
+    [
+      589,
+      590
+    ],
+    [
+      590,
+      591
+    ],
+    [
+      591,
+      593
+    ],
+    [
+      593,
+      595
+    ],
+    [
+      595,
+      5358
+    ],
+    [
+      5358,
+      5359
+    ],
+    [
+      5359,
+      5360
+    ],
+    [
+      5360,
+      5361
+    ],
+    [
+      5361,
+      5362
+    ],
+    [
+      5362,
+      5363
+    ],
+    [
+      5363,
+      5364
+    ],
+    [
+      5364,
+      5365
+    ],
+    [
+      5365,
+      5366
+    ],
+    [
+      5366,
+      5367
+    ],
+    [
+      5376,
+      5377
+    ],
+    [
+      5377,
+      5378
+    ],
+    [
+      5378,
+      5379
+    ],
+    [
+      5379,
+      5380
+    ],
+    [
+      5380,
+      5381
+    ],
+    [
+      5381,
+      5382
+    ],
+    [
+      5382,
+      5383
+    ],
+    [
+      5383,
+      777
+    ],
+    [
+      777,
+      778
+    ],
+    [
+      778,
+      781
+    ],
+    [
+      781,
+      787
+    ],
+    [
+      787,
+      5878
+    ],
+    [
+      5878,
+      5879
+    ]
+  ],
+  &quot;repair_count&quot;: 77,
+  &quot;path_length_m&quot;: 5867.018828364774,
+  &quot;path_node_count&quot;: 875,
+  &quot;source&quot;: 284,
+  &quot;target&quot;: 2396,
+  &quot;auto_selected&quot;: true,
+  &quot;blocked_attr&quot;: &quot;damaged&quot;,
+  &quot;graph_nodes&quot;: 9510,
+  &quot;graph_edges&quot;: 9918
+}</pre></details></section>
+<section id="results"><h2>03　结果与评分</h2><p>表中参考答案来自数据集，实际答案来自本次agent日志。连续量按官方绝对容差1加20%相对容差等规则计分，评分不自动证明操作目标已满足。</p><div class="table"><table><thead><tr><th>字段</th><th>实际答案</th><th>参考答案</th><th>评分类型</th><th>字段分</th></tr></thead><tbody><tr><td class="mono">graph_node_count</td><td>9510</td><td>19994</td><td>scalar_count</td><td>0.0</td></tr><tr><td class="mono">graph_edge_count</td><td>9918</td><td>21393</td><td>scalar_count</td><td>0.0</td></tr><tr><td class="mono">repair_edge_count</td><td>77</td><td>0</td><td>scalar_count</td><td>0.0</td></tr><tr><td class="mono">shortest_path_length_m</td><td>5867.018828364774</td><td>5924.31</td><td>scalar_continuous</td><td>1.0</td></tr><tr><td class="mono">shortest_path_node_count</td><td>875</td><td>833</td><td>scalar_count</td><td>1.0</td></tr></tbody></table></div><h3>实际最终答案</h3><pre>{
+  &quot;graph_node_count&quot;: 9510,
+  &quot;graph_edge_count&quot;: 9918,
+  &quot;repair_edge_count&quot;: 77,
+  &quot;shortest_path_length_m&quot;: 5867.018828364774,
+  &quot;shortest_path_node_count&quot;: 875
+}</pre><h3>工具轨迹指标</h3><pre>{
+  &quot;t_any&quot;: 1.0,
+  &quot;t_ord&quot;: 1.0,
+  &quot;t_em&quot;: 1.0,
+  &quot;par_acc&quot;: 1.0,
+  &quot;eff&quot;: 1.0
+}</pre></section>
+<section id="figures"><h2>04　输入、感知与空间结果</h2><figure><h3>输入影像</h3><a href="visualizations/inputs.png"><img loading="lazy" src="visualizations/inputs.png" alt="输入影像"></a><figcaption>显示预览仅作展示；分析使用原始分辨率文件。</figcaption></figure><figure><h3>感知结果与原图叠加</h3><a href="visualizations/masks.png"><img loading="lazy" src="visualizations/masks.png" alt="感知结果与原图叠加"></a><figcaption>各行单独表示一个感知工具；类别数量为原始分辨率统计，非缩略图计数。</figcaption></figure><figure><h3>工具空间产物</h3><a href="visualizations/result.png"><img loading="lazy" src="visualizations/result.png" alt="工具空间产物"></a><figcaption>优先展示与答案面积对应的交集；否则展示最后保存的空间文件。采用文件本身的坐标系绘制，未对输入影像做未经验证的配准叠加。</figcaption></figure></section>
+<section id="checks"><h2>05　独立数值和几何复核</h2><p>直接读取本次文件，复算像素、算术、交集、距离或图路径。未通过项如实保留；没有执行的检查不会标为通过。</p><div class="table"><table><tr><th>检查项</th><th>结果</th><th>证据</th></tr><tr><td>Agent运行结束且没有顶层异常</td><td class="pass">通过</td><td>None</td></tr><tr><td>顶层工具调用均返回有效观测</td><td class="pass">通过</td><td>[]</td></tr><tr><td>参考链的顶层工具均已调用</td><td class="pass">通过</td><td>缺少=[]</td></tr><tr><td>seg.road_damage 返回文件存在：mask_path</td><td class="pass">通过</td><td>/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/beirut_road_repair_ext__extension__r006_task0/seg_road_damage_mask_829de6.tif</td></tr><tr><td>vec.road_centerline_extraction 返回文件存在：centerline_path</td><td class="pass">通过</td><td>/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/beirut_road_repair_ext__extension__r006_task0/road_centerline_6dac1d.geojson</td></tr><tr><td>vec.build_graph 返回文件存在：graph_path</td><td class="pass">通过</td><td>/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/beirut_road_repair_ext__extension__r006_task0/road_graph_37fb01.graphml</td></tr><tr><td>所选节点对的最少修复边数</td><td class="pass">通过</td><td>工具/答案=77；独立复算=77</td></tr><tr><td>修复后全网连通（题面目标）</td><td class="fail">未通过</td><td>完整边子图修复前718个分量，修复后641个分量</td></tr><tr><td>seg.road_damage 绘图前原始掩膜哈希已记录</td><td class="pass">通过</td><td></td></tr><tr><td>seg.road_damage 绘图后原始掩膜SHA256保持不变</td><td class="pass">通过</td><td>fd6c0fdb7aab01ca9f6e3eb88409c5065cc39946d425f9cd0f00aaf50ec3778f</td></tr></table></div></section>
+<section id="limits"><h2>06　问题、边界与解释</h2><div class="note"><p>工具优化自动选择的source→target路径，而题目要求全路网连通；两者目标不同。工具path_length_m的单位还应结合图边属性复核。</p><p>本次未满分字段：graph_node_count、graph_edge_count、repair_edge_count。字段分基于参考答案；独立检查基于本次模型产物，二者检验的问题不同。</p></div><p>分割结果是模型预测。与参考答案接近不能替代人工标注精度、几何完整性或现实灾害现场验证。</p></section>
+<section id="files"><h2>07　复核文件</h2><p><a href="report_data.json">结构化报告</a> · <a href="actual_record.json">实际原始记录</a> · <a href="selected_question.json">运行前固定选题</a></p><ul><li><span title="本地保留，不随报告提交">road_centerline_6dac1d.geojson</span></li><li><span title="本地保留，不随报告提交">road_graph_37fb01.graphml</span></li><li><span title="本地保留，不随报告提交">seg_road_damage_mask_829de6.tif</span></li></ul></section></main></div></body></html>

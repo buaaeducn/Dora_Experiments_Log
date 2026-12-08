@@ -1,0 +1,181 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>T3分类典型样例</title><style>
+:root{--paper:#f7fafc;--ink:#172c40;--muted:#647789;--green:#087f67;--gold:#e4a527;--red:#bb455d;--line:#dbe4ea}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.85 "Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}a{color:var(--green);text-underline-offset:4px}.shell{max-width:1440px;margin:auto;display:grid;grid-template-columns:205px minmax(0,1fr)}aside{padding:40px 22px;border-right:1px solid var(--line)}nav{position:sticky;top:25px}nav a{display:block;font-size:13px;padding:7px 0;text-decoration:none}main{padding:42px 5vw 70px;min-width:0}h1,h2{font-family:Georgia,"Noto Serif CJK SC",serif;line-height:1.4}h1{font-size:34px;margin:15px 0}h2{font-size:25px}h3{font-size:17px}section{border-top:1px solid var(--line);padding-top:25px;margin-top:42px}.eyebrow,.muted,small{color:var(--muted)}.eyebrow{font-size:12px;letter-spacing:.1em}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;border-block:1px solid var(--line);padding:20px 0;margin:26px 0}.metrics strong{display:block;font:28px/1.5 Consolas,monospace}.table{overflow:auto}table{border-collapse:collapse;width:100%;background:white;font-size:13px}td,th{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:12px;overflow-wrap:anywhere}th{background:#edf3f6;white-space:nowrap}pre{padding:18px;background:#edf2f6;font:12px/1.7 Consolas,monospace;overflow:auto;max-height:500px}.pass{color:var(--green)}.fail{color:var(--red)}.note{border-left:3px solid var(--gold);padding:15px 20px;background:#faf3df;margin:20px 0}img{display:block;max-width:100%;height:auto;margin:18px 0;border:1px solid var(--line)}figure{margin:25px 0}figcaption{font-size:12px;color:var(--muted)}details{padding:10px 0;border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:600}.flow{font:13px/2 Consolas,monospace;overflow-wrap:anywhere}.bar{display:block;background:#19a383;height:7px;max-width:100%;margin-top:5px}.mono{font-family:Consolas,monospace;font-size:12px;overflow-wrap:anywhere}@media(max-width:850px){.shell{display:block}aside{padding:16px 20px;border-bottom:1px solid var(--line)}nav{position:static;display:flex;gap:12px;flex-wrap:wrap}main{padding:22px 18px}.metrics{grid-template-columns:1fr}h1{font-size:28px}}@media print{aside{display:none}.shell{display:block}main{padding:0}details{display:block}pre{max-height:none}section{break-inside:avoid}}
+</style></head><body><div class="shell"><aside><nav><strong>DORA</strong><small>　实跑报告</small><a href="#distribution">分类比例</a><a href="#method">实验口径</a><a href="#results">逐题结果</a><a href="#findings">主要发现</a><a href="#evidence">原始证据</a></nav></aside><main><div class="eyebrow">DORA · T3 · 2026-12-08</div><p><a href="../index.html">← 返回 T3 目录</a></p><h1>T3 分类比例与典型样例报告</h1><p>沿用今天Michael路径报告的实验设置与证据组织：题面、工具链、实际结果、可视化、评分和独立复核。</p>
+<div class="metrics"><div><small>全量题目 / 自定义类别</small><strong>100 / 12</strong></div><div><small>实际已生成样例报告</small><strong>12 / 12</strong></div><div><small>所选样例答案均分</small><strong>0.5097</strong></div></div>
+<section id="distribution"><h2>01　分类数量与比例</h2><h3>原T3首页口径：按答案字段分成四组</h3><div class="table"><table><tr><th>原有分组</th><th>题数</th><th>占比</th></tr><tr><td>运输类（含清理工时）</td><td>58</td><td>58%</td></tr><tr><td>像素起终点最短路线</td><td>8</td><td>8%</td></tr><tr><td>优先级与资源分配</td><td>5</td><td>5%</td></tr><tr><td>其他（体积/面积/网格等）</td><td>29</td><td>29%</td></tr></table></div><p>运输类58题包含52道体积/趟次题与6道清理工时题；8道像素起终点路线不含2道POI路径。优先级组5题包含4道网格优先级和1道区域资源分配。原有“其他”29题在下表进一步拆分，因此两张表口径不同但题目总数一致。</p><h3>本轮操作目标细分：每类固定一个典型样例</h3><p>自定义互斥分析分类；按最终任务目标优先归类，非官方细分类。分母为题目数而非影像样本数。 分类代码按优先顺序判定，复合任务按最终目标归类；每道题只出现一次。</p><div class="table"><table><tr><th>类别</th><th>题数</th><th>占本维度比例</th></tr><tr><td>体积与运输趟次</td><td>52</td><td>52.00%<span class="bar" style="width:52.0%;"></span></td></tr><tr><td>最短可达路径</td><td>10</td><td>10.00%<span class="bar" style="width:10.0%;"></span></td></tr><tr><td>最大连通区与中心选址</td><td>9</td><td>9.00%<span class="bar" style="width:9.0%;"></span></td></tr><tr><td>道路邻域救援可达性</td><td>7</td><td>7.00%<span class="bar" style="width:7.0%;"></span></td></tr><tr><td>车队清理工时</td><td>6</td><td>6.00%<span class="bar" style="width:6.0%;"></span></td></tr><tr><td>网格集结区选址</td><td>5</td><td>5.00%<span class="bar" style="width:5.0%;"></span></td></tr><tr><td>网格清理优先级</td><td>4</td><td>4.00%<span class="bar" style="width:4.0%;"></span></td></tr><tr><td>建筑与道路最近接入</td><td>3</td><td>3.00%<span class="bar" style="width:3.0%;"></span></td></tr><tr><td>网格建筑密度选址</td><td>1</td><td>1.00%<span class="bar" style="width:1.0%;"></span></td></tr><tr><td>阻断道路清障规模</td><td>1</td><td>1.00%<span class="bar" style="width:1.0%;"></span></td></tr><tr><td>区域优先级与资源分配</td><td>1</td><td>1.00%<span class="bar" style="width:1.0%;"></span></td></tr><tr><td>路网最小修复</td><td>1</td><td>1.00%<span class="bar" style="width:1.0%;"></span></td></tr><tr><th>合计</th><th>100</th><th>100%</th></tr></table></div><p><span title="本地保留于 毕设/典型样例_20261208，不随报告提交">逐题分类CSV</span> · <span title="本地保留于 毕设/典型样例_20261208，不随报告提交">分类比例与固定选题JSON</span> · <span title="本地保留于 毕设/典型样例_20261208，不随报告提交">完整工具链分布</span> · <span title="本地保留，不随报告提交">分类及运行脚本</span></p></section>
+<section id="method"><h2>02　选题与运行口径</h2><p>运行前人工固定典型样例，每类一道，无结果筛选，无失败换题；不按类别比例抽样。 每类选一道，使用既有DeepSeek V4.1 Flash Max、IF模式、本机GPU和单worker，失败或空结果均保留。独立复算使用本次工具产生的文件，不借用参考轨迹中的历史掩膜。</p><p>运行调整：首轮完成2题后，第3题并发加载5个感知模型造成8GB显存竞争，停止未完成调用，并用实验专用适配器将顶层感知请求串行后续跑。已完成记录保留；DORA工具、原始任务文件、提示与模型配置均未修改。</p><div class="note">此处均分仅针对每类一道的典型样例。它不是全量T3基准分，也不是对全量类别比例加权估计的准确率。官方evaluate脚本包含未运行题目，因此另存为原始口径，不能直接将其总分当作本次样例均分。</div></section>
+<section id="results"><h2>03　逐类实跑结果</h2><div class="table"><table><tr><th>类别与详细报告</th><th>样例ID</th><th>答案分</th><th>耗时</th><th>未通过检查</th><th>Agent异常</th></tr><tr><td><a href="../题目：体积与运输趟次/report.html">体积与运输趟次</a></td><td class="mono">hurricane_michael_00000212__xbd_agent_benchv1_xbd_agent_benchv2_executed__r035_task0</td><td>1.0000</td><td>27.4s</td><td class="pass">0</td><td>无</td></tr><tr><td><a href="../题目：最短可达路径/report.html">最短可达路径</a></td><td class="mono">hurricane_michael_00000023__xbd_agent_benchv1_road_routine__r002_task0</td><td>1.0000</td><td>38.3s</td><td class="pass">0</td><td>无</td></tr><tr><td><a href="../题目：最大连通区与中心选址/report.html">最大连通区与中心选址</a></td><td class="mono">libya_flood_4_8__disasterm3_disasterm3_executed__r010_task0</td><td>0.0000</td><td>35.8s</td><td class="fail">1</td><td>无</td></tr><tr><td><a href="../题目：道路邻域救援可达性/report.html">道路邻域救援可达性</a></td><td class="mono">hurricane_michael_00000211__xbd_agent_benchv1_xbd_agent_benchv2_executed__r034_task0</td><td>0.5000</td><td>51.9s</td><td class="pass">0</td><td>无</td></tr><tr><td><a href="../题目：车队清理工时/report.html">车队清理工时</a></td><td class="mono">rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0</td><td>0.8000</td><td>128.3s</td><td class="fail">1</td><td>无</td></tr><tr><td><a href="../题目：网格集结区选址/report.html">网格集结区选址</a></td><td class="mono">rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1</td><td>0.3333</td><td>221.0s</td><td class="pass">0</td><td>无</td></tr><tr><td><a href="../题目：网格清理优先级/report.html">网格清理优先级</a></td><td class="mono">rescuenet_small_patch_10912__mayfield_small_patch_samples_executed__r005_task0</td><td>0.3333</td><td>228.7s</td><td class="fail">2</td><td>无</td></tr><tr><td><a href="../题目：建筑与道路最近接入/report.html">建筑与道路最近接入</a></td><td class="mono">hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028_task0</td><td>0.5000</td><td>56.2s</td><td class="pass">0</td><td>无</td></tr><tr><td><a href="../题目：网格建筑密度选址/report.html">网格建筑密度选址</a></td><td class="mono">houston4_planet__planet_planet_executed__r004_task0</td><td>0.2500</td><td>277.8s</td><td class="fail">4</td><td>无</td></tr><tr><td><a href="../题目：阻断道路清障规模/report.html">阻断道路清障规模</a></td><td class="mono">woolsey_fire_00000702__xbd_agent_benchv1_xbd_agent_benchv2_executed__r132_task0</td><td>0.0000</td><td>88.4s</td><td class="fail">1</td><td>无</td></tr><tr><td><a href="../题目：区域优先级与资源分配/report.html">区域优先级与资源分配</a></td><td class="mono">multi_district_priority_ext__extension__r005_task0</td><td>1.0000</td><td>37.6s</td><td class="fail">1</td><td>无</td></tr><tr><td><a href="../题目：路网最小修复/report.html">路网最小修复</a></td><td class="mono">beirut_road_repair_ext__extension__r006_task0</td><td>0.4000</td><td>62.0s</td><td class="fail">1</td><td>无</td></tr></table></div></section>
+<section id="findings"><h2>04　需要关注的发现</h2><details><summary>最短可达路径 · 0项未通过</summary><p>最短路距离只含吸附点之间的路段，不含题面端点到吸附点的接入距离。</p></details><details><summary>最大连通区与中心选址 · 1项未通过</summary><p>面积和质心可以对应最大区域，但最终polygon_path指向全部矢量多边形，需单独看polygon_iou字段分数。</p><p>本次未满分字段：largest_destroyed_building_area_m2、largest_destroyed_building_polygon_path、largest_destroyed_building_centroid__point_px。字段分基于参考答案；独立检查基于本次模型产物，二者检验的问题不同。</p><p class="fail">最终最大区域文件只包含选定单区：答案文件含25个要素</p></details><details><summary>道路邻域救援可达性 · 0项未通过</summary><p>40米缓冲区内仅代表几何邻近，未证明道路连通、入口可达或车辆能够进入。</p><p>本次未满分字段：destroyed_building_near_road_area_m2。字段分基于参考答案；独立检查基于本次模型产物，二者检验的问题不同。</p></details><details><summary>车队清理工时 · 1项未通过</summary><p>ras.vectorize 面积返回null（目标像素0个）；不将null解释为已测得0面积。</p><p>本次未满分字段：clearance_hours。字段分基于参考答案；独立检查基于本次模型产物，二者检验的问题不同。</p><p class="fail">清理工时的分母非零：本次可用车辆为0，有限清理工时未定义；工具ratio=0不能解释为无需作业。</p></details><details><summary>网格集结区选址 · 0项未通过</summary><p>ras.vectorize未传入米制尺度且掩膜无有效投影；面积字段total_area_m2=0.0不作为有效物理面积使用。</p><p>本次未满分字段：top_grid_row、top_grid_col。字段分基于参考答案；独立检查基于本次模型产物，二者检验的问题不同。</p><p>独立网格最大值下标为3（行优先，从0开始），请与最终答案采用的编号约定对照。</p></details><details><summary>网格清理优先级 · 2项未通过</summary><p>本次未满分字段：top_grid_row、top_grid_col。字段分基于参考答案；独立检查基于本次模型产物，二者检验的问题不同。</p><p>独立网格最大值下标为11（行优先，从0开始），请与最终答案采用的编号约定对照。</p><p class="fail">顶层工具调用均返回有效观测：[
+  {
+    &quot;call&quot;: &quot;tool_loop(calls, loop_over, bind, grid_n, return_all)&quot;,
+    &quot;observation&quot;: {
+      &quot;tool&quot;: &quot;tool.loop&quot;,
+      &quot;status&quot;: &quot;stub&quot;,
+      &quot;note&quot;: &quot;Replace this stub with a real model backend.&quot;,
+      &quot;inputs&quot;: {
+        &quot;error&quot;: &quot;ras_clip() missing 4 required positional arguments: &#x27;x1&#x27;, &#x27;x2&#x27;, &#x27;y1&#x27;, and &#x27;y2&#x27;&quot;,
+        &quot;calls&quot;: [
+          {
+            &quot;tool&quot;: &quot;ras_clip&quot;,
+            &quot;args&quot;: {
+              &quot;image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10912__mayfield_small_patch_samples_executed__r005_task0/seg_building_damage_aerial_mask_ccd749.png&quot;
+            }
+          },
+          {
+            &quot;tool&quot;: &quot;ras_clip&quot;,
+            &quot;args&quot;: {
+              &quot;image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10912__mayfield_small_patch_samples_executed__r005_task0/seg_building_destroyed_aerial_mask_9c46b2.png&quot;
+            }
+          },
+          {
+            &quot;tool&quot;: &quot;ras_clip&quot;,
+            &quot;args&quot;: {
+              &quot;image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10912__mayfield_small_patch_samples_executed__r005_task0/seg_tree_fallen_aerial_mask_38f925.png&quot;
+            }
+          },
+          {
+            &quot;tool&quot;: &quot;ras_clip&quot;,
+            &quot;args&quot;: {
+              &quot;image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10912__mayfield_small_patch_samples_executed__r005_task0/seg_water_aerial_mask_3a39d2.png&quot;
+            }
+          }
+        ],
+        &quot;loop_over&quot;: [
+          {
+            &quot;x1&quot;: 0,
+            &quot;x2&quot;: 168,
+            &quot;y1&quot;: 0,
+            &quot;y2&quot;: 224
+          },
+          {
+            &quot;x1&quot;: 0,
+            &quot;x2&quot;: 168,
+            &quot;y1&quot;: 224,
+            &quot;y2&quot;: 448
+          },
+          {
+            &quot;x1&quot;: 0,
+      </p><p class="fail">循环内的子工具观测没有错误或stub：[
+  {
+    &quot;tool&quot;: &quot;ras.area&quot;,
+    &quot;status&quot;: &quot;stub&quot;,
+    &quot;note&quot;: &quot;Replace this stub with a real model backend.&quot;,
+    &quot;inputs&quot;: {
+      &quot;error&quot;: &quot;[Errno 2] No such file or directory: &#x27;$0.output_path&#x27;&quot;,
+      &quot;mask_path&quot;: &quot;$0.output_path&quot;,
+      &quot;pixel_size_m&quot;: 0.031104991268464503
+    },
+    &quot;error&quot;: &quot;[Errno 2] No such file or directory: &#x27;$0.output_path&#x27;&quot;
+  },
+  {
+    &quot;error&quot;: &quot;[Errno 2] No such file or directory: &#x27;$0.output_path&#x27;&quot;,
+    &quot;mask_path&quot;: &quot;$0.output_path&quot;,
+    &quot;pixel_size_m&quot;: 0.031104991268464503
+  },
+  {
+    &quot;tool&quot;: &quot;ras.area&quot;,
+    &quot;status&quot;: &quot;stub&quot;,
+    &quot;note&quot;: &quot;Replace this stub with a real model backend.&quot;,
+    &quot;inputs&quot;: {
+      &quot;error&quot;: &quot;[Errno 2] No such file or directory: &#x27;$0.output_path&#x27;&quot;,
+      &quot;mask_path&quot;: &quot;$0.output_path&quot;,
+      &quot;pixel_size_m&quot;: 0.031104991268464503
+    },
+    &quot;error&quot;: &quot;[Errno 2] No such file or directory: &#x27;$0.output_path&#x27;&quot;
+  },
+  {
+    &quot;error&quot;: &quot;[Errno 2] No such file or directory: &#x27;$0.output_path&#x27;&quot;,
+    &quot;mask_path&quot;: &quot;$0.output_path&quot;,
+    &quot;pixel_size_m&quot;: 0.031104991268464503
+  }
+]</p></details><details><summary>建筑与道路最近接入 · 0项未通过</summary><p>本次未满分字段：min_distance_m。字段分基于参考答案；独立检查基于本次模型产物，二者检验的问题不同。</p></details><details><summary>网格建筑密度选址 · 4项未通过</summary><p>本次未满分字段：densest_cell_row、densest_cell_score、densest_cell_centroid__point_geo。字段分基于参考答案；独立检查基于本次模型产物，二者检验的问题不同。</p><p>独立网格最大值下标为4（行优先，从0开始），请与最终答案采用的编号约定对照。</p><p>已定位网格计数错误：送入归约的16个格子都重复使用整幅掩膜的370016个建筑像素，因此错误选中首格。本次掩膜逐格复算的最大值为29157.0，位于(np.int64(1), np.int64(0))（行、列从0开始）。</p><p class="fail">顶层工具调用均返回有效观测：[
+  {
+    &quot;call&quot;: &quot;tool_loop(calls, loop_over)&quot;,
+    &quot;observation&quot;: {
+      &quot;tool&quot;: &quot;tool.loop&quot;,
+      &quot;status&quot;: &quot;stub&quot;,
+      &quot;note&quot;: &quot;Replace this stub with a real model backend.&quot;,
+      &quot;inputs&quot;: {
+        &quot;error&quot;: &quot;&#x27;tool.loop: tool not found: ras.crop&#x27;&quot;,
+        &quot;calls&quot;: [
+          {
+            &quot;tool&quot;: &quot;ras.crop&quot;,
+            &quot;args&quot;: {
+              &quot;raster_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/houston4_planet__planet_planet_executed__r004_task0/building_planet_07e879.png&quot;,
+              &quot;window&quot;: [
+                0,
+                255,
+                0,
+                291
+              ]
+            }
+          }
+        ],
+        &quot;loop_over&quot;: [
+          {
+            &quot;i&quot;: 0
+          }
+        ],
+        &quot;bind&quot;: {},
+        &quot;grid_n&quot;: null
+      },
+      &quot;error&quot;: &quot;&#x27;tool.loop: tool not found: ras.crop&#x27;&quot;
+    }
+  },
+  {
+    &quot;call&quot;: &quot;tool_loop(calls, loop_over)&quot;,
+    &quot;observation&quot;: {
+      &quot;tool&quot;: &quot;tool.loop&quot;,
+      &quot;status&quot;: &quot;stub&quot;,
+      &quot;note&quot;: &quot;Replace this stub with a real model backend.&quot;,
+      &quot;inputs&quot;: {
+        &quot;error&quot;: &quot;&#x27;tool.loop: tool not found: ras.window_stats&#x27;&quot;,
+        &quot;calls&quot;: [
+          {
+            &quot;tool&quot;: &quot;ras.window_stats&quot;,
+            &quot;args&quot;: {
+              &quot;mask_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/houston4_planet__planet_planet_executed__r004_task0/building_planet_07e879.png&quot;,
+              &quot;classes&quot;: [
+                255
+              ],
+              &quot;window&quot;: [
+                0,
+                255,
+                0,
+                291
+              ]
+            }
+          }
+        ],
+        &quot;loop_over&quot;: [
+          {
+            &quot;i&quot;: 0
+          }
+        ],
+        &quot;bind&quot;: {},
+        &quot;grid_n&quot;: null
+      },
+      &quot;error&quot;: &quot;&#x27;tool.loop: tool not found: ras.window_stats&#x27;&quot;
+    }
+  },
+  {
+    &quot;call&quot;: &quot;tool_loop(calls, loop_over)&quot;,
+    &quot;observation&quot;: {
+      &quot;tool&quot;: &quot;tool.loop&quot;,
+      &quot;stat</p><p class="fail">循环内的子工具观测没有错误或stub：[
+  {
+    &quot;tool&quot;: &quot;ras.count_pixels&quot;,
+    &quot;status&quot;: &quot;stub&quot;,
+    &quot;note&quot;: &quot;Replace this stub with a real model backend.&quot;,
+    &quot;inputs&quot;: {
+      &quot;error&quot;: &quot;ras_count_pixels() got an unexpected keyword argument &#x27;window&#x27;&quot;
+    },
+    &quot;error&quot;: &quot;ras_count_pixels() got an unexpected keyword argument &#x27;window&#x27;&quot;
+  },
+  {
+    &quot;error&quot;: &quot;ras_count_pixels() got an unexpected keyword argument &#x27;window&#x27;&quot;
+  }
+]</p><p class="fail">最终选定网格的目标值为独立复算最大值：答案行列=(0, 0)，独立最大值=29157.0</p><p class="fail">最终网格分数与独立复算一致：答案=370016.0，复算=29157.0</p></details><details><summary>阻断道路清障规模 · 1项未通过</summary><p>本次道路模型未预测到类别3（碎屑阻断道路）。若改用类别1重提中心线并给出非零路长，该数值属于完整道路而非题目要求的阻断道路。</p><p>本次未满分字段：road_length_m。字段分基于参考答案；独立检查基于本次模型产物，二者检验的问题不同。</p><p class="fail">没有预测类别3时不把其他类别路长当作阻断道路长度：原始阻断道路类别3像素=0；最终road_length_m=4052.70302782944</p></details><details><summary>区域优先级与资源分配 · 1项未通过</summary><p>资源工具将need减去最低分配量后计算补充分配；本题need为0–1严重度而最低资源为10，量纲不一致，可导致只分配50、剩余150。需与200资源按比例分配的题意分开判断。</p><p class="fail">题面200个救援单元全部分配：工具/答案=50.0；独立复算=200</p></details><details><summary>路网最小修复 · 1项未通过</summary><p>工具优化自动选择的source→target路径，而题目要求全路网连通；两者目标不同。工具path_length_m的单位还应结合图边属性复核。</p><p>本次未满分字段：graph_node_count、graph_edge_count、repair_edge_count。字段分基于参考答案；独立检查基于本次模型产物，二者检验的问题不同。</p><p class="fail">修复后全网连通（题面目标）：完整边子图修复前718个分量，修复后641个分量</p></details></section>
+<section id="evidence"><h2>05　原始证据与复现</h2><p>报告附结果、逐题轨迹和展示图；运行脚本与完整实验产物仅在本地保留，不随报告提交。</p><p><span title="本地保留，不随报告提交">benchmark.jsonl</span> · <span title="本地保留，不随报告提交">运行日志</span> · <span title="本地保留，不随报告提交">原始命令</span> · <span title="本地保留于 毕设/典型样例_20261208，不随报告提交">官方全量评估口径</span> · <a href="report_data.json">本报告结构化数据</a></p><pre>cd DORA
+/home/lin/miniconda3/envs/dora/bin/python ../Results/典型样例_20261208/batch.py --run
+/home/lin/miniconda3/envs/dora/bin/python ../Results/典型样例_20261208/make_reports.py</pre><p>--resume会跳过已有记录；全新实验应另设运行目录并重新固定清单。报告生成过程不调用API。</p></section></main></div></body></html>

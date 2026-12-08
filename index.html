@@ -27,11 +27,10 @@
 .tile span{font-size:12px;color:var(--muted)}
 .group-label{font:12px/1.5 Consolas,monospace;letter-spacing:.08em;color:var(--muted);margin:36px 0 14px;border-bottom:1px solid var(--line);padding-bottom:8px}
 .bars{margin:6px 0 4px}
-.bar-row{display:grid;grid-template-columns:170px minmax(0,1fr) 120px;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.bar-row{display:grid;grid-template-columns:200px minmax(0,1fr) 120px;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
 .bar-name{font-size:13px}
 .bar-track{background:#edf2f6;border-radius:4px;height:14px;overflow:hidden}
-.bar-fill{height:100%;background:#b9c6d2;border-radius:4px}
-.bar-fill.on{background:var(--green)}
+.bar-fill{height:100%;background:var(--green);border-radius:4px}
 .bar-val{font:12px Consolas,monospace;color:var(--muted);text-align:right}
 .covered-tag{color:var(--green);font-size:11px;margin-left:6px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
@@ -53,15 +52,16 @@
 .pipeline{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:22px 0;font-size:14px}
 .pipeline .mono{font:13px Consolas,monospace;color:var(--green)}
 .page-foot{margin-top:44px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;line-height:1.9}
-@media(max-width:600px){.page{padding:32px 16px 40px}.cards{grid-template-columns:1fr}.bar-row{grid-template-columns:110px minmax(0,1fr) 90px}.bar-name{font-size:12px}}
+.ov-link{display:inline-block;margin:14px 0 0;font-size:13px}
+@media(max-width:600px){.page{padding:32px 16px 40px}.cards{grid-template-columns:1fr}.bar-row{grid-template-columns:120px minmax(0,1fr) 90px}.bar-name{font-size:12px}}
 </style></head>
 <body><div class="page">
 <header class="page-head"><div class="eyebrow">DORA v1.1 · NEURIPS 2026 ORAL · 本地实跑 · DEEPSEEK V4.1 FLASH MAX / IF</div>
 <h1>DORA 灾害响应智能体基准</h1>
 <p>DORA（Disaster Operational Response Agent benchmark）包含 <strong>515 个专家设计任务</strong>，覆盖五大洲 <strong>45 个真实灾害事件</strong>、10 种灾害类型，配有专家验证、可回放的 <strong>3,500 步黄金工具轨迹</strong>。智能体从 <strong>108 个工具</strong>的 MCP 库中组合调用完成任务，评估同时看工具轨迹与最终答案。</p></header>
 <div class="tiles"><div class="tile"><strong>515</strong><span>任务总数</span></div><div class="tile"><strong>45</strong><span>灾害事件</span></div><div class="tile"><strong>108</strong><span>工具库</span></div><div class="tile"><strong>3,500</strong><span>黄金轨迹步数</span></div></div>
-<div class="pipeline">典型分析链路：<br><span class="mono">影像与空间数据 → 目标感知 → 空间关系与统计 → 路径、运输或资源决策 → 带证据链的结构化答案</span></div>
+<div class="pipeline">任务主线（本站报告均沿此链路实际运行）：<br><span class="mono">灾前/灾后影像 → 损毁感知 → 矢量路网 → 连通性与路径 → 运输决策 → 带证据链的结构化答案</span></div>
 <div class="group-label">五个任务维度 · 点击有报告的维度进入</div>
-<div class="cards"><a class="card" href="T1 Task/"><div class="card-top"><span class="card-code">T1 · 132 题</span></div><h3>感知与评估</h3><p>道路损毁与通行性感知：只回答“有多少、有多大、在哪里、哪个更大”。分割灾害目标后做栅格统计、矢量化与几何量算。</p><p class="card-result" style="font-size:11px">UNOSAT Rapid Mapping · Copernicus EMS</p><span class="card-go">7 份报告 →</span></a><a class="card" href="T2 Task/"><div class="card-top"><span class="card-code">T2 · 108 题</span></div><h3>空间关系分析</h3><p>直接叠置、缓冲邻近、最近距离、设施筛选与服务区分析。新报告统计全量分类比例，并为10类各运行一道典型样例。</p><p class="card-result" style="font-size:11px">FEMA Hazus</p><span class="card-go">10类典型样例 + 比例报告 →</span></a><a class="card" href="T3 Task/"><div class="card-top"><span class="card-code">T3 · 100 题</span></div><h3>运营规划</h3><p>最短可达路径与运输决策：沿完好道路从起点到终点怎么走、绕行多少，需要多少卡车趟次、多少清障时间、车辆与物资如何分配。</p><p class="card-result" style="font-size:11px">FEMA Urban Search &amp; Rescue</p><span class="card-go">原报告 + 12类典型样例 →</span></a><div class="card off"><div class="card-top"><span class="card-code">T4 · 61 题</span></div><h3>时间演化推理</h3><p>跨时相演化推理：灾害体在多个时相之间如何扩张、消退与迁移，回答演化过程而非单一时相的数值。</p><p class="card-result" style="font-size:11px">Copernicus EMS Monitoring</p><span class="card-go">暂无报告</span></div><div class="card off"><div class="card-top"><span class="card-code">T5 · 114 题</span></div><h3>多模态报告综合</h3><p>把道路受损面积、运输趟次、路线与绕行等分析结果汇总成一页式灾后报告和地图。</p><p class="card-result" style="font-size:11px">UN OCHA Situation Reports · IFRC</p><span class="card-go">暂无报告</span></div></div>
-<footer class="page-foot">本站报告为 DeepSeek V4.1 Flash Max（IF 模式）在本地 DORA v1.1 上的实际运行记录，不是参考标注；当前收录 T1 七份、T3 原路径报告及12类典型样例、T2 十类典型样例。新一轮数据与原始产物保留在 Results/典型样例_20261208/agent_run。</footer>
+<div class="cards"><a class="card" href="T1 Task/"><div class="card-top"><span class="card-code">T1 · 132 题</span></div><h3>感知与评估</h3><p>道路损毁与通行性感知：只回答“有多少、有多大、在哪里、哪个更大”。分割灾害目标后做栅格统计、矢量化与几何量算。</p><p class="card-result" style="font-size:11px">UNOSAT Rapid Mapping · Copernicus EMS</p><span class="card-go">7 份报告 →</span></a><a class="card" href="T2 Task/"><div class="card-top"><span class="card-code">T2 · 108 题</span></div><h3>空间关系分析</h3><p>道路与灾害的空间关系：缓冲区邻近、直接叠置覆盖、最近邻距离、网格阈值与设施服务区等空间量测。</p><p class="card-result" style="font-size:11px">FEMA Hazus</p><span class="card-go">10 份报告 →</span></a><a class="card" href="T3 Task/"><div class="card-top"><span class="card-code">T3 · 100 题</span></div><h3>运营规划</h3><p>最短可达路径与运输决策：沿完好道路怎么走、绕行多少，卡车趟次、清障工时、选址优先级与资源分配。</p><p class="card-result" style="font-size:11px">FEMA Urban Search &amp; Rescue</p><span class="card-go">13 份报告 →</span></a><div class="card off"><div class="card-top"><span class="card-code">T4 · 61 题</span></div><h3>时间演化推理</h3><p>跨时相演化推理：灾害体在多个时相之间如何扩张、消退与迁移，回答演化过程而非单一时相的数值。</p><p class="card-result" style="font-size:11px">Copernicus EMS Monitoring</p><span class="card-go">暂无报告</span></div><div class="card off"><div class="card-top"><span class="card-code">T5 · 114 题</span></div><h3>多模态报告综合</h3><p>把道路受损面积、运输趟次、路线与绕行等分析结果汇总成一页式灾后报告和地图。</p><p class="card-result" style="font-size:11px">UN OCHA Situation Reports · IFRC</p><span class="card-go">暂无报告</span></div></div>
+<footer class="page-foot">本站报告为 DeepSeek V4.1 Flash Max（IF 模式）在本地 DORA v1.1 上的实际运行记录，不是参考标注；当前收录 T1 七份、T2 十份、T3 十三份（含一份交互式路线报告）。</footer>
 </div></body></html>
