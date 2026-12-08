@@ -1,0 +1,406 @@
+{
+  "question_id": "beirut_road_repair_ext__extension__r006_task0",
+  "task_scoped_question_id": "t3_operational_planning::beirut_road_repair_ext__extension__r006_task0",
+  "task_category": "t3_operational_planning",
+  "task_category_code": "T3",
+  "sample_id": "beirut_road_repair_ext__extension__r006",
+  "worker_id": 0,
+  "question": "Using the Beirut pre/post optical imagery, segment road damage, extract road centerlines, build a road graph, and determine the minimum set of edges to repair in order to restore full connectivity of the road network. Report the road-graph node and edge counts, the number of edges that need to be repaired, and the length of the restored route in metres.",
+  "predicted_answer": {
+    "graph_node_count": 9510,
+    "graph_edge_count": 9918,
+    "repair_edge_count": 77,
+    "shortest_path_length_m": 5867.018828364774,
+    "shortest_path_node_count": 875
+  },
+  "error": null,
+  "trajectory": [
+    {
+      "call": "seg_road_damage(pre_image_path, post_image_path)",
+      "args": {
+        "pre_image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_pre.tif",
+        "post_image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_post.tif"
+      },
+      "obs": {
+        "tool": "seg.road_damage",
+        "mask_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/beirut_road_repair_ext__extension__r006_task0/seg_road_damage_mask_829de6.tif",
+        "classes": {
+          "1": "intact",
+          "2": "flooded",
+          "3": "debris blocked"
+        },
+        "_meta": {
+          "question_id": "beirut_road_repair_ext__extension__r006_task0",
+          "worker_id": 0,
+          "pid": 6413,
+          "gpu_slot": 0,
+          "lock_wait_ms": 0.0,
+          "forward_ms": 14823.47
+        }
+      }
+    },
+    {
+      "call": "vec_road_centerline_extraction(mask_path, intact_classes, damaged_classes)",
+      "args": {
+        "mask_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/beirut_road_repair_ext__extension__r006_task0/seg_road_damage_mask_829de6.tif",
+        "intact_classes": [
+          1
+        ],
+        "damaged_classes": [
+          2,
+          3
+        ]
+      },
+      "obs": {
+        "tool": "vec.road_centerline_extraction",
+        "centerline_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/beirut_road_repair_ext__extension__r006_task0/road_centerline_6dac1d.geojson",
+        "input_mask": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/beirut_road_repair_ext__extension__r006_task0/seg_road_damage_mask_829de6.tif",
+        "edge_count": 9918
+      }
+    },
+    {
+      "call": "vec_build_graph(centerline_path)",
+      "args": {
+        "centerline_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/beirut_road_repair_ext__extension__r006_task0/road_centerline_6dac1d.geojson"
+      },
+      "obs": {
+        "tool": "vec.build_graph",
+        "graph_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/beirut_road_repair_ext__extension__r006_task0/road_graph_37fb01.graphml",
+        "node_count": 9510,
+        "edge_count": 9918,
+        "input_centerline": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/beirut_road_repair_ext__extension__r006_task0/road_centerline_6dac1d.geojson"
+      }
+    },
+    {
+      "call": "vec_repair_min_edges(graph_path, blocked_attr)",
+      "args": {
+        "graph_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/beirut_road_repair_ext__extension__r006_task0/road_graph_37fb01.graphml",
+        "blocked_attr": "damaged"
+      },
+      "obs": {
+        "tool": "vec.repair_min_edges",
+        "repair_edges": [
+          [
+            4669,
+            4670
+          ],
+          [
+            4670,
+            4671
+          ],
+          [
+            4671,
+            4672
+          ],
+          [
+            4672,
+            4673
+          ],
+          [
+            4673,
+            4674
+          ],
+          [
+            4674,
+            4675
+          ],
+          [
+            4675,
+            4676
+          ],
+          [
+            4676,
+            4677
+          ],
+          [
+            4677,
+            4678
+          ],
+          [
+            4678,
+            4679
+          ],
+          [
+            4679,
+            4680
+          ],
+          [
+            4680,
+            4681
+          ],
+          [
+            4681,
+            4682
+          ],
+          [
+            4682,
+            4683
+          ],
+          [
+            4683,
+            4684
+          ],
+          [
+            4684,
+            4685
+          ],
+          [
+            4685,
+            477
+          ],
+          [
+            477,
+            478
+          ],
+          [
+            478,
+            479
+          ],
+          [
+            479,
+            481
+          ],
+          [
+            481,
+            483
+          ],
+          [
+            483,
+            4905
+          ],
+          [
+            4905,
+            4906
+          ],
+          [
+            4906,
+            4907
+          ],
+          [
+            4907,
+            4908
+          ],
+          [
+            4908,
+            4909
+          ],
+          [
+            4909,
+            4910
+          ],
+          [
+            4910,
+            4911
+          ],
+          [
+            4911,
+            4912
+          ],
+          [
+            4912,
+            4913
+          ],
+          [
+            4913,
+            4914
+          ],
+          [
+            4915,
+            4916
+          ],
+          [
+            4916,
+            4917
+          ],
+          [
+            4917,
+            4918
+          ],
+          [
+            4918,
+            4919
+          ],
+          [
+            4919,
+            4920
+          ],
+          [
+            4920,
+            4921
+          ],
+          [
+            4921,
+            4922
+          ],
+          [
+            4922,
+            4923
+          ],
+          [
+            4923,
+            4924
+          ],
+          [
+            4924,
+            4925
+          ],
+          [
+            4925,
+            4926
+          ],
+          [
+            4926,
+            4927
+          ],
+          [
+            4927,
+            4928
+          ],
+          [
+            4928,
+            4929
+          ],
+          [
+            4929,
+            4930
+          ],
+          [
+            4930,
+            4931
+          ],
+          [
+            4931,
+            4932
+          ],
+          [
+            4932,
+            4933
+          ],
+          [
+            4933,
+            589
+          ],
+          [
+            589,
+            590
+          ],
+          [
+            590,
+            591
+          ],
+          [
+            591,
+            593
+          ],
+          [
+            593,
+            595
+          ],
+          [
+            595,
+            5358
+          ],
+          [
+            5358,
+            5359
+          ],
+          [
+            5359,
+            5360
+          ],
+          [
+            5360,
+            5361
+          ],
+          [
+            5361,
+            5362
+          ],
+          [
+            5362,
+            5363
+          ],
+          [
+            5363,
+            5364
+          ],
+          [
+            5364,
+            5365
+          ],
+          [
+            5365,
+            5366
+          ],
+          [
+            5366,
+            5367
+          ],
+          [
+            5376,
+            5377
+          ],
+          [
+            5377,
+            5378
+          ],
+          [
+            5378,
+            5379
+          ],
+          [
+            5379,
+            5380
+          ],
+          [
+            5380,
+            5381
+          ],
+          [
+            5381,
+            5382
+          ],
+          [
+            5382,
+            5383
+          ],
+          [
+            5383,
+            777
+          ],
+          [
+            777,
+            778
+          ],
+          [
+            778,
+            781
+          ],
+          [
+            781,
+            787
+          ],
+          [
+            787,
+            5878
+          ],
+          [
+            5878,
+            5879
+          ]
+        ],
+        "repair_count": 77,
+        "path_length_m": 5867.018828364774,
+        "path_node_count": 875,
+        "source": 284,
+        "target": 2396,
+        "auto_selected": true,
+        "blocked_attr": "damaged",
+        "graph_nodes": 9510,
+        "graph_edges": 9918
+      }
+    }
+  ],
+  "elapsed_time": 62.00182194900003,
+  "timestamp": "2026-12-08T21:44:04.112688"
+}

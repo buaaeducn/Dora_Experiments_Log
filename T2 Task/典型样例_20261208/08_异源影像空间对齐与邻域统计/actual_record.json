@@ -1,0 +1,134 @@
+{
+  "question_id": "beirut_sar_align_ext__extension__r002_task0",
+  "task_scoped_question_id": "t2_spatial_relation_analysis::beirut_sar_align_ext__extension__r002_task0",
+  "task_category": "t2_spatial_relation_analysis",
+  "task_category_code": "T2",
+  "sample_id": "beirut_sar_align_ext__extension__r002",
+  "worker_id": 0,
+  "question": "The Beirut post-disaster SAR image uses a different CRS from the pre-disaster optical. Reproject the SAR to EPSG:32636 and resample it to 0.8 m resolution to match the optical, then segment and vectorize building damage from the pre/post optical pair, and finally apply a 5x5 focal-mean filter to the aligned SAR backscatter to produce a locally smoothed map. Report the shape of the aligned raster, the number of damaged building polygons, and their total area in square metres.",
+  "predicted_answer": {
+    "aligned_raster_shape": "[2012, 2012]",
+    "target_pixel_size_m": 0.8,
+    "damaged_building_polygon_count": 120,
+    "damaged_building_total_area_m2": 305441.75
+  },
+  "error": null,
+  "trajectory": [
+    {
+      "call": "ras_reproject(raster_path, dst_crs, resampling)",
+      "args": {
+        "raster_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_sar_post.tif",
+        "dst_crs": "EPSG:32636",
+        "resampling": "bilinear"
+      },
+      "obs": {
+        "tool": "ras.reproject",
+        "output_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_sar_align_ext__extension__r002_task0/reprojected.tif",
+        "src_crs": "EPSG:32636",
+        "dst_crs": "EPSG:32636",
+        "shape": [
+          3220,
+          3220
+        ]
+      }
+    },
+    {
+      "call": "ras_resample(raster_path, target_pixel_size_m, resampling)",
+      "args": {
+        "raster_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_sar_align_ext__extension__r002_task0/reprojected.tif",
+        "target_pixel_size_m": 0.8,
+        "resampling": "bilinear"
+      },
+      "obs": {
+        "tool": "ras.resample",
+        "output_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_sar_align_ext__extension__r002_task0/resampled.tif",
+        "src_pixel_size_m": 0.5,
+        "dst_pixel_size_m": 0.8,
+        "shape": [
+          2012,
+          2012
+        ]
+      }
+    },
+    {
+      "call": "seg_building_damage(pre_image_path, post_image_path)",
+      "args": {
+        "pre_image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_pre.tif",
+        "post_image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_post.tif"
+      },
+      "obs": {
+        "tool": "seg.building_damage",
+        "mask_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_sar_align_ext__extension__r002_task0/seg_building_damage_mask_829de6.tif",
+        "classes": {
+          "1": "intact",
+          "2": "partially damaged",
+          "3": "totally destroyed"
+        },
+        "_meta": {
+          "question_id": "beirut_sar_align_ext__extension__r002_task0",
+          "worker_id": 0,
+          "pid": 9125,
+          "gpu_slot": 0,
+          "lock_wait_ms": 0.0,
+          "forward_ms": 14904.85
+        }
+      }
+    },
+    {
+      "call": "ras_focal_stats(raster_path, statistic, window_size)",
+      "args": {
+        "raster_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_sar_align_ext__extension__r002_task0/resampled.tif",
+        "statistic": "mean",
+        "window_size": 5
+      },
+      "obs": {
+        "tool": "ras.focal_stats",
+        "output_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_sar_align_ext__extension__r002_task0/resampled_focal_mean_5.tif",
+        "statistic": "mean",
+        "window_size": 5,
+        "shape": [
+          2012,
+          2012
+        ]
+      }
+    },
+    {
+      "call": "ras_vectorize(mask_path, classes, pixel_size_m)",
+      "args": {
+        "mask_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_sar_align_ext__extension__r002_task0/seg_building_damage_mask_829de6.tif",
+        "classes": [
+          2,
+          3
+        ],
+        "pixel_size_m": 0.8
+      },
+      "obs": {
+        "tool": "ras.vectorize",
+        "vector_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_sar_align_ext__extension__r002_task0/seg_building_damage_mask_829de6_class_2_3_72f11f.geojson",
+        "count": 120,
+        "total_pixels": 1221767,
+        "total_area_m2": 305441.75
+      }
+    },
+    {
+      "call": "ras_resample(raster_path, resampling, target_pixel_size_m)",
+      "args": {
+        "raster_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_sar_align_ext__extension__r002_task0/seg_building_damage_mask_829de6.tif",
+        "resampling": "nearest",
+        "target_pixel_size_m": 0.8
+      },
+      "obs": {
+        "tool": "ras.resample",
+        "output_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_sar_align_ext__extension__r002_task0/resampled.tif",
+        "src_pixel_size_m": 0.5,
+        "dst_pixel_size_m": 0.8,
+        "shape": [
+          2012,
+          2012
+        ]
+      }
+    }
+  ],
+  "elapsed_time": 79.99875725200036,
+  "timestamp": "2026-12-08T21:57:24.951944"
+}

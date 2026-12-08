@@ -1,0 +1,25 @@
+{
+  "dimension": "t3",
+  "category": "网格集结区选址",
+  "original_answer_category": "其他（体积/面积/网格等）",
+  "sample_id": "rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002",
+  "task_index": 1,
+  "question_id": "rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1",
+  "question": "Which 3x3 grid tile in patch 10816 is the best initial staging zone if suitability score = intact-road area - fallen-tree area - standing-water area - destroyed-building area + 1000 m^2 per usable-vehicle cluster (connected-component cluster from seg.vehicle_free_aerial within each tile)?",
+  "input_files": [
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/mayfield/images_png/10816.png"
+  ],
+  "expected_tools": [
+    "seg.road_intact_aerial",
+    "seg.vehicle_free_aerial",
+    "seg.tree_fallen_aerial",
+    "seg.water_aerial",
+    "seg.building_destroyed_aerial",
+    "ras.grid_windows",
+    "tool.loop",
+    "tool.reduce"
+  ],
+  "order": 6,
+  "selection_reason": "3×3网格、多类障碍和可用车辆共同决定集结区。",
+  "case_dir": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/T3 Task/典型样例_20261208/06_网格集结区选址"
+}

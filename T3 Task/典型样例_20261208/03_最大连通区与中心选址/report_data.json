@@ -1,0 +1,163 @@
+{
+  "dimension": "t3",
+  "category": "最大连通区与中心选址",
+  "question_id": "libya_flood_4_8__disasterm3_disasterm3_executed__r010_task0",
+  "question_zh": "寻找利比亚洪水后最大一片连续的完全损毁建筑区，报告其像素质心，用于安排优先搜救。",
+  "method_zh": "最大区面积、质心和最终区域文件是三个不同输出；只有它们指向同一目标，才形成完整空间结果。",
+  "question": "Locate the centroid of the largest contiguous cluster of destroyed buildings to prioritize search and rescue operations. Report the centroid in pixel coordinates (row, col).",
+  "mode": "IF",
+  "model": "DeepSeek V4.1 Flash Max / OpenCode Go",
+  "predicted_answer": {
+    "largest_destroyed_building_centroid_row": 600,
+    "largest_destroyed_building_centroid_col": 662,
+    "largest_destroyed_building_area_m2": 47833.6,
+    "largest_destroyed_building_polygon_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/libya_flood_4_8__disasterm3_disasterm3_executed__r010_task0/seg_building_damage_mask_bb4b81_class_3_9e214e.geojson"
+  },
+  "reference_answer": {
+    "largest_destroyed_building_centroid_row": 229.7,
+    "largest_destroyed_building_centroid_col": 345.66,
+    "largest_destroyed_building_area_m2": 31350.4,
+    "largest_destroyed_building_polygon_path": "gold_polygons/t3_operational_planning/libya_flood_4_8__disasterm3_disasterm3_executed__r010_task0.geojson"
+  },
+  "eval_spec": {
+    "largest_destroyed_building_centroid_row": "point_pixel",
+    "largest_destroyed_building_centroid_col": "point_pixel",
+    "largest_destroyed_building_area_m2": "scalar_continuous",
+    "largest_destroyed_building_polygon_path": "polygon_iou"
+  },
+  "answer_score": 0.0,
+  "field_scores": {
+    "largest_destroyed_building_area_m2": 0.0,
+    "largest_destroyed_building_polygon_path": 0.0,
+    "largest_destroyed_building_centroid__point_px": 0.0
+  },
+  "trajectory_metrics": {
+    "t_any": 1.0,
+    "t_ord": 1.0,
+    "t_em": 1.0,
+    "par_acc": 1.0,
+    "eff": 1.0
+  },
+  "elapsed_time_s": 35.82387369899999,
+  "agent_error": null,
+  "checks": [
+    {
+      "label": "Agent运行结束且没有顶层异常",
+      "passed": true,
+      "detail": "None"
+    },
+    {
+      "label": "顶层工具调用均返回有效观测",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "label": "参考链的顶层工具均已调用",
+      "passed": true,
+      "detail": "缺少=[]"
+    },
+    {
+      "label": "seg.building_damage 返回文件存在：mask_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/libya_flood_4_8__disasterm3_disasterm3_executed__r010_task0/seg_building_damage_mask_bb4b81.png"
+    },
+    {
+      "label": "ras.vectorize 返回文件存在：vector_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/libya_flood_4_8__disasterm3_disasterm3_executed__r010_task0/seg_building_damage_mask_bb4b81_class_3_9e214e.geojson"
+    },
+    {
+      "label": "vec.max_polygon 返回文件存在：vector_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/libya_flood_4_8__disasterm3_disasterm3_executed__r010_task0/seg_building_damage_mask_bb4b81_class_3_9e214e.geojson"
+    },
+    {
+      "label": "ras.vectorize 目标类别像素数",
+      "passed": true,
+      "detail": "工具/答案=273892；独立复算=273892"
+    },
+    {
+      "label": "ras.vectorize 像素数×每像素面积",
+      "passed": true,
+      "detail": "工具/答案=175290.88；独立复算=175290.88000000003"
+    },
+    {
+      "label": "矢量要素数",
+      "passed": true,
+      "detail": "工具/答案=25；独立复算=25"
+    },
+    {
+      "label": "最大连通区面积",
+      "passed": true,
+      "detail": "工具/答案=47833.6；独立复算=47833.6"
+    },
+    {
+      "label": "中心点与选中多边形几何质心一致",
+      "passed": true,
+      "detail": "最小差异=0.0 px"
+    },
+    {
+      "label": "最终最大区域文件只包含选定单区",
+      "passed": false,
+      "detail": "答案文件含25个要素"
+    },
+    {
+      "label": "seg.building_damage 绘图前原始掩膜哈希已记录",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "label": "seg.building_damage 绘图后原始掩膜SHA256保持不变",
+      "passed": true,
+      "detail": "8e3821f25efe82911fdf53a71bf9b5c45f72e5593b6a4519a020803472bb802e"
+    }
+  ],
+  "failed_check_count": 1,
+  "notes": [
+    "面积和质心可以对应最大区域，但最终polygon_path指向全部矢量多边形，需单独看polygon_iou字段分数。",
+    "本次未满分字段：largest_destroyed_building_area_m2、largest_destroyed_building_polygon_path、largest_destroyed_building_centroid__point_px。字段分基于参考答案；独立检查基于本次模型产物，二者检验的问题不同。"
+  ],
+  "masks": [
+    {
+      "tool": "seg.building_damage",
+      "path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/libya_flood_4_8__disasterm3_disasterm3_executed__r010_task0/seg_building_damage_mask_bb4b81.png",
+      "sha256": "8e3821f25efe82911fdf53a71bf9b5c45f72e5593b6a4519a020803472bb802e",
+      "shape": [
+        1024,
+        1024
+      ],
+      "classes": {
+        "1": "intact",
+        "2": "partially damaged",
+        "3": "totally destroyed"
+      },
+      "counts": {
+        "0": 512428,
+        "2": 262256,
+        "3": 273892
+      }
+    }
+  ],
+  "artifact_files": [
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/libya_flood_4_8__disasterm3_disasterm3_executed__r010_task0/seg_building_damage_mask_bb4b81.png",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/libya_flood_4_8__disasterm3_disasterm3_executed__r010_task0/seg_building_damage_mask_bb4b81_class_3_9e214e.geojson"
+  ],
+  "figures": [
+    [
+      "输入影像",
+      "inputs.png",
+      "显示预览仅作展示；分析使用原始分辨率文件。"
+    ],
+    [
+      "感知结果与原图叠加",
+      "masks.png",
+      "各行单独表示一个感知工具；类别数量为原始分辨率统计，非缩略图计数。"
+    ],
+    [
+      "工具空间产物",
+      "result.png",
+      "优先展示与答案面积对应的交集；否则展示最后保存的空间文件。采用文件本身的坐标系绘制，未对输入影像做未经验证的配准叠加。"
+    ]
+  ],
+  "raw_record": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/T3 Task/典型样例_20261208/03_最大连通区与中心选址/actual_record.json"
+}

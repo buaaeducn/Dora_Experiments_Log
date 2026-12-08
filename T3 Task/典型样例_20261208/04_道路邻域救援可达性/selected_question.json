@@ -1,0 +1,24 @@
+{
+  "dimension": "t3",
+  "category": "道路邻域救援可达性",
+  "original_answer_category": "其他（体积/面积/网格等）",
+  "sample_id": "hurricane_michael_00000211__xbd_agent_benchv1_xbd_agent_benchv2_executed__r034",
+  "task_index": 0,
+  "question_id": "hurricane_michael_00000211__xbd_agent_benchv1_xbd_agent_benchv2_executed__r034_task0",
+  "question": "Calculate the total area of totally destroyed buildings that are located within 40 meters of intact roads to prioritize accessibility for search teams.",
+  "input_files": [
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/hurricane_michael_00000211_pre.png",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_michael_00000211_post.png"
+  ],
+  "expected_tools": [
+    "seg.building_damage",
+    "ras.vectorize",
+    "seg.road_damage",
+    "ras.vectorize",
+    "vec.buffer",
+    "vec.intersect"
+  ],
+  "order": 4,
+  "selection_reason": "完整道路40米邻域与完全损毁建筑叠置。",
+  "case_dir": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/T3 Task/典型样例_20261208/04_道路邻域救援可达性"
+}

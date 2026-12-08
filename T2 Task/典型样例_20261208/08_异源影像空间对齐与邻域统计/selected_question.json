@@ -1,0 +1,24 @@
+{
+  "dimension": "t2",
+  "category": "异源影像空间对齐与邻域统计",
+  "original_answer_category": null,
+  "sample_id": "beirut_sar_align_ext__extension__r002",
+  "task_index": 0,
+  "question_id": "beirut_sar_align_ext__extension__r002_task0",
+  "question": "The Beirut post-disaster SAR image uses a different CRS from the pre-disaster optical. Reproject the SAR to EPSG:32636 and resample it to 0.8 m resolution to match the optical, then segment and vectorize building damage from the pre/post optical pair, and finally apply a 5x5 focal-mean filter to the aligned SAR backscatter to produce a locally smoothed map. Report the shape of the aligned raster, the number of damaged building polygons, and their total area in square metres.",
+  "input_files": [
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_pre.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_post.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_sar_post.tif"
+  ],
+  "expected_tools": [
+    "ras.reproject",
+    "ras.resample",
+    "seg.building_damage",
+    "ras.vectorize",
+    "ras.focal_stats"
+  ],
+  "order": 8,
+  "selection_reason": "该类唯一题，SAR重投影/重采样与邻域统计。",
+  "case_dir": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/T2 Task/典型样例_20261208/08_异源影像空间对齐与邻域统计"
+}

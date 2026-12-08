@@ -1,0 +1,186 @@
+{
+  "dimension": "t3",
+  "category": "最短可达路径",
+  "question_id": "hurricane_michael_00000023__xbd_agent_benchv1_road_routine__r002_task0",
+  "question_zh": "为电力抢修人员寻找从[row=92,col=783]到[row=834,col=91]的完整道路中心线最短路线，按0.8米/像素换算。",
+  "method_zh": "分割道路后提取中心线、建图、吸附端点，再排除受损边求最短路。图路线连续性与距离必须同时成立。",
+  "question": "Hurricane Michael's Category 5 winds have toppled trees and utility poles across roadways in the Florida Panhandle; determine the shortest navigable route from pixel location (row=92, col=783) to pixel location (row=834, col=91) so that power-restoration crews can reach the affected substation. Route only along centerlines of intact road pixels (flooded and debris-blocked roads are impassable) and convert pixel lengths to meters at 0.8 m per pixel.",
+  "mode": "IF",
+  "model": "DeepSeek V4.1 Flash Max / OpenCode Go",
+  "predicted_answer": {
+    "route_distance_m": 1143.333217792928,
+    "route_distance_px": 1429.16652224116
+  },
+  "reference_answer": {
+    "route_distance_px": 1427.7106781184996,
+    "route_distance_m": 1142.17,
+    "route_start_col": 92,
+    "route_start_row": 783,
+    "route_end_col": 834,
+    "route_end_row": 91,
+    "route_path": "outputs/artifacts/hurricane_michael_00000023__xbd_agent_benchv1_road_routine__r002/road_path.geojson"
+  },
+  "eval_spec": {
+    "route_distance_m": "scalar_continuous",
+    "route_distance_px": "scalar_continuous",
+    "route_start_col": "ignore",
+    "route_start_row": "ignore",
+    "route_end_col": "ignore",
+    "route_end_row": "ignore",
+    "route_path": "ignore"
+  },
+  "answer_score": 1.0,
+  "field_scores": {
+    "route_distance_m": 1.0,
+    "route_distance_px": 1.0
+  },
+  "trajectory_metrics": {
+    "t_any": 1.0,
+    "t_ord": 1.0,
+    "t_em": 1.0,
+    "par_acc": 1.0,
+    "eff": 1.0
+  },
+  "elapsed_time_s": 38.26944571099989,
+  "agent_error": null,
+  "checks": [
+    {
+      "label": "Agent运行结束且没有顶层异常",
+      "passed": true,
+      "detail": "None"
+    },
+    {
+      "label": "顶层工具调用均返回有效观测",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "label": "参考链的顶层工具均已调用",
+      "passed": true,
+      "detail": "缺少=[]"
+    },
+    {
+      "label": "seg.road_damage 返回文件存在：mask_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_michael_00000023__xbd_agent_benchv1_road_routine__r002_task0/seg_road_damage_mask_109382.png"
+    },
+    {
+      "label": "vec.road_centerline_extraction 返回文件存在：centerline_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_michael_00000023__xbd_agent_benchv1_road_routine__r002_task0/road_centerline_9cb5cf.geojson"
+    },
+    {
+      "label": "vec.build_graph 返回文件存在：graph_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_michael_00000023__xbd_agent_benchv1_road_routine__r002_task0/road_graph_6b7c5c.graphml"
+    },
+    {
+      "label": "vec.graph_shortest_path 返回文件存在：path_geojson",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_michael_00000023__xbd_agent_benchv1_road_routine__r002_task0/road_path_781d76.geojson"
+    },
+    {
+      "label": "起终点采用题面[row,col]且未颠倒",
+      "passed": true,
+      "detail": "start=[92, 783], end=[834, 91]"
+    },
+    {
+      "label": "采用题面的0.8米/像素",
+      "passed": true,
+      "detail": "工具/答案=0.8；独立复算=0.8"
+    },
+    {
+      "label": "路线8邻域连续",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "label": "路线到达报告的吸附终点",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "label": "路线从报告的吸附起点出发",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "label": "路线几何长度与距离一致",
+      "passed": true,
+      "detail": "工具/答案=1429.16652224116；独立复算=1429.1665222413706"
+    },
+    {
+      "label": "像素距离与米制换算一致",
+      "passed": true,
+      "detail": "工具/答案=1143.333217792928；独立复算=1143.333217792928"
+    },
+    {
+      "label": "独立拆边图Dijkstra距离",
+      "passed": true,
+      "detail": "工具/答案=1429.16652224116；独立复算=1429.166522241371"
+    },
+    {
+      "label": "全部路线像素属于原掩膜完整道路",
+      "passed": true,
+      "detail": "{1: 1402}"
+    },
+    {
+      "label": "seg.road_damage 绘图前原始掩膜哈希已记录",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "label": "seg.road_damage 绘图后原始掩膜SHA256保持不变",
+      "passed": true,
+      "detail": "7ee4a9b4598a0447e41b9af17f24ef77dfd7a3a96377c56b244f44e838b7cbc1"
+    }
+  ],
+  "failed_check_count": 0,
+  "notes": [
+    "最短路距离只含吸附点之间的路段，不含题面端点到吸附点的接入距离。"
+  ],
+  "masks": [
+    {
+      "tool": "seg.road_damage",
+      "path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_michael_00000023__xbd_agent_benchv1_road_routine__r002_task0/seg_road_damage_mask_109382.png",
+      "sha256": "7ee4a9b4598a0447e41b9af17f24ef77dfd7a3a96377c56b244f44e838b7cbc1",
+      "shape": [
+        1024,
+        1024
+      ],
+      "classes": {
+        "1": "intact",
+        "2": "flooded",
+        "3": "debris blocked"
+      },
+      "counts": {
+        "0": 992272,
+        "1": 56304
+      }
+    }
+  ],
+  "artifact_files": [
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_michael_00000023__xbd_agent_benchv1_road_routine__r002_task0/road_centerline_9cb5cf.geojson",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_michael_00000023__xbd_agent_benchv1_road_routine__r002_task0/road_graph_6b7c5c.graphml",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_michael_00000023__xbd_agent_benchv1_road_routine__r002_task0/road_path_781d76.geojson",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_michael_00000023__xbd_agent_benchv1_road_routine__r002_task0/seg_road_damage_mask_109382.png"
+  ],
+  "figures": [
+    [
+      "输入影像",
+      "inputs.png",
+      "显示预览仅作展示；分析使用原始分辨率文件。"
+    ],
+    [
+      "感知结果与原图叠加",
+      "masks.png",
+      "各行单独表示一个感知工具；类别数量为原始分辨率统计，非缩略图计数。"
+    ],
+    [
+      "工具空间产物",
+      "result.png",
+      "优先展示与答案面积对应的交集；否则展示最后保存的空间文件。采用文件本身的坐标系绘制，未对输入影像做未经验证的配准叠加。"
+    ]
+  ],
+  "raw_record": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/T3 Task/典型样例_20261208/02_最短可达路径/actual_record.json"
+}

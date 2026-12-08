@@ -1,0 +1,24 @@
+{
+  "dimension": "t2",
+  "category": "缓冲区邻近分析",
+  "original_answer_category": null,
+  "sample_id": "hurricane_florence_00000472__xbd_agent_benchv1_xbd_agent_benchv2_executed__r021",
+  "task_index": 0,
+  "question_id": "hurricane_florence_00000472__xbd_agent_benchv1_xbd_agent_benchv2_executed__r021_task0",
+  "question": "Calculate the total area of damaged buildings (partially damaged or totally destroyed) that are located within 40 meters of flooded areas.",
+  "input_files": [
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/hurricane_florence_00000472_pre.png",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_florence_00000472_post.png"
+  ],
+  "expected_tools": [
+    "seg.flood",
+    "ras.vectorize",
+    "vec.buffer",
+    "seg.building_damage",
+    "ras.vectorize",
+    "vec.intersect"
+  ],
+  "order": 1,
+  "selection_reason": "洪水区40米缓冲区与损毁建筑叠置。",
+  "case_dir": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/T2 Task/典型样例_20261208/01_缓冲区邻近分析"
+}

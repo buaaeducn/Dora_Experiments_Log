@@ -1,0 +1,154 @@
+{
+  "dimension": "t2",
+  "category": "距离筛选与设施完好性",
+  "question_id": "beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0",
+  "question_zh": "列出贝鲁特港粮仓爆炸中心800米以内、建筑状态完好的医院。",
+  "method_zh": "先按POI名称与类型、地理距离筛医院，再把点转换为像素抽样建筑状态。距离条件和完好条件需要同时成立。",
+  "question": "Find all undamaged hospitals within 800 meters of the Beirut Port Grain Silos explosion center.",
+  "mode": "IF",
+  "model": "DeepSeek V4.1 Flash Max / OpenCode Go",
+  "predicted_answer": {
+    "intact_hospital_count": 1,
+    "intact_hospital_names": [
+      "باستور"
+    ]
+  },
+  "reference_answer": {
+    "intact_hospital_count": 5,
+    "intact_hospital_names": [
+      "National Breast Care Center",
+      "Hospital Wardieh",
+      "Dr Nazareth Papazian Plastic Surgery Medical Center",
+      "Hopital des Soeurs du Rosaire",
+      "باستور"
+    ]
+  },
+  "eval_spec": {
+    "intact_hospital_count": "scalar_count",
+    "intact_hospital_names": "set_f1"
+  },
+  "answer_score": 0.16666666666666669,
+  "field_scores": {
+    "intact_hospital_count": 0.0,
+    "intact_hospital_names": 0.33333333333333337
+  },
+  "trajectory_metrics": {
+    "t_any": 1.0,
+    "t_ord": 1.0,
+    "t_em": 0.8571428571428571,
+    "par_acc": 0.7857142857142857,
+    "eff": 0.22580645161290322
+  },
+  "elapsed_time_s": 127.25689146000013,
+  "agent_error": null,
+  "checks": [
+    {
+      "label": "Agent运行结束且没有顶层异常",
+      "passed": true,
+      "detail": "None"
+    },
+    {
+      "label": "顶层工具调用均返回有效观测",
+      "passed": false,
+      "detail": "[\n  {\n    \"call\": \"tool_loop(calls, loop_over, bind)\",\n    \"observation\": {\n      \"tool\": \"tool.loop\",\n      \"status\": \"stub\",\n      \"note\": \"Replace this stub with a real model backend.\",\n      \"inputs\": {\n        \"error\": \"ras_sample_point() missing 2 required positional arguments: 'row' and 'col'\",\n        \"calls\": [\n          {\n            \"tool\": \"ras_sample_point\",\n            \"args\": {\n              \"image_path\": \"/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif\"\n            }\n          }\n        ],\n        \"loop_over\": [\n          {\n            \"row\": 2837,\n            \"col\": 1748,\n            \"name\": \"National Breast Care Center\"\n          },\n          {\n            \"row\": 2794,\n            \"col\": 1723,\n            \"name\": \"Hospital Wardieh\"\n          },\n          {\n            \"row\": 2780,\n            \"col\": 1723,\n            \"name\": \"Dr Nazareth Papazian Plastic Surgery Medical Center\"\n          },\n          {\n            \"row\": 2780,\n            \"col\": 1766,\n            \"name\": \"Hopital des Soeurs du Rosaire\"\n          },\n          {\n            \"row\": 2831,\n            \"col\": 2084,\n            \"name\": \"باستور\"\n          }\n        ],\n        \"bind\": {\n          \"row\": \"row\",\n          \"col\": \"col\"\n        },\n        \"grid_n\": null\n      },\n      \"error\": \"ras_sample_point() missing 2 required positional arguments: 'row' and 'col'\"\n    }\n  }\n]"
+    },
+    {
+      "label": "参考链的顶层工具均已调用",
+      "passed": true,
+      "detail": "缺少=[]"
+    },
+    {
+      "label": "poi.search_by_name 返回文件存在：output_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/poi_search_beriut_explosion_osm_poi_a4fcf2.geojson"
+    },
+    {
+      "label": "poi.to_vector 返回文件存在：vector_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/poi_vector_beriut_explosion_osm_poi_320c21.geojson"
+    },
+    {
+      "label": "vec.filter_by_attribute 返回文件存在：vector_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/filtered_by_attribute_7d62db.geojson"
+    },
+    {
+      "label": "vec.filter_by_distance 返回文件存在：vector_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/filtered_by_distance_499bed.geojson"
+    },
+    {
+      "label": "seg.building_damage 返回文件存在：mask_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif"
+    },
+    {
+      "label": "poi.world_to_pixel 返回文件存在：output_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/poi_pixel_coords_filtered_by_distan_d246e2.geojson"
+    },
+    {
+      "label": "seg.building_damage 绘图前原始掩膜哈希已记录",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "label": "seg.building_damage 绘图后原始掩膜SHA256保持不变",
+      "passed": true,
+      "detail": "f87caae16491fe60c21dccd8a03e67343af8f489454185e466e29864cce9a570"
+    }
+  ],
+  "failed_check_count": 1,
+  "notes": [
+    "医院完好性由POI点的分割类别抽样决定；POI落点误差和非建筑像素可能造成漏筛。",
+    "本次未满分字段：intact_hospital_count、intact_hospital_names。字段分基于参考答案；独立检查基于本次模型产物，二者检验的问题不同。"
+  ],
+  "masks": [
+    {
+      "tool": "seg.building_damage",
+      "path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif",
+      "sha256": "f87caae16491fe60c21dccd8a03e67343af8f489454185e466e29864cce9a570",
+      "shape": [
+        3220,
+        3220
+      ],
+      "classes": {
+        "1": "intact",
+        "2": "partially damaged",
+        "3": "totally destroyed"
+      },
+      "counts": {
+        "0": 8362972,
+        "1": 783661,
+        "2": 689773,
+        "3": 531994
+      }
+    }
+  ],
+  "artifact_files": [
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/filtered_by_attribute_7d62db.geojson",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/filtered_by_distance_499bed.geojson",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/poi_pixel_coords_filtered_by_distan_d246e2.geojson",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/poi_search_beriut_explosion_osm_poi_a4fcf2.geojson",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/poi_vector_beriut_explosion_osm_poi_320c21.geojson",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif"
+  ],
+  "figures": [
+    [
+      "输入影像",
+      "inputs.png",
+      "显示预览仅作展示；分析使用原始分辨率文件。"
+    ],
+    [
+      "感知结果与原图叠加",
+      "masks.png",
+      "各行单独表示一个感知工具；类别数量为原始分辨率统计，非缩略图计数。"
+    ],
+    [
+      "工具空间产物",
+      "result.png",
+      "优先展示与答案面积对应的交集；否则展示最后保存的空间文件。采用文件本身的坐标系绘制，未对输入影像做未经验证的配准叠加。"
+    ]
+  ],
+  "raw_record": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/T2 Task/典型样例_20261208/05_距离筛选与设施完好性/actual_record.json"
+}

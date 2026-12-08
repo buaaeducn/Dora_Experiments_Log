@@ -1,0 +1,129 @@
+{
+  "question_id": "hurricane_florence_00000472__xbd_agent_benchv1_xbd_agent_benchv2_executed__r021_task0",
+  "task_scoped_question_id": "t2_spatial_relation_analysis::hurricane_florence_00000472__xbd_agent_benchv1_xbd_agent_benchv2_executed__r021_task0",
+  "task_category": "t2_spatial_relation_analysis",
+  "task_category_code": "T2",
+  "sample_id": "hurricane_florence_00000472__xbd_agent_benchv1_xbd_agent_benchv2_executed__r021",
+  "worker_id": 0,
+  "question": "Calculate the total area of damaged buildings (partially damaged or totally destroyed) that are located within 40 meters of flooded areas.",
+  "predicted_answer": {
+    "damaged_building_near_flood_count": 12,
+    "damaged_building_near_flood_area_m2": 11000.703583599794
+  },
+  "error": null,
+  "trajectory": [
+    {
+      "call": "seg_flood(pre_image_path, post_image_path)",
+      "args": {
+        "pre_image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/hurricane_florence_00000472_pre.png",
+        "post_image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_florence_00000472_post.png"
+      },
+      "obs": {
+        "tool": "seg.flood",
+        "mask_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/hurricane_florence_00000472__xbd_agent_benchv1_xbd_agent_benchv2_executed__r021_task0/flooding_map_d31c53.png",
+        "mask_value": 255,
+        "_meta": {
+          "question_id": "hurricane_florence_00000472__xbd_agent_benchv1_xbd_agent_benchv2_executed__r021_task0",
+          "worker_id": 0,
+          "pid": 8447,
+          "gpu_slot": 0,
+          "lock_wait_ms": 0.0,
+          "forward_ms": 1098.8
+        }
+      }
+    },
+    {
+      "call": "seg_building_damage(pre_image_path, post_image_path)",
+      "args": {
+        "pre_image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/hurricane_florence_00000472_pre.png",
+        "post_image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_florence_00000472_post.png"
+      },
+      "obs": {
+        "tool": "seg.building_damage",
+        "mask_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/hurricane_florence_00000472__xbd_agent_benchv1_xbd_agent_benchv2_executed__r021_task0/seg_building_damage_mask_d31c53.png",
+        "classes": {
+          "1": "intact",
+          "2": "partially damaged",
+          "3": "totally destroyed"
+        },
+        "_meta": {
+          "question_id": "hurricane_florence_00000472__xbd_agent_benchv1_xbd_agent_benchv2_executed__r021_task0",
+          "worker_id": 0,
+          "pid": 8510,
+          "gpu_slot": 0,
+          "lock_wait_ms": 0.0,
+          "forward_ms": 2604.52
+        }
+      }
+    },
+    {
+      "call": "ras_vectorize(mask_path, classes, pixel_size_m)",
+      "args": {
+        "mask_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/hurricane_florence_00000472__xbd_agent_benchv1_xbd_agent_benchv2_executed__r021_task0/flooding_map_d31c53.png",
+        "classes": [
+          255
+        ],
+        "pixel_size_m": 0.8
+      },
+      "obs": {
+        "tool": "ras.vectorize",
+        "vector_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/hurricane_florence_00000472__xbd_agent_benchv1_xbd_agent_benchv2_executed__r021_task0/flooding_map_d31c53_class_255_b8241f.geojson",
+        "count": 16,
+        "total_pixels": 105728,
+        "total_area_m2": 67665.92
+      }
+    },
+    {
+      "call": "ras_vectorize(mask_path, classes, pixel_size_m)",
+      "args": {
+        "mask_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/hurricane_florence_00000472__xbd_agent_benchv1_xbd_agent_benchv2_executed__r021_task0/seg_building_damage_mask_d31c53.png",
+        "classes": [
+          2,
+          3
+        ],
+        "pixel_size_m": 0.8
+      },
+      "obs": {
+        "tool": "ras.vectorize",
+        "vector_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/hurricane_florence_00000472__xbd_agent_benchv1_xbd_agent_benchv2_executed__r021_task0/seg_building_damage_mask_d31c53_class_2_3_ad3f8b.geojson",
+        "count": 12,
+        "total_pixels": 22435,
+        "total_area_m2": 14358.4
+      }
+    },
+    {
+      "call": "vec_buffer(vector_path, meter)",
+      "args": {
+        "vector_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/hurricane_florence_00000472__xbd_agent_benchv1_xbd_agent_benchv2_executed__r021_task0/flooding_map_d31c53_class_255_b8241f.geojson",
+        "meter": 40
+      },
+      "obs": {
+        "tool": "vec.buffer",
+        "buffer_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/hurricane_florence_00000472__xbd_agent_benchv1_xbd_agent_benchv2_executed__r021_task0/flooding_map_d31c53_class_255_b8241f_buffer_40.0m_c3992e.geojson",
+        "distance_input_m": 40.0,
+        "distance_used_units": 50.0,
+        "input_vector": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/hurricane_florence_00000472__xbd_agent_benchv1_xbd_agent_benchv2_executed__r021_task0/flooding_map_d31c53_class_255_b8241f.geojson"
+      }
+    },
+    {
+      "call": "vec_intersect(vector_a_path, vector_b_path, pixel_size_m)",
+      "args": {
+        "vector_a_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/hurricane_florence_00000472__xbd_agent_benchv1_xbd_agent_benchv2_executed__r021_task0/seg_building_damage_mask_d31c53_class_2_3_ad3f8b.geojson",
+        "vector_b_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/hurricane_florence_00000472__xbd_agent_benchv1_xbd_agent_benchv2_executed__r021_task0/flooding_map_d31c53_class_255_b8241f_buffer_40.0m_c3992e.geojson",
+        "pixel_size_m": 0.8
+      },
+      "obs": {
+        "tool": "vec.intersect",
+        "intersection_count": 12,
+        "intersecting_a_count": 12,
+        "intersecting_b_count": 1,
+        "intersection_area_px2": 17188.59934937468,
+        "intersection_area_m2": 11000.703583599794,
+        "pixel_size_m": 0.8,
+        "intersection_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/hurricane_florence_00000472__xbd_agent_benchv1_xbd_agent_benchv2_executed__r021_task0/seg_building_damage_mask_d31c53_cla_64a11d_b9076e.geojson"
+      }
+    }
+  ],
+  "elapsed_time": 54.321451956000146,
+  "timestamp": "2026-12-08T21:55:04.664743"
+}

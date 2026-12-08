@@ -1,0 +1,205 @@
+{
+  "dimension": "t3",
+  "category": "建筑与道路最近接入",
+  "question_id": "hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028_task0",
+  "question_zh": "为Matthew飓风后的每栋完全损毁建筑寻找最近完整道路线段，并形成连接几何。",
+  "method_zh": "最近距离是两几何之间的直线距离，不是沿道路行驶距离。需要保留逐建筑连接记录，不能只看全局最小值。",
+  "question": "For each destroyed building, find the nearest intact road segment to facilitate access planning and generate a connection map.",
+  "mode": "IF",
+  "model": "DeepSeek V4.1 Flash Max / OpenCode Go",
+  "predicted_answer": {
+    "destroyed_building_count": 8,
+    "min_distance_m": 1.1313708498984762
+  },
+  "reference_answer": {
+    "destroyed_building_count": 8,
+    "nearest_pair_count": 8,
+    "min_distance_m": 0.0
+  },
+  "eval_spec": {
+    "destroyed_building_count": "scalar_count",
+    "nearest_pair_count": "ignore",
+    "min_distance_m": "scalar_continuous"
+  },
+  "answer_score": 0.5,
+  "field_scores": {
+    "destroyed_building_count": 1.0,
+    "min_distance_m": 0.0
+  },
+  "trajectory_metrics": {
+    "t_any": 1.0,
+    "t_ord": 0.8,
+    "t_em": 0.2,
+    "par_acc": 0.6,
+    "eff": 1.0
+  },
+  "elapsed_time_s": 56.24704513500001,
+  "agent_error": null,
+  "checks": [
+    {
+      "label": "Agent运行结束且没有顶层异常",
+      "passed": true,
+      "detail": "None"
+    },
+    {
+      "label": "顶层工具调用均返回有效观测",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "label": "参考链的顶层工具均已调用",
+      "passed": true,
+      "detail": "缺少=[]"
+    },
+    {
+      "label": "seg.building_damage 返回文件存在：mask_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028_task0/seg_building_damage_mask_7ff788.png"
+    },
+    {
+      "label": "seg.road_damage 返回文件存在：mask_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028_task0/seg_road_damage_mask_7ff788.png"
+    },
+    {
+      "label": "ras.vectorize 返回文件存在：vector_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028_task0/seg_building_damage_mask_7ff788_class_3_c577db.geojson"
+    },
+    {
+      "label": "vec.road_centerline_extraction 返回文件存在：centerline_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028_task0/road_centerline_ad66fb.geojson"
+    },
+    {
+      "label": "vec.nearest 返回文件存在：table_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028_task0/vec_nearest_table_4b8e22.csv"
+    },
+    {
+      "label": "vec.nearest 返回文件存在：links_geojson",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028_task0/vec_nearest_links_94074d.geojson"
+    },
+    {
+      "label": "vec.nearest 返回文件存在：vector_a_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028_task0/seg_building_damage_mask_7ff788_class_3_c577db.geojson"
+    },
+    {
+      "label": "vec.nearest 返回文件存在：vector_b_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028_task0/road_centerline_ad66fb.geojson"
+    },
+    {
+      "label": "ras.vectorize 目标类别像素数",
+      "passed": true,
+      "detail": "工具/答案=2293；独立复算=2293"
+    },
+    {
+      "label": "ras.vectorize 像素数×每像素面积",
+      "passed": true,
+      "detail": "工具/答案=1467.52；独立复算=1467.5200000000002"
+    },
+    {
+      "label": "矢量要素数",
+      "passed": true,
+      "detail": "工具/答案=8；独立复算=8"
+    },
+    {
+      "label": "最近几何距离（独立Shapely复算）",
+      "passed": true,
+      "detail": "工具/答案=1.1313708498984762；独立复算=1.1313708498984762"
+    },
+    {
+      "label": "seg.building_damage 绘图前原始掩膜哈希已记录",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "label": "seg.road_damage 绘图前原始掩膜哈希已记录",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "label": "seg.building_damage 绘图后原始掩膜SHA256保持不变",
+      "passed": true,
+      "detail": "f9b4e7c7ac28f56489af6803cb34b3649b704b2f6d02ba0c3eb9f8c650abef59"
+    },
+    {
+      "label": "seg.road_damage 绘图后原始掩膜SHA256保持不变",
+      "passed": true,
+      "detail": "1652463bf3068c8844fc3ede8b67b3f66c93baa38d539f0a076df64957956cb9"
+    }
+  ],
+  "failed_check_count": 0,
+  "notes": [
+    "本次未满分字段：min_distance_m。字段分基于参考答案；独立检查基于本次模型产物，二者检验的问题不同。"
+  ],
+  "masks": [
+    {
+      "tool": "seg.building_damage",
+      "path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028_task0/seg_building_damage_mask_7ff788.png",
+      "sha256": "f9b4e7c7ac28f56489af6803cb34b3649b704b2f6d02ba0c3eb9f8c650abef59",
+      "shape": [
+        1024,
+        1024
+      ],
+      "classes": {
+        "1": "intact",
+        "2": "partially damaged",
+        "3": "totally destroyed"
+      },
+      "counts": {
+        "0": 956157,
+        "1": 403,
+        "2": 89723,
+        "3": 2293
+      }
+    },
+    {
+      "tool": "seg.road_damage",
+      "path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028_task0/seg_road_damage_mask_7ff788.png",
+      "sha256": "1652463bf3068c8844fc3ede8b67b3f66c93baa38d539f0a076df64957956cb9",
+      "shape": [
+        1024,
+        1024
+      ],
+      "classes": {
+        "1": "intact",
+        "2": "flooded",
+        "3": "debris blocked"
+      },
+      "counts": {
+        "0": 975662,
+        "1": 72914
+      }
+    }
+  ],
+  "artifact_files": [
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028_task0/road_centerline_ad66fb.geojson",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028_task0/seg_building_damage_mask_7ff788.png",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028_task0/seg_building_damage_mask_7ff788_class_3_c577db.geojson",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028_task0/seg_road_damage_mask_7ff788.png",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028_task0/vec_nearest_links_94074d.geojson",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028_task0/vec_nearest_table_4b8e22.csv"
+  ],
+  "figures": [
+    [
+      "输入影像",
+      "inputs.png",
+      "显示预览仅作展示；分析使用原始分辨率文件。"
+    ],
+    [
+      "感知结果与原图叠加",
+      "masks.png",
+      "各行单独表示一个感知工具；类别数量为原始分辨率统计，非缩略图计数。"
+    ],
+    [
+      "工具空间产物",
+      "result.png",
+      "优先展示与答案面积对应的交集；否则展示最后保存的空间文件。采用文件本身的坐标系绘制，未对输入影像做未经验证的配准叠加。"
+    ]
+  ],
+  "raw_record": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/T3 Task/典型样例_20261208/08_建筑与道路最近接入/actual_record.json"
+}

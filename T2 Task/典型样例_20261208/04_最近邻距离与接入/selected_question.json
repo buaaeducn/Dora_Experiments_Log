@@ -1,0 +1,23 @@
+{
+  "dimension": "t2",
+  "category": "最近邻距离与接入",
+  "original_answer_category": null,
+  "sample_id": "palu_tsunami_00000170__xbd_agent_benchv1_xbd_agent_benchv2_executed__r103",
+  "task_index": 0,
+  "question_id": "palu_tsunami_00000170__xbd_agent_benchv1_xbd_agent_benchv2_executed__r103_task0",
+  "question": "Determine the distance from the sports track to the nearest totally destroyed building to assess the risk of debris encroachment.",
+  "input_files": [
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/palu_tsunami_00000170_pre.png",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/palu_tsunami_00000170_post.png"
+  ],
+  "expected_tools": [
+    "seg.playground",
+    "ras.vectorize",
+    "seg.building_damage",
+    "ras.vectorize",
+    "vec.nearest"
+  ],
+  "order": 4,
+  "selection_reason": "运动场到最近完全损毁建筑的几何距离。",
+  "case_dir": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/T2 Task/典型样例_20261208/04_最近邻距离与接入"
+}

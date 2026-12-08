@@ -1,0 +1,105 @@
+{
+  "dimension": "t2",
+  "category": "规则网格覆盖阈值",
+  "question_id": "santa_catarina_brazil_00000001__gvlm_cd_gvlm_cd_result_v1_executed__r007_task1",
+  "question_zh": "将Santa Catarina区域划为5×5格，统计滑坡覆盖超过该格面积20%的格子数量。",
+  "method_zh": "阈值严格为大于20%，分母应为各格真实像素面积；末行末列不能误用固定格大小。",
+  "question": "Partition the region into a 5x5 regular grid and count how many cells have more than 20% of their area covered by landslides.",
+  "mode": "IF",
+  "model": "DeepSeek V4.1 Flash Max / OpenCode Go",
+  "predicted_answer": "Error: 1 validation error for call[ras_area]\nwindow\n  Unexpected keyword argument [type=unexpected_keyword_argument, input_value=[0, 614, 0, 972], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.12/v/unexpected_keyword_argument",
+  "reference_answer": {
+    "satisfied_cell_count": 0
+  },
+  "eval_spec": {
+    "satisfied_cell_count": "scalar_count"
+  },
+  "answer_score": 0.0,
+  "field_scores": {
+    "satisfied_cell_count": 0.0
+  },
+  "trajectory_metrics": {
+    "t_any": 0.0,
+    "t_ord": 0.0,
+    "t_em": 0.0,
+    "par_acc": 0.0,
+    "eff": 1.0
+  },
+  "elapsed_time_s": 42.24836884899992,
+  "agent_error": "1 validation error for call[ras_area]\nwindow\n  Unexpected keyword argument [type=unexpected_keyword_argument, input_value=[0, 614, 0, 972], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.12/v/unexpected_keyword_argument",
+  "checks": [
+    {
+      "label": "Agent运行结束且没有顶层异常",
+      "passed": false,
+      "detail": "1 validation error for call[ras_area]\nwindow\n  Unexpected keyword argument [type=unexpected_keyword_argument, input_value=[0, 614, 0, 972], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.12/v/unexpected_keyword_argument"
+    },
+    {
+      "label": "顶层工具调用均返回有效观测",
+      "passed": false,
+      "detail": "没有可恢复的工具轨迹；不能据此声称工具执行正常。"
+    },
+    {
+      "label": "参考链的顶层工具均已调用",
+      "passed": false,
+      "detail": "缺少=['ras.grid_windows', 'seg.landslide_bitemporal', 'tool.loop', 'tool.reduce']"
+    },
+    {
+      "label": "seg.landslide_bitemporal（失败目录残留，诊断用） 绘图前原始掩膜哈希已记录",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "label": "seg.landslide_bitemporal（失败目录残留，诊断用） 绘图后原始掩膜SHA256保持不变",
+      "passed": true,
+      "detail": "62001afdf64ce35ebe84193de73f70294880c73dc3f6f608722db02e6c5a11c2"
+    }
+  ],
+  "failed_check_count": 3,
+  "notes": [
+    "当前runner发生顶层异常时不保留未完成的工具轨迹，因此记录中的0次工具调用不代表从未执行。错误文本、运行日志和失败后残留文件分别保留，未把残留文件拼成虚构的完整轨迹。",
+    "该题唯一残留滑坡掩膜用于额外的5×5网格诊断复算；未恢复或伪造agent轨迹，原始失败状态和0分保持不变。",
+    "本次未满分字段：satisfied_cell_count。字段分基于参考答案；独立检查基于本次模型产物，二者检验的问题不同。",
+    "独立网格最大值下标为9（行优先，从0开始），请与最终答案采用的编号约定对照。",
+    "残留掩膜诊断复算：5×5网格中滑坡覆盖严格超过20%的格子为0个。此值为报告独立诊断，未替换agent失败答案，也未参与官方评分。"
+  ],
+  "masks": [
+    {
+      "tool": "seg.landslide_bitemporal（失败目录残留，诊断用）",
+      "path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/santa_catarina_brazil_00000001__gvlm_cd_gvlm_cd_result_v1_executed__r007_task1/seg_landslide_bitemporal_mask_5f4d5d.png",
+      "sha256": "62001afdf64ce35ebe84193de73f70294880c73dc3f6f608722db02e6c5a11c2",
+      "shape": [
+        3072,
+        4864
+      ],
+      "classes": {
+        "255": "滑坡前景（残留文件）"
+      },
+      "counts": {
+        "0": 14508543,
+        "255": 433665
+      },
+      "diagnostic_recovery": true
+    }
+  ],
+  "artifact_files": [
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/santa_catarina_brazil_00000001__gvlm_cd_gvlm_cd_result_v1_executed__r007_task1/seg_landslide_bitemporal_mask_5f4d5d.png"
+  ],
+  "figures": [
+    [
+      "输入影像",
+      "inputs.png",
+      "显示预览仅作展示；分析使用原始分辨率文件。"
+    ],
+    [
+      "感知结果与原图叠加",
+      "masks.png",
+      "各行单独表示一个感知工具；类别数量为原始分辨率统计，非缩略图计数。"
+    ],
+    [
+      "网格空间结果",
+      "result.png",
+      "数值从本次预测掩膜按题意复算；坐标从0开始。车辆簇使用8邻域。"
+    ]
+  ],
+  "raw_record": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/T2 Task/典型样例_20261208/06_规则网格覆盖阈值/actual_record.json"
+}

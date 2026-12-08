@@ -1,0 +1,21 @@
+{
+  "dimension": "t3",
+  "category": "阻断道路清障规模",
+  "original_answer_category": "其他（体积/面积/网格等）",
+  "sample_id": "woolsey_fire_00000702__xbd_agent_benchv1_xbd_agent_benchv2_executed__r132",
+  "task_index": 0,
+  "question_id": "woolsey_fire_00000702__xbd_agent_benchv1_xbd_agent_benchv2_executed__r132_task0",
+  "question": "Calculate the total length of road segments that are blocked by debris to estimate the scale of necessary clearing operations.",
+  "input_files": [
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/woolsey_fire_00000702_pre.png",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/woolsey_fire_00000702_post.png"
+  ],
+  "expected_tools": [
+    "seg.road_damage",
+    "vec.road_centerline_extraction",
+    "vec.length"
+  ],
+  "order": 10,
+  "selection_reason": "该类唯一题，以阻断道路长度估算清障规模。",
+  "case_dir": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/T3 Task/典型样例_20261208/10_阻断道路清障规模"
+}

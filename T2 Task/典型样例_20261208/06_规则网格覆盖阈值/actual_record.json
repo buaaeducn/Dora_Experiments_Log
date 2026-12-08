@@ -1,0 +1,14 @@
+{
+  "question_id": "santa_catarina_brazil_00000001__gvlm_cd_gvlm_cd_result_v1_executed__r007_task1",
+  "task_scoped_question_id": "t2_spatial_relation_analysis::santa_catarina_brazil_00000001__gvlm_cd_gvlm_cd_result_v1_executed__r007_task1",
+  "task_category": "t2_spatial_relation_analysis",
+  "task_category_code": "T2",
+  "sample_id": "santa_catarina_brazil_00000001__gvlm_cd_gvlm_cd_result_v1_executed__r007",
+  "worker_id": 0,
+  "question": "Partition the region into a 5x5 regular grid and count how many cells have more than 20% of their area covered by landslides.",
+  "predicted_answer": "Error: 1 validation error for call[ras_area]\nwindow\n  Unexpected keyword argument [type=unexpected_keyword_argument, input_value=[0, 614, 0, 972], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.12/v/unexpected_keyword_argument",
+  "error": "1 validation error for call[ras_area]\nwindow\n  Unexpected keyword argument [type=unexpected_keyword_argument, input_value=[0, 614, 0, 972], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.12/v/unexpected_keyword_argument",
+  "trajectory": [],
+  "elapsed_time": 42.24836884899992,
+  "timestamp": "2026-12-08T21:47:57.573287"
+}

@@ -1,0 +1,3212 @@
+{
+  "summary_table": "--------------------------------------------------------------------------\nDim     Tasks     Answer     T-Any     T-Ord      T-EM    ParAcc       Eff\n--------------------------------------------------------------------------\nt2        108   0.058581  0.083333  0.072840  0.048369  0.056246  0.984923\nt3        100   0.066167  0.120000  0.114111  0.088111  0.091635  0.986745\n--------------------------------------------------------------------------\nDORA      208   0.062374  0.101666  0.093476  0.068240  0.073940  0.985834\n--------------------------------------------------------------------------\n\n  DORA Score: 0.062374",
+  "dora_score": 0.062374,
+  "dimensions": {
+    "t2": {
+      "dim_score": 0.058581,
+      "n_tasks": 108,
+      "n_scored_tasks": 101,
+      "t_any": 0.083333,
+      "t_ord": 0.07284,
+      "t_em": 0.048369,
+      "par_acc": 0.056246,
+      "eff": 0.984923
+    },
+    "t3": {
+      "dim_score": 0.066167,
+      "n_tasks": 100,
+      "n_scored_tasks": 100,
+      "t_any": 0.12,
+      "t_ord": 0.114111,
+      "t_em": 0.088111,
+      "par_acc": 0.091635,
+      "eff": 0.986745
+    }
+  },
+  "full": {
+    "t2": {
+      "dim_score": 0.058581,
+      "n_tasks": 108,
+      "n_scored_tasks": 101,
+      "t_any": 0.083333,
+      "t_ord": 0.07284,
+      "t_em": 0.048369,
+      "par_acc": 0.056246,
+      "eff": 0.984923,
+      "tasks": [
+        {
+          "sample_id": "beirut_explosion_00000001__disasterm3_disasterm3_executed__r001",
+          "task_idx": 0,
+          "task_score": 0.166667,
+          "field_scores": {
+            "intact_hospital_count": 0.0,
+            "intact_hospital_names": 0.333333
+          },
+          "n_scored_fields": 2,
+          "t_any": 1.0,
+          "t_ord": 1.0,
+          "t_em": 0.857143,
+          "par_acc": 0.785714,
+          "eff": 0.225806
+        },
+        {
+          "sample_id": "ian_hurricane_box4__disasterm3_disasterm3_executed__r006",
+          "task_idx": 0,
+          "task_score": null,
+          "field_scores": {},
+          "n_scored_fields": 0,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "ian_hurricane_box4__disasterm3_disasterm3_executed__r006",
+          "task_idx": 1,
+          "task_score": 0.0,
+          "field_scores": {
+            "damaged_poi_count": 0.0
+          },
+          "n_scored_fields": 1,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "ian_hurricane_box5__disasterm3_disasterm3_executed__r008",
+          "task_idx": 0,
+          "task_score": null,
+          "field_scores": {},
+          "n_scored_fields": 0,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "libya_flood_4_6__disasterm3_disasterm3_executed__r009",
+          "task_idx": 0,
+          "task_score": null,
+          "field_scores": {},
+          "n_scored_fields": 0,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "noto_earthquake_polygon3_00000002__disasterm3_disasterm3_executed__r014",
+          "task_idx": 0,
+          "task_score": null,
+          "field_scores": {},
+          "n_scored_fields": 0,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "beirut_explosion_00000001_sar__disasterm3_disasterm3_sar_executed__r001",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "intact_hospital_count": 0.0,
+            "intact_hospital_names": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "noto_earthquake_polygon3_00000002__disasterm3_disasterm3_sar_executed__r004",
+          "task_idx": 0,
+          "task_score": null,
+          "field_scores": {},
+          "n_scored_fields": 0,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "la_palma_volcano_00000518__disasterm3_disasterm3_sar_executed__r013",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "intact_building_near_destroyed_building_count": 0.0
+          },
+          "n_scored_fields": 1,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "la_palma_volcano_00000520__disasterm3_disasterm3_sar_executed__r015",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "intact_building_near_destroyed_building_count": 0.0
+          },
+          "n_scored_fields": 1,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "asakura_japan_00000001__gvlm_cd_gvlm_cd_result_v1_executed__r001",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "affected_road_length_m": 0.0
+          },
+          "n_scored_fields": 1,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "asakura_japan_00000001__gvlm_cd_gvlm_cd_result_v1_executed__r001",
+          "task_idx": 1,
+          "task_score": 0.0,
+          "field_scores": {
+            "nearest_building_distance_m": 0.0
+          },
+          "n_scored_fields": 1,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "big_sur_united_states_00000001__gvlm_cd_gvlm_cd_result_v1_executed__r002",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "affected_road_length_m": 0.0
+          },
+          "n_scored_fields": 1,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "chimanimani_zimbabwe_00000001__gvlm_cd_gvlm_cd_result_v1_executed__r003",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "vegetation_overlap_landslide_count": 0.0,
+            "vegetation_overlap_landslide_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "chimanimani_zimbabwe_00000001__gvlm_cd_gvlm_cd_result_v1_executed__r003",
+          "task_idx": 1,
+          "task_score": 0.0,
+          "field_scores": {
+            "building_overlap_landslide_count": 0.0
+          },
+          "n_scored_fields": 1,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "jiuzhaigou_china_00000001__gvlm_cd_gvlm_cd_result_v1_executed__r004",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "affected_road_length_m": 0.0
+          },
+          "n_scored_fields": 1,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "kupang_indonesia_00000001__gvlm_cd_gvlm_cd_result_v1_executed__r005",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "vegetation_overlap_landslide_count": 0.0,
+            "vegetation_overlap_landslide_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "kupang_indonesia_00000001__gvlm_cd_gvlm_cd_result_v1_executed__r005",
+          "task_idx": 1,
+          "task_score": 0.0,
+          "field_scores": {
+            "nearest_building_distance_m": 0.0
+          },
+          "n_scored_fields": 1,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "osh_kyrgyzstan_00000001__gvlm_cd_gvlm_cd_result_v1_executed__r006",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "vegetation_overlap_landslide_count": 0.0,
+            "vegetation_overlap_landslide_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "osh_kyrgyzstan_00000001__gvlm_cd_gvlm_cd_result_v1_executed__r006",
+          "task_idx": 1,
+          "task_score": 0.0,
+          "field_scores": {
+            "building_overlap_landslide_count": 0.0,
+            "building_overlap_landslide_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "santa_catarina_brazil_00000001__gvlm_cd_gvlm_cd_result_v1_executed__r007",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "affected_road_length_m": 0.0
+          },
+          "n_scored_fields": 1,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "santa_catarina_brazil_00000001__gvlm_cd_gvlm_cd_result_v1_executed__r007",
+          "task_idx": 1,
+          "task_score": 0.0,
+          "field_scores": {
+            "satisfied_cell_count": 0.0
+          },
+          "n_scored_fields": 1,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "shimen_china_00000001__gvlm_cd_gvlm_cd_result_v1_executed__r008",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "destroyed_road_length_m": 0.0
+          },
+          "n_scored_fields": 1,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "shimen_china_00000001__gvlm_cd_gvlm_cd_result_v1_executed__r008",
+          "task_idx": 1,
+          "task_score": 0.0,
+          "field_scores": {
+            "vegetation_overlap_landslide_count": 0.0,
+            "vegetation_overlap_landslide_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "tbilisi_georgia_00000001__gvlm_cd_gvlm_cd_result_v1_executed__r009",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "nearest_building_distance_m": 0.0
+          },
+          "n_scored_fields": 1,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "tbilisi_georgia_00000001__gvlm_cd_gvlm_cd_result_v1_executed__r009",
+          "task_idx": 1,
+          "task_score": 0.0,
+          "field_scores": {
+            "vegetation_overlap_landslide_count": 0.0,
+            "vegetation_overlap_landslide_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "tenejapa_mexico_00000001__gvlm_cd_gvlm_cd_result_v1_executed__r010",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "road_length_m": 0.0
+          },
+          "n_scored_fields": 1,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "tenejapa_mexico_00000001__gvlm_cd_gvlm_cd_result_v1_executed__r010",
+          "task_idx": 1,
+          "task_score": 0.0,
+          "field_scores": {
+            "building_near_landslide_count": 0.0
+          },
+          "n_scored_fields": 1,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "japan_reservoir_00000001__landslide4sense_landslide_benchv1_executed__r001",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "landslide_near_reservoir_count": 0.0,
+            "landslide_near_reservoir_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "japan_reservoir_00000002__landslide4sense_landslide_benchv1_executed__r002",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "landslide_near_reservoir_count": 0.0,
+            "landslide_near_reservoir_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "japan_reservoir_threat_compare_00000001__landslide4sense_landslide_benchv1_executed__r010",
+          "task_idx": 0,
+          "task_score": 0.5,
+          "field_scores": {
+            "selected_region": 1.0,
+            "selected_region_value_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 1.0,
+          "t_ord": 1.0,
+          "t_em": 1.0,
+          "par_acc": 1.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "houston1_planet__planet_planet_executed__r001",
+          "task_idx": 0,
+          "task_score": 0.5,
+          "field_scores": {
+            "building_near_poi_count": 0.0,
+            "building_near_poi_area_m2": 1.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 1.0,
+          "t_ord": 0.8,
+          "t_em": 0.2,
+          "par_acc": 0.333333,
+          "eff": 0.3125
+        },
+        {
+          "sample_id": "houston1_planet__planet_planet_executed__r001",
+          "task_idx": 1,
+          "task_score": 0.0,
+          "field_scores": {
+            "building_near_poi_count": 0.0,
+            "building_near_poi_area_m2": 0.0,
+            "rail_length_m": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "houston3_planet__planet_planet_executed__r003",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "building_near_park_count": 0.0,
+            "building_near_park_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "houston3_planet__planet_planet_executed__r003",
+          "task_idx": 1,
+          "task_score": null,
+          "field_scores": {},
+          "n_scored_fields": 0,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "houston3_planet__planet_planet_executed__r003",
+          "task_idx": 2,
+          "task_score": 0.0,
+          "field_scores": {
+            "nearest_distance_m": 0.0,
+            "source_name": 0.0,
+            "nearest_name": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "houston4_planet__planet_planet_executed__r004",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "building_near_poi_count": 0.0,
+            "building_near_poi_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "houston4_planet__planet_planet_executed__r004",
+          "task_idx": 1,
+          "task_score": 0.0,
+          "field_scores": {
+            "building_near_poi_count": 0.0,
+            "building_near_poi_area_m2": 0.0,
+            "rail_length_m": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "houston4_planet__planet_planet_executed__r004",
+          "task_idx": 2,
+          "task_score": 0.0,
+          "field_scores": {
+            "building_near_shelter_count": 0.0,
+            "building_near_shelter_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "houston4_planet__planet_planet_executed__r004",
+          "task_idx": 3,
+          "task_score": 0.0,
+          "field_scores": {
+            "building_near_park_count": 0.0,
+            "building_near_park_area_m2": 0.0,
+            "rail_length_m": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "guatemala_volcano_00000004__xbd_agent_benchv1_xbd_agent_benchv2_executed__r001",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "affected_road_length_m": 0.0
+          },
+          "n_scored_fields": 1,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "guatemala_volcano_00000004__xbd_agent_benchv1_xbd_agent_benchv2_executed__r001",
+          "task_idx": 1,
+          "task_score": 0.0,
+          "field_scores": {
+            "intact_building_near_lava_count": 0.0
+          },
+          "n_scored_fields": 1,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "guatemala_volcano_00000018__xbd_agent_benchv1_xbd_agent_benchv2_executed__r002",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "building_near_lava_count": 0.0
+          },
+          "n_scored_fields": 1,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "hurricane_florence_00000034__xbd_agent_benchv1_xbd_agent_benchv2_executed__r003",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "building_overlap_flood_count": 0.0,
+            "building_overlap_flood_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "hurricane_florence_00000048__xbd_agent_benchv1_xbd_agent_benchv2_executed__r004",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "building_overlap_flood_count": 0.0,
+            "building_overlap_flood_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "hurricane_florence_00000052__xbd_agent_benchv1_xbd_agent_benchv2_executed__r005",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "damaged_building_overlap_flood_count": 0.0,
+            "damaged_building_overlap_flood_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "hurricane_florence_00000089__xbd_agent_benchv1_xbd_agent_benchv2_executed__r006",
+          "task_idx": 0,
+          "task_score": 1.0,
+          "field_scores": {
+            "damaged_building_overlap_flood_count": 1.0,
+            "damaged_building_overlap_flood_area_m2": 1.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 1.0,
+          "t_ord": 0.8,
+          "t_em": 0.2,
+          "par_acc": 0.6,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "hurricane_florence_00000113__xbd_agent_benchv1_xbd_agent_benchv2_executed__r007",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "building_overlap_flood_count": 0.0,
+            "building_overlap_flood_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "hurricane_florence_00000162__xbd_agent_benchv1_xbd_agent_benchv2_executed__r009",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "damaged_building_near_flood_count": 0.0,
+            "damaged_building_near_flood_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "hurricane_florence_00000211__xbd_agent_benchv1_xbd_agent_benchv2_executed__r010",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "damaged_building_overlap_flood_count": 0.0,
+            "damaged_building_overlap_flood_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "hurricane_florence_00000237__xbd_agent_benchv1_xbd_agent_benchv2_executed__r011",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "flooded_playground_overlap_flood_count": 0.0,
+            "flooded_playground_overlap_flood_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "hurricane_florence_00000268__xbd_agent_benchv1_xbd_agent_benchv2_executed__r012",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "damaged_building_overlap_flood_count": 0.0,
+            "damaged_building_overlap_flood_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "hurricane_florence_00000380__xbd_agent_benchv1_xbd_agent_benchv2_executed__r015",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "nearest_building_distance_m": 0.0
+          },
+          "n_scored_fields": 1,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "hurricane_florence_00000409__xbd_agent_benchv1_xbd_agent_benchv2_executed__r017",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "building_overlap_flood_count": 0.0,
+            "building_overlap_flood_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "hurricane_florence_00000411__xbd_agent_benchv1_xbd_agent_benchv2_executed__r018",
+          "task_idx": 0,
+          "task_score": null,
+          "field_scores": {},
+          "n_scored_fields": 0,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "hurricane_florence_00000433__xbd_agent_benchv1_xbd_agent_benchv2_executed__r019",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "damaged_building_overlap_flood_count": 0.0,
+            "damaged_building_overlap_flood_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "hurricane_florence_00000472__xbd_agent_benchv1_xbd_agent_benchv2_executed__r021",
+          "task_idx": 0,
+          "task_score": 1.0,
+          "field_scores": {
+            "damaged_building_near_flood_count": 1.0,
+            "damaged_building_near_flood_area_m2": 1.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 1.0,
+          "t_ord": 0.666667,
+          "t_em": 0.166667,
+          "par_acc": 0.333333,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "hurricane_florence_00000473__xbd_agent_benchv1_xbd_agent_benchv2_executed__r022",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "building_overlap_flood_count": 0.0,
+            "building_overlap_flood_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "hurricane_harvey_00000001__xbd_agent_benchv1_xbd_agent_benchv2_executed__r024",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "damaged_building_overlap_flood_count": 0.0,
+            "damaged_building_overlap_flood_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "hurricane_harvey_00000114__xbd_agent_benchv1_xbd_agent_benchv2_executed__r025",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "damaged_flood_overlap_building_count": 0.0,
+            "damaged_flood_overlap_building_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "hurricane_harvey_00000248__xbd_agent_benchv1_xbd_agent_benchv2_executed__r027",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "playground_overlap_flood_count": 0.0,
+            "playground_overlap_flood_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "hurricane_matthew_00000302__xbd_agent_benchv1_xbd_agent_benchv2_executed__r030",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "intact_building_near_destroyed_building_count": 0.0
+          },
+          "n_scored_fields": 1,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "hurricane_michael_00000059__xbd_agent_benchv1_xbd_agent_benchv2_executed__r031",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "destroyed_building_near_flood_count": 0.0,
+            "destroyed_building_near_flood_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "hurricane_michael_00000149__xbd_agent_benchv1_xbd_agent_benchv2_executed__r032",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "damaged_vehicle_near_building_count": 0.0
+          },
+          "n_scored_fields": 1,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "hurricane_michael_00000215__xbd_agent_benchv1_xbd_agent_benchv2_executed__r036",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "destroyed_building_near_road_count": 0.0
+          },
+          "n_scored_fields": 1,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "lower_puna_volcano_00000068__xbd_agent_benchv1_xbd_agent_benchv2_executed__r051",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "intact_building_near_lava_count": 0.0,
+            "intact_building_near_lava_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "lower_puna_volcano_00000091__xbd_agent_benchv1_xbd_agent_benchv2_executed__r052",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "intact_lava_near_building_count": 0.0,
+            "intact_lava_near_building_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "lower_puna_volcano_00000142__xbd_agent_benchv1_xbd_agent_benchv2_executed__r055",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "intact_building_near_lava_count": 0.0
+          },
+          "n_scored_fields": 1,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "lower_puna_volcano_00000149__xbd_agent_benchv1_xbd_agent_benchv2_executed__r056",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "destroyed_building_overlap_lava_count": 0.0,
+            "destroyed_building_overlap_lava_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "lower_puna_volcano_00000160__xbd_agent_benchv1_xbd_agent_benchv2_executed__r057",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "intact_building_near_lava_count": 0.0
+          },
+          "n_scored_fields": 1,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "lower_puna_volcano_00000211__xbd_agent_benchv1_xbd_agent_benchv2_executed__r058",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "intact_building_near_lava_count": 0.0
+          },
+          "n_scored_fields": 1,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "lower_puna_volcano_00000249__xbd_agent_benchv1_xbd_agent_benchv2_executed__r060",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "destroyed_building_overlap_lava_count": 0.0,
+            "destroyed_building_overlap_lava_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "lower_puna_volcano_00000255__xbd_agent_benchv1_xbd_agent_benchv2_executed__r061",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "building_overlap_lava_count": 0.0,
+            "building_overlap_lava_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "lower_puna_volcano_00000255__xbd_agent_benchv1_xbd_agent_benchv2_executed__r061",
+          "task_idx": 1,
+          "task_score": 0.0,
+          "field_scores": {
+            "intact_building_near_lava_count": 0.0
+          },
+          "n_scored_fields": 1,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "mexico_earthquake_00000059__xbd_agent_benchv1_xbd_agent_benchv2_executed__r063",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "damaged_building_near_road_count": 0.0,
+            "damaged_building_near_road_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "midwest_flooding_00000000__xbd_agent_benchv1_xbd_agent_benchv2_executed__r065",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "flooded_vehicle_overlap_flood_count": 0.0
+          },
+          "n_scored_fields": 1,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "midwest_flooding_00000230__xbd_agent_benchv1_xbd_agent_benchv2_executed__r067",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "building_overlap_flood_count": 0.0,
+            "building_overlap_flood_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "midwest_flooding_00000369__xbd_agent_benchv1_xbd_agent_benchv2_executed__r070",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "building_overlap_flood_count": 0.0,
+            "building_overlap_flood_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "midwest_flooding_00000373__xbd_agent_benchv1_xbd_agent_benchv2_executed__r071",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "harbor_overlap_flood_count": 0.0,
+            "harbor_overlap_flood_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "midwest_flooding_00000410__xbd_agent_benchv1_xbd_agent_benchv2_executed__r072",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "intact_road_length_m": 0.0
+          },
+          "n_scored_fields": 1,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "moore_tornado_00000003__xbd_agent_benchv1_xbd_agent_benchv2_executed__r073",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "intact_building_near_destroyed_building_count": 0.0
+          },
+          "n_scored_fields": 1,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "moore_tornado_00000110__xbd_agent_benchv1_xbd_agent_benchv2_executed__r076",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "damaged_pool_near_building_count": 0.0,
+            "damaged_pool_near_building_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "moore_tornado_00000115__xbd_agent_benchv1_xbd_agent_benchv2_executed__r077",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "destroyed_building_near_road_count": 0.0
+          },
+          "n_scored_fields": 1,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "nepal_flooding_00000031__xbd_agent_benchv1_xbd_agent_benchv2_executed__r079",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "building_overlap_flood_count": 0.0,
+            "building_overlap_flood_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "palu_tsunami_00000004__xbd_agent_benchv1_xbd_agent_benchv2_executed__r082",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "damaged_building_near_road_count": 0.0,
+            "damaged_building_near_road_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "palu_tsunami_00000007__xbd_agent_benchv1_xbd_agent_benchv2_executed__r083",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "intact_road_length_m": 0.0
+          },
+          "n_scored_fields": 1,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "palu_tsunami_00000018__xbd_agent_benchv1_xbd_agent_benchv2_executed__r084",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "intact_building_near_flood_count": 0.0
+          },
+          "n_scored_fields": 1,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "palu_tsunami_00000019__xbd_agent_benchv1_xbd_agent_benchv2_executed__r085",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "ship_overlap_harbor_count": 0.0,
+            "ship_overlap_harbor_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "palu_tsunami_00000030__xbd_agent_benchv1_xbd_agent_benchv2_executed__r086",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "destroyed_building_near_flood_count": 0.0,
+            "destroyed_building_near_flood_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "palu_tsunami_00000047__xbd_agent_benchv1_xbd_agent_benchv2_executed__r087",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "intact_building_near_flood_count": 0.0
+          },
+          "n_scored_fields": 1,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "palu_tsunami_00000053__xbd_agent_benchv1_xbd_agent_benchv2_executed__r088",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "playground_overlap_flood_count": 0.0,
+            "playground_overlap_flood_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "palu_tsunami_00000060__xbd_agent_benchv1_xbd_agent_benchv2_executed__r090",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "harbor_overlap_flood_count": 0.0,
+            "harbor_overlap_flood_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "palu_tsunami_00000136__xbd_agent_benchv1_xbd_agent_benchv2_executed__r095",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "road_overlap_flood_count": 0.0,
+            "road_overlap_flood_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "palu_tsunami_00000160__xbd_agent_benchv1_xbd_agent_benchv2_executed__r097",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "intact_building_near_flood_count": 0.0,
+            "intact_building_near_flood_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "palu_tsunami_00000165__xbd_agent_benchv1_xbd_agent_benchv2_executed__r099",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "intact_building_near_road_count": 0.0,
+            "intact_building_near_road_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "palu_tsunami_00000169__xbd_agent_benchv1_xbd_agent_benchv2_executed__r102",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "intact_building_near_road_count": 0.0,
+            "intact_building_near_road_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "palu_tsunami_00000170__xbd_agent_benchv1_xbd_agent_benchv2_executed__r103",
+          "task_idx": 0,
+          "task_score": 1.0,
+          "field_scores": {
+            "nearest_building_distance_m": 1.0
+          },
+          "n_scored_fields": 1,
+          "t_any": 1.0,
+          "t_ord": 0.8,
+          "t_em": 0.2,
+          "par_acc": 0.6,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "portugal_wildfire_00001081__xbd_agent_benchv1_xbd_agent_benchv2_executed__r107",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "building_near_road_count": 0.0
+          },
+          "n_scored_fields": 1,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "santa_rosa_wildfire_00000035__xbd_agent_benchv1_xbd_agent_benchv2_executed__r110",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "destroyed_building_near_road_count": 0.0,
+            "destroyed_building_near_road_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "santa_rosa_wildfire_00000063__xbd_agent_benchv1_xbd_agent_benchv2_executed__r115",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "destroyed_pool_near_building_count": 0.0
+          },
+          "n_scored_fields": 1,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "santa_rosa_wildfire_00000077__xbd_agent_benchv1_xbd_agent_benchv2_executed__r116",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "destroyed_pool_near_building_count": 0.0
+          },
+          "n_scored_fields": 1,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "santa_rosa_wildfire_00000121__xbd_agent_benchv1_xbd_agent_benchv2_executed__r119",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "destroyed_pool_near_building_count": 0.0
+          },
+          "n_scored_fields": 1,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "santa_rosa_wildfire_00000260__xbd_agent_benchv1_xbd_agent_benchv2_executed__r121",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "intact_pool_near_road_count": 0.0
+          },
+          "n_scored_fields": 1,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "socal_fire_00001176__xbd_agent_benchv1_xbd_agent_benchv2_executed__r127",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "destroyed_pool_near_building_count": 0.0
+          },
+          "n_scored_fields": 1,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "socal_fire_00001252__xbd_agent_benchv1_xbd_agent_benchv2_executed__r128",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "intact_road_length_m": 0.0
+          },
+          "n_scored_fields": 1,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "beirut_sar_align_ext__extension__r002",
+          "task_idx": 0,
+          "task_score": 0.75,
+          "field_scores": {
+            "aligned_raster_shape": 1.0,
+            "target_pixel_size_m": 1.0,
+            "damaged_building_polygon_count": 0.0,
+            "damaged_building_total_area_m2": 1.0
+          },
+          "n_scored_fields": 4,
+          "t_any": 1.0,
+          "t_ord": 0.8,
+          "t_em": 0.6,
+          "par_acc": 0.6,
+          "eff": 0.833333
+        },
+        {
+          "sample_id": "beirut_voronoi_ext__extension__r003",
+          "task_idx": 0,
+          "task_score": 1.0,
+          "field_scores": {
+            "hospital_count": 1.0,
+            "voronoi_cell_count": 1.0,
+            "dissolved_polygon_count": 1.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 1.0,
+          "t_ord": 1.0,
+          "t_em": 1.0,
+          "par_acc": 0.888889,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "beirut_damage_simplify_ext__extension__r004",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "damaged_polygon_count": 0.0,
+            "original_vertex_count": 0.0,
+            "simplified_vertex_count": 0.0,
+            "pois_inside_damage_count": 0.0
+          },
+          "n_scored_fields": 4,
+          "t_any": 1.0,
+          "t_ord": 1.0,
+          "t_em": 1.0,
+          "par_acc": 0.933333,
+          "eff": 1.0
+        }
+      ]
+    },
+    "t3": {
+      "dim_score": 0.066167,
+      "n_tasks": 100,
+      "n_scored_tasks": 100,
+      "t_any": 0.12,
+      "t_ord": 0.114111,
+      "t_em": 0.088111,
+      "par_acc": 0.091635,
+      "eff": 0.986745,
+      "tasks": [
+        {
+          "sample_id": "hawaii_wildfire_polygon4__disasterm3_disasterm3_executed__r004",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "largest_intact_building_area_m2": 0.0,
+            "largest_intact_building_polygon_path": 0.0,
+            "largest_intact_building_centroid__point_geo": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "libya_flood_4_8__disasterm3_disasterm3_executed__r010",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "largest_destroyed_building_area_m2": 0.0,
+            "largest_destroyed_building_polygon_path": 0.0,
+            "largest_destroyed_building_centroid__point_px": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 1.0,
+          "t_ord": 1.0,
+          "t_em": 1.0,
+          "par_acc": 1.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "morocco_earthquake1_polygon1__disasterm3_disasterm3_executed__r011",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "largest_destroyed_building_area_m2": 0.0,
+            "largest_destroyed_building_polygon_path": 0.0,
+            "largest_destroyed_building_centroid__point_px": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "noto_earthquake_polygon2_pathfinding__disasterm3_disasterm3_executed__r013",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "nearest_intact_clinic_name": 0.0,
+            "nearest_intact_clinic_distance_m": 0.0,
+            "source_name": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "shovi_landslide1__disasterm3_disasterm3_executed__r015",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "largest_destroyed_building_area_m2": 0.0,
+            "largest_building_polygon_path": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "noto_earthquake_polygon2_pathfinding_sar__disasterm3_disasterm3_sar_executed__r002",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "nearest_intact_clinic_name": 0.0,
+            "nearest_intact_clinic_distance_m": 0.0,
+            "source_name": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "hawaii_wildfire_polygon4__disasterm3_disasterm3_sar_executed__r007",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "largest_intact_building_area_m2": 0.0,
+            "largest_intact_building_polygon_path": 0.0,
+            "largest_intact_building_centroid__point_geo": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "libya_flood_4_8__disasterm3_disasterm3_sar_executed__r009",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "largest_destroyed_building_area_m2": 0.0,
+            "largest_destroyed_building_polygon_path": 0.0,
+            "largest_destroyed_building_centroid__point_px": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "la_palma_volcano_00000519__disasterm3_disasterm3_sar_executed__r014",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "largest_destroyed_building_area_m2": 0.0,
+            "largest_destroyed_building_polygon_path": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001",
+          "task_idx": 0,
+          "task_score": 0.8,
+          "field_scores": {
+            "clearance_hours": 0.0,
+            "truck_trips_count": 1.0,
+            "available_vehicle_count": 1.0,
+            "debris_volume_m3": 1.0,
+            "building_volume_m3": 1.0
+          },
+          "n_scored_fields": 5,
+          "t_any": 1.0,
+          "t_ord": 0.777778,
+          "t_em": 0.111111,
+          "par_acc": 0.111111,
+          "eff": 0.692308
+        },
+        {
+          "sample_id": "rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "clearance_hours": 0.0,
+            "truck_trips_count": 0.0,
+            "available_vehicle_count": 0.0,
+            "debris_volume_m3": 0.0,
+            "tree_volume_m3": 0.0
+          },
+          "n_scored_fields": 5,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002",
+          "task_idx": 1,
+          "task_score": 0.333333,
+          "field_scores": {
+            "top_grid_row": 0.0,
+            "top_grid_col": 0.0,
+            "top_staging_score": 1.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 1.0,
+          "t_ord": 1.0,
+          "t_em": 1.0,
+          "par_acc": 1.0,
+          "eff": 0.857143
+        },
+        {
+          "sample_id": "rescuenet_small_patch_10845__mayfield_small_patch_samples_executed__r003",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "clearance_hours": 0.0,
+            "truck_trips_count": 0.0,
+            "available_vehicle_count": 0.0,
+            "debris_volume_m3": 0.0,
+            "building_volume_m3": 0.0
+          },
+          "n_scored_fields": 5,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "rescuenet_small_patch_10845__mayfield_small_patch_samples_executed__r003",
+          "task_idx": 1,
+          "task_score": 0.0,
+          "field_scores": {
+            "top_grid_row": 0.0,
+            "top_grid_col": 0.0,
+            "top_staging_score": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "rescuenet_small_patch_10899__mayfield_small_patch_samples_executed__r004",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "top_grid_row": 0.0,
+            "top_grid_col": 0.0,
+            "top_staging_score": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "rescuenet_small_patch_10912__mayfield_small_patch_samples_executed__r005",
+          "task_idx": 0,
+          "task_score": 0.333333,
+          "field_scores": {
+            "top_grid_row": 0.0,
+            "top_grid_col": 0.0,
+            "top_priority_score": 1.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 1.0,
+          "t_ord": 1.0,
+          "t_em": 1.0,
+          "par_acc": 0.761905,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "rescuenet_small_patch_10956__mayfield_small_patch_samples_executed__r006",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "top_grid_row": 0.0,
+            "top_grid_col": 0.0,
+            "top_priority_score": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "rescuenet_small_patch_10987__mayfield_small_patch_samples_executed__r007",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "top_grid_row": 0.0,
+            "top_grid_col": 0.0,
+            "top_priority_score": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "rescuenet_small_patch_11111__mayfield_small_patch_samples_executed__r008",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "clearance_hours": 0.0,
+            "truck_trips_count": 0.0,
+            "available_vehicle_count": 0.0,
+            "debris_volume_m3": 0.0,
+            "building_volume_m3": 0.0
+          },
+          "n_scored_fields": 5,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "rescuenet_small_patch_11111__mayfield_small_patch_samples_executed__r008",
+          "task_idx": 1,
+          "task_score": 0.0,
+          "field_scores": {
+            "clearance_hours": 0.0,
+            "truck_trips_count": 0.0,
+            "available_vehicle_count": 0.0,
+            "debris_volume_m3": 0.0,
+            "tree_volume_m3": 0.0
+          },
+          "n_scored_fields": 5,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "rescuenet_small_patch_11164__mayfield_small_patch_samples_executed__r009",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "clearance_hours": 0.0,
+            "truck_trips_count": 0.0,
+            "available_vehicle_count": 0.0,
+            "debris_volume_m3": 0.0,
+            "building_volume_m3": 0.0
+          },
+          "n_scored_fields": 5,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "rescuenet_small_patch_11164__mayfield_small_patch_samples_executed__r009",
+          "task_idx": 1,
+          "task_score": 0.0,
+          "field_scores": {
+            "top_grid_row": 0.0,
+            "top_grid_col": 0.0,
+            "top_staging_score": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "rescuenet_small_patch_11175__mayfield_small_patch_samples_executed__r010",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "top_grid_row": 0.0,
+            "top_grid_col": 0.0,
+            "top_staging_score": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "rescuenet_small_patch_11175__mayfield_small_patch_samples_executed__r010",
+          "task_idx": 1,
+          "task_score": 0.0,
+          "field_scores": {
+            "top_grid_row": 0.0,
+            "top_grid_col": 0.0,
+            "top_priority_score": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "houston4_planet__planet_planet_executed__r004",
+          "task_idx": 0,
+          "task_score": 0.25,
+          "field_scores": {
+            "densest_cell_row": 0.0,
+            "densest_cell_col": 1.0,
+            "densest_cell_score": 0.0,
+            "densest_cell_centroid__point_geo": 0.0
+          },
+          "n_scored_fields": 4,
+          "t_any": 1.0,
+          "t_ord": 1.0,
+          "t_em": 0.666667,
+          "par_acc": 0.666667,
+          "eff": 0.75
+        },
+        {
+          "sample_id": "guatemala_volcano_00000004__xbd_agent_benchv1_xbd_agent_benchv2_executed__r001",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "lava_volume_m3": 0.0,
+            "largest_lava_area_m2": 0.0,
+            "largest_lava_polygon_path": 0.0
+          },
+          "n_scored_fields": 4,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "guatemala_volcano_00000018__xbd_agent_benchv1_xbd_agent_benchv2_executed__r002",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "lava_volume_m3": 0.0,
+            "lava_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "hurricane_florence_00000048__xbd_agent_benchv1_xbd_agent_benchv2_executed__r004",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "debris_volume_m3": 0.0,
+            "damaged_road_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "hurricane_florence_00000268__xbd_agent_benchv1_xbd_agent_benchv2_executed__r012",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "water_volume_m3": 0.0,
+            "flood_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "hurricane_florence_00000361__xbd_agent_benchv1_xbd_agent_benchv2_executed__r013",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "road_volume_m3": 0.0,
+            "road_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "hurricane_florence_00000374__xbd_agent_benchv1_xbd_agent_benchv2_executed__r014",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "debris_volume_m3": 0.0,
+            "destroyed_building_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "hurricane_florence_00000473__xbd_agent_benchv1_xbd_agent_benchv2_executed__r022",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "road_volume_m3": 0.0,
+            "flooded_road_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "hurricane_harvey_00000001__xbd_agent_benchv1_xbd_agent_benchv2_executed__r024",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "water_volume_m3": 0.0,
+            "flood_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "hurricane_harvey_00000114__xbd_agent_benchv1_xbd_agent_benchv2_executed__r025",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "debris_volume_m3": 0.0,
+            "destroyed_building_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028",
+          "task_idx": 0,
+          "task_score": 0.5,
+          "field_scores": {
+            "destroyed_building_count": 1.0,
+            "min_distance_m": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 1.0,
+          "t_ord": 0.8,
+          "t_em": 0.2,
+          "par_acc": 0.6,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "hurricane_matthew_00000088__xbd_agent_benchv1_xbd_agent_benchv2_executed__r029",
+          "task_idx": 0,
+          "task_score": 0.5,
+          "field_scores": {
+            "largest_destroyed_building_area_m2": 0.0,
+            "largest_building_polygon_path": 1.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "hurricane_michael_00000165__xbd_agent_benchv1_xbd_agent_benchv2_executed__r033",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "damaged_building_near_road_count": 0.0,
+            "damaged_building_near_road_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "hurricane_michael_00000211__xbd_agent_benchv1_xbd_agent_benchv2_executed__r034",
+          "task_idx": 0,
+          "task_score": 0.5,
+          "field_scores": {
+            "destroyed_building_near_road_count": 1.0,
+            "destroyed_building_near_road_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 1.0,
+          "t_ord": 0.833333,
+          "t_em": 0.166667,
+          "par_acc": 0.666667,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "hurricane_michael_00000212__xbd_agent_benchv1_xbd_agent_benchv2_executed__r035",
+          "task_idx": 0,
+          "task_score": 1.0,
+          "field_scores": {
+            "truck_trips_count": 1.0,
+            "debris_volume_m3": 1.0,
+            "destroyed_building_area_m2": 1.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 1.0,
+          "t_ord": 1.0,
+          "t_em": 1.0,
+          "par_acc": 1.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "joplin_tornado_00000011__xbd_agent_benchv1_xbd_agent_benchv2_executed__r039",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "debris_volume_m3": 0.0,
+            "destroyed_building_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "joplin_tornado_00000014__xbd_agent_benchv1_xbd_agent_benchv2_executed__r040",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "debris_volume_m3": 0.0,
+            "road_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "joplin_tornado_00000020__xbd_agent_benchv1_xbd_agent_benchv2_executed__r041",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "damaged_building_near_road_count": 0.0,
+            "damaged_building_near_road_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "joplin_tornado_00000071__xbd_agent_benchv1_xbd_agent_benchv2_executed__r043",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "debris_volume_m3": 0.0,
+            "destroyed_building_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "joplin_tornado_00000089__xbd_agent_benchv1_xbd_agent_benchv2_executed__r044",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "destroyed_building_near_road_count": 0.0,
+            "destroyed_building_near_road_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "joplin_tornado_00000127__xbd_agent_benchv1_xbd_agent_benchv2_executed__r045",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "destroyed_building_near_road_count": 0.0,
+            "destroyed_building_near_road_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "joplin_tornado_00000142__xbd_agent_benchv1_xbd_agent_benchv2_executed__r047",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "debris_volume_m3": 0.0,
+            "destroyed_building_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "joplin_tornado_00000145__xbd_agent_benchv1_xbd_agent_benchv2_executed__r048",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "debris_volume_m3": 0.0,
+            "destroyed_building_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "lower_puna_volcano_00000068__xbd_agent_benchv1_xbd_agent_benchv2_executed__r051",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "debris_volume_m3": 0.0,
+            "destroyed_building_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "lower_puna_volcano_00000091__xbd_agent_benchv1_xbd_agent_benchv2_executed__r052",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "lava_volume_m3": 0.0,
+            "lava_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "lower_puna_volcano_00000135__xbd_agent_benchv1_xbd_agent_benchv2_executed__r054",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "lava_volume_m3": 0.0,
+            "lava_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "lower_puna_volcano_00000142__xbd_agent_benchv1_xbd_agent_benchv2_executed__r055",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "lava_volume_m3": 0.0,
+            "lava_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "lower_puna_volcano_00000249__xbd_agent_benchv1_xbd_agent_benchv2_executed__r060",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "lava_volume_m3": 0.0,
+            "lava_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "lower_puna_volcano_00000269__xbd_agent_benchv1_xbd_agent_benchv2_executed__r062",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "road_volume_m3": 0.0,
+            "road_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "mexico_earthquake_00000142__xbd_agent_benchv1_xbd_agent_benchv2_executed__r064",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "debris_volume_m3": 0.0,
+            "destroyed_building_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "midwest_flooding_00000215__xbd_agent_benchv1_xbd_agent_benchv2_executed__r066",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "debris_volume_m3": 0.0,
+            "destroyed_building_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "midwest_flooding_00000230__xbd_agent_benchv1_xbd_agent_benchv2_executed__r067",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "road_volume_m3": 0.0,
+            "flooded_road_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "midwest_flooding_00000297__xbd_agent_benchv1_xbd_agent_benchv2_executed__r069",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "water_volume_m3": 0.0,
+            "largest_flood_area_m2": 0.0,
+            "largest_flood_polygon_path": 0.0
+          },
+          "n_scored_fields": 4,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "midwest_flooding_00000369__xbd_agent_benchv1_xbd_agent_benchv2_executed__r070",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "water_volume_m3": 0.0,
+            "flood_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "midwest_flooding_00000410__xbd_agent_benchv1_xbd_agent_benchv2_executed__r072",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "water_volume_m3": 0.0,
+            "flood_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "moore_tornado_00000056__xbd_agent_benchv1_xbd_agent_benchv2_executed__r074",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "damaged_building_near_road_count": 0.0,
+            "damaged_building_near_road_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "moore_tornado_00000057__xbd_agent_benchv1_xbd_agent_benchv2_executed__r075",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "damaged_building_near_road_count": 0.0,
+            "damaged_building_near_road_area_m2": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "moore_tornado_00000125__xbd_agent_benchv1_xbd_agent_benchv2_executed__r078",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "debris_volume_m3": 0.0,
+            "destroyed_building_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "nepal_flooding_00000031__xbd_agent_benchv1_xbd_agent_benchv2_executed__r079",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "debris_volume_m3": 0.0,
+            "road_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "nepal_flooding_00000190__xbd_agent_benchv1_xbd_agent_benchv2_executed__r080",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "water_volume_m3": 0.0,
+            "flood_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "palu_tsunami_00000004__xbd_agent_benchv1_xbd_agent_benchv2_executed__r082",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "debris_volume_m3": 0.0,
+            "road_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "palu_tsunami_00000053__xbd_agent_benchv1_xbd_agent_benchv2_executed__r088",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "debris_volume_m3": 0.0,
+            "destroyed_building_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "palu_tsunami_00000066__xbd_agent_benchv1_xbd_agent_benchv2_executed__r092",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "debris_volume_m3": 0.0,
+            "destroyed_building_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "palu_tsunami_00000138__xbd_agent_benchv1_xbd_agent_benchv2_executed__r096",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "debris_volume_m3": 0.0,
+            "destroyed_building_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "palu_tsunami_00000166__xbd_agent_benchv1_xbd_agent_benchv2_executed__r100",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "debris_volume_m3": 0.0,
+            "destroyed_building_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "palu_tsunami_00000168__xbd_agent_benchv1_xbd_agent_benchv2_executed__r101",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "debris_volume_m3": 0.0,
+            "destroyed_building_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "palu_tsunami_00000180__xbd_agent_benchv1_xbd_agent_benchv2_executed__r104",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "debris_volume_m3": 0.0,
+            "destroyed_building_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "palu_tsunami_00000182__xbd_agent_benchv1_xbd_agent_benchv2_executed__r105",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "largest_destroyed_building_area_m2": 0.0,
+            "largest_building_polygon_path": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "portugal_wildfire_00000174__xbd_agent_benchv1_xbd_agent_benchv2_executed__r106",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "pool_volume_m3": 0.0,
+            "pool_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "santa_rosa_wildfire_00000035__xbd_agent_benchv1_xbd_agent_benchv2_executed__r110",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "debris_volume_m3": 0.0,
+            "destroyed_building_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "santa_rosa_wildfire_00000036__xbd_agent_benchv1_xbd_agent_benchv2_executed__r111",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "debris_volume_m3": 0.0,
+            "destroyed_building_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "santa_rosa_wildfire_00000096__xbd_agent_benchv1_xbd_agent_benchv2_executed__r118",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "debris_volume_m3": 0.0,
+            "destroyed_building_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "santa_rosa_wildfire_00000147__xbd_agent_benchv1_xbd_agent_benchv2_executed__r120",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "debris_volume_m3": 0.0,
+            "destroyed_building_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "santa_rosa_wildfire_00000280__xbd_agent_benchv1_xbd_agent_benchv2_executed__r122",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "nearest_road_distance_m": 0.0
+          },
+          "n_scored_fields": 1,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "santa_rosa_wildfire_00000342__xbd_agent_benchv1_xbd_agent_benchv2_executed__r124",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "debris_volume_m3": 0.0,
+            "destroyed_building_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "socal_fire_00000049__xbd_agent_benchv1_xbd_agent_benchv2_executed__r125",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "destroyed_building_length_m": 0.0
+          },
+          "n_scored_fields": 1,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "socal_fire_00000350__xbd_agent_benchv1_xbd_agent_benchv2_executed__r126",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "debris_volume_m3": 0.0,
+            "road_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "tuscaloosa_tornado_00000259__xbd_agent_benchv1_xbd_agent_benchv2_executed__r129",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "debris_volume_m3": 0.0,
+            "road_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "tuscaloosa_tornado_00000318__xbd_agent_benchv1_xbd_agent_benchv2_executed__r130",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "debris_volume_m3": 0.0,
+            "destroyed_building_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "woolsey_fire_00000702__xbd_agent_benchv1_xbd_agent_benchv2_executed__r132",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "road_length_m": 0.0
+          },
+          "n_scored_fields": 1,
+          "t_any": 1.0,
+          "t_ord": 1.0,
+          "t_em": 0.666667,
+          "par_acc": 0.5,
+          "eff": 0.5
+        },
+        {
+          "sample_id": "woolsey_fire_00000702__xbd_agent_benchv1_xbd_agent_benchv2_executed__r132",
+          "task_idx": 1,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "debris_volume_m3": 0.0,
+            "destroyed_building_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "hurricane_harvey_00000248_augbench09__xbd_agent_benchv1_xbd_agent_benchv2_executed__r141",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "water_volume_m3": 0.0,
+            "flood_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "palu_tsunami_00000053_augbench10__xbd_agent_benchv1_xbd_agent_benchv2_executed__r142",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "water_volume_m3": 0.0,
+            "flood_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "midwest_flooding_00000373_augbench12__xbd_agent_benchv1_xbd_agent_benchv2_executed__r144",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "water_volume_m3": 0.0,
+            "flood_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "midwest_flooding_00000410_augbench23__xbd_agent_benchv1_xbd_agent_benchv2_executed__r155",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "water_volume_m3": 0.0,
+            "flood_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "palu_tsunami_00000060_augbench34__xbd_agent_benchv1_xbd_agent_benchv2_executed__r166",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "truck_trips_count": 0.0,
+            "water_volume_m3": 0.0,
+            "flood_area_m2": 0.0
+          },
+          "n_scored_fields": 3,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "multi_district_priority_ext__extension__r005",
+          "task_idx": 0,
+          "task_score": 1.0,
+          "field_scores": {
+            "priority_ranking": 1.0,
+            "top_priority_district": 1.0,
+            "top_priority_score": 1.0,
+            "allocations": 1.0,
+            "allocated_total": 1.0
+          },
+          "n_scored_fields": 5,
+          "t_any": 1.0,
+          "t_ord": 1.0,
+          "t_em": 1.0,
+          "par_acc": 0.857143,
+          "eff": 0.875
+        },
+        {
+          "sample_id": "beirut_road_repair_ext__extension__r006",
+          "task_idx": 0,
+          "task_score": 0.4,
+          "field_scores": {
+            "graph_node_count": 0.0,
+            "graph_edge_count": 0.0,
+            "repair_edge_count": 0.0,
+            "shortest_path_length_m": 1.0,
+            "shortest_path_node_count": 1.0
+          },
+          "n_scored_fields": 5,
+          "t_any": 1.0,
+          "t_ord": 1.0,
+          "t_em": 1.0,
+          "par_acc": 1.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "hurricane_florence_00000162__xbd_agent_benchv1_road_routine__r001",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "route_distance_m": 0.0,
+            "route_distance_px": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "hurricane_michael_00000023__xbd_agent_benchv1_road_routine__r002",
+          "task_idx": 0,
+          "task_score": 1.0,
+          "field_scores": {
+            "route_distance_m": 1.0,
+            "route_distance_px": 1.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 1.0,
+          "t_ord": 1.0,
+          "t_em": 1.0,
+          "par_acc": 1.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "joplin_tornado_00000000__xbd_agent_benchv1_road_routine__r003",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "route_distance_m": 0.0,
+            "route_distance_px": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "moore_tornado_00000016__xbd_agent_benchv1_road_routine__r004",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "route_distance_m": 0.0,
+            "route_distance_px": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "palu_tsunami_00000002__xbd_agent_benchv1_road_routine__r005",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "route_distance_m": 0.0,
+            "route_distance_px": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "lower_puna_volcano_00000142__xbd_agent_benchv1_road_routine__r006",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "route_distance_m": 0.0,
+            "route_distance_px": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "portugal_wildfire_00000174__xbd_agent_benchv1_road_routine__r007",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "route_distance_m": 0.0,
+            "route_distance_px": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        },
+        {
+          "sample_id": "midwest_flooding_00000000__xbd_agent_benchv1_road_routine__r008",
+          "task_idx": 0,
+          "task_score": 0.0,
+          "field_scores": {
+            "route_distance_m": 0.0,
+            "route_distance_px": 0.0
+          },
+          "n_scored_fields": 2,
+          "t_any": 0.0,
+          "t_ord": 0.0,
+          "t_em": 0.0,
+          "par_acc": 0.0,
+          "eff": 1.0
+        }
+      ]
+    }
+  }
+}

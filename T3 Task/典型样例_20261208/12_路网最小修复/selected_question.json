@@ -1,0 +1,22 @@
+{
+  "dimension": "t3",
+  "category": "路网最小修复",
+  "original_answer_category": "其他（体积/面积/网格等）",
+  "sample_id": "beirut_road_repair_ext__extension__r006",
+  "task_index": 0,
+  "question_id": "beirut_road_repair_ext__extension__r006_task0",
+  "question": "Using the Beirut pre/post optical imagery, segment road damage, extract road centerlines, build a road graph, and determine the minimum set of edges to repair in order to restore full connectivity of the road network. Report the road-graph node and edge counts, the number of edges that need to be repaired, and the length of the restored route in metres.",
+  "input_files": [
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_pre.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_post.tif"
+  ],
+  "expected_tools": [
+    "seg.road_damage",
+    "vec.road_centerline_extraction",
+    "vec.build_graph",
+    "vec.repair_min_edges"
+  ],
+  "order": 12,
+  "selection_reason": "该类唯一题，图连通性与最小修复边集。",
+  "case_dir": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/T3 Task/典型样例_20261208/12_路网最小修复"
+}

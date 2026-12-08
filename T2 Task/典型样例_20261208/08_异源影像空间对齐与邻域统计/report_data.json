@@ -1,0 +1,201 @@
+{
+  "dimension": "t2",
+  "category": "异源影像空间对齐与邻域统计",
+  "question_id": "beirut_sar_align_ext__extension__r002_task0",
+  "question_zh": "将贝鲁特灾后SAR重投影至EPSG:32636并重采样至0.8米，进行5×5局部均值平滑；另从灾前后光学影像提取损毁建筑。",
+  "method_zh": "SAR用于对齐和平滑，建筑损毁模型使用光学输入。应分别检查输出CRS、分辨率、影像尺寸和建筑面积。",
+  "question": "The Beirut post-disaster SAR image uses a different CRS from the pre-disaster optical. Reproject the SAR to EPSG:32636 and resample it to 0.8 m resolution to match the optical, then segment and vectorize building damage from the pre/post optical pair, and finally apply a 5x5 focal-mean filter to the aligned SAR backscatter to produce a locally smoothed map. Report the shape of the aligned raster, the number of damaged building polygons, and their total area in square metres.",
+  "mode": "IF",
+  "model": "DeepSeek V4.1 Flash Max / OpenCode Go",
+  "predicted_answer": {
+    "aligned_raster_shape": "[2012, 2012]",
+    "target_pixel_size_m": 0.8,
+    "damaged_building_polygon_count": 120,
+    "damaged_building_total_area_m2": 305441.75
+  },
+  "reference_answer": {
+    "aligned_raster_shape": [
+      2012,
+      2012
+    ],
+    "target_pixel_size_m": 0.8,
+    "damaged_building_polygon_count": 22,
+    "damaged_building_total_area_m2": 336275.2
+  },
+  "eval_spec": {
+    "aligned_raster_shape": "exact_match",
+    "target_pixel_size_m": "scalar_continuous",
+    "damaged_building_polygon_count": "scalar_count",
+    "damaged_building_total_area_m2": "scalar_continuous"
+  },
+  "answer_score": 0.75,
+  "field_scores": {
+    "aligned_raster_shape": 1.0,
+    "target_pixel_size_m": 1.0,
+    "damaged_building_polygon_count": 0.0,
+    "damaged_building_total_area_m2": 1.0
+  },
+  "trajectory_metrics": {
+    "t_any": 1.0,
+    "t_ord": 0.8,
+    "t_em": 0.6,
+    "par_acc": 0.6,
+    "eff": 0.8333333333333334
+  },
+  "elapsed_time_s": 79.99875725200036,
+  "agent_error": null,
+  "checks": [
+    {
+      "label": "Agent运行结束且没有顶层异常",
+      "passed": true,
+      "detail": "None"
+    },
+    {
+      "label": "顶层工具调用均返回有效观测",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "label": "参考链的顶层工具均已调用",
+      "passed": true,
+      "detail": "缺少=[]"
+    },
+    {
+      "label": "ras.reproject 返回文件存在：output_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_sar_align_ext__extension__r002_task0/reprojected.tif"
+    },
+    {
+      "label": "ras.resample 返回文件存在：output_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_sar_align_ext__extension__r002_task0/resampled.tif"
+    },
+    {
+      "label": "seg.building_damage 返回文件存在：mask_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_sar_align_ext__extension__r002_task0/seg_building_damage_mask_829de6.tif"
+    },
+    {
+      "label": "ras.focal_stats 返回文件存在：output_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_sar_align_ext__extension__r002_task0/resampled_focal_mean_5.tif"
+    },
+    {
+      "label": "ras.vectorize 返回文件存在：vector_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_sar_align_ext__extension__r002_task0/seg_building_damage_mask_829de6_class_2_3_72f11f.geojson"
+    },
+    {
+      "label": "ras.resample 返回文件存在：output_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_sar_align_ext__extension__r002_task0/resampled.tif"
+    },
+    {
+      "label": "ras.reproject 输出CRS为EPSG:32636",
+      "passed": true,
+      "detail": "EPSG:32636"
+    },
+    {
+      "label": "ras.resample 输出CRS为EPSG:32636",
+      "passed": true,
+      "detail": "EPSG:32636"
+    },
+    {
+      "label": "输出仿射分辨率严格为0.8米",
+      "passed": false,
+      "detail": "工具/答案=0.8001988071570576；独立复算=0.8"
+    },
+    {
+      "label": "ras.vectorize 目标类别像素数",
+      "passed": true,
+      "detail": "工具/答案=1221767；独立复算=1221767"
+    },
+    {
+      "label": "ras.vectorize 像素数×每像素面积",
+      "passed": true,
+      "detail": "工具/答案=305441.75；独立复算=305441.75"
+    },
+    {
+      "label": "矢量要素数",
+      "passed": true,
+      "detail": "工具/答案=120；独立复算=120"
+    },
+    {
+      "label": "ras.resample 输出CRS为EPSG:32636",
+      "passed": true,
+      "detail": "EPSG:32636"
+    },
+    {
+      "label": "输出仿射分辨率严格为0.8米",
+      "passed": false,
+      "detail": "工具/答案=0.8001988071570576；独立复算=0.8"
+    },
+    {
+      "label": "seg.building_damage 绘图前原始掩膜哈希已记录",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "label": "seg.building_damage 绘图后原始掩膜SHA256保持不变",
+      "passed": true,
+      "detail": "f87caae16491fe60c21dccd8a03e67343af8f489454185e466e29864cce9a570"
+    }
+  ],
+  "failed_check_count": 2,
+  "notes": [
+    "重采样工具按整型影像尺寸并保持原范围生成仿射变换，文件实际分辨率为0.800198807米，较0.8米偏差0.02485%；返回dst_pixel_size_m仍写请求值0.8。这里标记严格一致性差异，量级很小，不应误读为大的空间偏移。",
+    "本次未满分字段：damaged_building_polygon_count。字段分基于参考答案；独立检查基于本次模型产物，二者检验的问题不同。"
+  ],
+  "masks": [
+    {
+      "tool": "seg.building_damage",
+      "path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_sar_align_ext__extension__r002_task0/seg_building_damage_mask_829de6.tif",
+      "sha256": "f87caae16491fe60c21dccd8a03e67343af8f489454185e466e29864cce9a570",
+      "shape": [
+        3220,
+        3220
+      ],
+      "classes": {
+        "1": "intact",
+        "2": "partially damaged",
+        "3": "totally destroyed"
+      },
+      "counts": {
+        "0": 8362972,
+        "1": 783661,
+        "2": 689773,
+        "3": 531994
+      }
+    }
+  ],
+  "artifact_files": [
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_sar_align_ext__extension__r002_task0/reprojected.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_sar_align_ext__extension__r002_task0/resampled.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_sar_align_ext__extension__r002_task0/resampled_focal_mean_5.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_sar_align_ext__extension__r002_task0/seg_building_damage_mask_829de6.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_sar_align_ext__extension__r002_task0/seg_building_damage_mask_829de6_class_2_3_72f11f.geojson"
+  ],
+  "figures": [
+    [
+      "输入影像",
+      "inputs.png",
+      "显示预览仅作展示；分析使用原始分辨率文件。"
+    ],
+    [
+      "感知结果与原图叠加",
+      "masks.png",
+      "各行单独表示一个感知工具；类别数量为原始分辨率统计，非缩略图计数。"
+    ],
+    [
+      "对齐后SAR的局部统计图",
+      "sar_smoothed.png",
+      "直接读取本次工具输出；百分位拉伸只用于显示，不改变原始GeoTIFF。"
+    ],
+    [
+      "工具空间产物",
+      "result.png",
+      "优先展示与答案面积对应的交集；否则展示最后保存的空间文件。采用文件本身的坐标系绘制，未对输入影像做未经验证的配准叠加。"
+    ]
+  ],
+  "raw_record": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/T2 Task/典型样例_20261208/08_异源影像空间对齐与邻域统计/actual_record.json"
+}

@@ -1,0 +1,133 @@
+{
+  "dimension": "t3",
+  "category": "区域优先级与资源分配",
+  "question_id": "multi_district_priority_ext__extension__r005_task0",
+  "question_zh": "对五个模拟行政区按建筑损失0.5、道路损失0.3、受影响人口0.2计算严重度，排序并按需求分配200个救援单元，每区至少10个。",
+  "method_zh": "严重度分值和资源数量量纲不同。排序正确不代表分配正确，应检查最低保障、分配总额及比例关系。",
+  "question": "Given five simulated districts with normalised building loss, road loss, and population-affected scores, compute a weighted severity index for each district (weights: building=0.5, road=0.3, population=0.2), rank them by priority, and allocate 200 rescue units proportionally to their need with a minimum of 10 units per district. Report the priority ranking of the five districts, the top-priority district, and the allocated rescue units per district.",
+  "mode": "IF",
+  "model": "DeepSeek V4.1 Flash Max / OpenCode Go",
+  "predicted_answer": {
+    "priority_ranking": [
+      "district_C",
+      "district_A",
+      "district_E",
+      "district_B",
+      "district_D"
+    ],
+    "top_priority_district": "district_C",
+    "top_priority_score": 0.846,
+    "allocations": {
+      "district_A": 46.703,
+      "district_B": 33.583,
+      "district_C": 57.511,
+      "district_D": 20.734,
+      "district_E": 41.469
+    },
+    "allocated_total": 200.0
+  },
+  "reference_answer": {
+    "priority_ranking": [
+      "district_C",
+      "district_A",
+      "district_E",
+      "district_B",
+      "district_D"
+    ],
+    "top_priority_district": "district_C",
+    "top_priority_score": 0.846,
+    "allocations": {
+      "district_A": 48.59,
+      "district_B": 29.29,
+      "district_C": 58.55,
+      "district_D": 22.45,
+      "district_E": 41.12
+    },
+    "allocated_total": 200.0
+  },
+  "eval_spec": {
+    "priority_ranking": "ranking_kendall",
+    "top_priority_district": "exact_match",
+    "top_priority_score": "scalar_continuous",
+    "allocations": "scalar_dict",
+    "allocated_total": "scalar_continuous"
+  },
+  "answer_score": 1.0,
+  "field_scores": {
+    "priority_ranking": 1.0,
+    "top_priority_district": 1.0,
+    "top_priority_score": 1.0,
+    "allocations": 1.0,
+    "allocated_total": 1.0
+  },
+  "trajectory_metrics": {
+    "t_any": 1.0,
+    "t_ord": 1.0,
+    "t_em": 1.0,
+    "par_acc": 0.8571428571428571,
+    "eff": 0.875
+  },
+  "elapsed_time_s": 37.57146428099986,
+  "agent_error": null,
+  "checks": [
+    {
+      "label": "Agent运行结束且没有顶层异常",
+      "passed": true,
+      "detail": "None"
+    },
+    {
+      "label": "顶层工具调用均返回有效观测",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "label": "参考链的顶层工具均已调用",
+      "passed": true,
+      "detail": "缺少=[]"
+    },
+    {
+      "label": "资源分配总量守恒",
+      "passed": true,
+      "detail": "工具/答案=200.0；独立复算=200"
+    },
+    {
+      "label": "题面200个救援单元全部分配",
+      "passed": false,
+      "detail": "工具/答案=50.0；独立复算=200"
+    },
+    {
+      "label": "每区满足最低分配",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "label": "资源分配总量守恒",
+      "passed": true,
+      "detail": "工具/答案=200.0；独立复算=200"
+    },
+    {
+      "label": "题面200个救援单元全部分配",
+      "passed": true,
+      "detail": "工具/答案=200.0；独立复算=200"
+    },
+    {
+      "label": "每区满足最低分配",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "failed_check_count": 1,
+  "notes": [
+    "资源工具将need减去最低分配量后计算补充分配；本题need为0–1严重度而最低资源为10，量纲不一致，可导致只分配50、剩余150。需与200资源按比例分配的题意分开判断。"
+  ],
+  "masks": [],
+  "artifact_files": [],
+  "figures": [
+    [
+      "严重度与实际分配",
+      "result.png",
+      "左图独立复算，右图来自实际工具观测。"
+    ]
+  ],
+  "raw_record": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/T3 Task/典型样例_20261208/11_区域优先级与资源分配/actual_record.json"
+}

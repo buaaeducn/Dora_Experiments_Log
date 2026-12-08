@@ -1,0 +1,86 @@
+{
+  "question_id": "hurricane_michael_00000212__xbd_agent_benchv1_xbd_agent_benchv2_executed__r035_task0",
+  "task_scoped_question_id": "t3_operational_planning::hurricane_michael_00000212__xbd_agent_benchv1_xbd_agent_benchv2_executed__r035_task0",
+  "task_category": "t3_operational_planning",
+  "task_category_code": "T3",
+  "sample_id": "hurricane_michael_00000212__xbd_agent_benchv1_xbd_agent_benchv2_executed__r035",
+  "worker_id": 0,
+  "question": "Estimate the number of heavy-duty truck trips required to clear debris from totally destroyed buildings, assuming an average debris height of 3 meters and a truck capacity of 20 cubic meters.",
+  "predicted_answer": {
+    "truck_trips_count": 1796,
+    "debris_volume_m3": 35904.0,
+    "destroyed_building_area_m2": 11968.0
+  },
+  "error": null,
+  "trajectory": [
+    {
+      "call": "seg_building_damage(pre_image_path, post_image_path)",
+      "args": {
+        "pre_image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/hurricane_michael_00000212_pre.png",
+        "post_image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_michael_00000212_post.png"
+      },
+      "obs": {
+        "tool": "seg.building_damage",
+        "mask_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_michael_00000212__xbd_agent_benchv1_xbd_agent_benchv2_executed__r035_task0/seg_building_damage_mask_bacfd1.png",
+        "classes": {
+          "1": "intact",
+          "2": "partially damaged",
+          "3": "totally destroyed"
+        },
+        "_meta": {
+          "question_id": "hurricane_michael_00000212__xbd_agent_benchv1_xbd_agent_benchv2_executed__r035_task0",
+          "worker_id": 0,
+          "pid": 5964,
+          "gpu_slot": 0,
+          "lock_wait_ms": 0.0,
+          "forward_ms": 2295.59
+        }
+      }
+    },
+    {
+      "call": "ras_vectorize(mask_path, classes, pixel_size_m)",
+      "args": {
+        "mask_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_michael_00000212__xbd_agent_benchv1_xbd_agent_benchv2_executed__r035_task0/seg_building_damage_mask_bacfd1.png",
+        "classes": [
+          3
+        ],
+        "pixel_size_m": 0.8
+      },
+      "obs": {
+        "tool": "ras.vectorize",
+        "vector_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_michael_00000212__xbd_agent_benchv1_xbd_agent_benchv2_executed__r035_task0/seg_building_damage_mask_bacfd1_class_3_2b2815.geojson",
+        "count": 14,
+        "total_pixels": 18700,
+        "total_area_m2": 11968.0
+      }
+    },
+    {
+      "call": "calc_volume(area_m2, depth_m)",
+      "args": {
+        "area_m2": 11968.0,
+        "depth_m": 3
+      },
+      "obs": {
+        "tool": "calc.volume",
+        "volume_m3": 35904.0,
+        "area_m2": 11968.0,
+        "depth_m": 3.0
+      }
+    },
+    {
+      "call": "logi_truck_trips(volume_m3, capacity_m3)",
+      "args": {
+        "volume_m3": 35904.0,
+        "capacity_m3": 20
+      },
+      "obs": {
+        "tool": "logi.truck_trips",
+        "trips_required": 1796,
+        "volume_m3": 35904.0,
+        "capacity_m3": 20.0
+      }
+    }
+  ],
+  "elapsed_time": 27.43719635100001,
+  "timestamp": "2026-12-08T21:40:41.613979"
+}

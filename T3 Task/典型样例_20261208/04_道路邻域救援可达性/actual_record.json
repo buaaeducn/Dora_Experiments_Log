@@ -1,0 +1,132 @@
+{
+  "question_id": "hurricane_michael_00000211__xbd_agent_benchv1_xbd_agent_benchv2_executed__r034_task0",
+  "task_scoped_question_id": "t3_operational_planning::hurricane_michael_00000211__xbd_agent_benchv1_xbd_agent_benchv2_executed__r034_task0",
+  "task_category": "t3_operational_planning",
+  "task_category_code": "T3",
+  "sample_id": "hurricane_michael_00000211__xbd_agent_benchv1_xbd_agent_benchv2_executed__r034",
+  "worker_id": 0,
+  "question": "Calculate the total area of totally destroyed buildings that are located within 40 meters of intact roads to prioritize accessibility for search teams.",
+  "predicted_answer": {
+    "destroyed_building_near_road_count": 11,
+    "destroyed_building_near_road_area_m2": 4040.3381877952766
+  },
+  "error": null,
+  "trajectory": [
+    {
+      "call": "seg_building_damage(pre_image_path, post_image_path)",
+      "args": {
+        "pre_image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/hurricane_michael_00000211_pre.png",
+        "post_image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_michael_00000211_post.png"
+      },
+      "obs": {
+        "tool": "seg.building_damage",
+        "mask_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_michael_00000211__xbd_agent_benchv1_xbd_agent_benchv2_executed__r034_task0/seg_building_damage_mask_a81c3b.png",
+        "classes": {
+          "1": "intact",
+          "2": "partially damaged",
+          "3": "totally destroyed"
+        },
+        "_meta": {
+          "question_id": "hurricane_michael_00000211__xbd_agent_benchv1_xbd_agent_benchv2_executed__r034_task0",
+          "worker_id": 0,
+          "pid": 5800,
+          "gpu_slot": 0,
+          "lock_wait_ms": 0.0,
+          "forward_ms": 2418.68
+        }
+      }
+    },
+    {
+      "call": "seg_road_damage(pre_image_path, post_image_path)",
+      "args": {
+        "pre_image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/hurricane_michael_00000211_pre.png",
+        "post_image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_michael_00000211_post.png"
+      },
+      "obs": {
+        "tool": "seg.road_damage",
+        "mask_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_michael_00000211__xbd_agent_benchv1_xbd_agent_benchv2_executed__r034_task0/seg_road_damage_mask_a81c3b.png",
+        "classes": {
+          "1": "intact",
+          "2": "flooded",
+          "3": "debris blocked"
+        },
+        "_meta": {
+          "question_id": "hurricane_michael_00000211__xbd_agent_benchv1_xbd_agent_benchv2_executed__r034_task0",
+          "worker_id": 0,
+          "pid": 5864,
+          "gpu_slot": 0,
+          "lock_wait_ms": 0.0,
+          "forward_ms": 2308.8
+        }
+      }
+    },
+    {
+      "call": "ras_vectorize(mask_path, classes, pixel_size_m)",
+      "args": {
+        "mask_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_michael_00000211__xbd_agent_benchv1_xbd_agent_benchv2_executed__r034_task0/seg_building_damage_mask_a81c3b.png",
+        "classes": [
+          3
+        ],
+        "pixel_size_m": 0.8
+      },
+      "obs": {
+        "tool": "ras.vectorize",
+        "vector_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_michael_00000211__xbd_agent_benchv1_xbd_agent_benchv2_executed__r034_task0/seg_building_damage_mask_a81c3b_class_3_ad3f8b.geojson",
+        "count": 12,
+        "total_pixels": 8498,
+        "total_area_m2": 5438.72
+      }
+    },
+    {
+      "call": "ras_vectorize(mask_path, classes, pixel_size_m)",
+      "args": {
+        "mask_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_michael_00000211__xbd_agent_benchv1_xbd_agent_benchv2_executed__r034_task0/seg_road_damage_mask_a81c3b.png",
+        "classes": [
+          1
+        ],
+        "pixel_size_m": 0.8
+      },
+      "obs": {
+        "tool": "ras.vectorize",
+        "vector_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_michael_00000211__xbd_agent_benchv1_xbd_agent_benchv2_executed__r034_task0/seg_road_damage_mask_a81c3b_class_1_58d4e5.geojson",
+        "count": 10,
+        "total_pixels": 205831,
+        "total_area_m2": 131731.84000000003
+      }
+    },
+    {
+      "call": "vec_buffer(meter, vector_path)",
+      "args": {
+        "meter": 40,
+        "vector_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_michael_00000211__xbd_agent_benchv1_xbd_agent_benchv2_executed__r034_task0/seg_road_damage_mask_a81c3b_class_1_58d4e5.geojson"
+      },
+      "obs": {
+        "tool": "vec.buffer",
+        "buffer_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_michael_00000211__xbd_agent_benchv1_xbd_agent_benchv2_executed__r034_task0/seg_road_damage_mask_a81c3b_class_1_58d4e5_buffer_40.0m_68bb33.geojson",
+        "distance_input_m": 40.0,
+        "distance_used_units": 50.0,
+        "input_vector": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_michael_00000211__xbd_agent_benchv1_xbd_agent_benchv2_executed__r034_task0/seg_road_damage_mask_a81c3b_class_1_58d4e5.geojson"
+      }
+    },
+    {
+      "call": "vec_intersect(vector_a_path, vector_b_path, pixel_size_m)",
+      "args": {
+        "vector_a_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_michael_00000211__xbd_agent_benchv1_xbd_agent_benchv2_executed__r034_task0/seg_building_damage_mask_a81c3b_class_3_ad3f8b.geojson",
+        "vector_b_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_michael_00000211__xbd_agent_benchv1_xbd_agent_benchv2_executed__r034_task0/seg_road_damage_mask_a81c3b_class_1_58d4e5_buffer_40.0m_68bb33.geojson",
+        "pixel_size_m": 0.8
+      },
+      "obs": {
+        "tool": "vec.intersect",
+        "intersection_count": 11,
+        "intersecting_a_count": 11,
+        "intersecting_b_count": 1,
+        "intersection_area_px2": 6313.028418430118,
+        "intersection_area_m2": 4040.3381877952766,
+        "pixel_size_m": 0.8,
+        "intersection_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_michael_00000211__xbd_agent_benchv1_xbd_agent_benchv2_executed__r034_task0/seg_building_damage_mask_a81c3b_cla_457060_09eb53.geojson"
+      }
+    }
+  ],
+  "elapsed_time": 51.89029372300001,
+  "timestamp": "2026-12-08T21:40:10.201188"
+}

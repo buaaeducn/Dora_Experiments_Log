@@ -1,0 +1,20 @@
+{
+  "dimension": "t2",
+  "category": "设施服务区划分",
+  "original_answer_category": null,
+  "sample_id": "beirut_voronoi_ext__extension__r003",
+  "task_index": 0,
+  "question_id": "beirut_voronoi_ext__extension__r003_task0",
+  "question": "Given the Beirut OSM POI file, extract hospital points, compute a Voronoi tessellation to derive each hospital's service area, and dissolve the Voronoi polygons into a single combined hospital coverage polygon. Report the number of hospitals used, the number of Voronoi service cells, and the number of polygons after dissolving.",
+  "input_files": [
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_osm_poi.geojson"
+  ],
+  "expected_tools": [
+    "poi.to_vector",
+    "vec.voronoi",
+    "vec.dissolve"
+  ],
+  "order": 9,
+  "selection_reason": "该类唯一题，医院点Voronoi服务区与融合。",
+  "case_dir": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/T2 Task/典型样例_20261208/09_设施服务区划分"
+}

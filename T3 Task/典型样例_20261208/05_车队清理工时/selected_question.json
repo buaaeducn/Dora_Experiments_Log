@@ -1,0 +1,26 @@
+{
+  "dimension": "t3",
+  "category": "车队清理工时",
+  "original_answer_category": "运输类（含清理工时）",
+  "sample_id": "rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001",
+  "task_index": 0,
+  "question_id": "rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0",
+  "question": "If totally destroyed building rubble in patch 10809 averages 1.40 m depth, and each available vehicle (counted as connected-component clusters from seg.vehicle_free_aerial) hauls 12 m^3 per trip at 2.5 trips/hour, how many hours would the currently available vehicles need to clear the rubble?",
+  "input_files": [
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/mayfield/images_png/10809.png"
+  ],
+  "expected_tools": [
+    "seg.building_destroyed_aerial",
+    "ras.area",
+    "calc.volume",
+    "seg.vehicle_free_aerial",
+    "ras.vectorize",
+    "vec.connected_components",
+    "logi.truck_trips",
+    "calc.mul",
+    "calc.div"
+  ],
+  "order": 5,
+  "selection_reason": "废墟量、可用车辆簇与运输效率共同决定工时。",
+  "case_dir": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/T3 Task/典型样例_20261208/05_车队清理工时"
+}

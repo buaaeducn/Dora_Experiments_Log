@@ -1,0 +1,104 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>建筑与道路最近接入 · T3</title><style>
+:root{--paper:#f7fafc;--ink:#172c40;--muted:#647789;--green:#087f67;--gold:#e4a527;--red:#bb455d;--line:#dbe4ea}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.85 "Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}a{color:var(--green);text-underline-offset:4px}.shell{max-width:1440px;margin:auto;display:grid;grid-template-columns:205px minmax(0,1fr)}aside{padding:40px 22px;border-right:1px solid var(--line)}nav{position:sticky;top:25px}nav a{display:block;font-size:13px;padding:7px 0;text-decoration:none}main{padding:42px 5vw 70px;min-width:0}h1,h2{font-family:Georgia,"Noto Serif CJK SC",serif;line-height:1.4}h1{font-size:34px;margin:15px 0}h2{font-size:25px}h3{font-size:17px}section{border-top:1px solid var(--line);padding-top:25px;margin-top:42px}.eyebrow,.muted,small{color:var(--muted)}.eyebrow{font-size:12px;letter-spacing:.1em}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;border-block:1px solid var(--line);padding:20px 0;margin:26px 0}.metrics strong{display:block;font:28px/1.5 Consolas,monospace}.table{overflow:auto}table{border-collapse:collapse;width:100%;background:white;font-size:13px}td,th{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:12px;overflow-wrap:anywhere}th{background:#edf3f6;white-space:nowrap}pre{padding:18px;background:#edf2f6;font:12px/1.7 Consolas,monospace;overflow:auto;max-height:500px}.pass{color:var(--green)}.fail{color:var(--red)}.note{border-left:3px solid var(--gold);padding:15px 20px;background:#faf3df;margin:20px 0}img{display:block;max-width:100%;height:auto;margin:18px 0;border:1px solid var(--line)}figure{margin:25px 0}figcaption{font-size:12px;color:var(--muted)}details{padding:10px 0;border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:600}.flow{font:13px/2 Consolas,monospace;overflow-wrap:anywhere}.bar{display:block;background:#19a383;height:7px;max-width:100%;margin-top:5px}.mono{font-family:Consolas,monospace;font-size:12px;overflow-wrap:anywhere}@media(max-width:850px){.shell{display:block}aside{padding:16px 20px;border-bottom:1px solid var(--line)}nav{position:static;display:flex;gap:12px;flex-wrap:wrap}main{padding:22px 18px}.metrics{grid-template-columns:1fr}h1{font-size:28px}}@media print{aside{display:none}.shell{display:block}main{padding:0}details{display:block}pre{max-height:none}section{break-inside:avoid}}
+</style></head><body><div class="shell"><aside><nav><strong>DORA</strong><small>　实跑报告</small><a href="#question">题目与实验设置</a><a href="#method">工具流程</a><a href="#results">结果与评分</a><a href="#figures">可视化</a><a href="#checks">独立复核</a><a href="#limits">问题与解释</a><a href="#files">原始证据</a></nav></aside><main><div class="eyebrow">T3 · REPRESENTATIVE CASE 08 · 2026-12-08</div>
+<p><a href="../report.html">← 返回T3分类总报告</a></p><h1>建筑与道路最近接入：典型样例实跑</h1><p class="mono">hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028_task0</p>
+<div class="metrics"><div><small>本题答案分（0–1）</small><strong>0.5000</strong></div><div><small>实际工具调用 / 耗时</small><strong>5 / 56.2s</strong></div><div><small>独立检查未通过</small><strong>0 / 19</strong></div></div>
+<section id="question"><h2>01　题目与实验设置</h2><p><strong>为Matthew飓风后的每栋完全损毁建筑寻找最近完整道路线段，并形成连接几何。</strong></p><details><summary>英文原题</summary><p>For each destroyed building, find the nearest intact road segment to facilitate access planning and generate a connection map.</p></details><p>选题依据：损毁建筑到最近完好道路线段的接入距离。</p><p>使用 DeepSeek V4.1 Flash Max，OpenCode Go，IF模式，单worker，本机RTX 4060 GPU。IF提供参考工具顺序；具体参数与答案由agent产生。该题运行记录与今天旧报告独立保存。为避免8GB显存竞争，本轮续跑对顶层感知工具加串行调度，工具实现和提示保持不变。</p><p>顶层异常：<span class="pass">无</span></p><div class="table"><table><tr><th>实际输入文件</th><th>本地文件元数据</th></tr><tr><td><span title="本地保留，不随报告提交">hurricane_matthew_00000065_pre.png</span></td><td>1024×1024，4波段；CRS=无；像素尺度需按题面/元数据提供</td></tr><tr><td><span title="本地保留，不随报告提交">hurricane_matthew_00000065_post.png</span></td><td>1024×1024，4波段；CRS=无；像素尺度需按题面/元数据提供</td></tr></table></div></section>
+<section id="method"><h2>02　参考流程与实际轨迹</h2><p>最近距离是两几何之间的直线距离，不是沿道路行驶距离。需要保留逐建筑连接记录，不能只看全局最小值。</p><p class="flow">seg.building_damage → ras.vectorize → seg.road_damage → vec.road_centerline_extraction → vec.nearest</p><p>以下为实际调用，包括错误尝试、重试和额外检查；完整观测可展开查看。</p><details><summary>01　seg_building_damage(pre_image_path, post_image_path)</summary><h4>实际参数</h4><pre>{
+  &quot;pre_image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/hurricane_matthew_00000065_pre.png&quot;,
+  &quot;post_image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_matthew_00000065_post.png&quot;
+}</pre><h4>实际返回</h4><pre>{
+  &quot;tool&quot;: &quot;seg.building_damage&quot;,
+  &quot;mask_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028_task0/seg_building_damage_mask_7ff788.png&quot;,
+  &quot;classes&quot;: {
+    &quot;1&quot;: &quot;intact&quot;,
+    &quot;2&quot;: &quot;partially damaged&quot;,
+    &quot;3&quot;: &quot;totally destroyed&quot;
+  },
+  &quot;_meta&quot;: {
+    &quot;question_id&quot;: &quot;hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028_task0&quot;,
+    &quot;worker_id&quot;: 0,
+    &quot;pid&quot;: 5543,
+    &quot;gpu_slot&quot;: 0,
+    &quot;lock_wait_ms&quot;: 0.0,
+    &quot;forward_ms&quot;: 2697.02
+  }
+}</pre></details><details><summary>02　seg_road_damage(pre_image_path, post_image_path)</summary><h4>实际参数</h4><pre>{
+  &quot;pre_image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/hurricane_matthew_00000065_pre.png&quot;,
+  &quot;post_image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_matthew_00000065_post.png&quot;
+}</pre><h4>实际返回</h4><pre>{
+  &quot;tool&quot;: &quot;seg.road_damage&quot;,
+  &quot;mask_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028_task0/seg_road_damage_mask_7ff788.png&quot;,
+  &quot;classes&quot;: {
+    &quot;1&quot;: &quot;intact&quot;,
+    &quot;2&quot;: &quot;flooded&quot;,
+    &quot;3&quot;: &quot;debris blocked&quot;
+  },
+  &quot;_meta&quot;: {
+    &quot;question_id&quot;: &quot;hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028_task0&quot;,
+    &quot;worker_id&quot;: 0,
+    &quot;pid&quot;: 5610,
+    &quot;gpu_slot&quot;: 0,
+    &quot;lock_wait_ms&quot;: 0.0,
+    &quot;forward_ms&quot;: 2355.7
+  }
+}</pre></details><details><summary>03　ras_vectorize(mask_path, classes, pixel_size_m)</summary><h4>实际参数</h4><pre>{
+  &quot;mask_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028_task0/seg_building_damage_mask_7ff788.png&quot;,
+  &quot;classes&quot;: [
+    3
+  ],
+  &quot;pixel_size_m&quot;: 0.8
+}</pre><h4>实际返回</h4><pre>{
+  &quot;tool&quot;: &quot;ras.vectorize&quot;,
+  &quot;vector_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028_task0/seg_building_damage_mask_7ff788_class_3_c577db.geojson&quot;,
+  &quot;count&quot;: 8,
+  &quot;total_pixels&quot;: 2293,
+  &quot;total_area_m2&quot;: 1467.52
+}</pre></details><details><summary>04　vec_road_centerline_extraction(mask_path, intact_classes, damaged_classes)</summary><h4>实际参数</h4><pre>{
+  &quot;mask_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028_task0/seg_road_damage_mask_7ff788.png&quot;,
+  &quot;intact_classes&quot;: [
+    1
+  ],
+  &quot;damaged_classes&quot;: [
+    2,
+    3
+  ]
+}</pre><h4>实际返回</h4><pre>{
+  &quot;tool&quot;: &quot;vec.road_centerline_extraction&quot;,
+  &quot;centerline_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028_task0/road_centerline_ad66fb.geojson&quot;,
+  &quot;input_mask&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028_task0/seg_road_damage_mask_7ff788.png&quot;,
+  &quot;edge_count&quot;: 891
+}</pre></details><details><summary>05　vec_nearest(vector_a_path, vector_b_path, pixel_size_m, topk)</summary><h4>实际参数</h4><pre>{
+  &quot;vector_a_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028_task0/seg_building_damage_mask_7ff788_class_3_c577db.geojson&quot;,
+  &quot;vector_b_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028_task0/road_centerline_ad66fb.geojson&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;topk&quot;: 1
+}</pre><h4>实际返回</h4><pre>{
+  &quot;distance_px&quot;: 1.4142135623730951,
+  &quot;distance_m&quot;: 1.1313708498984762,
+  &quot;nearest_a_id&quot;: 8,
+  &quot;nearest_b_id&quot;: 783,
+  &quot;tool&quot;: &quot;vec.nearest&quot;,
+  &quot;mode&quot;: &quot;euclidean&quot;,
+  &quot;topk&quot;: 1,
+  &quot;pair_count&quot;: 8,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;table_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028_task0/vec_nearest_table_4b8e22.csv&quot;,
+  &quot;links_geojson&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028_task0/vec_nearest_links_94074d.geojson&quot;,
+  &quot;vector_a_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028_task0/seg_building_damage_mask_7ff788_class_3_c577db.geojson&quot;,
+  &quot;vector_b_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028_task0/road_centerline_ad66fb.geojson&quot;
+}</pre></details></section>
+<section id="results"><h2>03　结果与评分</h2><p>表中参考答案来自数据集，实际答案来自本次agent日志。连续量按官方绝对容差1加20%相对容差等规则计分，评分不自动证明操作目标已满足。</p><div class="table"><table><thead><tr><th>字段</th><th>实际答案</th><th>参考答案</th><th>评分类型</th><th>字段分</th></tr></thead><tbody><tr><td class="mono">destroyed_building_count</td><td>8</td><td>8</td><td>scalar_count</td><td>1.0</td></tr><tr><td class="mono">min_distance_m</td><td>1.1313708498984762</td><td>0.0</td><td>scalar_continuous</td><td>0.0</td></tr></tbody></table></div><h3>实际最终答案</h3><pre>{
+  &quot;destroyed_building_count&quot;: 8,
+  &quot;min_distance_m&quot;: 1.1313708498984762
+}</pre><h3>工具轨迹指标</h3><pre>{
+  &quot;t_any&quot;: 1.0,
+  &quot;t_ord&quot;: 0.8,
+  &quot;t_em&quot;: 0.2,
+  &quot;par_acc&quot;: 0.6,
+  &quot;eff&quot;: 1.0
+}</pre></section>
+<section id="figures"><h2>04　输入、感知与空间结果</h2><figure><h3>输入影像</h3><a href="visualizations/inputs.png"><img loading="lazy" src="visualizations/inputs.png" alt="输入影像"></a><figcaption>显示预览仅作展示；分析使用原始分辨率文件。</figcaption></figure><figure><h3>感知结果与原图叠加</h3><a href="visualizations/masks.png"><img loading="lazy" src="visualizations/masks.png" alt="感知结果与原图叠加"></a><figcaption>各行单独表示一个感知工具；类别数量为原始分辨率统计，非缩略图计数。</figcaption></figure><figure><h3>工具空间产物</h3><a href="visualizations/result.png"><img loading="lazy" src="visualizations/result.png" alt="工具空间产物"></a><figcaption>优先展示与答案面积对应的交集；否则展示最后保存的空间文件。采用文件本身的坐标系绘制，未对输入影像做未经验证的配准叠加。</figcaption></figure></section>
+<section id="checks"><h2>05　独立数值和几何复核</h2><p>直接读取本次文件，复算像素、算术、交集、距离或图路径。未通过项如实保留；没有执行的检查不会标为通过。</p><div class="table"><table><tr><th>检查项</th><th>结果</th><th>证据</th></tr><tr><td>Agent运行结束且没有顶层异常</td><td class="pass">通过</td><td>None</td></tr><tr><td>顶层工具调用均返回有效观测</td><td class="pass">通过</td><td>[]</td></tr><tr><td>参考链的顶层工具均已调用</td><td class="pass">通过</td><td>缺少=[]</td></tr><tr><td>seg.building_damage 返回文件存在：mask_path</td><td class="pass">通过</td><td>/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028_task0/seg_building_damage_mask_7ff788.png</td></tr><tr><td>seg.road_damage 返回文件存在：mask_path</td><td class="pass">通过</td><td>/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028_task0/seg_road_damage_mask_7ff788.png</td></tr><tr><td>ras.vectorize 返回文件存在：vector_path</td><td class="pass">通过</td><td>/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028_task0/seg_building_damage_mask_7ff788_class_3_c577db.geojson</td></tr><tr><td>vec.road_centerline_extraction 返回文件存在：centerline_path</td><td class="pass">通过</td><td>/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028_task0/road_centerline_ad66fb.geojson</td></tr><tr><td>vec.nearest 返回文件存在：table_path</td><td class="pass">通过</td><td>/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028_task0/vec_nearest_table_4b8e22.csv</td></tr><tr><td>vec.nearest 返回文件存在：links_geojson</td><td class="pass">通过</td><td>/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028_task0/vec_nearest_links_94074d.geojson</td></tr><tr><td>vec.nearest 返回文件存在：vector_a_path</td><td class="pass">通过</td><td>/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028_task0/seg_building_damage_mask_7ff788_class_3_c577db.geojson</td></tr><tr><td>vec.nearest 返回文件存在：vector_b_path</td><td class="pass">通过</td><td>/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028_task0/road_centerline_ad66fb.geojson</td></tr><tr><td>ras.vectorize 目标类别像素数</td><td class="pass">通过</td><td>工具/答案=2293；独立复算=2293</td></tr><tr><td>ras.vectorize 像素数×每像素面积</td><td class="pass">通过</td><td>工具/答案=1467.52；独立复算=1467.5200000000002</td></tr><tr><td>矢量要素数</td><td class="pass">通过</td><td>工具/答案=8；独立复算=8</td></tr><tr><td>最近几何距离（独立Shapely复算）</td><td class="pass">通过</td><td>工具/答案=1.1313708498984762；独立复算=1.1313708498984762</td></tr><tr><td>seg.building_damage 绘图前原始掩膜哈希已记录</td><td class="pass">通过</td><td></td></tr><tr><td>seg.road_damage 绘图前原始掩膜哈希已记录</td><td class="pass">通过</td><td></td></tr><tr><td>seg.building_damage 绘图后原始掩膜SHA256保持不变</td><td class="pass">通过</td><td>f9b4e7c7ac28f56489af6803cb34b3649b704b2f6d02ba0c3eb9f8c650abef59</td></tr><tr><td>seg.road_damage 绘图后原始掩膜SHA256保持不变</td><td class="pass">通过</td><td>1652463bf3068c8844fc3ede8b67b3f66c93baa38d539f0a076df64957956cb9</td></tr></table></div></section>
+<section id="limits"><h2>06　问题、边界与解释</h2><div class="note"><p>本次未满分字段：min_distance_m。字段分基于参考答案；独立检查基于本次模型产物，二者检验的问题不同。</p></div><p>分割结果是模型预测。与参考答案接近不能替代人工标注精度、几何完整性或现实灾害现场验证。</p></section>
+<section id="files"><h2>07　复核文件</h2><p><a href="report_data.json">结构化报告</a> · <a href="actual_record.json">实际原始记录</a> · <a href="selected_question.json">运行前固定选题</a></p><ul><li><span title="本地保留，不随报告提交">road_centerline_ad66fb.geojson</span></li><li><span title="本地保留，不随报告提交">seg_building_damage_mask_7ff788.png</span></li><li><span title="本地保留，不随报告提交">seg_building_damage_mask_7ff788_class_3_c577db.geojson</span></li><li><span title="本地保留，不随报告提交">seg_road_damage_mask_7ff788.png</span></li><li><span title="本地保留，不随报告提交">vec_nearest_links_94074d.geojson</span></li><li><span title="本地保留，不随报告提交">vec_nearest_table_4b8e22.csv</span></li></ul></section></main></div></body></html>

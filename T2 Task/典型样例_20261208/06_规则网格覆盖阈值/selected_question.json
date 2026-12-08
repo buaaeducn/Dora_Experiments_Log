@@ -1,0 +1,22 @@
+{
+  "dimension": "t2",
+  "category": "规则网格覆盖阈值",
+  "original_answer_category": null,
+  "sample_id": "santa_catarina_brazil_00000001__gvlm_cd_gvlm_cd_result_v1_executed__r007",
+  "task_index": 1,
+  "question_id": "santa_catarina_brazil_00000001__gvlm_cd_gvlm_cd_result_v1_executed__r007_task1",
+  "question": "Partition the region into a 5x5 regular grid and count how many cells have more than 20% of their area covered by landslides.",
+  "input_files": [
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/gvlm_cd/Santa Catarina_Brazil/im1.png",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/gvlm_cd/Santa Catarina_Brazil/im2.png"
+  ],
+  "expected_tools": [
+    "seg.landslide_bitemporal",
+    "ras.grid_windows",
+    "tool.loop",
+    "tool.reduce"
+  ],
+  "order": 6,
+  "selection_reason": "该类唯一题，5×5网格与滑坡覆盖超过20%阈值。",
+  "case_dir": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/T2 Task/典型样例_20261208/06_规则网格覆盖阈值"
+}

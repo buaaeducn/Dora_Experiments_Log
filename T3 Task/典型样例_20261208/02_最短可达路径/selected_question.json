@@ -1,0 +1,22 @@
+{
+  "dimension": "t3",
+  "category": "最短可达路径",
+  "original_answer_category": "像素起终点最短路线",
+  "sample_id": "hurricane_michael_00000023__xbd_agent_benchv1_road_routine__r002",
+  "task_index": 0,
+  "question_id": "hurricane_michael_00000023__xbd_agent_benchv1_road_routine__r002_task0",
+  "question": "Hurricane Michael's Category 5 winds have toppled trees and utility poles across roadways in the Florida Panhandle; determine the shortest navigable route from pixel location (row=92, col=783) to pixel location (row=834, col=91) so that power-restoration crews can reach the affected substation. Route only along centerlines of intact road pixels (flooded and debris-blocked roads are impassable) and convert pixel lengths to meters at 0.8 m per pixel.",
+  "input_files": [
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/road_routine/hurricane_michael_00000023/pre.png",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/road_routine/hurricane_michael_00000023/post.png"
+  ],
+  "expected_tools": [
+    "seg.road_damage",
+    "vec.road_centerline_extraction",
+    "vec.build_graph",
+    "vec.graph_shortest_path"
+  ],
+  "order": 2,
+  "selection_reason": "重跑今天的 Michael 样例，方便与原报告直接比较。",
+  "case_dir": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/T3 Task/典型样例_20261208/02_最短可达路径"
+}

@@ -1,0 +1,73 @@
+{
+  "dimension": "t2",
+  "category": "跨区域威胁比较",
+  "question_id": "japan_reservoir_threat_compare_00000001__landslide4sense_landslide_benchv1_executed__r010_task0",
+  "question_zh": "比较日本两个区域水库100米邻域内的滑坡面积，指出威胁更高的水库及其面积。",
+  "method_zh": "两个区域分别执行多光谱拼接、滑坡/水库感知与缓冲叠置，再比较面积。每个区域链条的错误都应单独保留。",
+  "question": "Compare landslide area within 100m of reservoirs in Japan_Region1 and Japan_Region2, and return which reservoir faces higher landslide threat and the area in m2.",
+  "mode": "IF",
+  "model": "DeepSeek V4.1 Flash Max / OpenCode Go",
+  "predicted_answer": {
+    "selected_region": "Japan_Region2",
+    "selected_region_value_m2": 13200.0
+  },
+  "reference_answer": {
+    "selected_region": "Japan_Region2",
+    "selected_region_value_m2": 91432.15
+  },
+  "eval_spec": {
+    "selected_region": "exact_match",
+    "selected_region_value_m2": "scalar_continuous"
+  },
+  "answer_score": 0.5,
+  "field_scores": {
+    "selected_region": 1.0,
+    "selected_region_value_m2": 0.0
+  },
+  "trajectory_metrics": {
+    "t_any": 1.0,
+    "t_ord": 1.0,
+    "t_em": 1.0,
+    "par_acc": 1.0,
+    "eff": 1.0
+  },
+  "elapsed_time_s": 81.1491118279996,
+  "agent_error": null,
+  "checks": [
+    {
+      "label": "Agent运行结束且没有顶层异常",
+      "passed": true,
+      "detail": "None"
+    },
+    {
+      "label": "顶层工具调用均返回有效观测",
+      "passed": false,
+      "detail": "[\n  {\n    \"call\": \"tool_loop(calls, loop_over)\",\n    \"observation\": {\n      \"tool\": \"tool.loop\",\n      \"status\": \"stub\",\n      \"note\": \"Replace this stub with a real model backend.\",\n      \"inputs\": {\n        \"error\": \"'tool.loop: tool not found: list_tools'\",\n        \"calls\": [\n          {\n            \"tool\": \"list_tools\",\n            \"args\": {}\n          }\n        ],\n        \"loop_over\": [\n          {\n            \"region\": \"probe\"\n          }\n        ],\n        \"bind\": {},\n        \"grid_n\": null\n      },\n      \"error\": \"'tool.loop: tool not found: list_tools'\"\n    }\n  },\n  {\n    \"call\": \"tool_loop(calls, loop_over)\",\n    \"observation\": {\n      \"tool\": \"tool.loop\",\n      \"status\": \"stub\",\n      \"note\": \"Replace this stub with a real model backend.\",\n      \"inputs\": {\n        \"error\": \"'tool.loop: tool not found: segment_landslide'\",\n        \"calls\": [\n          {\n            \"tool\": \"segment_landslide\",\n            \"args\": {}\n          }\n        ],\n        \"loop_over\": [\n          {\n            \"region\": \"probe\"\n          }\n        ],\n        \"bind\": {},\n        \"grid_n\": null\n      },\n      \"error\": \"'tool.loop: tool not found: segment_landslide'\"\n    }\n  },\n  {\n    \"call\": \"tool_loop(calls, loop_over)\",\n    \"observation\": {\n      \"tool\": \"tool.loop\",\n      \"status\": \"stub\",\n      \"note\": \"Replace this stub with a real model backend.\",\n      \"inputs\": {\n        \"error\": \"'tool.loop: tool not found: landslide_segmentation'\",\n        \"calls\": [\n          {\n            \"args\": {},\n            \"tool\": \"landslide_segmentation\"\n          }\n        ],\n        \"loop_over\": [\n          {\n            \"region\": \"probe\"\n          }\n        ],\n        \"bind\": {},\n        \"grid_n\": null\n      },\n      \"error\": \"'tool.loop: tool not found: landslide_segmentation'\"\n    }\n  },\n  {\n    \"call\": \"tool_loop(calls, loop_over)\",\n    \"observation\": {\n      \"tool\": \"tool.loop\",\n      \"status\": \"stub\",\n      \"note\": \"Replace this stub with a real model backend.\",\n      \"inputs\": {\n        "
+    },
+    {
+      "label": "参考链的顶层工具均已调用",
+      "passed": true,
+      "detail": "缺少=[]"
+    },
+    {
+      "label": "归约值与实际输入逐项复算一致",
+      "passed": true,
+      "detail": "工具/答案=2.0；独立复算=2"
+    }
+  ],
+  "failed_check_count": 1,
+  "notes": [
+    "当前tool.loop仅保存每次迭代的末次观测，未返回全部内部调用的参数与观测。本报告核对末次交集文件和比较值，不将其表述为全部内部感知/缓冲步骤已复核。",
+    "本次未满分字段：selected_region_value_m2。字段分基于参考答案；独立检查基于本次模型产物，二者检验的问题不同。"
+  ],
+  "masks": [],
+  "artifact_files": [],
+  "figures": [
+    [
+      "输入影像",
+      "inputs.png",
+      "显示预览仅作展示；分析使用原始分辨率文件。"
+    ]
+  ],
+  "raw_record": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/T2 Task/典型样例_20261208/07_跨区域威胁比较/actual_record.json"
+}

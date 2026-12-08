@@ -1,0 +1,22 @@
+{
+  "dimension": "t3",
+  "category": "体积与运输趟次",
+  "original_answer_category": "运输类（含清理工时）",
+  "sample_id": "hurricane_michael_00000212__xbd_agent_benchv1_xbd_agent_benchv2_executed__r035",
+  "task_index": 0,
+  "question_id": "hurricane_michael_00000212__xbd_agent_benchv1_xbd_agent_benchv2_executed__r035_task0",
+  "question": "Estimate the number of heavy-duty truck trips required to clear debris from totally destroyed buildings, assuming an average debris height of 3 meters and a truck capacity of 20 cubic meters.",
+  "input_files": [
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/hurricane_michael_00000212_pre.png",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_michael_00000212_post.png"
+  ],
+  "expected_tools": [
+    "seg.building_damage",
+    "ras.vectorize",
+    "calc.volume",
+    "logi.truck_trips"
+  ],
+  "order": 1,
+  "selection_reason": "建筑废墟面积→体积→向上取整运输趟次，代表最大题群。",
+  "case_dir": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/T3 Task/典型样例_20261208/01_体积与运输趟次"
+}

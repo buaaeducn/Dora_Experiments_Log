@@ -1,0 +1,99 @@
+{
+  "question_id": "libya_flood_4_8__disasterm3_disasterm3_executed__r010_task0",
+  "task_scoped_question_id": "t3_operational_planning::libya_flood_4_8__disasterm3_disasterm3_executed__r010_task0",
+  "task_category": "t3_operational_planning",
+  "task_category_code": "T3",
+  "sample_id": "libya_flood_4_8__disasterm3_disasterm3_executed__r010",
+  "worker_id": 0,
+  "question": "Locate the centroid of the largest contiguous cluster of destroyed buildings to prioritize search and rescue operations. Report the centroid in pixel coordinates (row, col).",
+  "predicted_answer": {
+    "largest_destroyed_building_centroid_row": 600,
+    "largest_destroyed_building_centroid_col": 662,
+    "largest_destroyed_building_area_m2": 47833.6,
+    "largest_destroyed_building_polygon_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/libya_flood_4_8__disasterm3_disasterm3_executed__r010_task0/seg_building_damage_mask_bb4b81_class_3_9e214e.geojson"
+  },
+  "error": null,
+  "trajectory": [
+    {
+      "call": "seg_building_damage(pre_image_path, post_image_path)",
+      "args": {
+        "pre_image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/libya_flood_agent5/libya_flood_pre_4_8.png",
+        "post_image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/libya_flood_agent5/libya_flood_post_4_8.png"
+      },
+      "obs": {
+        "tool": "seg.building_damage",
+        "mask_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/libya_flood_4_8__disasterm3_disasterm3_executed__r010_task0/seg_building_damage_mask_bb4b81.png",
+        "classes": {
+          "1": "intact",
+          "2": "partially damaged",
+          "3": "totally destroyed"
+        },
+        "_meta": {
+          "question_id": "libya_flood_4_8__disasterm3_disasterm3_executed__r010_task0",
+          "worker_id": 0,
+          "pid": 2372,
+          "gpu_slot": 0,
+          "lock_wait_ms": 0.0,
+          "forward_ms": 2491.38
+        }
+      }
+    },
+    {
+      "call": "ras_vectorize(mask_path, classes, pixel_size_m)",
+      "args": {
+        "mask_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/libya_flood_4_8__disasterm3_disasterm3_executed__r010_task0/seg_building_damage_mask_bb4b81.png",
+        "classes": [
+          3
+        ],
+        "pixel_size_m": 0.8
+      },
+      "obs": {
+        "tool": "ras.vectorize",
+        "vector_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/libya_flood_4_8__disasterm3_disasterm3_executed__r010_task0/seg_building_damage_mask_bb4b81_class_3_9e214e.geojson",
+        "count": 25,
+        "total_pixels": 273892,
+        "total_area_m2": 175290.88
+      }
+    },
+    {
+      "call": "vec_max_polygon(vector_path, pixel_size_m, topk)",
+      "args": {
+        "vector_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/libya_flood_4_8__disasterm3_disasterm3_executed__r010_task0/seg_building_damage_mask_bb4b81_class_3_9e214e.geojson",
+        "pixel_size_m": 0.8,
+        "topk": 1
+      },
+      "obs": {
+        "tool": "vec.max_polygon",
+        "max_area_m2": 47833.6,
+        "max_pixel_count": 74740,
+        "topk_polygons": [
+          {
+            "id": 19,
+            "class": 3,
+            "pixel_count": 74740,
+            "area_m2": 47833.6
+          }
+        ],
+        "total_polygons": 25,
+        "vector_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/libya_flood_4_8__disasterm3_disasterm3_executed__r010_task0/seg_building_damage_mask_bb4b81_class_3_9e214e.geojson"
+      }
+    },
+    {
+      "call": "vec_centroid(vector_path, feature_idx, raster_path)",
+      "args": {
+        "vector_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/libya_flood_4_8__disasterm3_disasterm3_executed__r010_task0/seg_building_damage_mask_bb4b81_class_3_9e214e.geojson",
+        "feature_idx": -1,
+        "raster_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/libya_flood_4_8__disasterm3_disasterm3_executed__r010_task0/seg_building_damage_mask_bb4b81.png"
+      },
+      "obs": {
+        "tool": "vec.centroid",
+        "feature_idx": 18,
+        "geometry_type": "Polygon",
+        "pixel_row": 600.0354428686112,
+        "pixel_col": 661.559058067969
+      }
+    }
+  ],
+  "elapsed_time": 35.82387369899999,
+  "timestamp": "2026-12-08T21:18:19.456234"
+}

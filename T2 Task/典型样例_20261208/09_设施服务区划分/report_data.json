@@ -1,0 +1,103 @@
+{
+  "dimension": "t2",
+  "category": "设施服务区划分",
+  "question_id": "beirut_voronoi_ext__extension__r003_task0",
+  "question_zh": "从贝鲁特OSM抽取医院点，构建Voronoi服务区并融合多边形，报告单元与融合数量。",
+  "method_zh": "Voronoi按几何最近关系划分平面，不含道路时间或医院容量。需核查医院种子筛选、不同点数及单元重叠。",
+  "question": "Given the Beirut OSM POI file, extract hospital points, compute a Voronoi tessellation to derive each hospital's service area, and dissolve the Voronoi polygons into a single combined hospital coverage polygon. Report the number of hospitals used, the number of Voronoi service cells, and the number of polygons after dissolving.",
+  "mode": "IF",
+  "model": "DeepSeek V4.1 Flash Max / OpenCode Go",
+  "predicted_answer": {
+    "hospital_count": 7,
+    "voronoi_cell_count": 7,
+    "dissolved_polygon_count": 1
+  },
+  "reference_answer": {
+    "hospital_count": 7,
+    "voronoi_cell_count": 7,
+    "dissolved_polygon_count": 1
+  },
+  "eval_spec": {
+    "hospital_count": "scalar_count",
+    "voronoi_cell_count": "scalar_count",
+    "dissolved_polygon_count": "scalar_count"
+  },
+  "answer_score": 1.0,
+  "field_scores": {
+    "hospital_count": 1.0,
+    "voronoi_cell_count": 1.0,
+    "dissolved_polygon_count": 1.0
+  },
+  "trajectory_metrics": {
+    "t_any": 1.0,
+    "t_ord": 1.0,
+    "t_em": 1.0,
+    "par_acc": 0.8888888888888888,
+    "eff": 1.0
+  },
+  "elapsed_time_s": 14.65032166300034,
+  "agent_error": null,
+  "checks": [
+    {
+      "label": "Agent运行结束且没有顶层异常",
+      "passed": true,
+      "detail": "None"
+    },
+    {
+      "label": "顶层工具调用均返回有效观测",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "label": "参考链的顶层工具均已调用",
+      "passed": true,
+      "detail": "缺少=[]"
+    },
+    {
+      "label": "poi.to_vector 返回文件存在：vector_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_voronoi_ext__extension__r003_task0/poi_vector_beriut_explosion_osm_poi_320c21.geojson"
+    },
+    {
+      "label": "vec.voronoi 返回文件存在：output_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_voronoi_ext__extension__r003_task0/voronoi.geojson"
+    },
+    {
+      "label": "vec.dissolve 返回文件存在：output_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_voronoi_ext__extension__r003_task0/dissolved.geojson"
+    },
+    {
+      "label": "Voronoi单元数与不同种子点数一致",
+      "passed": true,
+      "detail": "工具/答案=7；独立复算=7"
+    },
+    {
+      "label": "服务区内部无面积重叠",
+      "passed": true,
+      "detail": "工具/答案=4.0270939948418585；独立复算=4.027093994841859"
+    }
+  ],
+  "failed_check_count": 0,
+  "notes": [],
+  "masks": [],
+  "artifact_files": [
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_voronoi_ext__extension__r003_task0/dissolved.geojson",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_voronoi_ext__extension__r003_task0/poi_vector_beriut_explosion_osm_poi_320c21.geojson",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_voronoi_ext__extension__r003_task0/voronoi.geojson"
+  ],
+  "figures": [
+    [
+      "原始矢量输入",
+      "inputs.png",
+      "直接绘制输入文件；该图未按题意筛选目标设施。"
+    ],
+    [
+      "工具空间产物",
+      "result.png",
+      "优先展示与答案面积对应的交集；否则展示最后保存的空间文件。采用文件本身的坐标系绘制，未对输入影像做未经验证的配准叠加。"
+    ]
+  ],
+  "raw_record": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/T2 Task/典型样例_20261208/09_设施服务区划分/actual_record.json"
+}

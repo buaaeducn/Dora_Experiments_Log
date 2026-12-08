@@ -1,0 +1,201 @@
+{
+  "dimension": "t2",
+  "category": "直接叠置与覆盖量测",
+  "question_id": "hurricane_florence_00000089__xbd_agent_benchv1_xbd_agent_benchv2_executed__r006_task0",
+  "question_zh": "计算Florence飓风后被洪水直接覆盖的损毁建筑足迹面积。",
+  "method_zh": "分别分割建筑损毁与洪水，转为同一坐标框架下的几何后求交。交集面积不能重复累加重叠缓冲或重复要素。",
+  "question": "Calculate the total area of damaged building footprints (partially damaged or totally destroyed) that are directly intersected by floodwaters.",
+  "mode": "IF",
+  "model": "DeepSeek V4.1 Flash Max / OpenCode Go",
+  "predicted_answer": {
+    "damaged_building_overlap_flood_count": 14,
+    "damaged_building_overlap_flood_area_m2": 1098.88
+  },
+  "reference_answer": {
+    "damaged_building_overlap_flood_count": 14,
+    "damaged_building_overlap_flood_area_m2": 1042.56
+  },
+  "eval_spec": {
+    "damaged_building_overlap_flood_count": "scalar_count",
+    "damaged_building_overlap_flood_area_m2": "scalar_continuous"
+  },
+  "answer_score": 1.0,
+  "field_scores": {
+    "damaged_building_overlap_flood_count": 1.0,
+    "damaged_building_overlap_flood_area_m2": 1.0
+  },
+  "trajectory_metrics": {
+    "t_any": 1.0,
+    "t_ord": 0.8,
+    "t_em": 0.2,
+    "par_acc": 0.6,
+    "eff": 1.0
+  },
+  "elapsed_time_s": 47.8418761959997,
+  "agent_error": null,
+  "checks": [
+    {
+      "label": "Agent运行结束且没有顶层异常",
+      "passed": true,
+      "detail": "None"
+    },
+    {
+      "label": "顶层工具调用均返回有效观测",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "label": "参考链的顶层工具均已调用",
+      "passed": true,
+      "detail": "缺少=[]"
+    },
+    {
+      "label": "seg.building_damage 返回文件存在：mask_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/hurricane_florence_00000089__xbd_agent_benchv1_xbd_agent_benchv2_executed__r006_task0/seg_building_damage_mask_b2fb56.png"
+    },
+    {
+      "label": "seg.flood 返回文件存在：mask_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/hurricane_florence_00000089__xbd_agent_benchv1_xbd_agent_benchv2_executed__r006_task0/flooding_map_b2fb56.png"
+    },
+    {
+      "label": "ras.vectorize 返回文件存在：vector_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/hurricane_florence_00000089__xbd_agent_benchv1_xbd_agent_benchv2_executed__r006_task0/seg_building_damage_mask_b2fb56_class_2_3_2b2815.geojson"
+    },
+    {
+      "label": "ras.vectorize 返回文件存在：vector_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/hurricane_florence_00000089__xbd_agent_benchv1_xbd_agent_benchv2_executed__r006_task0/flooding_map_b2fb56_class_255_9a81b7.geojson"
+    },
+    {
+      "label": "vec.intersect 返回文件存在：intersection_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/hurricane_florence_00000089__xbd_agent_benchv1_xbd_agent_benchv2_executed__r006_task0/seg_building_damage_mask_b2fb56_cla_31da4c_dd434e.geojson"
+    },
+    {
+      "label": "ras.vectorize 目标类别像素数",
+      "passed": true,
+      "detail": "工具/答案=9672；独立复算=9672"
+    },
+    {
+      "label": "ras.vectorize 像素数×每像素面积",
+      "passed": true,
+      "detail": "工具/答案=6190.08；独立复算=6190.080000000001"
+    },
+    {
+      "label": "矢量要素数",
+      "passed": true,
+      "detail": "工具/答案=14；独立复算=14"
+    },
+    {
+      "label": "ras.vectorize 目标类别像素数",
+      "passed": true,
+      "detail": "工具/答案=746543；独立复算=746543"
+    },
+    {
+      "label": "ras.vectorize 像素数×每像素面积",
+      "passed": true,
+      "detail": "工具/答案=477787.52；独立复算=477787.5200000001"
+    },
+    {
+      "label": "矢量要素数",
+      "passed": true,
+      "detail": "工具/答案=6；独立复算=6"
+    },
+    {
+      "label": "叠置输入具有兼容的坐标框架",
+      "passed": true,
+      "detail": "A CRS=None；B CRS=None"
+    },
+    {
+      "label": "两输入几何并集相交的面积",
+      "passed": true,
+      "detail": "工具/答案=1098.8800000000003；独立复算=1098.88"
+    },
+    {
+      "label": "seg.building_damage 绘图前原始掩膜哈希已记录",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "label": "seg.flood 绘图前原始掩膜哈希已记录",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "label": "seg.building_damage 绘图后原始掩膜SHA256保持不变",
+      "passed": true,
+      "detail": "9c19cfa45e16fc516ba6463630e44484c9c31ae24b436316cc8cd19a409d542d"
+    },
+    {
+      "label": "seg.flood 绘图后原始掩膜SHA256保持不变",
+      "passed": true,
+      "detail": "f67004152193d62f0dd9ec3d2da567c9c62e8ca3ec3f2d0e1f677b6d760941f9"
+    }
+  ],
+  "failed_check_count": 0,
+  "notes": [],
+  "masks": [
+    {
+      "tool": "seg.building_damage",
+      "path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/hurricane_florence_00000089__xbd_agent_benchv1_xbd_agent_benchv2_executed__r006_task0/seg_building_damage_mask_b2fb56.png",
+      "sha256": "9c19cfa45e16fc516ba6463630e44484c9c31ae24b436316cc8cd19a409d542d",
+      "shape": [
+        1024,
+        1024
+      ],
+      "classes": {
+        "1": "intact",
+        "2": "partially damaged",
+        "3": "totally destroyed"
+      },
+      "counts": {
+        "0": 1038904,
+        "2": 9672
+      }
+    },
+    {
+      "tool": "seg.flood",
+      "path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/hurricane_florence_00000089__xbd_agent_benchv1_xbd_agent_benchv2_executed__r006_task0/flooding_map_b2fb56.png",
+      "sha256": "f67004152193d62f0dd9ec3d2da567c9c62e8ca3ec3f2d0e1f677b6d760941f9",
+      "shape": [
+        1024,
+        1024
+      ],
+      "classes": {
+        "255": "二值前景："
+      },
+      "counts": {
+        "0": 302033,
+        "255": 746543
+      }
+    }
+  ],
+  "artifact_files": [
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/hurricane_florence_00000089__xbd_agent_benchv1_xbd_agent_benchv2_executed__r006_task0/flooding_map_b2fb56.png",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/hurricane_florence_00000089__xbd_agent_benchv1_xbd_agent_benchv2_executed__r006_task0/flooding_map_b2fb56_class_255_9a81b7.geojson",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/hurricane_florence_00000089__xbd_agent_benchv1_xbd_agent_benchv2_executed__r006_task0/seg_building_damage_mask_b2fb56.png",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/hurricane_florence_00000089__xbd_agent_benchv1_xbd_agent_benchv2_executed__r006_task0/seg_building_damage_mask_b2fb56_cla_31da4c_dd434e.geojson",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/hurricane_florence_00000089__xbd_agent_benchv1_xbd_agent_benchv2_executed__r006_task0/seg_building_damage_mask_b2fb56_class_2_3_2b2815.geojson"
+  ],
+  "figures": [
+    [
+      "输入影像",
+      "inputs.png",
+      "显示预览仅作展示；分析使用原始分辨率文件。"
+    ],
+    [
+      "感知结果与原图叠加",
+      "masks.png",
+      "各行单独表示一个感知工具；类别数量为原始分辨率统计，非缩略图计数。"
+    ],
+    [
+      "工具空间产物",
+      "result.png",
+      "优先展示与答案面积对应的交集；否则展示最后保存的空间文件。采用文件本身的坐标系绘制，未对输入影像做未经验证的配准叠加。"
+    ]
+  ],
+  "raw_record": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/T2 Task/典型样例_20261208/02_直接叠置与覆盖量测/actual_record.json"
+}

@@ -1,0 +1,26 @@
+{
+  "dimension": "t3",
+  "category": "网格清理优先级",
+  "original_answer_category": "优先级与资源分配",
+  "sample_id": "rescuenet_small_patch_10912__mayfield_small_patch_samples_executed__r005",
+  "task_index": 0,
+  "question_id": "rescuenet_small_patch_10912__mayfield_small_patch_samples_executed__r005_task0",
+  "question": "Which 4x4 grid tile in patch 10912 should be cleared first if priority score = 0.40*destroyed-building area + 0.30*damaged-building area + 0.20*fallen-tree area + 0.10*standing-water area?",
+  "input_files": [
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/mayfield/images_png/10912.png"
+  ],
+  "expected_tools": [
+    "seg.building_damage_aerial",
+    "seg.building_destroyed_aerial",
+    "seg.tree_fallen_aerial",
+    "seg.water_aerial",
+    "ras.grid_windows",
+    "tool.loop",
+    "tool.reduce",
+    "tool.chart_data",
+    "vis.bar_chart"
+  ],
+  "order": 7,
+  "selection_reason": "4×4网格的多灾损面积加权排序。",
+  "case_dir": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/T3 Task/典型样例_20261208/07_网格清理优先级"
+}

@@ -1,0 +1,926 @@
+{
+  "question_id": "beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0",
+  "task_scoped_question_id": "t2_spatial_relation_analysis::beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0",
+  "task_category": "t2_spatial_relation_analysis",
+  "task_category_code": "T2",
+  "sample_id": "beirut_explosion_00000001__disasterm3_disasterm3_executed__r001",
+  "worker_id": 0,
+  "question": "Find all undamaged hospitals within 800 meters of the Beirut Port Grain Silos explosion center.",
+  "predicted_answer": {
+    "intact_hospital_count": 1,
+    "intact_hospital_names": [
+      "باستور"
+    ]
+  },
+  "error": null,
+  "trajectory": [
+    {
+      "call": "poi_search_by_name(geojson_path, name)",
+      "args": {
+        "geojson_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_osm_poi.geojson",
+        "name": "hospital"
+      },
+      "obs": {
+        "tool": "poi.search_by_name",
+        "search_name": "hospital",
+        "exact_match": false,
+        "total_found": 7,
+        "results": [
+          {
+            "name": "Hospitality Senses sarl",
+            "latitude": 33.8950528,
+            "longitude": 35.5126965,
+            "properties": {
+              "name": "Hospitality Senses sarl",
+              "fclass": "restaurant",
+              "geometry_type": "Point"
+            }
+          },
+          {
+            "name": "Spectrum Hospitality Group",
+            "latitude": 33.8959113,
+            "longitude": 35.518396,
+            "properties": {
+              "name": "Spectrum Hospitality Group",
+              "fclass": "restaurant",
+              "geometry_type": "Point"
+            }
+          },
+          {
+            "name": "Hospital Wardieh",
+            "latitude": 33.8957371,
+            "longitude": 35.5149465,
+            "properties": {
+              "name": "Hospital Wardieh",
+              "fclass": "hospital",
+              "geometry_type": "Point"
+            }
+          },
+          {
+            "name": "Roum Hospital مستشفى الروم JN",
+            "latitude": 33.89383079999999,
+            "longitude": 35.5236439,
+            "properties": {
+              "name": "Roum Hospital مستشفى الروم JN",
+              "fclass": "hospital",
+              "geometry_type": "Point"
+            }
+          },
+          {
+            "name": "Saint George Hospital University Medical Center",
+            "latitude": 33.8937793,
+            "longitude": 35.523659,
+            "properties": {
+              "name": "Saint George Hospital University Medical Center",
+              "fclass": "hospital",
+              "geometry_type": "Point"
+            }
+          },
+          {
+            "name": "BLOM Bank ATM St. George Hospital",
+            "latitude": 33.8933627,
+            "longitude": 35.5236809,
+            "properties": {
+              "name": "BLOM Bank ATM St. George Hospital",
+              "fclass": "bank, atm",
+              "geometry_type": "Point"
+            }
+          },
+          {
+            "name": "Hospital Helipad",
+            "latitude": 33.893983,
+            "longitude": 35.5235805,
+            "properties": {
+              "name": "Hospital Helipad",
+              "fclass": "airport",
+              "geometry_type": "Point"
+            }
+          }
+        ],
+        "output_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/poi_search_beriut_explosion_osm_poi_a4fcf2.geojson"
+      }
+    },
+    {
+      "call": "poi_to_vector(geojson_path)",
+      "args": {
+        "geojson_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_osm_poi.geojson"
+      },
+      "obs": {
+        "tool": "poi.to_vector",
+        "vector_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/poi_vector_beriut_explosion_osm_poi_320c21.geojson",
+        "count": 1471,
+        "name_filter": null,
+        "exact_match": false
+      }
+    },
+    {
+      "call": "vec_filter_by_attribute(vector_path, attribute_name, allowed_values)",
+      "args": {
+        "vector_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/poi_vector_beriut_explosion_osm_poi_320c21.geojson",
+        "attribute_name": "fclass",
+        "allowed_values": [
+          "hospital"
+        ]
+      },
+      "obs": {
+        "tool": "vec.filter_by_attribute",
+        "vector_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/filtered_by_attribute_7d62db.geojson",
+        "attribute_name": "fclass",
+        "allowed_values": [
+          "hospital"
+        ],
+        "total_input": 1471,
+        "total_filtered": 32
+      }
+    },
+    {
+      "call": "vec_filter_by_distance(center_lat, center_lon, max_distance_m, vector_path)",
+      "args": {
+        "center_lat": 33.9009381,
+        "center_lon": 35.5182691,
+        "max_distance_m": 800,
+        "vector_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/filtered_by_attribute_7d62db.geojson"
+      },
+      "obs": {
+        "tool": "vec.filter_by_distance",
+        "vector_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/filtered_by_distance_499bed.geojson",
+        "center_lat": 33.9009381,
+        "center_lon": 35.5182691,
+        "max_distance_m": 800.0,
+        "total_input": 32,
+        "total_filtered": 5,
+        "nearest_distance_m": 614.631863917989,
+        "farthest_distance_m": 668.6539305486973
+      }
+    },
+    {
+      "call": "seg_building_damage(pre_image_path, post_image_path)",
+      "args": {
+        "pre_image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_pre.tif",
+        "post_image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_post.tif"
+      },
+      "obs": {
+        "tool": "seg.building_damage",
+        "mask_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif",
+        "classes": {
+          "1": "intact",
+          "2": "partially damaged",
+          "3": "totally destroyed"
+        },
+        "_meta": {
+          "question_id": "beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0",
+          "worker_id": 0,
+          "pid": 6885,
+          "gpu_slot": 0,
+          "lock_wait_ms": 0.0,
+          "forward_ms": 15475.69
+        }
+      }
+    },
+    {
+      "call": "poi_world_to_pixel(geojson_path, raster_path)",
+      "args": {
+        "geojson_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/filtered_by_distance_499bed.geojson",
+        "raster_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif"
+      },
+      "obs": {
+        "tool": "poi.world_to_pixel",
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "name": "National Breast Care Center",
+              "fclass": "hospital",
+              "distance_m": 668.6539305486973,
+              "pixel_row": 2837,
+              "pixel_col": 1748,
+              "latitude": 33.89553979999999,
+              "longitude": 35.5150773,
+              "utm_x": 732574.3133964192,
+              "utm_y": 3753421.5615735953,
+              "pixel_size_m": 0.8
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                1748.0,
+                2837.0
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "name": "Hospital Wardieh",
+              "fclass": "hospital",
+              "distance_m": 654.5987048993449,
+              "pixel_row": 2794,
+              "pixel_col": 1723,
+              "latitude": 33.8957371,
+              "longitude": 35.5149465,
+              "utm_x": 732561.6790536126,
+              "utm_y": 3753443.1491103303,
+              "pixel_size_m": 0.8
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                1723.0,
+                2794.0
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "name": "Dr Nazareth Papazian Plastic Surgery Medical Center",
+              "fclass": "hospital, doctors",
+              "distance_m": 648.1769716196541,
+              "pixel_row": 2780,
+              "pixel_col": 1723,
+              "latitude": 33.8958006,
+              "longitude": 35.5149509,
+              "utm_x": 732561.9135058195,
+              "utm_y": 3753450.2022976554,
+              "pixel_size_m": 0.8
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                1723.0,
+                2780.0
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "name": "Hopital des Soeurs du Rosaire",
+              "fclass": "hospital",
+              "distance_m": 638.8454806050843,
+              "pixel_row": 2780,
+              "pixel_col": 1766,
+              "latitude": 33.8957958,
+              "longitude": 35.51518220000001,
+              "utm_x": 732583.3204965479,
+              "utm_y": 3753450.193965216,
+              "pixel_size_m": 0.8
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                1766.0,
+                2780.0
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "name": "باستور",
+              "fclass": "hospital",
+              "distance_m": 614.631863917989,
+              "pixel_row": 2831,
+              "pixel_col": 2084,
+              "latitude": 33.8955299,
+              "longitude": 35.51689289999999,
+              "utm_x": 732742.2736548529,
+              "utm_y": 3753424.5786853386,
+              "pixel_size_m": 0.8
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                2084.0,
+                2831.0
+              ]
+            }
+          }
+        ],
+        "output_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/poi_pixel_coords_filtered_by_distan_d246e2.geojson",
+        "total_points": 5,
+        "valid_points": 5,
+        "filtered_points": 0,
+        "image_bounds": {
+          "left": 731700.0,
+          "right": 733310.0,
+          "bottom": 3753230.5,
+          "top": 3754840.5
+        },
+        "image_size": [
+          3220,
+          3220
+        ],
+        "source_crs": "EPSG:4326",
+        "target_crs": "EPSG:32636"
+      }
+    },
+    {
+      "call": "tool_loop(calls, loop_over, bind)",
+      "args": {
+        "calls": [
+          {
+            "tool": "ras_sample_point",
+            "args": {
+              "image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif"
+            }
+          }
+        ],
+        "loop_over": [
+          {
+            "row": 2837,
+            "col": 1748,
+            "name": "National Breast Care Center"
+          },
+          {
+            "row": 2794,
+            "col": 1723,
+            "name": "Hospital Wardieh"
+          },
+          {
+            "row": 2780,
+            "col": 1723,
+            "name": "Dr Nazareth Papazian Plastic Surgery Medical Center"
+          },
+          {
+            "row": 2780,
+            "col": 1766,
+            "name": "Hopital des Soeurs du Rosaire"
+          },
+          {
+            "row": 2831,
+            "col": 2084,
+            "name": "باستور"
+          }
+        ],
+        "bind": {
+          "row": "row",
+          "col": "col"
+        }
+      },
+      "obs": {
+        "tool": "tool.loop",
+        "status": "stub",
+        "note": "Replace this stub with a real model backend.",
+        "inputs": {
+          "error": "ras_sample_point() missing 2 required positional arguments: 'row' and 'col'",
+          "calls": [
+            {
+              "tool": "ras_sample_point",
+              "args": {
+                "image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif"
+              }
+            }
+          ],
+          "loop_over": [
+            {
+              "row": 2837,
+              "col": 1748,
+              "name": "National Breast Care Center"
+            },
+            {
+              "row": 2794,
+              "col": 1723,
+              "name": "Hospital Wardieh"
+            },
+            {
+              "row": 2780,
+              "col": 1723,
+              "name": "Dr Nazareth Papazian Plastic Surgery Medical Center"
+            },
+            {
+              "row": 2780,
+              "col": 1766,
+              "name": "Hopital des Soeurs du Rosaire"
+            },
+            {
+              "row": 2831,
+              "col": 2084,
+              "name": "باستور"
+            }
+          ],
+          "bind": {
+            "row": "row",
+            "col": "col"
+          },
+          "grid_n": null
+        },
+        "error": "ras_sample_point() missing 2 required positional arguments: 'row' and 'col'"
+      }
+    },
+    {
+      "call": "ras_sample_point(image_path, row, col)",
+      "args": {
+        "image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif",
+        "row": 2837,
+        "col": 1748
+      },
+      "obs": {
+        "tool": "ras.sample_point",
+        "row": 2837,
+        "col": 1748,
+        "pixel_values": {
+          "1": 2
+        },
+        "is_inside": true
+      }
+    },
+    {
+      "call": "ras_sample_point(image_path, row, col)",
+      "args": {
+        "image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif",
+        "row": 2794,
+        "col": 1723
+      },
+      "obs": {
+        "tool": "ras.sample_point",
+        "row": 2794,
+        "col": 1723,
+        "pixel_values": {
+          "1": 2
+        },
+        "is_inside": true
+      }
+    },
+    {
+      "call": "ras_sample_point(image_path, row, col)",
+      "args": {
+        "image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif",
+        "row": 2780,
+        "col": 1723
+      },
+      "obs": {
+        "tool": "ras.sample_point",
+        "row": 2780,
+        "col": 1723,
+        "pixel_values": {
+          "1": 0
+        },
+        "is_inside": true
+      }
+    },
+    {
+      "call": "ras_sample_point(image_path, row, col)",
+      "args": {
+        "image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif",
+        "row": 2780,
+        "col": 1766
+      },
+      "obs": {
+        "tool": "ras.sample_point",
+        "row": 2780,
+        "col": 1766,
+        "pixel_values": {
+          "1": 2
+        },
+        "is_inside": true
+      }
+    },
+    {
+      "call": "ras_sample_point(image_path, row, col)",
+      "args": {
+        "image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif",
+        "row": 2831,
+        "col": 2084
+      },
+      "obs": {
+        "tool": "ras.sample_point",
+        "row": 2831,
+        "col": 2084,
+        "pixel_values": {
+          "1": 0
+        },
+        "is_inside": true
+      }
+    },
+    {
+      "call": "ras_sample_point(col, image_path, row)",
+      "args": {
+        "col": 1731,
+        "image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif",
+        "row": 2780
+      },
+      "obs": {
+        "tool": "ras.sample_point",
+        "row": 2780,
+        "col": 1731,
+        "pixel_values": {
+          "1": 2
+        },
+        "is_inside": true
+      }
+    },
+    {
+      "call": "ras_sample_point(col, image_path, row)",
+      "args": {
+        "col": 1715,
+        "image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif",
+        "row": 2780
+      },
+      "obs": {
+        "tool": "ras.sample_point",
+        "row": 2780,
+        "col": 1715,
+        "pixel_values": {
+          "1": 0
+        },
+        "is_inside": true
+      }
+    },
+    {
+      "call": "ras_sample_point(col, image_path, row)",
+      "args": {
+        "col": 1723,
+        "image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif",
+        "row": 2772
+      },
+      "obs": {
+        "tool": "ras.sample_point",
+        "row": 2772,
+        "col": 1723,
+        "pixel_values": {
+          "1": 0
+        },
+        "is_inside": true
+      }
+    },
+    {
+      "call": "ras_sample_point(col, image_path, row)",
+      "args": {
+        "col": 1723,
+        "image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif",
+        "row": 2788
+      },
+      "obs": {
+        "tool": "ras.sample_point",
+        "row": 2788,
+        "col": 1723,
+        "pixel_values": {
+          "1": 2
+        },
+        "is_inside": true
+      }
+    },
+    {
+      "call": "ras_sample_point(col, image_path, row)",
+      "args": {
+        "col": 2092,
+        "image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif",
+        "row": 2831
+      },
+      "obs": {
+        "tool": "ras.sample_point",
+        "row": 2831,
+        "col": 2092,
+        "pixel_values": {
+          "1": 1
+        },
+        "is_inside": true
+      }
+    },
+    {
+      "call": "ras_sample_point(col, image_path, row)",
+      "args": {
+        "col": 2076,
+        "image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif",
+        "row": 2831
+      },
+      "obs": {
+        "tool": "ras.sample_point",
+        "row": 2831,
+        "col": 2076,
+        "pixel_values": {
+          "1": 0
+        },
+        "is_inside": true
+      }
+    },
+    {
+      "call": "ras_sample_point(col, image_path, row)",
+      "args": {
+        "col": 2084,
+        "image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif",
+        "row": 2823
+      },
+      "obs": {
+        "tool": "ras.sample_point",
+        "row": 2823,
+        "col": 2084,
+        "pixel_values": {
+          "1": 0
+        },
+        "is_inside": true
+      }
+    },
+    {
+      "call": "ras_sample_point(col, image_path, row)",
+      "args": {
+        "col": 2084,
+        "image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif",
+        "row": 2839
+      },
+      "obs": {
+        "tool": "ras.sample_point",
+        "row": 2839,
+        "col": 2084,
+        "pixel_values": {
+          "1": 0
+        },
+        "is_inside": true
+      }
+    },
+    {
+      "call": "ras_sample_point(col, image_path, row)",
+      "args": {
+        "col": 2100,
+        "image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif",
+        "row": 2831
+      },
+      "obs": {
+        "tool": "ras.sample_point",
+        "row": 2831,
+        "col": 2100,
+        "pixel_values": {
+          "1": 1
+        },
+        "is_inside": true
+      }
+    },
+    {
+      "call": "ras_sample_point(col, image_path, row)",
+      "args": {
+        "col": 2092,
+        "image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif",
+        "row": 2839
+      },
+      "obs": {
+        "tool": "ras.sample_point",
+        "row": 2839,
+        "col": 2092,
+        "pixel_values": {
+          "1": 1
+        },
+        "is_inside": true
+      }
+    },
+    {
+      "call": "ras_sample_point(col, image_path, row)",
+      "args": {
+        "col": 2092,
+        "image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif",
+        "row": 2823
+      },
+      "obs": {
+        "tool": "ras.sample_point",
+        "row": 2823,
+        "col": 2092,
+        "pixel_values": {
+          "1": 0
+        },
+        "is_inside": true
+      }
+    },
+    {
+      "call": "ras_sample_point(col, image_path, row)",
+      "args": {
+        "col": 2108,
+        "image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif",
+        "row": 2831
+      },
+      "obs": {
+        "tool": "ras.sample_point",
+        "row": 2831,
+        "col": 2108,
+        "pixel_values": {
+          "1": 0
+        },
+        "is_inside": true
+      }
+    },
+    {
+      "call": "ras_sample_point(col, image_path, row)",
+      "args": {
+        "col": 2068,
+        "image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif",
+        "row": 2831
+      },
+      "obs": {
+        "tool": "ras.sample_point",
+        "row": 2831,
+        "col": 2068,
+        "pixel_values": {
+          "1": 0
+        },
+        "is_inside": true
+      }
+    },
+    {
+      "call": "ras_sample_point(col, image_path, row)",
+      "args": {
+        "col": 2084,
+        "image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif",
+        "row": 2815
+      },
+      "obs": {
+        "tool": "ras.sample_point",
+        "row": 2815,
+        "col": 2084,
+        "pixel_values": {
+          "1": 0
+        },
+        "is_inside": true
+      }
+    },
+    {
+      "call": "ras_sample_point(col, image_path, row)",
+      "args": {
+        "col": 2084,
+        "image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif",
+        "row": 2847
+      },
+      "obs": {
+        "tool": "ras.sample_point",
+        "row": 2847,
+        "col": 2084,
+        "pixel_values": {
+          "1": 0
+        },
+        "is_inside": true
+      }
+    },
+    {
+      "call": "ras_sample_point(col, image_path, row)",
+      "args": {
+        "col": 2100,
+        "image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif",
+        "row": 2839
+      },
+      "obs": {
+        "tool": "ras.sample_point",
+        "row": 2839,
+        "col": 2100,
+        "pixel_values": {
+          "1": 1
+        },
+        "is_inside": true
+      }
+    },
+    {
+      "call": "ras_sample_point(col, image_path, row)",
+      "args": {
+        "col": 2100,
+        "image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif",
+        "row": 2823
+      },
+      "obs": {
+        "tool": "ras.sample_point",
+        "row": 2823,
+        "col": 2100,
+        "pixel_values": {
+          "1": 0
+        },
+        "is_inside": true
+      }
+    },
+    {
+      "call": "ras_sample_point(col, image_path, row)",
+      "args": {
+        "col": 2084,
+        "image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif",
+        "row": 2807
+      },
+      "obs": {
+        "tool": "ras.sample_point",
+        "row": 2807,
+        "col": 2084,
+        "pixel_values": {
+          "1": 0
+        },
+        "is_inside": true
+      }
+    },
+    {
+      "call": "ras_sample_point(col, image_path, row)",
+      "args": {
+        "col": 2116,
+        "image_path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif",
+        "row": 2831
+      },
+      "obs": {
+        "tool": "ras.sample_point",
+        "row": 2831,
+        "col": 2116,
+        "pixel_values": {
+          "1": 0
+        },
+        "is_inside": true
+      }
+    },
+    {
+      "call": "poi_filter_by_intact(data)",
+      "args": {
+        "data": [
+          {
+            "item": {
+              "name": "National Breast Care Center",
+              "pixel_row": 2837,
+              "pixel_col": 1748
+            },
+            "last_obs": {
+              "row": 2837,
+              "col": 1748,
+              "pixel_values": {
+                "1": 2
+              },
+              "damage_class": 2
+            }
+          },
+          {
+            "item": {
+              "name": "Hospital Wardieh",
+              "pixel_row": 2794,
+              "pixel_col": 1723
+            },
+            "last_obs": {
+              "row": 2794,
+              "col": 1723,
+              "pixel_values": {
+                "1": 2
+              },
+              "damage_class": 2
+            }
+          },
+          {
+            "item": {
+              "name": "Dr Nazareth Papazian Plastic Surgery Medical Center",
+              "pixel_row": 2780,
+              "pixel_col": 1723
+            },
+            "last_obs": {
+              "row": 2780,
+              "col": 1731,
+              "pixel_values": {
+                "1": 2
+              },
+              "damage_class": 2
+            }
+          },
+          {
+            "item": {
+              "name": "Hopital des Soeurs du Rosaire",
+              "pixel_row": 2780,
+              "pixel_col": 1766
+            },
+            "last_obs": {
+              "row": 2780,
+              "col": 1766,
+              "pixel_values": {
+                "1": 2
+              },
+              "damage_class": 2
+            }
+          },
+          {
+            "item": {
+              "name": "باستور",
+              "pixel_row": 2831,
+              "pixel_col": 2084
+            },
+            "last_obs": {
+              "row": 2831,
+              "col": 2092,
+              "pixel_values": {
+                "1": 1
+              },
+              "damage_class": 1
+            }
+          }
+        ]
+      },
+      "obs": {
+        "tool": "poi.filter_by_intact",
+        "total_input": 5,
+        "total_intact": 1,
+        "filtered_results": [
+          {
+            "item": {
+              "name": "باستور",
+              "pixel_row": 2831,
+              "pixel_col": 2084
+            },
+            "last_obs": {
+              "row": 2831,
+              "col": 2092,
+              "pixel_values": {
+                "1": 1
+              },
+              "damage_class": 1
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "elapsed_time": 127.25689146000013,
+  "timestamp": "2026-12-08T21:47:11.949197"
+}

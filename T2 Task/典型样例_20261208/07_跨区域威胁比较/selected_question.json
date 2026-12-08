@@ -1,0 +1,24 @@
+{
+  "dimension": "t2",
+  "category": "跨区域威胁比较",
+  "original_answer_category": null,
+  "sample_id": "japan_reservoir_threat_compare_00000001__landslide4sense_landslide_benchv1_executed__r010",
+  "task_index": 0,
+  "question_id": "japan_reservoir_threat_compare_00000001__landslide4sense_landslide_benchv1_executed__r010_task0",
+  "question": "Compare landslide area within 100m of reservoirs in Japan_Region1 and Japan_Region2, and return which reservoir faces higher landslide threat and the area in m2.",
+  "input_files": [
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/landslide4sense/Japan_Region1_dem.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/landslide4sense/Japan_Region1_sentinel.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/landslide4sense/Japan_Region1_slope.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/landslide4sense/Japan_Region2_dem.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/landslide4sense/Japan_Region2_sentinel.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/landslide4sense/Japan_Region2_slope.tif"
+  ],
+  "expected_tools": [
+    "tool.loop",
+    "tool.reduce"
+  ],
+  "order": 7,
+  "selection_reason": "该类唯一题，两个水库周边滑坡威胁比较。",
+  "case_dir": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/T2 Task/典型样例_20261208/07_跨区域威胁比较"
+}

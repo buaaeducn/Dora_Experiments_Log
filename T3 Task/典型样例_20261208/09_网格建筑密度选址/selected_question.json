@@ -1,0 +1,29 @@
+{
+  "dimension": "t3",
+  "category": "网格建筑密度选址",
+  "original_answer_category": "其他（体积/面积/网格等）",
+  "sample_id": "houston4_planet__planet_planet_executed__r004",
+  "task_index": 0,
+  "question_id": "houston4_planet__planet_planet_executed__r004_task0",
+  "question": "Divide this area into a 4x4 grid, compute building density (total building pixel count from seg.building_lowres, class 255) for each cell, and report the geographic center of the densest cell to prioritize post-flood damage assessment.",
+  "input_files": [
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/planet/data/houston4/houston4.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/planet/data/houston4/osm/buildings.shp",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/planet/data/houston4/osm/roads.shp",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/planet/data/houston4/osm/landuse.shp",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/planet/data/houston4/osm/natural.shp",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/planet/data/houston4/osm/railways.shp",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/planet/data/houston4/osm/places.shp",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/planet/data/houston4/osm/points.shp"
+  ],
+  "expected_tools": [
+    "seg.building_lowres",
+    "ras.grid_windows",
+    "tool.loop",
+    "tool.reduce",
+    "vec.pixel_to_world"
+  ],
+  "order": 9,
+  "selection_reason": "该类唯一题，4×4建筑密度与地理中心。",
+  "case_dir": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/T3 Task/典型样例_20261208/09_网格建筑密度选址"
+}

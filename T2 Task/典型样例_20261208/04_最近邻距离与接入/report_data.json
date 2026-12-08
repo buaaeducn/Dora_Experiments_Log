@@ -1,0 +1,211 @@
+{
+  "dimension": "t2",
+  "category": "最近邻距离与接入",
+  "question_id": "palu_tsunami_00000170__xbd_agent_benchv1_xbd_agent_benchv2_executed__r103_task0",
+  "question_zh": "计算Palu海啸后运动场到最近完全损毁建筑的最短几何距离，评估碎屑侵入风险。",
+  "method_zh": "对两类预测几何求最近边界距离；有一侧为空时距离未定义，不能把无目标解释为零距离。",
+  "question": "Determine the distance from the sports track to the nearest totally destroyed building to assess the risk of debris encroachment.",
+  "mode": "IF",
+  "model": "DeepSeek V4.1 Flash Max / OpenCode Go",
+  "predicted_answer": {
+    "nearest_building_distance_m": 319.51663493470886
+  },
+  "reference_answer": {
+    "nearest_building_distance_m": 317.75,
+    "candidate_pair_count": 2
+  },
+  "eval_spec": {
+    "nearest_building_distance_m": "scalar_continuous",
+    "candidate_pair_count": "ignore"
+  },
+  "answer_score": 1.0,
+  "field_scores": {
+    "nearest_building_distance_m": 1.0
+  },
+  "trajectory_metrics": {
+    "t_any": 1.0,
+    "t_ord": 0.8,
+    "t_em": 0.2,
+    "par_acc": 0.6,
+    "eff": 1.0
+  },
+  "elapsed_time_s": 50.84862328700001,
+  "agent_error": null,
+  "checks": [
+    {
+      "label": "Agent运行结束且没有顶层异常",
+      "passed": true,
+      "detail": "None"
+    },
+    {
+      "label": "顶层工具调用均返回有效观测",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "label": "参考链的顶层工具均已调用",
+      "passed": true,
+      "detail": "缺少=[]"
+    },
+    {
+      "label": "seg.playground 返回文件存在：mask_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/palu_tsunami_00000170__xbd_agent_benchv1_xbd_agent_benchv2_executed__r103_task0/seg_playground_mask_ba829c.png"
+    },
+    {
+      "label": "seg.building_damage 返回文件存在：mask_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/palu_tsunami_00000170__xbd_agent_benchv1_xbd_agent_benchv2_executed__r103_task0/seg_building_damage_mask_62024b.png"
+    },
+    {
+      "label": "ras.vectorize 返回文件存在：vector_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/palu_tsunami_00000170__xbd_agent_benchv1_xbd_agent_benchv2_executed__r103_task0/seg_playground_mask_ba829c_class_255_230c2c.geojson"
+    },
+    {
+      "label": "ras.vectorize 返回文件存在：vector_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/palu_tsunami_00000170__xbd_agent_benchv1_xbd_agent_benchv2_executed__r103_task0/seg_building_damage_mask_62024b_class_3_586e9c.geojson"
+    },
+    {
+      "label": "vec.nearest 返回文件存在：table_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/palu_tsunami_00000170__xbd_agent_benchv1_xbd_agent_benchv2_executed__r103_task0/vec_nearest_table_4687cd.csv"
+    },
+    {
+      "label": "vec.nearest 返回文件存在：links_geojson",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/palu_tsunami_00000170__xbd_agent_benchv1_xbd_agent_benchv2_executed__r103_task0/vec_nearest_links_3bfa1c.geojson"
+    },
+    {
+      "label": "vec.nearest 返回文件存在：vector_a_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/palu_tsunami_00000170__xbd_agent_benchv1_xbd_agent_benchv2_executed__r103_task0/seg_playground_mask_ba829c_class_255_230c2c.geojson"
+    },
+    {
+      "label": "vec.nearest 返回文件存在：vector_b_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/palu_tsunami_00000170__xbd_agent_benchv1_xbd_agent_benchv2_executed__r103_task0/seg_building_damage_mask_62024b_class_3_586e9c.geojson"
+    },
+    {
+      "label": "ras.vectorize 目标类别像素数",
+      "passed": true,
+      "detail": "工具/答案=28960；独立复算=28960"
+    },
+    {
+      "label": "ras.vectorize 像素数×每像素面积",
+      "passed": true,
+      "detail": "工具/答案=18534.399999999998；独立复算=18534.400000000005"
+    },
+    {
+      "label": "矢量要素数",
+      "passed": true,
+      "detail": "工具/答案=2；独立复算=2"
+    },
+    {
+      "label": "ras.vectorize 目标类别像素数",
+      "passed": true,
+      "detail": "工具/答案=34629；独立复算=34629"
+    },
+    {
+      "label": "ras.vectorize 像素数×每像素面积",
+      "passed": true,
+      "detail": "工具/答案=22162.559999999998；独立复算=22162.560000000005"
+    },
+    {
+      "label": "矢量要素数",
+      "passed": true,
+      "detail": "工具/答案=37；独立复算=37"
+    },
+    {
+      "label": "最近几何距离（独立Shapely复算）",
+      "passed": true,
+      "detail": "工具/答案=319.51663493470886；独立复算=319.51663493470886"
+    },
+    {
+      "label": "seg.playground 绘图前原始掩膜哈希已记录",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "label": "seg.building_damage 绘图前原始掩膜哈希已记录",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "label": "seg.playground 绘图后原始掩膜SHA256保持不变",
+      "passed": true,
+      "detail": "f151f0d565982a35ea02b741f93967ece51c2ed44d0f0b03361bf213f84de45b"
+    },
+    {
+      "label": "seg.building_damage 绘图后原始掩膜SHA256保持不变",
+      "passed": true,
+      "detail": "b37ec01e58e0ff00be2f5eafd2e63d73fc03c5e8e59d251a8111ca43d9e169b8"
+    }
+  ],
+  "failed_check_count": 0,
+  "notes": [],
+  "masks": [
+    {
+      "tool": "seg.playground",
+      "path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/palu_tsunami_00000170__xbd_agent_benchv1_xbd_agent_benchv2_executed__r103_task0/seg_playground_mask_ba829c.png",
+      "sha256": "f151f0d565982a35ea02b741f93967ece51c2ed44d0f0b03361bf213f84de45b",
+      "shape": [
+        1024,
+        1024
+      ],
+      "classes": {
+        "255": "二值前景："
+      },
+      "counts": {
+        "0": 1019616,
+        "255": 28960
+      }
+    },
+    {
+      "tool": "seg.building_damage",
+      "path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/palu_tsunami_00000170__xbd_agent_benchv1_xbd_agent_benchv2_executed__r103_task0/seg_building_damage_mask_62024b.png",
+      "sha256": "b37ec01e58e0ff00be2f5eafd2e63d73fc03c5e8e59d251a8111ca43d9e169b8",
+      "shape": [
+        1024,
+        1024
+      ],
+      "classes": {
+        "1": "intact",
+        "2": "partially damaged",
+        "3": "totally destroyed"
+      },
+      "counts": {
+        "0": 928433,
+        "1": 85514,
+        "3": 34629
+      }
+    }
+  ],
+  "artifact_files": [
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/palu_tsunami_00000170__xbd_agent_benchv1_xbd_agent_benchv2_executed__r103_task0/seg_building_damage_mask_62024b.png",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/palu_tsunami_00000170__xbd_agent_benchv1_xbd_agent_benchv2_executed__r103_task0/seg_building_damage_mask_62024b_class_3_586e9c.geojson",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/palu_tsunami_00000170__xbd_agent_benchv1_xbd_agent_benchv2_executed__r103_task0/seg_playground_mask_ba829c.png",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/palu_tsunami_00000170__xbd_agent_benchv1_xbd_agent_benchv2_executed__r103_task0/seg_playground_mask_ba829c_class_255_230c2c.geojson",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/palu_tsunami_00000170__xbd_agent_benchv1_xbd_agent_benchv2_executed__r103_task0/vec_nearest_links_3bfa1c.geojson",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/palu_tsunami_00000170__xbd_agent_benchv1_xbd_agent_benchv2_executed__r103_task0/vec_nearest_table_4687cd.csv"
+  ],
+  "figures": [
+    [
+      "输入影像",
+      "inputs.png",
+      "显示预览仅作展示；分析使用原始分辨率文件。"
+    ],
+    [
+      "感知结果与原图叠加",
+      "masks.png",
+      "各行单独表示一个感知工具；类别数量为原始分辨率统计，非缩略图计数。"
+    ],
+    [
+      "工具空间产物",
+      "result.png",
+      "优先展示与答案面积对应的交集；否则展示最后保存的空间文件。采用文件本身的坐标系绘制，未对输入影像做未经验证的配准叠加。"
+    ]
+  ],
+  "raw_record": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/T2 Task/典型样例_20261208/04_最近邻距离与接入/actual_record.json"
+}

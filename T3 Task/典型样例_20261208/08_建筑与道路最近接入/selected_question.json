@@ -1,0 +1,23 @@
+{
+  "dimension": "t3",
+  "category": "建筑与道路最近接入",
+  "original_answer_category": "其他（体积/面积/网格等）",
+  "sample_id": "hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028",
+  "task_index": 0,
+  "question_id": "hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028_task0",
+  "question": "For each destroyed building, find the nearest intact road segment to facilitate access planning and generate a connection map.",
+  "input_files": [
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/hurricane_matthew_00000065_pre.png",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_matthew_00000065_post.png"
+  ],
+  "expected_tools": [
+    "seg.building_damage",
+    "ras.vectorize",
+    "seg.road_damage",
+    "vec.road_centerline_extraction",
+    "vec.nearest"
+  ],
+  "order": 8,
+  "selection_reason": "损毁建筑到最近完好道路线段的接入距离。",
+  "case_dir": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/T3 Task/典型样例_20261208/08_建筑与道路最近接入"
+}

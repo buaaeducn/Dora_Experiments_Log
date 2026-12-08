@@ -1,0 +1,27 @@
+{
+  "dimension": "t2",
+  "category": "距离筛选与设施完好性",
+  "original_answer_category": null,
+  "sample_id": "beirut_explosion_00000001__disasterm3_disasterm3_executed__r001",
+  "task_index": 0,
+  "question_id": "beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0",
+  "question": "Find all undamaged hospitals within 800 meters of the Beirut Port Grain Silos explosion center.",
+  "input_files": [
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_pre.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_post.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_osm_poi.geojson"
+  ],
+  "expected_tools": [
+    "poi.search_by_name",
+    "poi.to_vector",
+    "vec.filter_by_attribute",
+    "vec.filter_by_distance",
+    "seg.building_damage",
+    "poi.world_to_pixel",
+    "tool.loop",
+    "poi.filter_by_intact"
+  ],
+  "order": 5,
+  "selection_reason": "爆炸中心800米内医院，叠加建筑完好性判断。",
+  "case_dir": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/T2 Task/典型样例_20261208/05_距离筛选与设施完好性"
+}

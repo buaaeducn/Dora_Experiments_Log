@@ -1,0 +1,29 @@
+{
+  "dimension": "t2",
+  "category": "OSM设施邻域覆盖",
+  "original_answer_category": null,
+  "sample_id": "houston1_planet__planet_planet_executed__r001",
+  "task_index": 0,
+  "question_id": "houston1_planet__planet_planet_executed__r001_task0",
+  "question": "Discovery Green has been designated as a hurricane emergency staging area for helicopters. Locate it from OSM data, create a 500 m buffer, and calculate how many detected building clusters and what total built-up area falls within this zone to estimate nearby population for resource planning.",
+  "input_files": [
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/planet/data/houston1/houston1.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/planet/data/houston1/osm/buildings.shp",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/planet/data/houston1/osm/roads.shp",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/planet/data/houston1/osm/landuse.shp",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/planet/data/houston1/osm/natural.shp",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/planet/data/houston1/osm/railways.shp",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/planet/data/houston1/osm/places.shp",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/planet/data/houston1/osm/points.shp"
+  ],
+  "expected_tools": [
+    "poi.to_vector",
+    "vec.kbuffer",
+    "seg.building_lowres",
+    "ras.vectorize",
+    "vec.intersect"
+  ],
+  "order": 3,
+  "selection_reason": "Discovery Green 500米邻域的建筑簇数与面积。",
+  "case_dir": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/T2 Task/典型样例_20261208/03_OSM设施邻域覆盖"
+}

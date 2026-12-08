@@ -1,0 +1,343 @@
+{
+  "dimension": "t3",
+  "category": "网格集结区选址",
+  "question_id": "rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1",
+  "question_zh": "将Mayfield 10816划为3×3格，按完整道路面积减倒树、积水和倒塌建筑面积，再加每个可用车辆簇1000平方米的得分选集结区。",
+  "method_zh": "不同语义掩膜按格统计并组合得分，最大值为候选集结区。需核对车辆簇的连通规则、网格编号和面积尺度。",
+  "question": "Which 3x3 grid tile in patch 10816 is the best initial staging zone if suitability score = intact-road area - fallen-tree area - standing-water area - destroyed-building area + 1000 m^2 per usable-vehicle cluster (connected-component cluster from seg.vehicle_free_aerial within each tile)?",
+  "mode": "IF",
+  "model": "DeepSeek V4.1 Flash Max / OpenCode Go",
+  "predicted_answer": {
+    "top_grid_row": "1",
+    "top_grid_col": "0",
+    "top_staging_score": 7031.399909716702
+  },
+  "reference_answer": {
+    "top_grid_row": 0,
+    "top_grid_col": 1,
+    "top_staging_score": 7020.6643
+  },
+  "eval_spec": {
+    "top_grid_row": "exact_match",
+    "top_grid_col": "exact_match",
+    "top_staging_score": "scalar_continuous"
+  },
+  "answer_score": 0.3333333333333333,
+  "field_scores": {
+    "top_grid_row": 0.0,
+    "top_grid_col": 0.0,
+    "top_staging_score": 1.0
+  },
+  "trajectory_metrics": {
+    "t_any": 1.0,
+    "t_ord": 1.0,
+    "t_em": 1.0,
+    "par_acc": 1.0,
+    "eff": 0.8571428571428571
+  },
+  "elapsed_time_s": 220.97031573900006,
+  "agent_error": null,
+  "checks": [
+    {
+      "label": "Agent运行结束且没有顶层异常",
+      "passed": true,
+      "detail": "None"
+    },
+    {
+      "label": "顶层工具调用均返回有效观测",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "label": "循环内的子工具观测没有错误或stub",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "label": "参考链的顶层工具均已调用",
+      "passed": true,
+      "detail": "缺少=[]"
+    },
+    {
+      "label": "seg.road_intact_aerial 返回文件存在：mask_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/seg_road_intact_aerial_mask_ada8ba.png"
+    },
+    {
+      "label": "seg.vehicle_free_aerial 返回文件存在：mask_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/seg_vehicle_free_aerial_mask_6b619c.png"
+    },
+    {
+      "label": "seg.tree_fallen_aerial 返回文件存在：mask_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/seg_tree_fallen_aerial_mask_490536.png"
+    },
+    {
+      "label": "seg.water_aerial 返回文件存在：mask_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/seg_water_aerial_mask_74bbf7.png"
+    },
+    {
+      "label": "seg.building_destroyed_aerial 返回文件存在：mask_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/seg_building_destroyed_aerial_mask_ac1675.png"
+    },
+    {
+      "label": "ras.vectorize 返回文件存在：vector_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_vehicle_free_aerial_mask_6b619c_262af2_class_255_914527.geojson"
+    },
+    {
+      "label": "网格不重不漏覆盖整图",
+      "passed": true,
+      "detail": "9个网格；影像672×896"
+    },
+    {
+      "label": "ras.vectorize 目标类别像素数",
+      "passed": true,
+      "detail": "工具/答案=4887；独立复算=4887"
+    },
+    {
+      "label": "矢量要素数",
+      "passed": true,
+      "detail": "工具/答案=7；独立复算=7"
+    },
+    {
+      "label": "归约值与实际输入逐项复算一致",
+      "passed": true,
+      "detail": "工具/答案=7031.399909716702；独立复算=7031.399909716702"
+    },
+    {
+      "label": "seg.road_intact_aerial 绘图前原始掩膜哈希已记录",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "label": "seg.vehicle_free_aerial 绘图前原始掩膜哈希已记录",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "label": "seg.tree_fallen_aerial 绘图前原始掩膜哈希已记录",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "label": "seg.water_aerial 绘图前原始掩膜哈希已记录",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "label": "seg.building_destroyed_aerial 绘图前原始掩膜哈希已记录",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "label": "seg.road_intact_aerial 绘图后原始掩膜SHA256保持不变",
+      "passed": true,
+      "detail": "c550d1258f33db26f9a8c86bac4c1e514f9a5dccac50b4c1145effbd8392bed1"
+    },
+    {
+      "label": "seg.vehicle_free_aerial 绘图后原始掩膜SHA256保持不变",
+      "passed": true,
+      "detail": "76dd23d86f0a8a1b4ede02de7ad9a3ee75854680e0a2468b5d9def24e026098f"
+    },
+    {
+      "label": "seg.tree_fallen_aerial 绘图后原始掩膜SHA256保持不变",
+      "passed": true,
+      "detail": "dfb298abe04aedfdf0f70a0bd96e6aa28fa3a735a3f3c0f39dcc6231e36c405a"
+    },
+    {
+      "label": "seg.water_aerial 绘图后原始掩膜SHA256保持不变",
+      "passed": true,
+      "detail": "6f386a7d9d701fb07b0eb9dcb2392b2bb76c3a28037a3559092954cdf59d0fee"
+    },
+    {
+      "label": "seg.building_destroyed_aerial 绘图后原始掩膜SHA256保持不变",
+      "passed": true,
+      "detail": "668f9f80ec05f93aa2c43b78be6cc9e5fa4668243f4f43cd647aa952809608ce"
+    },
+    {
+      "label": "最终选定网格的目标值为独立复算最大值",
+      "passed": true,
+      "detail": "答案行列=(1, 0)，独立最大值=7031.3999097167025"
+    },
+    {
+      "label": "最终网格分数与独立复算一致",
+      "passed": true,
+      "detail": "答案=7031.399909716702，复算=7031.3999097167025"
+    }
+  ],
+  "failed_check_count": 0,
+  "notes": [
+    "ras.vectorize未传入米制尺度且掩膜无有效投影；面积字段total_area_m2=0.0不作为有效物理面积使用。",
+    "本次未满分字段：top_grid_row、top_grid_col。字段分基于参考答案；独立检查基于本次模型产物，二者检验的问题不同。",
+    "独立网格最大值下标为3（行优先，从0开始），请与最终答案采用的编号约定对照。"
+  ],
+  "masks": [
+    {
+      "tool": "seg.road_intact_aerial",
+      "path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/seg_road_intact_aerial_mask_ada8ba.png",
+      "sha256": "c550d1258f33db26f9a8c86bac4c1e514f9a5dccac50b4c1145effbd8392bed1",
+      "shape": [
+        672,
+        896
+      ],
+      "classes": {
+        "5": "road_no_damage",
+        "255": "二值前景：road_no_damage"
+      },
+      "counts": {
+        "0": 458819,
+        "255": 143293
+      }
+    },
+    {
+      "tool": "seg.vehicle_free_aerial",
+      "path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/seg_vehicle_free_aerial_mask_6b619c.png",
+      "sha256": "76dd23d86f0a8a1b4ede02de7ad9a3ee75854680e0a2468b5d9def24e026098f",
+      "shape": [
+        672,
+        896
+      ],
+      "classes": {
+        "9": "vehicle_not_trapped",
+        "255": "二值前景：vehicle_not_trapped"
+      },
+      "counts": {
+        "0": 574027,
+        "255": 28085
+      }
+    },
+    {
+      "tool": "seg.tree_fallen_aerial",
+      "path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/seg_tree_fallen_aerial_mask_490536.png",
+      "sha256": "dfb298abe04aedfdf0f70a0bd96e6aa28fa3a735a3f3c0f39dcc6231e36c405a",
+      "shape": [
+        672,
+        896
+      ],
+      "classes": {
+        "7": "tree_fallen",
+        "255": "二值前景：tree_fallen"
+      },
+      "counts": {
+        "0": 595851,
+        "255": 6261
+      }
+    },
+    {
+      "tool": "seg.water_aerial",
+      "path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/seg_water_aerial_mask_74bbf7.png",
+      "sha256": "6f386a7d9d701fb07b0eb9dcb2392b2bb76c3a28037a3559092954cdf59d0fee",
+      "shape": [
+        672,
+        896
+      ],
+      "classes": {
+        "11": "water",
+        "255": "二值前景：water"
+      },
+      "counts": {
+        "0": 602112
+      }
+    },
+    {
+      "tool": "seg.building_destroyed_aerial",
+      "path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/seg_building_destroyed_aerial_mask_ac1675.png",
+      "sha256": "668f9f80ec05f93aa2c43b78be6cc9e5fa4668243f4f43cd647aa952809608ce",
+      "shape": [
+        672,
+        896
+      ],
+      "classes": {
+        "3": "building_total_damage",
+        "255": "二值前景：building_total_damage"
+      },
+      "counts": {
+        "0": 601629,
+        "255": 483
+      }
+    }
+  ],
+  "artifact_files": [
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_building_destroyed_aerial_mask_ac1675_45d577.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_building_destroyed_aerial_mask_ac1675_4a208b.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_building_destroyed_aerial_mask_ac1675_685459.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_building_destroyed_aerial_mask_ac1675_701f31.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_building_destroyed_aerial_mask_ac1675_7e6353.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_building_destroyed_aerial_mask_ac1675_a7968f.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_building_destroyed_aerial_mask_ac1675_e13c0e.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_building_destroyed_aerial_mask_ac1675_f697d3.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_building_destroyed_aerial_mask_ac1675_fe51e9.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_road_intact_aerial_mask_ada8ba_15a445.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_road_intact_aerial_mask_ada8ba_184561.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_road_intact_aerial_mask_ada8ba_5cf15e.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_road_intact_aerial_mask_ada8ba_8d98f5.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_road_intact_aerial_mask_ada8ba_aa63dd.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_road_intact_aerial_mask_ada8ba_b23758.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_road_intact_aerial_mask_ada8ba_d4afa5.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_road_intact_aerial_mask_ada8ba_deab1d.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_road_intact_aerial_mask_ada8ba_e55c70.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_tree_fallen_aerial_mask_490536_06edbe.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_tree_fallen_aerial_mask_490536_0806b0.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_tree_fallen_aerial_mask_490536_3b34ac.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_tree_fallen_aerial_mask_490536_4330ee.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_tree_fallen_aerial_mask_490536_5345b6.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_tree_fallen_aerial_mask_490536_b9ac26.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_tree_fallen_aerial_mask_490536_c0ac31.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_tree_fallen_aerial_mask_490536_e6511b.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_tree_fallen_aerial_mask_490536_fef20c.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_vehicle_free_aerial_mask_6b619c_262af2.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_vehicle_free_aerial_mask_6b619c_262af2_class_255_914527.geojson",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_vehicle_free_aerial_mask_6b619c_322c9b.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_vehicle_free_aerial_mask_6b619c_322c9b_class_255_ae85a4.geojson",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_vehicle_free_aerial_mask_6b619c_549cb7.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_vehicle_free_aerial_mask_6b619c_549cb7_class_255_9e5982.geojson",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_vehicle_free_aerial_mask_6b619c_75dabb.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_vehicle_free_aerial_mask_6b619c_75dabb_class_255_ae85a4.geojson",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_vehicle_free_aerial_mask_6b619c_8d0ce5.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_vehicle_free_aerial_mask_6b619c_8d0ce5_class_255_8cee61.geojson",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_vehicle_free_aerial_mask_6b619c_b9b45a.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_vehicle_free_aerial_mask_6b619c_b9b45a_class_255_914527.geojson",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_vehicle_free_aerial_mask_6b619c_cee659.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_vehicle_free_aerial_mask_6b619c_cee659_class_255_ae85a4.geojson",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_vehicle_free_aerial_mask_6b619c_cf551c.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_vehicle_free_aerial_mask_6b619c_cf551c_class_255_e309b9.geojson",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_vehicle_free_aerial_mask_6b619c_e95073.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_vehicle_free_aerial_mask_6b619c_e95073_class_255_230c2c.geojson",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_water_aerial_mask_74bbf7_29d251.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_water_aerial_mask_74bbf7_62220c.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_water_aerial_mask_74bbf7_7b8279.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_water_aerial_mask_74bbf7_7e3836.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_water_aerial_mask_74bbf7_847f3e.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_water_aerial_mask_74bbf7_9b4eda.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_water_aerial_mask_74bbf7_a437bd.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_water_aerial_mask_74bbf7_a859a5.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/clip_seg_water_aerial_mask_74bbf7_c1562b.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/seg_building_destroyed_aerial_mask_ac1675.png",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/seg_road_intact_aerial_mask_ada8ba.png",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/seg_tree_fallen_aerial_mask_490536.png",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/seg_vehicle_free_aerial_mask_6b619c.png",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1/seg_water_aerial_mask_74bbf7.png"
+  ],
+  "figures": [
+    [
+      "输入影像",
+      "inputs.png",
+      "显示预览仅作展示；分析使用原始分辨率文件。"
+    ],
+    [
+      "感知结果与原图叠加",
+      "masks.png",
+      "各行单独表示一个感知工具；类别数量为原始分辨率统计，非缩略图计数。"
+    ],
+    [
+      "网格空间结果",
+      "result.png",
+      "数值从本次预测掩膜按题意复算；坐标从0开始。车辆簇使用8邻域。"
+    ]
+  ],
+  "raw_record": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/T3 Task/典型样例_20261208/06_网格集结区选址/actual_record.json"
+}

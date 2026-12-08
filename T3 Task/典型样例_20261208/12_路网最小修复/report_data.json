@@ -1,0 +1,150 @@
+{
+  "dimension": "t3",
+  "category": "路网最小修复",
+  "question_id": "beirut_road_repair_ext__extension__r006_task0",
+  "question_zh": "从贝鲁特灾前后影像构建道路图，估算恢复全路网连通需要修复的最少道路边，并报告图规模和恢复路线长度。",
+  "method_zh": "题面全图连通与现有工具的单对节点通路目标不同。报告独立统计修复后的连通分量，不用单条路线存在代替全网连通。",
+  "question": "Using the Beirut pre/post optical imagery, segment road damage, extract road centerlines, build a road graph, and determine the minimum set of edges to repair in order to restore full connectivity of the road network. Report the road-graph node and edge counts, the number of edges that need to be repaired, and the length of the restored route in metres.",
+  "mode": "IF",
+  "model": "DeepSeek V4.1 Flash Max / OpenCode Go",
+  "predicted_answer": {
+    "graph_node_count": 9510,
+    "graph_edge_count": 9918,
+    "repair_edge_count": 77,
+    "shortest_path_length_m": 5867.018828364774,
+    "shortest_path_node_count": 875
+  },
+  "reference_answer": {
+    "graph_node_count": 19994,
+    "graph_edge_count": 21393,
+    "repair_edge_count": 0,
+    "shortest_path_length_m": 5924.31,
+    "shortest_path_node_count": 833
+  },
+  "eval_spec": {
+    "graph_node_count": "scalar_count",
+    "graph_edge_count": "scalar_count",
+    "repair_edge_count": "scalar_count",
+    "shortest_path_length_m": "scalar_continuous",
+    "shortest_path_node_count": "scalar_count"
+  },
+  "answer_score": 0.4,
+  "field_scores": {
+    "graph_node_count": 0.0,
+    "graph_edge_count": 0.0,
+    "repair_edge_count": 0.0,
+    "shortest_path_length_m": 1.0,
+    "shortest_path_node_count": 1.0
+  },
+  "trajectory_metrics": {
+    "t_any": 1.0,
+    "t_ord": 1.0,
+    "t_em": 1.0,
+    "par_acc": 1.0,
+    "eff": 1.0
+  },
+  "elapsed_time_s": 62.00182194900003,
+  "agent_error": null,
+  "checks": [
+    {
+      "label": "Agent运行结束且没有顶层异常",
+      "passed": true,
+      "detail": "None"
+    },
+    {
+      "label": "顶层工具调用均返回有效观测",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "label": "参考链的顶层工具均已调用",
+      "passed": true,
+      "detail": "缺少=[]"
+    },
+    {
+      "label": "seg.road_damage 返回文件存在：mask_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/beirut_road_repair_ext__extension__r006_task0/seg_road_damage_mask_829de6.tif"
+    },
+    {
+      "label": "vec.road_centerline_extraction 返回文件存在：centerline_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/beirut_road_repair_ext__extension__r006_task0/road_centerline_6dac1d.geojson"
+    },
+    {
+      "label": "vec.build_graph 返回文件存在：graph_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/beirut_road_repair_ext__extension__r006_task0/road_graph_37fb01.graphml"
+    },
+    {
+      "label": "所选节点对的最少修复边数",
+      "passed": true,
+      "detail": "工具/答案=77；独立复算=77"
+    },
+    {
+      "label": "修复后全网连通（题面目标）",
+      "passed": false,
+      "detail": "完整边子图修复前718个分量，修复后641个分量"
+    },
+    {
+      "label": "seg.road_damage 绘图前原始掩膜哈希已记录",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "label": "seg.road_damage 绘图后原始掩膜SHA256保持不变",
+      "passed": true,
+      "detail": "fd6c0fdb7aab01ca9f6e3eb88409c5065cc39946d425f9cd0f00aaf50ec3778f"
+    }
+  ],
+  "failed_check_count": 1,
+  "notes": [
+    "工具优化自动选择的source→target路径，而题目要求全路网连通；两者目标不同。工具path_length_m的单位还应结合图边属性复核。",
+    "本次未满分字段：graph_node_count、graph_edge_count、repair_edge_count。字段分基于参考答案；独立检查基于本次模型产物，二者检验的问题不同。"
+  ],
+  "masks": [
+    {
+      "tool": "seg.road_damage",
+      "path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/beirut_road_repair_ext__extension__r006_task0/seg_road_damage_mask_829de6.tif",
+      "sha256": "fd6c0fdb7aab01ca9f6e3eb88409c5065cc39946d425f9cd0f00aaf50ec3778f",
+      "shape": [
+        3220,
+        3220
+      ],
+      "classes": {
+        "1": "intact",
+        "2": "flooded",
+        "3": "debris blocked"
+      },
+      "counts": {
+        "0": 8950339,
+        "1": 1333880,
+        "2": 11546,
+        "3": 72635
+      }
+    }
+  ],
+  "artifact_files": [
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/beirut_road_repair_ext__extension__r006_task0/road_centerline_6dac1d.geojson",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/beirut_road_repair_ext__extension__r006_task0/road_graph_37fb01.graphml",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/beirut_road_repair_ext__extension__r006_task0/seg_road_damage_mask_829de6.tif"
+  ],
+  "figures": [
+    [
+      "输入影像",
+      "inputs.png",
+      "显示预览仅作展示；分析使用原始分辨率文件。"
+    ],
+    [
+      "感知结果与原图叠加",
+      "masks.png",
+      "各行单独表示一个感知工具；类别数量为原始分辨率统计，非缩略图计数。"
+    ],
+    [
+      "工具空间产物",
+      "result.png",
+      "优先展示与答案面积对应的交集；否则展示最后保存的空间文件。采用文件本身的坐标系绘制，未对输入影像做未经验证的配准叠加。"
+    ]
+  ],
+  "raw_record": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/T3 Task/典型样例_20261208/12_路网最小修复/actual_record.json"
+}

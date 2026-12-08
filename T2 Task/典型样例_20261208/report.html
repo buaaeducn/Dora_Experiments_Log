@@ -1,0 +1,156 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>T2分类典型样例</title><style>
+:root{--paper:#f7fafc;--ink:#172c40;--muted:#647789;--green:#087f67;--gold:#e4a527;--red:#bb455d;--line:#dbe4ea}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.85 "Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}a{color:var(--green);text-underline-offset:4px}.shell{max-width:1440px;margin:auto;display:grid;grid-template-columns:205px minmax(0,1fr)}aside{padding:40px 22px;border-right:1px solid var(--line)}nav{position:sticky;top:25px}nav a{display:block;font-size:13px;padding:7px 0;text-decoration:none}main{padding:42px 5vw 70px;min-width:0}h1,h2{font-family:Georgia,"Noto Serif CJK SC",serif;line-height:1.4}h1{font-size:34px;margin:15px 0}h2{font-size:25px}h3{font-size:17px}section{border-top:1px solid var(--line);padding-top:25px;margin-top:42px}.eyebrow,.muted,small{color:var(--muted)}.eyebrow{font-size:12px;letter-spacing:.1em}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;border-block:1px solid var(--line);padding:20px 0;margin:26px 0}.metrics strong{display:block;font:28px/1.5 Consolas,monospace}.table{overflow:auto}table{border-collapse:collapse;width:100%;background:white;font-size:13px}td,th{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:12px;overflow-wrap:anywhere}th{background:#edf3f6;white-space:nowrap}pre{padding:18px;background:#edf2f6;font:12px/1.7 Consolas,monospace;overflow:auto;max-height:500px}.pass{color:var(--green)}.fail{color:var(--red)}.note{border-left:3px solid var(--gold);padding:15px 20px;background:#faf3df;margin:20px 0}img{display:block;max-width:100%;height:auto;margin:18px 0;border:1px solid var(--line)}figure{margin:25px 0}figcaption{font-size:12px;color:var(--muted)}details{padding:10px 0;border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:600}.flow{font:13px/2 Consolas,monospace;overflow-wrap:anywhere}.bar{display:block;background:#19a383;height:7px;max-width:100%;margin-top:5px}.mono{font-family:Consolas,monospace;font-size:12px;overflow-wrap:anywhere}@media(max-width:850px){.shell{display:block}aside{padding:16px 20px;border-bottom:1px solid var(--line)}nav{position:static;display:flex;gap:12px;flex-wrap:wrap}main{padding:22px 18px}.metrics{grid-template-columns:1fr}h1{font-size:28px}}@media print{aside{display:none}.shell{display:block}main{padding:0}details{display:block}pre{max-height:none}section{break-inside:avoid}}
+</style></head><body><div class="shell"><aside><nav><strong>DORA</strong><small>　实跑报告</small><a href="#distribution">分类比例</a><a href="#method">实验口径</a><a href="#results">逐题结果</a><a href="#findings">主要发现</a><a href="#evidence">原始证据</a></nav></aside><main><div class="eyebrow">DORA · T2 · 2026-12-08</div><p><a href="../../%E5%85%B8%E5%9E%8B%E6%A0%B7%E4%BE%8B_20261208/index.html">← 总入口</a></p><h1>T2 分类比例与典型样例报告</h1><p>沿用今天Michael路径报告的实验设置与证据组织：题面、工具链、实际结果、可视化、评分和独立复核。</p>
+<div class="metrics"><div><small>全量题目 / 自定义类别</small><strong>108 / 10</strong></div><div><small>实际已生成样例报告</small><strong>10 / 10</strong></div><div><small>所选样例答案均分</small><strong>0.5917</strong></div></div>
+<section id="distribution"><h2>01　分类数量与比例</h2><p>自定义互斥分析分类；按最终任务目标优先归类，非官方细分类。分母为题目数而非影像样本数。 分类代码按优先顺序判定，复合任务按最终目标归类；每道题只出现一次。</p><div class="table"><table><tr><th>类别</th><th>题数</th><th>占本维度比例</th></tr><tr><td>缓冲区邻近分析</td><td>44</td><td>40.74%<span class="bar" style="width:40.74074074074074%;"></span></td></tr><tr><td>直接叠置与覆盖量测</td><td>43</td><td>39.81%<span class="bar" style="width:39.81481481481482%;"></span></td></tr><tr><td>OSM设施邻域覆盖</td><td>8</td><td>7.41%<span class="bar" style="width:7.407407407407407%;"></span></td></tr><tr><td>最近邻距离与接入</td><td>6</td><td>5.56%<span class="bar" style="width:5.555555555555555%;"></span></td></tr><tr><td>距离筛选与设施完好性</td><td>2</td><td>1.85%<span class="bar" style="width:1.8518518518518519%;"></span></td></tr><tr><td>规则网格覆盖阈值</td><td>1</td><td>0.93%<span class="bar" style="width:0.9259259259259259%;"></span></td></tr><tr><td>跨区域威胁比较</td><td>1</td><td>0.93%<span class="bar" style="width:0.9259259259259259%;"></span></td></tr><tr><td>异源影像空间对齐与邻域统计</td><td>1</td><td>0.93%<span class="bar" style="width:0.9259259259259259%;"></span></td></tr><tr><td>设施服务区划分</td><td>1</td><td>0.93%<span class="bar" style="width:0.9259259259259259%;"></span></td></tr><tr><td>简化多边形与点面归属</td><td>1</td><td>0.93%<span class="bar" style="width:0.9259259259259259%;"></span></td></tr><tr><th>合计</th><th>108</th><th>100%</th></tr></table></div><p><a href="../../%E5%85%B8%E5%9E%8B%E6%A0%B7%E4%BE%8B_20261208/t2_inventory.csv">逐题分类CSV</a> · <a href="../../%E5%85%B8%E5%9E%8B%E6%A0%B7%E4%BE%8B_20261208/selection_manifest.json">分类比例与固定选题JSON</a> · <a href="../../%E5%85%B8%E5%9E%8B%E6%A0%B7%E4%BE%8B_20261208/t2_toolchain_distribution.json">完整工具链分布</a> · <span title="本地保留，不随报告提交">分类及运行脚本</span></p></section>
+<section id="method"><h2>02　选题与运行口径</h2><p>运行前人工固定典型样例，每类一道，无结果筛选，无失败换题；不按类别比例抽样。 每类选一道，使用既有DeepSeek V4.1 Flash Max、IF模式、本机GPU和单worker，失败或空结果均保留。独立复算使用本次工具产生的文件，不借用参考轨迹中的历史掩膜。</p><p>运行调整：首轮完成2题后，第3题并发加载5个感知模型造成8GB显存竞争，停止未完成调用，并用实验专用适配器将顶层感知请求串行后续跑。已完成记录保留；DORA工具、原始任务文件、提示与模型配置均未修改。</p><div class="note">此处均分仅针对每类一道的典型样例。它不是全量T2基准分，也不是对全量类别比例加权估计的准确率。官方evaluate脚本包含未运行题目，因此另存为原始口径，不能直接将其总分当作本次样例均分。</div></section>
+<section id="results"><h2>03　逐类实跑结果</h2><div class="table"><table><tr><th>类别与详细报告</th><th>样例ID</th><th>答案分</th><th>耗时</th><th>未通过检查</th><th>Agent异常</th></tr><tr><td><a href="01_%E7%BC%93%E5%86%B2%E5%8C%BA%E9%82%BB%E8%BF%91%E5%88%86%E6%9E%90/report.html">缓冲区邻近分析</a></td><td class="mono">hurricane_florence_00000472__xbd_agent_benchv1_xbd_agent_benchv2_executed__r021_task0</td><td>1.0000</td><td>54.3s</td><td class="pass">0</td><td>无</td></tr><tr><td><a href="02_%E7%9B%B4%E6%8E%A5%E5%8F%A0%E7%BD%AE%E4%B8%8E%E8%A6%86%E7%9B%96%E9%87%8F%E6%B5%8B/report.html">直接叠置与覆盖量测</a></td><td class="mono">hurricane_florence_00000089__xbd_agent_benchv1_xbd_agent_benchv2_executed__r006_task0</td><td>1.0000</td><td>47.8s</td><td class="pass">0</td><td>无</td></tr><tr><td><a href="03_OSM%E8%AE%BE%E6%96%BD%E9%82%BB%E5%9F%9F%E8%A6%86%E7%9B%96/report.html">OSM设施邻域覆盖</a></td><td class="mono">houston1_planet__planet_planet_executed__r001_task0</td><td>0.5000</td><td>214.3s</td><td class="fail">5</td><td>无</td></tr><tr><td><a href="04_%E6%9C%80%E8%BF%91%E9%82%BB%E8%B7%9D%E7%A6%BB%E4%B8%8E%E6%8E%A5%E5%85%A5/report.html">最近邻距离与接入</a></td><td class="mono">palu_tsunami_00000170__xbd_agent_benchv1_xbd_agent_benchv2_executed__r103_task0</td><td>1.0000</td><td>50.8s</td><td class="pass">0</td><td>无</td></tr><tr><td><a href="05_%E8%B7%9D%E7%A6%BB%E7%AD%9B%E9%80%89%E4%B8%8E%E8%AE%BE%E6%96%BD%E5%AE%8C%E5%A5%BD%E6%80%A7/report.html">距离筛选与设施完好性</a></td><td class="mono">beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0</td><td>0.1667</td><td>127.3s</td><td class="fail">1</td><td>无</td></tr><tr><td><a href="06_%E8%A7%84%E5%88%99%E7%BD%91%E6%A0%BC%E8%A6%86%E7%9B%96%E9%98%88%E5%80%BC/report.html">规则网格覆盖阈值</a></td><td class="mono">santa_catarina_brazil_00000001__gvlm_cd_gvlm_cd_result_v1_executed__r007_task1</td><td>0.0000</td><td>42.2s</td><td class="fail">3</td><td>1 validation error for call[ras_area]
+window
+  Unexpected keyword argument [type=unexpected_keyword_argument, input_value=[0, 614, 0, 972], input_type=list]
+    For further information visit https://errors.pydantic.dev/2.12/v/unexpected_keyword_argument</td></tr><tr><td><a href="07_%E8%B7%A8%E5%8C%BA%E5%9F%9F%E5%A8%81%E8%83%81%E6%AF%94%E8%BE%83/report.html">跨区域威胁比较</a></td><td class="mono">japan_reservoir_threat_compare_00000001__landslide4sense_landslide_benchv1_executed__r010_task0</td><td>0.5000</td><td>81.1s</td><td class="fail">1</td><td>无</td></tr><tr><td><a href="08_%E5%BC%82%E6%BA%90%E5%BD%B1%E5%83%8F%E7%A9%BA%E9%97%B4%E5%AF%B9%E9%BD%90%E4%B8%8E%E9%82%BB%E5%9F%9F%E7%BB%9F%E8%AE%A1/report.html">异源影像空间对齐与邻域统计</a></td><td class="mono">beirut_sar_align_ext__extension__r002_task0</td><td>0.7500</td><td>80.0s</td><td class="fail">2</td><td>无</td></tr><tr><td><a href="09_%E8%AE%BE%E6%96%BD%E6%9C%8D%E5%8A%A1%E5%8C%BA%E5%88%92%E5%88%86/report.html">设施服务区划分</a></td><td class="mono">beirut_voronoi_ext__extension__r003_task0</td><td>1.0000</td><td>14.7s</td><td class="pass">0</td><td>无</td></tr><tr><td><a href="10_%E7%AE%80%E5%8C%96%E5%A4%9A%E8%BE%B9%E5%BD%A2%E4%B8%8E%E7%82%B9%E9%9D%A2%E5%BD%92%E5%B1%9E/report.html">简化多边形与点面归属</a></td><td class="mono">beirut_damage_simplify_ext__extension__r004_task0</td><td>0.0000</td><td>50.2s</td><td class="pass">0</td><td>无</td></tr></table></div></section>
+<section id="findings"><h2>04　需要关注的发现</h2><details><summary>OSM设施邻域覆盖 · 5项未通过</summary><p>叠置两侧一层有地理CRS、另一层无CRS；不能把直接求得的空交集解释为设施周边没有建筑。必须先确认世界坐标与像素坐标的转换。</p><p>本次相交结果为空；这是模型与当前几何链的实际输出，不能据此断言真实世界不存在目标。</p><p>已定位数据来源替换：最终155簇、419439.67平方米对应OSM建筑足迹与公园缓冲区相交；题目要求统计影像检测建筑簇。预测建筑矢量因CRS不匹配而得到空交集后，agent改用了OSM建筑，数值不能视为该检测任务的正确替代。</p><p>本次未满分字段：building_near_poi_count。字段分基于参考答案；独立检查基于本次模型产物，二者检验的问题不同。</p><p class="fail">ras.vectorize 像素数×每像素面积：工具/答案=1740181.47；独立复算=1740182.07464864</p><p class="fail">叠置输入具有兼容的坐标框架：A CRS={&#x27;type&#x27;: &#x27;name&#x27;, &#x27;properties&#x27;: {&#x27;name&#x27;: &#x27;urn:ogc:def:crs:OGC:1.3:CRS84&#x27;}}；B CRS=None</p><p class="fail">叠置输入具有兼容的坐标框架：A CRS={&#x27;type&#x27;: &#x27;name&#x27;, &#x27;properties&#x27;: {&#x27;name&#x27;: &#x27;urn:ogc:def:crs:OGC:1.3:CRS84&#x27;}}；B CRS=None</p><p class="fail">叠置输入具有兼容的坐标框架：A CRS={&#x27;type&#x27;: &#x27;name&#x27;, &#x27;properties&#x27;: {&#x27;name&#x27;: &#x27;urn:ogc:def:crs:OGC:1.3:CRS84&#x27;}}；B CRS=None</p><p class="fail">最终建筑统计来自检测掩膜矢量而非替换为OSM足迹：[
+  &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/houston1_planet__planet_planet_executed__r001_task0/buffer_500.0_de2383.geojson&quot;,
+  &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/houston1_planet__planet_planet_executed__r001_task0/poi_vector_buildings.geojson_7e6adf.geojson&quot;
+]</p></details><details><summary>距离筛选与设施完好性 · 1项未通过</summary><p>医院完好性由POI点的分割类别抽样决定；POI落点误差和非建筑像素可能造成漏筛。</p><p>本次未满分字段：intact_hospital_count、intact_hospital_names。字段分基于参考答案；独立检查基于本次模型产物，二者检验的问题不同。</p><p class="fail">顶层工具调用均返回有效观测：[
+  {
+    &quot;call&quot;: &quot;tool_loop(calls, loop_over, bind)&quot;,
+    &quot;observation&quot;: {
+      &quot;tool&quot;: &quot;tool.loop&quot;,
+      &quot;status&quot;: &quot;stub&quot;,
+      &quot;note&quot;: &quot;Replace this stub with a real model backend.&quot;,
+      &quot;inputs&quot;: {
+        &quot;error&quot;: &quot;ras_sample_point() missing 2 required positional arguments: &#x27;row&#x27; and &#x27;col&#x27;&quot;,
+        &quot;calls&quot;: [
+          {
+            &quot;tool&quot;: &quot;ras_sample_point&quot;,
+            &quot;args&quot;: {
+              &quot;image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif&quot;
+            }
+          }
+        ],
+        &quot;loop_over&quot;: [
+          {
+            &quot;row&quot;: 2837,
+            &quot;col&quot;: 1748,
+            &quot;name&quot;: &quot;National Breast Care Center&quot;
+          },
+          {
+            &quot;row&quot;: 2794,
+            &quot;col&quot;: 1723,
+            &quot;name&quot;: &quot;Hospital Wardieh&quot;
+          },
+          {
+            &quot;row&quot;: 2780,
+            &quot;col&quot;: 1723,
+            &quot;name&quot;: &quot;Dr Nazareth Papazian Plastic Surgery Medical Center&quot;
+          },
+          {
+            &quot;row&quot;: 2780,
+            &quot;col&quot;: 1766,
+            &quot;name&quot;: &quot;Hopital des Soeurs du Rosaire&quot;
+          },
+          {
+            &quot;row&quot;: 2831,
+            &quot;col&quot;: 2084,
+            &quot;name&quot;: &quot;باستور&quot;
+          }
+        ],
+        &quot;bind&quot;: {
+          &quot;row&quot;: &quot;row&quot;,
+          &quot;col&quot;: &quot;col&quot;
+        },
+        &quot;grid_n&quot;: null
+      },
+      &quot;error&quot;: &quot;ras_sample_point() missing 2 required positional arguments: &#x27;row&#x27; and &#x27;col&#x27;&quot;
+    }
+  }
+]</p></details><details><summary>规则网格覆盖阈值 · 3项未通过</summary><p>当前runner发生顶层异常时不保留未完成的工具轨迹，因此记录中的0次工具调用不代表从未执行。错误文本、运行日志和失败后残留文件分别保留，未把残留文件拼成虚构的完整轨迹。</p><p>该题唯一残留滑坡掩膜用于额外的5×5网格诊断复算；未恢复或伪造agent轨迹，原始失败状态和0分保持不变。</p><p>本次未满分字段：satisfied_cell_count。字段分基于参考答案；独立检查基于本次模型产物，二者检验的问题不同。</p><p>独立网格最大值下标为9（行优先，从0开始），请与最终答案采用的编号约定对照。</p><p>残留掩膜诊断复算：5×5网格中滑坡覆盖严格超过20%的格子为0个。此值为报告独立诊断，未替换agent失败答案，也未参与官方评分。</p><p class="fail">Agent运行结束且没有顶层异常：1 validation error for call[ras_area]
+window
+  Unexpected keyword argument [type=unexpected_keyword_argument, input_value=[0, 614, 0, 972], input_type=list]
+    For further information visit https://errors.pydantic.dev/2.12/v/unexpected_keyword_argument</p><p class="fail">顶层工具调用均返回有效观测：没有可恢复的工具轨迹；不能据此声称工具执行正常。</p><p class="fail">参考链的顶层工具均已调用：缺少=[&#x27;ras.grid_windows&#x27;, &#x27;seg.landslide_bitemporal&#x27;, &#x27;tool.loop&#x27;, &#x27;tool.reduce&#x27;]</p></details><details><summary>跨区域威胁比较 · 1项未通过</summary><p>当前tool.loop仅保存每次迭代的末次观测，未返回全部内部调用的参数与观测。本报告核对末次交集文件和比较值，不将其表述为全部内部感知/缓冲步骤已复核。</p><p>本次未满分字段：selected_region_value_m2。字段分基于参考答案；独立检查基于本次模型产物，二者检验的问题不同。</p><p class="fail">顶层工具调用均返回有效观测：[
+  {
+    &quot;call&quot;: &quot;tool_loop(calls, loop_over)&quot;,
+    &quot;observation&quot;: {
+      &quot;tool&quot;: &quot;tool.loop&quot;,
+      &quot;status&quot;: &quot;stub&quot;,
+      &quot;note&quot;: &quot;Replace this stub with a real model backend.&quot;,
+      &quot;inputs&quot;: {
+        &quot;error&quot;: &quot;&#x27;tool.loop: tool not found: list_tools&#x27;&quot;,
+        &quot;calls&quot;: [
+          {
+            &quot;tool&quot;: &quot;list_tools&quot;,
+            &quot;args&quot;: {}
+          }
+        ],
+        &quot;loop_over&quot;: [
+          {
+            &quot;region&quot;: &quot;probe&quot;
+          }
+        ],
+        &quot;bind&quot;: {},
+        &quot;grid_n&quot;: null
+      },
+      &quot;error&quot;: &quot;&#x27;tool.loop: tool not found: list_tools&#x27;&quot;
+    }
+  },
+  {
+    &quot;call&quot;: &quot;tool_loop(calls, loop_over)&quot;,
+    &quot;observation&quot;: {
+      &quot;tool&quot;: &quot;tool.loop&quot;,
+      &quot;status&quot;: &quot;stub&quot;,
+      &quot;note&quot;: &quot;Replace this stub with a real model backend.&quot;,
+      &quot;inputs&quot;: {
+        &quot;error&quot;: &quot;&#x27;tool.loop: tool not found: segment_landslide&#x27;&quot;,
+        &quot;calls&quot;: [
+          {
+            &quot;tool&quot;: &quot;segment_landslide&quot;,
+            &quot;args&quot;: {}
+          }
+        ],
+        &quot;loop_over&quot;: [
+          {
+            &quot;region&quot;: &quot;probe&quot;
+          }
+        ],
+        &quot;bind&quot;: {},
+        &quot;grid_n&quot;: null
+      },
+      &quot;error&quot;: &quot;&#x27;tool.loop: tool not found: segment_landslide&#x27;&quot;
+    }
+  },
+  {
+    &quot;call&quot;: &quot;tool_loop(calls, loop_over)&quot;,
+    &quot;observation&quot;: {
+      &quot;tool&quot;: &quot;tool.loop&quot;,
+      &quot;status&quot;: &quot;stub&quot;,
+      &quot;note&quot;: &quot;Replace this stub with a real model backend.&quot;,
+      &quot;inputs&quot;: {
+        &quot;error&quot;: &quot;&#x27;tool.loop: tool not found: landslide_segmentation&#x27;&quot;,
+        &quot;calls&quot;: [
+          {
+            &quot;args&quot;: {},
+            &quot;tool&quot;: &quot;landslide_segmentation&quot;
+          }
+        ],
+        &quot;loop_over&quot;: [
+          {
+            &quot;region&quot;: &quot;probe&quot;
+          }
+        ],
+        &quot;bind&quot;: {},
+        &quot;grid_n&quot;: null
+      },
+      &quot;error&quot;: &quot;&#x27;tool.loop: tool not found: landslide_segmentation&#x27;&quot;
+    }
+  },
+  {
+    &quot;call&quot;: &quot;tool_loop(calls, loop_over)&quot;,
+    &quot;observation&quot;: {
+      &quot;tool&quot;: &quot;tool.loop&quot;,
+      &quot;status&quot;: &quot;stub&quot;,
+      &quot;note&quot;: &quot;Replace this stub with a real model backend.&quot;,
+      &quot;inputs&quot;: {
+        </p></details><details><summary>异源影像空间对齐与邻域统计 · 2项未通过</summary><p>重采样工具按整型影像尺寸并保持原范围生成仿射变换，文件实际分辨率为0.800198807米，较0.8米偏差0.02485%；返回dst_pixel_size_m仍写请求值0.8。这里标记严格一致性差异，量级很小，不应误读为大的空间偏移。</p><p>本次未满分字段：damaged_building_polygon_count。字段分基于参考答案；独立检查基于本次模型产物，二者检验的问题不同。</p><p class="fail">输出仿射分辨率严格为0.8米：工具/答案=0.8001988071570576；独立复算=0.8</p><p class="fail">输出仿射分辨率严格为0.8米：工具/答案=0.8001988071570576；独立复算=0.8</p></details><details><summary>简化多边形与点面归属 · 0项未通过</summary><p>本次未满分字段：damaged_polygon_count、original_vertex_count、simplified_vertex_count、pois_inside_damage_count。字段分基于参考答案；独立检查基于本次模型产物，二者检验的问题不同。</p></details></section>
+<section id="evidence"><h2>05　原始证据与复现</h2><p>报告附结果、逐题轨迹和展示图；运行脚本与完整实验产物仅在本地保留，不随报告提交。</p><p><span title="本地保留，不随报告提交">benchmark.jsonl</span> · <span title="本地保留，不随报告提交">运行日志</span> · <span title="本地保留，不随报告提交">原始命令</span> · <a href="../../%E5%85%B8%E5%9E%8B%E6%A0%B7%E4%BE%8B_20261208/evaluation_report.json">官方全量评估口径</a> · <a href="report_data.json">本报告结构化数据</a></p><pre>cd DORA
+/home/lin/miniconda3/envs/dora/bin/python ../Results/典型样例_20261208/batch.py --run
+/home/lin/miniconda3/envs/dora/bin/python ../Results/典型样例_20261208/make_reports.py</pre><p>--resume会跳过已有记录；全新实验应另设运行目录并重新固定清单。报告生成过程不调用API。</p></section></main></div></body></html>

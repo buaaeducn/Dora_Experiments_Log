@@ -1,0 +1,275 @@
+{
+  "dimension": "t3",
+  "category": "车队清理工时",
+  "question_id": "rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0",
+  "question_zh": "Mayfield 10809图块中，废墟深1.4米，每辆可用车每趟12立方米、每小时2.5趟，估算现有车队清理所需小时数。",
+  "method_zh": "先由预测建筑废墟面积算运输量，再按可用车辆连通簇数估算吞吐率。车辆为零而废墟非零时，没有有限清理工时。",
+  "question": "If totally destroyed building rubble in patch 10809 averages 1.40 m depth, and each available vehicle (counted as connected-component clusters from seg.vehicle_free_aerial) hauls 12 m^3 per trip at 2.5 trips/hour, how many hours would the currently available vehicles need to clear the rubble?",
+  "mode": "IF",
+  "model": "DeepSeek V4.1 Flash Max / OpenCode Go",
+  "predicted_answer": {
+    "clearance_hours": null,
+    "truck_trips_count": 3,
+    "available_vehicle_count": 0,
+    "debris_volume_m3": 34.230294134193045,
+    "building_volume_m3": 34.230294134193045
+  },
+  "reference_answer": {
+    "clearance_hours": 1.6,
+    "truck_trips_count": 4,
+    "available_vehicle_count": 1,
+    "debris_volume_m3": 41.98,
+    "building_volume_m3": 41.98
+  },
+  "eval_spec": {
+    "clearance_hours": "scalar_continuous",
+    "truck_trips_count": "scalar_count",
+    "available_vehicle_count": "scalar_count",
+    "debris_volume_m3": "scalar_continuous",
+    "building_volume_m3": "scalar_continuous"
+  },
+  "answer_score": 0.8,
+  "field_scores": {
+    "clearance_hours": 0.0,
+    "truck_trips_count": 1.0,
+    "available_vehicle_count": 1.0,
+    "debris_volume_m3": 1.0,
+    "building_volume_m3": 1.0
+  },
+  "trajectory_metrics": {
+    "t_any": 1.0,
+    "t_ord": 0.7777777777777778,
+    "t_em": 0.1111111111111111,
+    "par_acc": 0.1111111111111111,
+    "eff": 0.6923076923076923
+  },
+  "elapsed_time_s": 128.262138138,
+  "agent_error": null,
+  "checks": [
+    {
+      "label": "Agent运行结束且没有顶层异常",
+      "passed": true,
+      "detail": "None"
+    },
+    {
+      "label": "顶层工具调用均返回有效观测",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "label": "参考链的顶层工具均已调用",
+      "passed": true,
+      "detail": "缺少=[]"
+    },
+    {
+      "label": "seg.building_destroyed_aerial 返回文件存在：mask_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_building_destroyed_aerial_mask_a31e5c.png"
+    },
+    {
+      "label": "seg.vehicle_free_aerial 返回文件存在：mask_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_vehicle_free_aerial_mask_c9cd05.png"
+    },
+    {
+      "label": "ras.vectorize 返回文件存在：vector_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_vehicle_free_aerial_mask_c9cd05_class_255_ae85a4.geojson"
+    },
+    {
+      "label": "ras.vectorize 返回文件存在：vector_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_vehicle_free_aerial_mask_c9cd05_class_1_ae85a4.geojson"
+    },
+    {
+      "label": "seg.vehicle_free_aerial 返回文件存在：mask_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_vehicle_free_aerial_mask_c9cd05.png"
+    },
+    {
+      "label": "vec.connected_components 返回文件存在：mask_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_vehicle_free_aerial_mask_c9cd05.png"
+    },
+    {
+      "label": "ras.area 目标类别像素数",
+      "passed": true,
+      "detail": "工具/答案=25271；独立复算=25271"
+    },
+    {
+      "label": "ras.area 像素数×每像素面积",
+      "passed": true,
+      "detail": "工具/答案=24.450210095852174；独立复算=24.450210095852174"
+    },
+    {
+      "label": "ras.vectorize 目标类别像素数",
+      "passed": true,
+      "detail": "工具/答案=0；独立复算=0"
+    },
+    {
+      "label": "矢量要素数",
+      "passed": true,
+      "detail": "工具/答案=0；独立复算=0"
+    },
+    {
+      "label": "ras.area 目标类别像素数",
+      "passed": true,
+      "detail": "工具/答案=0；独立复算=0"
+    },
+    {
+      "label": "ras.area 像素数×每像素面积",
+      "passed": true,
+      "detail": "工具/答案=0.0；独立复算=0.0"
+    },
+    {
+      "label": "ras.vectorize 目标类别像素数",
+      "passed": true,
+      "detail": "工具/答案=0；独立复算=0"
+    },
+    {
+      "label": "矢量要素数",
+      "passed": true,
+      "detail": "工具/答案=0；独立复算=0"
+    },
+    {
+      "label": "ras.area 目标类别像素数",
+      "passed": true,
+      "detail": "工具/答案=0；独立复算=0"
+    },
+    {
+      "label": "ras.area 像素数×每像素面积",
+      "passed": true,
+      "detail": "工具/答案=0.0；独立复算=0.0"
+    },
+    {
+      "label": "体积=面积×深度",
+      "passed": true,
+      "detail": "工具/答案=34.230294134193045；独立复算=34.230294134193045"
+    },
+    {
+      "label": "运输趟次向上取整",
+      "passed": true,
+      "detail": "工具/答案=3；独立复算=3"
+    },
+    {
+      "label": "calc.mul 独立算术校验",
+      "passed": true,
+      "detail": "工具/答案=0.0；独立复算=0.0"
+    },
+    {
+      "label": "清理工时的分母非零",
+      "passed": false,
+      "detail": "本次可用车辆为0，有限清理工时未定义；工具ratio=0不能解释为无需作业。"
+    },
+    {
+      "label": "seg.building_destroyed_aerial 绘图前原始掩膜哈希已记录",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "label": "seg.vehicle_free_aerial 绘图前原始掩膜哈希已记录",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "label": "seg.vehicle_free_aerial 绘图前原始掩膜哈希已记录",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "label": "seg.building_destroyed_aerial 绘图后原始掩膜SHA256保持不变",
+      "passed": true,
+      "detail": "3fa9cb91f57be468ca86ecc43dec7c95266d830f61433e243984cc460cdfd6ed"
+    },
+    {
+      "label": "seg.vehicle_free_aerial 绘图后原始掩膜SHA256保持不变",
+      "passed": true,
+      "detail": "6f386a7d9d701fb07b0eb9dcb2392b2bb76c3a28037a3559092954cdf59d0fee"
+    },
+    {
+      "label": "seg.vehicle_free_aerial 绘图后原始掩膜SHA256保持不变",
+      "passed": true,
+      "detail": "6f386a7d9d701fb07b0eb9dcb2392b2bb76c3a28037a3559092954cdf59d0fee"
+    }
+  ],
+  "failed_check_count": 1,
+  "notes": [
+    "ras.vectorize 面积返回null（目标像素0个）；不将null解释为已测得0面积。",
+    "本次未满分字段：clearance_hours。字段分基于参考答案；独立检查基于本次模型产物，二者检验的问题不同。"
+  ],
+  "masks": [
+    {
+      "tool": "seg.building_destroyed_aerial",
+      "path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_building_destroyed_aerial_mask_a31e5c.png",
+      "sha256": "3fa9cb91f57be468ca86ecc43dec7c95266d830f61433e243984cc460cdfd6ed",
+      "shape": [
+        672,
+        896
+      ],
+      "classes": {
+        "3": "building_total_damage",
+        "255": "二值前景：building_total_damage"
+      },
+      "counts": {
+        "0": 576841,
+        "255": 25271
+      }
+    },
+    {
+      "tool": "seg.vehicle_free_aerial",
+      "path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_vehicle_free_aerial_mask_c9cd05.png",
+      "sha256": "6f386a7d9d701fb07b0eb9dcb2392b2bb76c3a28037a3559092954cdf59d0fee",
+      "shape": [
+        672,
+        896
+      ],
+      "classes": {
+        "9": "vehicle_not_trapped",
+        "255": "二值前景：vehicle_not_trapped"
+      },
+      "counts": {
+        "0": 602112
+      }
+    },
+    {
+      "tool": "seg.vehicle_free_aerial",
+      "path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_vehicle_free_aerial_mask_c9cd05.png",
+      "sha256": "6f386a7d9d701fb07b0eb9dcb2392b2bb76c3a28037a3559092954cdf59d0fee",
+      "shape": [
+        672,
+        896
+      ],
+      "classes": {
+        "9": "vehicle_not_trapped",
+        "255": "二值前景：vehicle_not_trapped"
+      },
+      "counts": {
+        "0": 602112
+      }
+    }
+  ],
+  "artifact_files": [
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_building_destroyed_aerial_mask_a31e5c.png",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_vehicle_free_aerial_mask_c9cd05.png",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_vehicle_free_aerial_mask_c9cd05_class_1_ae85a4.geojson",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_vehicle_free_aerial_mask_c9cd05_class_255_ae85a4.geojson"
+  ],
+  "figures": [
+    [
+      "输入影像",
+      "inputs.png",
+      "显示预览仅作展示；分析使用原始分辨率文件。"
+    ],
+    [
+      "感知结果与原图叠加",
+      "masks.png",
+      "各行单独表示一个感知工具；类别数量为原始分辨率统计，非缩略图计数。"
+    ],
+    [
+      "工具空间产物",
+      "result.png",
+      "优先展示与答案面积对应的交集；否则展示最后保存的空间文件。采用文件本身的坐标系绘制，未对输入影像做未经验证的配准叠加。"
+    ]
+  ],
+  "raw_record": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/T3 Task/典型样例_20261208/05_车队清理工时/actual_record.json"
+}

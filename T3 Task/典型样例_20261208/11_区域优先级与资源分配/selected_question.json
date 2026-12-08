@@ -1,0 +1,22 @@
+{
+  "dimension": "t3",
+  "category": "区域优先级与资源分配",
+  "original_answer_category": "优先级与资源分配",
+  "sample_id": "multi_district_priority_ext__extension__r005",
+  "task_index": 0,
+  "question_id": "multi_district_priority_ext__extension__r005_task0",
+  "question": "Given five simulated districts with normalised building loss, road loss, and population-affected scores, compute a weighted severity index for each district (weights: building=0.5, road=0.3, population=0.2), rank them by priority, and allocate 200 rescue units proportionally to their need with a minimum of 10 units per district. Report the priority ranking of the five districts, the top-priority district, and the allocated rescue units per district.",
+  "input_files": [],
+  "expected_tools": [
+    "calc.weighted_sum",
+    "calc.weighted_sum",
+    "calc.weighted_sum",
+    "calc.weighted_sum",
+    "calc.weighted_sum",
+    "logi.priority_score",
+    "logi.resource_allocation"
+  ],
+  "order": 11,
+  "selection_reason": "该类唯一题，五区严重度与200个救援单元分配。",
+  "case_dir": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/T3 Task/典型样例_20261208/11_区域优先级与资源分配"
+}

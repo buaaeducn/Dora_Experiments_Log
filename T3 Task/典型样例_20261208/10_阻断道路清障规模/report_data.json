@@ -1,0 +1,148 @@
+{
+  "dimension": "t3",
+  "category": "阻断道路清障规模",
+  "question_id": "woolsey_fire_00000702__xbd_agent_benchv1_xbd_agent_benchv2_executed__r132_task0",
+  "question_zh": "统计Woolsey火灾后被碎屑阻断的道路总长度，用于估计道路清障规模。",
+  "method_zh": "只累计类别3的道路中心线长度。没有检出类别3时，应保留空结果并说明模型预测边界。",
+  "question": "Calculate the total length of road segments that are blocked by debris to estimate the scale of necessary clearing operations.",
+  "mode": "IF",
+  "model": "DeepSeek V4.1 Flash Max / OpenCode Go",
+  "predicted_answer": {
+    "road_length_m": 4052.70302782944
+  },
+  "reference_answer": {
+    "road_length_m": 216.28
+  },
+  "eval_spec": {
+    "road_length_m": "scalar_continuous"
+  },
+  "answer_score": 0.0,
+  "field_scores": {
+    "road_length_m": 0.0
+  },
+  "trajectory_metrics": {
+    "t_any": 1.0,
+    "t_ord": 1.0,
+    "t_em": 0.6666666666666666,
+    "par_acc": 0.5,
+    "eff": 0.5
+  },
+  "elapsed_time_s": 88.43753955900002,
+  "agent_error": null,
+  "checks": [
+    {
+      "label": "Agent运行结束且没有顶层异常",
+      "passed": true,
+      "detail": "None"
+    },
+    {
+      "label": "顶层工具调用均返回有效观测",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "label": "参考链的顶层工具均已调用",
+      "passed": true,
+      "detail": "缺少=[]"
+    },
+    {
+      "label": "seg.road_damage 返回文件存在：mask_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/woolsey_fire_00000702__xbd_agent_benchv1_xbd_agent_benchv2_executed__r132_task0/seg_road_damage_mask_af38f1.png"
+    },
+    {
+      "label": "vec.road_centerline_extraction 返回文件存在：centerline_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/woolsey_fire_00000702__xbd_agent_benchv1_xbd_agent_benchv2_executed__r132_task0/road_centerline_e4a6de.geojson"
+    },
+    {
+      "label": "vec.road_centerline_extraction 返回文件存在：centerline_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/woolsey_fire_00000702__xbd_agent_benchv1_xbd_agent_benchv2_executed__r132_task0/road_centerline_4aa32d.geojson"
+    },
+    {
+      "label": "vec.road_centerline_extraction 返回文件存在：centerline_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/woolsey_fire_00000702__xbd_agent_benchv1_xbd_agent_benchv2_executed__r132_task0/road_centerline_4aa32d.geojson"
+    },
+    {
+      "label": "vec.length 返回文件存在：table_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/woolsey_fire_00000702__xbd_agent_benchv1_xbd_agent_benchv2_executed__r132_task0/vec_length_table_be8bd6.csv"
+    },
+    {
+      "label": "vec.road_centerline_extraction 返回文件存在：centerline_path",
+      "passed": true,
+      "detail": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/woolsey_fire_00000702__xbd_agent_benchv1_xbd_agent_benchv2_executed__r132_task0/road_centerline_4aa32d.geojson"
+    },
+    {
+      "label": "矢量线长独立累计",
+      "passed": true,
+      "detail": "工具/答案=4052.70302782944；独立复算=4052.703027829405"
+    },
+    {
+      "label": "没有预测类别3时不把其他类别路长当作阻断道路长度",
+      "passed": false,
+      "detail": "原始阻断道路类别3像素=0；最终road_length_m=4052.70302782944"
+    },
+    {
+      "label": "seg.road_damage 绘图前原始掩膜哈希已记录",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "label": "seg.road_damage 绘图后原始掩膜SHA256保持不变",
+      "passed": true,
+      "detail": "d88aa20a775944942c85e758e673dee94e2f10bee4ac73a8c087c0965a8c20b4"
+    }
+  ],
+  "failed_check_count": 1,
+  "notes": [
+    "本次道路模型未预测到类别3（碎屑阻断道路）。若改用类别1重提中心线并给出非零路长，该数值属于完整道路而非题目要求的阻断道路。",
+    "本次未满分字段：road_length_m。字段分基于参考答案；独立检查基于本次模型产物，二者检验的问题不同。"
+  ],
+  "masks": [
+    {
+      "tool": "seg.road_damage",
+      "path": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/woolsey_fire_00000702__xbd_agent_benchv1_xbd_agent_benchv2_executed__r132_task0/seg_road_damage_mask_af38f1.png",
+      "sha256": "d88aa20a775944942c85e758e673dee94e2f10bee4ac73a8c087c0965a8c20b4",
+      "shape": [
+        1024,
+        1024
+      ],
+      "classes": {
+        "1": "intact",
+        "2": "flooded",
+        "3": "debris blocked"
+      },
+      "counts": {
+        "0": 974355,
+        "1": 74221
+      }
+    }
+  ],
+  "artifact_files": [
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/woolsey_fire_00000702__xbd_agent_benchv1_xbd_agent_benchv2_executed__r132_task0/road_centerline_4aa32d.geojson",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/woolsey_fire_00000702__xbd_agent_benchv1_xbd_agent_benchv2_executed__r132_task0/road_centerline_e4a6de.geojson",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/woolsey_fire_00000702__xbd_agent_benchv1_xbd_agent_benchv2_executed__r132_task0/seg_road_damage_mask_af38f1.png",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/woolsey_fire_00000702__xbd_agent_benchv1_xbd_agent_benchv2_executed__r132_task0/vec_length_table_be8bd6.csv"
+  ],
+  "figures": [
+    [
+      "输入影像",
+      "inputs.png",
+      "显示预览仅作展示；分析使用原始分辨率文件。"
+    ],
+    [
+      "感知结果与原图叠加",
+      "masks.png",
+      "各行单独表示一个感知工具；类别数量为原始分辨率统计，非缩略图计数。"
+    ],
+    [
+      "工具空间产物",
+      "result.png",
+      "优先展示与答案面积对应的交集；否则展示最后保存的空间文件。采用文件本身的坐标系绘制，未对输入影像做未经验证的配准叠加。"
+    ]
+  ],
+  "raw_record": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/T3 Task/典型样例_20261208/10_阻断道路清障规模/actual_record.json"
+}

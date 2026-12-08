@@ -1,0 +1,28 @@
+# This repository publishes reports and their presentation/result attachments.
+# Execution code, caches, private inputs, and raw experiment directories stay local.
+*
+!*/
+!/.gitignore
+!/.nojekyll
+!*.html
+!*.md
+!*.pdf
+!*.docx
+!*.json
+!*.csv
+!*.jsonl
+!*.png
+!*.jpg
+!*.jpeg
+!*.webp
+!*.svg
+!*.geojson
+!*.graphml
+
+**/__pycache__/
+**/.pytest_cache/
+**/.cache/
+/典型样例_20261208/agent_run/
+/典型样例_20261208/references/
+/典型样例_20261208/*_command.json
+/典型样例_20261208/source_snapshot.json

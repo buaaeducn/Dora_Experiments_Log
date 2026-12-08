@@ -1,0 +1,22 @@
+{
+  "dimension": "t3",
+  "category": "最大连通区与中心选址",
+  "original_answer_category": "其他（体积/面积/网格等）",
+  "sample_id": "libya_flood_4_8__disasterm3_disasterm3_executed__r010",
+  "task_index": 0,
+  "question_id": "libya_flood_4_8__disasterm3_disasterm3_executed__r010_task0",
+  "question": "Locate the centroid of the largest contiguous cluster of destroyed buildings to prioritize search and rescue operations. Report the centroid in pixel coordinates (row, col).",
+  "input_files": [
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/libya_flood_agent5/libya_flood_pre_4_8.png",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/libya_flood_agent5/libya_flood_post_4_8.png"
+  ],
+  "expected_tools": [
+    "seg.building_damage",
+    "ras.vectorize",
+    "vec.max_polygon",
+    "vec.centroid"
+  ],
+  "order": 3,
+  "selection_reason": "同时展示最大灾损连通区与像素中心定位。",
+  "case_dir": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/T3 Task/典型样例_20261208/03_最大连通区与中心选址"
+}

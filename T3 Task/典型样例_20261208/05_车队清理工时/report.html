@@ -1,0 +1,163 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>车队清理工时 · T3</title><style>
+:root{--paper:#f7fafc;--ink:#172c40;--muted:#647789;--green:#087f67;--gold:#e4a527;--red:#bb455d;--line:#dbe4ea}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.85 "Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}a{color:var(--green);text-underline-offset:4px}.shell{max-width:1440px;margin:auto;display:grid;grid-template-columns:205px minmax(0,1fr)}aside{padding:40px 22px;border-right:1px solid var(--line)}nav{position:sticky;top:25px}nav a{display:block;font-size:13px;padding:7px 0;text-decoration:none}main{padding:42px 5vw 70px;min-width:0}h1,h2{font-family:Georgia,"Noto Serif CJK SC",serif;line-height:1.4}h1{font-size:34px;margin:15px 0}h2{font-size:25px}h3{font-size:17px}section{border-top:1px solid var(--line);padding-top:25px;margin-top:42px}.eyebrow,.muted,small{color:var(--muted)}.eyebrow{font-size:12px;letter-spacing:.1em}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;border-block:1px solid var(--line);padding:20px 0;margin:26px 0}.metrics strong{display:block;font:28px/1.5 Consolas,monospace}.table{overflow:auto}table{border-collapse:collapse;width:100%;background:white;font-size:13px}td,th{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:12px;overflow-wrap:anywhere}th{background:#edf3f6;white-space:nowrap}pre{padding:18px;background:#edf2f6;font:12px/1.7 Consolas,monospace;overflow:auto;max-height:500px}.pass{color:var(--green)}.fail{color:var(--red)}.note{border-left:3px solid var(--gold);padding:15px 20px;background:#faf3df;margin:20px 0}img{display:block;max-width:100%;height:auto;margin:18px 0;border:1px solid var(--line)}figure{margin:25px 0}figcaption{font-size:12px;color:var(--muted)}details{padding:10px 0;border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:600}.flow{font:13px/2 Consolas,monospace;overflow-wrap:anywhere}.bar{display:block;background:#19a383;height:7px;max-width:100%;margin-top:5px}.mono{font-family:Consolas,monospace;font-size:12px;overflow-wrap:anywhere}@media(max-width:850px){.shell{display:block}aside{padding:16px 20px;border-bottom:1px solid var(--line)}nav{position:static;display:flex;gap:12px;flex-wrap:wrap}main{padding:22px 18px}.metrics{grid-template-columns:1fr}h1{font-size:28px}}@media print{aside{display:none}.shell{display:block}main{padding:0}details{display:block}pre{max-height:none}section{break-inside:avoid}}
+</style></head><body><div class="shell"><aside><nav><strong>DORA</strong><small>　实跑报告</small><a href="#question">题目与实验设置</a><a href="#method">工具流程</a><a href="#results">结果与评分</a><a href="#figures">可视化</a><a href="#checks">独立复核</a><a href="#limits">问题与解释</a><a href="#files">原始证据</a></nav></aside><main><div class="eyebrow">T3 · REPRESENTATIVE CASE 05 · 2026-12-08</div>
+<p><a href="../report.html">← 返回T3分类总报告</a></p><h1>车队清理工时：典型样例实跑</h1><p class="mono">rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0</p>
+<div class="metrics"><div><small>本题答案分（0–1）</small><strong>0.8000</strong></div><div><small>实际工具调用 / 耗时</small><strong>13 / 128.3s</strong></div><div><small>独立检查未通过</small><strong>1 / 29</strong></div></div>
+<section id="question"><h2>01　题目与实验设置</h2><p><strong>Mayfield 10809图块中，废墟深1.4米，每辆可用车每趟12立方米、每小时2.5趟，估算现有车队清理所需小时数。</strong></p><details><summary>英文原题</summary><p>If totally destroyed building rubble in patch 10809 averages 1.40 m depth, and each available vehicle (counted as connected-component clusters from seg.vehicle_free_aerial) hauls 12 m^3 per trip at 2.5 trips/hour, how many hours would the currently available vehicles need to clear the rubble?</p></details><p>选题依据：废墟量、可用车辆簇与运输效率共同决定工时。</p><p>使用 DeepSeek V4.1 Flash Max，OpenCode Go，IF模式，单worker，本机RTX 4060 GPU。IF提供参考工具顺序；具体参数与答案由agent产生。该题运行记录与今天旧报告独立保存。为避免8GB显存竞争，本轮续跑对顶层感知工具加串行调度，工具实现和提示保持不变。</p><p>顶层异常：<span class="pass">无</span></p><div class="table"><table><tr><th>实际输入文件</th><th>本地文件元数据</th></tr><tr><td><span title="本地保留，不随报告提交">10809.png</span></td><td>896×672，3波段；CRS=无；像素尺度需按题面/元数据提供</td></tr></table></div></section>
+<section id="method"><h2>02　参考流程与实际轨迹</h2><p>先由预测建筑废墟面积算运输量，再按可用车辆连通簇数估算吞吐率。车辆为零而废墟非零时，没有有限清理工时。</p><p class="flow">seg.building_destroyed_aerial → ras.area → calc.volume → seg.vehicle_free_aerial → ras.vectorize → vec.connected_components → logi.truck_trips → calc.mul → calc.div</p><p>以下为实际调用，包括错误尝试、重试和额外检查；完整观测可展开查看。</p><details><summary>01　seg_building_destroyed_aerial(post_image_path)</summary><h4>实际参数</h4><pre>{
+  &quot;post_image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/mayfield/images_png/10809.png&quot;
+}</pre><h4>实际返回</h4><pre>{
+  &quot;mask_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_building_destroyed_aerial_mask_a31e5c.png&quot;,
+  &quot;classes&quot;: {
+    &quot;3&quot;: &quot;building_total_damage&quot;
+  },
+  &quot;mask_value&quot;: 255,
+  &quot;_meta&quot;: {
+    &quot;question_id&quot;: &quot;rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0&quot;,
+    &quot;worker_id&quot;: 0,
+    &quot;pid&quot;: 2492,
+    &quot;gpu_slot&quot;: 0,
+    &quot;lock_wait_ms&quot;: 0.0,
+    &quot;forward_ms&quot;: 2848.54
+  },
+  &quot;tool&quot;: &quot;seg.building_destroyed_aerial&quot;
+}</pre></details><details><summary>02　seg_vehicle_free_aerial(post_image_path)</summary><h4>实际参数</h4><pre>{
+  &quot;post_image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/mayfield/images_png/10809.png&quot;
+}</pre><h4>实际返回</h4><pre>{
+  &quot;mask_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_vehicle_free_aerial_mask_c9cd05.png&quot;,
+  &quot;classes&quot;: {
+    &quot;9&quot;: &quot;vehicle_not_trapped&quot;
+  },
+  &quot;mask_value&quot;: 255,
+  &quot;_meta&quot;: {
+    &quot;question_id&quot;: &quot;rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0&quot;,
+    &quot;worker_id&quot;: 0,
+    &quot;pid&quot;: 2494,
+    &quot;gpu_slot&quot;: 0,
+    &quot;lock_wait_ms&quot;: 0.0,
+    &quot;forward_ms&quot;: 2800.12
+  },
+  &quot;tool&quot;: &quot;seg.vehicle_free_aerial&quot;
+}</pre></details><details><summary>03　ras_area(mask_path, pixel_size_m)</summary><h4>实际参数</h4><pre>{
+  &quot;mask_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_building_destroyed_aerial_mask_a31e5c.png&quot;,
+  &quot;pixel_size_m&quot;: 0.031104991268464503
+}</pre><h4>实际返回</h4><pre>{
+  &quot;tool&quot;: &quot;ras.area&quot;,
+  &quot;area_m2&quot;: 24.450210095852174,
+  &quot;pixel_count&quot;: 25271,
+  &quot;pixel_size_m&quot;: 0.031104991268464503
+}</pre></details><details><summary>04　ras_vectorize(mask_path, classes, pixel_size_m)</summary><h4>实际参数</h4><pre>{
+  &quot;mask_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_vehicle_free_aerial_mask_c9cd05.png&quot;,
+  &quot;classes&quot;: [
+    255
+  ],
+  &quot;pixel_size_m&quot;: 0.031104991268464503
+}</pre><h4>实际返回</h4><pre>{
+  &quot;tool&quot;: &quot;ras.vectorize&quot;,
+  &quot;vector_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_vehicle_free_aerial_mask_c9cd05_class_255_ae85a4.geojson&quot;,
+  &quot;count&quot;: 0,
+  &quot;total_pixels&quot;: 0,
+  &quot;total_area_m2&quot;: null
+}</pre></details><details><summary>05　ras_area(mask_path, pixel_size_m)</summary><h4>实际参数</h4><pre>{
+  &quot;mask_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_vehicle_free_aerial_mask_c9cd05.png&quot;,
+  &quot;pixel_size_m&quot;: 0.031104991268464503
+}</pre><h4>实际返回</h4><pre>{
+  &quot;tool&quot;: &quot;ras.area&quot;,
+  &quot;area_m2&quot;: 0.0,
+  &quot;pixel_count&quot;: 0,
+  &quot;pixel_size_m&quot;: 0.031104991268464503
+}</pre></details><details><summary>06　ras_vectorize(classes, mask_path, pixel_size_m)</summary><h4>实际参数</h4><pre>{
+  &quot;classes&quot;: [
+    1
+  ],
+  &quot;mask_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_vehicle_free_aerial_mask_c9cd05.png&quot;,
+  &quot;pixel_size_m&quot;: 0.031104991268464503
+}</pre><h4>实际返回</h4><pre>{
+  &quot;tool&quot;: &quot;ras.vectorize&quot;,
+  &quot;vector_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_vehicle_free_aerial_mask_c9cd05_class_1_ae85a4.geojson&quot;,
+  &quot;count&quot;: 0,
+  &quot;total_pixels&quot;: 0,
+  &quot;total_area_m2&quot;: null
+}</pre></details><details><summary>07　seg_vehicle_free_aerial(post_image_path)</summary><h4>实际参数</h4><pre>{
+  &quot;post_image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/mayfield/images_png/10809.png&quot;
+}</pre><h4>实际返回</h4><pre>{
+  &quot;mask_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_vehicle_free_aerial_mask_c9cd05.png&quot;,
+  &quot;classes&quot;: {
+    &quot;9&quot;: &quot;vehicle_not_trapped&quot;
+  },
+  &quot;mask_value&quot;: 255,
+  &quot;_meta&quot;: {
+    &quot;question_id&quot;: &quot;rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0&quot;,
+    &quot;worker_id&quot;: 0,
+    &quot;pid&quot;: 2642,
+    &quot;gpu_slot&quot;: 0,
+    &quot;lock_wait_ms&quot;: 0.0,
+    &quot;forward_ms&quot;: 3064.53
+  },
+  &quot;tool&quot;: &quot;seg.vehicle_free_aerial&quot;
+}</pre></details><details><summary>08　ras_area(mask_path, pixel_size_m)</summary><h4>实际参数</h4><pre>{
+  &quot;mask_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_vehicle_free_aerial_mask_c9cd05.png&quot;,
+  &quot;pixel_size_m&quot;: 0.031104991268464503
+}</pre><h4>实际返回</h4><pre>{
+  &quot;tool&quot;: &quot;ras.area&quot;,
+  &quot;area_m2&quot;: 0.0,
+  &quot;pixel_count&quot;: 0,
+  &quot;pixel_size_m&quot;: 0.031104991268464503
+}</pre></details><details><summary>09　vec_connected_components(vector_path)</summary><h4>实际参数</h4><pre>{
+  &quot;vector_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_vehicle_free_aerial_mask_c9cd05.png&quot;
+}</pre><h4>实际返回</h4><pre>{
+  &quot;tool&quot;: &quot;vec.connected_components&quot;,
+  &quot;count&quot;: 0,
+  &quot;mask_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_vehicle_free_aerial_mask_c9cd05.png&quot;,
+  &quot;mode&quot;: &quot;raster&quot;,
+  &quot;vector_error&quot;: &quot;&#x27;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_vehicle_free_aerial_mask_c9cd05.png&#x27; not recognized as being in a supported file format.; It might help to specify the correct driver explicitly by prefixing the file path with &#x27;&lt;DRIVER&gt;:&#x27;, e.g. &#x27;CSV:path&#x27;.&quot;
+}</pre></details><details><summary>10　calc_volume(area_m2, depth_m)</summary><h4>实际参数</h4><pre>{
+  &quot;area_m2&quot;: 24.450210095852174,
+  &quot;depth_m&quot;: 1.4
+}</pre><h4>实际返回</h4><pre>{
+  &quot;tool&quot;: &quot;calc.volume&quot;,
+  &quot;volume_m3&quot;: 34.230294134193045,
+  &quot;area_m2&quot;: 24.450210095852174,
+  &quot;depth_m&quot;: 1.4
+}</pre></details><details><summary>11　logi_truck_trips(volume_m3, capacity_m3)</summary><h4>实际参数</h4><pre>{
+  &quot;volume_m3&quot;: 34.230294134193045,
+  &quot;capacity_m3&quot;: 12
+}</pre><h4>实际返回</h4><pre>{
+  &quot;tool&quot;: &quot;logi.truck_trips&quot;,
+  &quot;trips_required&quot;: 3,
+  &quot;volume_m3&quot;: 34.230294134193045,
+  &quot;capacity_m3&quot;: 12.0
+}</pre></details><details><summary>12　calc_mul(a, b)</summary><h4>实际参数</h4><pre>{
+  &quot;a&quot;: 0,
+  &quot;b&quot;: 2.5
+}</pre><h4>实际返回</h4><pre>{
+  &quot;tool&quot;: &quot;calc.mul&quot;,
+  &quot;product&quot;: 0.0,
+  &quot;a&quot;: 0.0,
+  &quot;b&quot;: 2.5
+}</pre></details><details><summary>13　calc_div(a, b)</summary><h4>实际参数</h4><pre>{
+  &quot;a&quot;: 3,
+  &quot;b&quot;: 0
+}</pre><h4>实际返回</h4><pre>{
+  &quot;tool&quot;: &quot;calc.div&quot;,
+  &quot;ratio&quot;: 0.0,
+  &quot;a&quot;: 3.0,
+  &quot;b&quot;: 0.0
+}</pre></details></section>
+<section id="results"><h2>03　结果与评分</h2><p>表中参考答案来自数据集，实际答案来自本次agent日志。连续量按官方绝对容差1加20%相对容差等规则计分，评分不自动证明操作目标已满足。</p><div class="table"><table><thead><tr><th>字段</th><th>实际答案</th><th>参考答案</th><th>评分类型</th><th>字段分</th></tr></thead><tbody><tr><td class="mono">clearance_hours</td><td>null</td><td>1.6</td><td>scalar_continuous</td><td>0.0</td></tr><tr><td class="mono">truck_trips_count</td><td>3</td><td>4</td><td>scalar_count</td><td>1.0</td></tr><tr><td class="mono">available_vehicle_count</td><td>0</td><td>1</td><td>scalar_count</td><td>1.0</td></tr><tr><td class="mono">debris_volume_m3</td><td>34.230294134193045</td><td>41.98</td><td>scalar_continuous</td><td>1.0</td></tr><tr><td class="mono">building_volume_m3</td><td>34.230294134193045</td><td>41.98</td><td>scalar_continuous</td><td>1.0</td></tr></tbody></table></div><h3>实际最终答案</h3><pre>{
+  &quot;clearance_hours&quot;: null,
+  &quot;truck_trips_count&quot;: 3,
+  &quot;available_vehicle_count&quot;: 0,
+  &quot;debris_volume_m3&quot;: 34.230294134193045,
+  &quot;building_volume_m3&quot;: 34.230294134193045
+}</pre><h3>工具轨迹指标</h3><pre>{
+  &quot;t_any&quot;: 1.0,
+  &quot;t_ord&quot;: 0.7777777777777778,
+  &quot;t_em&quot;: 0.1111111111111111,
+  &quot;par_acc&quot;: 0.1111111111111111,
+  &quot;eff&quot;: 0.6923076923076923
+}</pre></section>
+<section id="figures"><h2>04　输入、感知与空间结果</h2><figure><h3>输入影像</h3><a href="visualizations/inputs.png"><img loading="lazy" src="visualizations/inputs.png" alt="输入影像"></a><figcaption>显示预览仅作展示；分析使用原始分辨率文件。</figcaption></figure><figure><h3>感知结果与原图叠加</h3><a href="visualizations/masks.png"><img loading="lazy" src="visualizations/masks.png" alt="感知结果与原图叠加"></a><figcaption>各行单独表示一个感知工具；类别数量为原始分辨率统计，非缩略图计数。</figcaption></figure><figure><h3>工具空间产物</h3><a href="visualizations/result.png"><img loading="lazy" src="visualizations/result.png" alt="工具空间产物"></a><figcaption>优先展示与答案面积对应的交集；否则展示最后保存的空间文件。采用文件本身的坐标系绘制，未对输入影像做未经验证的配准叠加。</figcaption></figure></section>
+<section id="checks"><h2>05　独立数值和几何复核</h2><p>直接读取本次文件，复算像素、算术、交集、距离或图路径。未通过项如实保留；没有执行的检查不会标为通过。</p><div class="table"><table><tr><th>检查项</th><th>结果</th><th>证据</th></tr><tr><td>Agent运行结束且没有顶层异常</td><td class="pass">通过</td><td>None</td></tr><tr><td>顶层工具调用均返回有效观测</td><td class="pass">通过</td><td>[]</td></tr><tr><td>参考链的顶层工具均已调用</td><td class="pass">通过</td><td>缺少=[]</td></tr><tr><td>seg.building_destroyed_aerial 返回文件存在：mask_path</td><td class="pass">通过</td><td>/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_building_destroyed_aerial_mask_a31e5c.png</td></tr><tr><td>seg.vehicle_free_aerial 返回文件存在：mask_path</td><td class="pass">通过</td><td>/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_vehicle_free_aerial_mask_c9cd05.png</td></tr><tr><td>ras.vectorize 返回文件存在：vector_path</td><td class="pass">通过</td><td>/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_vehicle_free_aerial_mask_c9cd05_class_255_ae85a4.geojson</td></tr><tr><td>ras.vectorize 返回文件存在：vector_path</td><td class="pass">通过</td><td>/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_vehicle_free_aerial_mask_c9cd05_class_1_ae85a4.geojson</td></tr><tr><td>seg.vehicle_free_aerial 返回文件存在：mask_path</td><td class="pass">通过</td><td>/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_vehicle_free_aerial_mask_c9cd05.png</td></tr><tr><td>vec.connected_components 返回文件存在：mask_path</td><td class="pass">通过</td><td>/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_vehicle_free_aerial_mask_c9cd05.png</td></tr><tr><td>ras.area 目标类别像素数</td><td class="pass">通过</td><td>工具/答案=25271；独立复算=25271</td></tr><tr><td>ras.area 像素数×每像素面积</td><td class="pass">通过</td><td>工具/答案=24.450210095852174；独立复算=24.450210095852174</td></tr><tr><td>ras.vectorize 目标类别像素数</td><td class="pass">通过</td><td>工具/答案=0；独立复算=0</td></tr><tr><td>矢量要素数</td><td class="pass">通过</td><td>工具/答案=0；独立复算=0</td></tr><tr><td>ras.area 目标类别像素数</td><td class="pass">通过</td><td>工具/答案=0；独立复算=0</td></tr><tr><td>ras.area 像素数×每像素面积</td><td class="pass">通过</td><td>工具/答案=0.0；独立复算=0.0</td></tr><tr><td>ras.vectorize 目标类别像素数</td><td class="pass">通过</td><td>工具/答案=0；独立复算=0</td></tr><tr><td>矢量要素数</td><td class="pass">通过</td><td>工具/答案=0；独立复算=0</td></tr><tr><td>ras.area 目标类别像素数</td><td class="pass">通过</td><td>工具/答案=0；独立复算=0</td></tr><tr><td>ras.area 像素数×每像素面积</td><td class="pass">通过</td><td>工具/答案=0.0；独立复算=0.0</td></tr><tr><td>体积=面积×深度</td><td class="pass">通过</td><td>工具/答案=34.230294134193045；独立复算=34.230294134193045</td></tr><tr><td>运输趟次向上取整</td><td class="pass">通过</td><td>工具/答案=3；独立复算=3</td></tr><tr><td>calc.mul 独立算术校验</td><td class="pass">通过</td><td>工具/答案=0.0；独立复算=0.0</td></tr><tr><td>清理工时的分母非零</td><td class="fail">未通过</td><td>本次可用车辆为0，有限清理工时未定义；工具ratio=0不能解释为无需作业。</td></tr><tr><td>seg.building_destroyed_aerial 绘图前原始掩膜哈希已记录</td><td class="pass">通过</td><td></td></tr><tr><td>seg.vehicle_free_aerial 绘图前原始掩膜哈希已记录</td><td class="pass">通过</td><td></td></tr><tr><td>seg.vehicle_free_aerial 绘图前原始掩膜哈希已记录</td><td class="pass">通过</td><td></td></tr><tr><td>seg.building_destroyed_aerial 绘图后原始掩膜SHA256保持不变</td><td class="pass">通过</td><td>3fa9cb91f57be468ca86ecc43dec7c95266d830f61433e243984cc460cdfd6ed</td></tr><tr><td>seg.vehicle_free_aerial 绘图后原始掩膜SHA256保持不变</td><td class="pass">通过</td><td>6f386a7d9d701fb07b0eb9dcb2392b2bb76c3a28037a3559092954cdf59d0fee</td></tr><tr><td>seg.vehicle_free_aerial 绘图后原始掩膜SHA256保持不变</td><td class="pass">通过</td><td>6f386a7d9d701fb07b0eb9dcb2392b2bb76c3a28037a3559092954cdf59d0fee</td></tr></table></div></section>
+<section id="limits"><h2>06　问题、边界与解释</h2><div class="note"><p>ras.vectorize 面积返回null（目标像素0个）；不将null解释为已测得0面积。</p><p>本次未满分字段：clearance_hours。字段分基于参考答案；独立检查基于本次模型产物，二者检验的问题不同。</p></div><p>分割结果是模型预测。与参考答案接近不能替代人工标注精度、几何完整性或现实灾害现场验证。</p></section>
+<section id="files"><h2>07　复核文件</h2><p><a href="report_data.json">结构化报告</a> · <a href="actual_record.json">实际原始记录</a> · <a href="selected_question.json">运行前固定选题</a></p><ul><li><span title="本地保留，不随报告提交">seg_building_destroyed_aerial_mask_a31e5c.png</span></li><li><span title="本地保留，不随报告提交">seg_vehicle_free_aerial_mask_c9cd05.png</span></li><li><span title="本地保留，不随报告提交">seg_vehicle_free_aerial_mask_c9cd05_class_1_ae85a4.geojson</span></li><li><span title="本地保留，不随报告提交">seg_vehicle_free_aerial_mask_c9cd05_class_255_ae85a4.geojson</span></li></ul></section></main></div></body></html>

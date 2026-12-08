@@ -1,0 +1,2031 @@
+[
+  {
+    "dimension": "t3",
+    "category": "最大连通区与中心选址",
+    "original_answer_category": "其他（体积/面积/网格等）",
+    "sample_id": "hawaii_wildfire_polygon4__disasterm3_disasterm3_executed__r004",
+    "task_index": 0,
+    "question_id": "hawaii_wildfire_polygon4__disasterm3_disasterm3_executed__r004_task0",
+    "question": "Identify the centroid of the largest cluster of intact buildings to designate as a primary recovery zone. Report the result as latitude and longitude.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/hawaii_wildfire_agent3/hawaii_wildfire_pre_polygon4.tif",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/hawaii_wildfire_agent3/hawaii_wildfire_post_polygon4.tif"
+    ],
+    "expected_tools": [
+      "seg.building_damage",
+      "ras.vectorize",
+      "vec.connected_components",
+      "vec.max_polygon",
+      "vec.centroid",
+      "vec.pixel_to_world"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "最大连通区与中心选址",
+    "original_answer_category": "其他（体积/面积/网格等）",
+    "sample_id": "libya_flood_4_8__disasterm3_disasterm3_executed__r010",
+    "task_index": 0,
+    "question_id": "libya_flood_4_8__disasterm3_disasterm3_executed__r010_task0",
+    "question": "Locate the centroid of the largest contiguous cluster of destroyed buildings to prioritize search and rescue operations. Report the centroid in pixel coordinates (row, col).",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/libya_flood_agent5/libya_flood_pre_4_8.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/libya_flood_agent5/libya_flood_post_4_8.png"
+    ],
+    "expected_tools": [
+      "seg.building_damage",
+      "ras.vectorize",
+      "vec.max_polygon",
+      "vec.centroid"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "最大连通区与中心选址",
+    "original_answer_category": "其他（体积/面积/网格等）",
+    "sample_id": "morocco_earthquake1_polygon1__disasterm3_disasterm3_executed__r011",
+    "task_index": 0,
+    "question_id": "morocco_earthquake1_polygon1__disasterm3_disasterm3_executed__r011_task0",
+    "question": "Identify the location of the largest continuous zone of destruction to prioritize heavy machinery deployment. Report the centroid in pixel coordinates (row, col).",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/morroco_earthquake_agent4/morroco_earthquake1_pre_polygon1.tif",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/morroco_earthquake_agent4/morroco_earthquake1_post_polygon1.tif"
+    ],
+    "expected_tools": [
+      "seg.building_damage",
+      "ras.vectorize",
+      "vec.max_polygon",
+      "vec.centroid"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "最短可达路径",
+    "original_answer_category": "其他（体积/面积/网格等）",
+    "sample_id": "noto_earthquake_polygon2_pathfinding__disasterm3_disasterm3_executed__r013",
+    "task_index": 0,
+    "question_id": "noto_earthquake_polygon2_pathfinding__disasterm3_disasterm3_executed__r013_task0",
+    "question": "Wako Kindergarten has collapsed. Find the shortest accessible path from Wako Kindergarten to the nearest intact clinic.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/noto_earthquake_agent2/noto_earthquake_pre_polygon2.tif",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/noto_earthquake_agent2/noto_earthquake_post_polygon2.tif",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/noto_earthquake_agent2/noto_earthquake_post_polygon2_poi.geojson"
+    ],
+    "expected_tools": [
+      "poi.search_by_name",
+      "seg.building_damage",
+      "poi.to_vector",
+      "poi.world_to_pixel",
+      "tool.loop",
+      "poi.filter_by_intact",
+      "vec.road_centerline_extraction",
+      "vec.build_graph",
+      "tool.loop",
+      "tool.reduce"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "最大连通区与中心选址",
+    "original_answer_category": "其他（体积/面积/网格等）",
+    "sample_id": "shovi_landslide1__disasterm3_disasterm3_executed__r015",
+    "task_index": 0,
+    "question_id": "shovi_landslide1__disasterm3_disasterm3_executed__r015_task0",
+    "question": "Identify the largest contiguous area of destroyed buildings to prioritize search and rescue operations.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/shovi_landslide_agent12/shovi_landslide1_pre.tif",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/shovi_landslide_agent12/shovi_landslide1_post.tif"
+    ],
+    "expected_tools": [
+      "seg.building_damage",
+      "ras.vectorize",
+      "vec.max_polygon"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "最短可达路径",
+    "original_answer_category": "其他（体积/面积/网格等）",
+    "sample_id": "noto_earthquake_polygon2_pathfinding_sar__disasterm3_disasterm3_sar_executed__r002",
+    "task_index": 0,
+    "question_id": "noto_earthquake_polygon2_pathfinding_sar__disasterm3_disasterm3_sar_executed__r002_task0",
+    "question": "Wako Kindergarten has collapsed. Find the shortest accessible path from Wako Kindergarten to the nearest intact clinic.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/noto_earthquake_agent2/noto_earthquake_pre_polygon2.tif",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/noto_earthquake_agent2/noto_earthquake_sar_post_polygon2.tif",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/noto_earthquake_agent2/noto_earthquake_post_polygon2_poi.geojson"
+    ],
+    "expected_tools": [
+      "poi.search_by_name",
+      "seg.building_damage_opt_sar",
+      "poi.to_vector",
+      "poi.world_to_pixel",
+      "tool.loop",
+      "poi.filter_by_intact",
+      "vec.road_centerline_extraction",
+      "vec.build_graph",
+      "tool.loop",
+      "tool.reduce"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "最大连通区与中心选址",
+    "original_answer_category": "其他（体积/面积/网格等）",
+    "sample_id": "hawaii_wildfire_polygon4__disasterm3_disasterm3_sar_executed__r007",
+    "task_index": 0,
+    "question_id": "hawaii_wildfire_polygon4__disasterm3_disasterm3_sar_executed__r007_task0",
+    "question": "Identify the centroid of the largest cluster of intact buildings to designate as a primary recovery zone. Report the result as latitude and longitude.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/hawaii_wildfire_agent3/hawaii_wildfire_pre_polygon4.tif",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/hawaii_wildfire_agent3/hawaii_wildfire_post_polygon4.tif"
+    ],
+    "expected_tools": [
+      "seg.building_damage_opt_sar",
+      "ras.vectorize",
+      "vec.connected_components",
+      "vec.max_polygon",
+      "vec.centroid",
+      "vec.pixel_to_world"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "最大连通区与中心选址",
+    "original_answer_category": "其他（体积/面积/网格等）",
+    "sample_id": "libya_flood_4_8__disasterm3_disasterm3_sar_executed__r009",
+    "task_index": 0,
+    "question_id": "libya_flood_4_8__disasterm3_disasterm3_sar_executed__r009_task0",
+    "question": "Locate the centroid of the largest contiguous cluster of destroyed buildings to prioritize search and rescue operations. Report the centroid in pixel coordinates (row, col).",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/libya_flood_agent5/libya_flood_pre_4_8.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/libya_flood_agent5/libya_flood_sar_post_4_8.png"
+    ],
+    "expected_tools": [
+      "seg.building_damage_opt_sar",
+      "ras.vectorize",
+      "vec.max_polygon",
+      "vec.centroid"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "最大连通区与中心选址",
+    "original_answer_category": "其他（体积/面积/网格等）",
+    "sample_id": "la_palma_volcano_00000519__disasterm3_disasterm3_sar_executed__r014",
+    "task_index": 0,
+    "question_id": "la_palma_volcano_00000519__disasterm3_disasterm3_sar_executed__r014_task0",
+    "question": "Identify the largest continuous area of destroyed buildings and find the nearest intact building to this zone to prioritize search and rescue operations.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/la_palma_volcano_agent8/la_palma_volcano_00000519_pre_disaster.tif",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/la_palma_volcano_agent8/la_palma_volcano_00000519_sar_post_disaster.tif"
+    ],
+    "expected_tools": [
+      "seg.building_damage_opt_sar",
+      "ras.vectorize",
+      "vec.max_polygon",
+      "ras.vectorize",
+      "vec.nearest"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "车队清理工时",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001",
+    "task_index": 0,
+    "question_id": "rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0",
+    "question": "If totally destroyed building rubble in patch 10809 averages 1.40 m depth, and each available vehicle (counted as connected-component clusters from seg.vehicle_free_aerial) hauls 12 m^3 per trip at 2.5 trips/hour, how many hours would the currently available vehicles need to clear the rubble?",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/mayfield/images_png/10809.png"
+    ],
+    "expected_tools": [
+      "seg.building_destroyed_aerial",
+      "ras.area",
+      "calc.volume",
+      "seg.vehicle_free_aerial",
+      "ras.vectorize",
+      "vec.connected_components",
+      "logi.truck_trips",
+      "calc.mul",
+      "calc.div"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "车队清理工时",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002",
+    "task_index": 0,
+    "question_id": "rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task0",
+    "question": "Estimate how many hours the currently available vehicles (counted as connected-component clusters from seg.vehicle_free_aerial) in patch 10816 would need to clear fallen-tree debris, assuming an average biomass depth of 0.80 m, vehicle capacity of 10 m^3/trip, and 2.0 trips/hour per vehicle.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/mayfield/images_png/10816.png"
+    ],
+    "expected_tools": [
+      "seg.tree_fallen_aerial",
+      "ras.area",
+      "calc.volume",
+      "seg.vehicle_free_aerial",
+      "ras.vectorize",
+      "vec.connected_components",
+      "logi.truck_trips",
+      "calc.mul",
+      "calc.div"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "网格集结区选址",
+    "original_answer_category": "其他（体积/面积/网格等）",
+    "sample_id": "rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002",
+    "task_index": 1,
+    "question_id": "rescuenet_small_patch_10816__mayfield_small_patch_samples_executed__r002_task1",
+    "question": "Which 3x3 grid tile in patch 10816 is the best initial staging zone if suitability score = intact-road area - fallen-tree area - standing-water area - destroyed-building area + 1000 m^2 per usable-vehicle cluster (connected-component cluster from seg.vehicle_free_aerial within each tile)?",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/mayfield/images_png/10816.png"
+    ],
+    "expected_tools": [
+      "seg.road_intact_aerial",
+      "seg.vehicle_free_aerial",
+      "seg.tree_fallen_aerial",
+      "seg.water_aerial",
+      "seg.building_destroyed_aerial",
+      "ras.grid_windows",
+      "tool.loop",
+      "tool.reduce"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "车队清理工时",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "rescuenet_small_patch_10845__mayfield_small_patch_samples_executed__r003",
+    "task_index": 0,
+    "question_id": "rescuenet_small_patch_10845__mayfield_small_patch_samples_executed__r003_task0",
+    "question": "If totally destroyed building rubble in patch 10845 averages 1.60 m depth, and each available vehicle (counted as connected-component clusters from seg.vehicle_free_aerial) hauls 12 m^3 per trip at 2.0 trips/hour, how many hours would the currently available vehicles need to clear the rubble?",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/mayfield/images_png/10845.png"
+    ],
+    "expected_tools": [
+      "seg.building_destroyed_aerial",
+      "ras.area",
+      "calc.volume",
+      "seg.vehicle_free_aerial",
+      "ras.vectorize",
+      "vec.connected_components",
+      "logi.truck_trips",
+      "calc.mul",
+      "calc.div"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "网格集结区选址",
+    "original_answer_category": "其他（体积/面积/网格等）",
+    "sample_id": "rescuenet_small_patch_10845__mayfield_small_patch_samples_executed__r003",
+    "task_index": 1,
+    "question_id": "rescuenet_small_patch_10845__mayfield_small_patch_samples_executed__r003_task1",
+    "question": "Which 4x4 grid tile in patch 10845 is the best initial staging zone if suitability score = intact-road area - fallen-tree area - standing-water area - destroyed-building area + 1000 m^2 per usable-vehicle cluster (connected-component cluster from seg.vehicle_free_aerial within each tile)?",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/mayfield/images_png/10845.png"
+    ],
+    "expected_tools": [
+      "seg.road_intact_aerial",
+      "seg.vehicle_free_aerial",
+      "seg.tree_fallen_aerial",
+      "seg.water_aerial",
+      "seg.building_destroyed_aerial",
+      "ras.grid_windows",
+      "tool.loop",
+      "tool.reduce"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "网格集结区选址",
+    "original_answer_category": "其他（体积/面积/网格等）",
+    "sample_id": "rescuenet_small_patch_10899__mayfield_small_patch_samples_executed__r004",
+    "task_index": 0,
+    "question_id": "rescuenet_small_patch_10899__mayfield_small_patch_samples_executed__r004_task0",
+    "question": "Which 3x3 grid tile in patch 10899 is the best initial staging zone if suitability score = intact-road area - fallen-tree area - standing-water area - destroyed-building area + 1000 m^2 per usable-vehicle cluster (connected-component cluster from seg.vehicle_free_aerial within each tile)?",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/mayfield/images_png/10899.png"
+    ],
+    "expected_tools": [
+      "seg.road_intact_aerial",
+      "seg.vehicle_free_aerial",
+      "seg.tree_fallen_aerial",
+      "seg.water_aerial",
+      "seg.building_destroyed_aerial",
+      "ras.grid_windows",
+      "tool.loop",
+      "tool.reduce"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "网格清理优先级",
+    "original_answer_category": "优先级与资源分配",
+    "sample_id": "rescuenet_small_patch_10912__mayfield_small_patch_samples_executed__r005",
+    "task_index": 0,
+    "question_id": "rescuenet_small_patch_10912__mayfield_small_patch_samples_executed__r005_task0",
+    "question": "Which 4x4 grid tile in patch 10912 should be cleared first if priority score = 0.40*destroyed-building area + 0.30*damaged-building area + 0.20*fallen-tree area + 0.10*standing-water area?",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/mayfield/images_png/10912.png"
+    ],
+    "expected_tools": [
+      "seg.building_damage_aerial",
+      "seg.building_destroyed_aerial",
+      "seg.tree_fallen_aerial",
+      "seg.water_aerial",
+      "ras.grid_windows",
+      "tool.loop",
+      "tool.reduce",
+      "tool.chart_data",
+      "vis.bar_chart"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "网格清理优先级",
+    "original_answer_category": "优先级与资源分配",
+    "sample_id": "rescuenet_small_patch_10956__mayfield_small_patch_samples_executed__r006",
+    "task_index": 0,
+    "question_id": "rescuenet_small_patch_10956__mayfield_small_patch_samples_executed__r006_task0",
+    "question": "Which 4x4 grid tile in patch 10956 should be cleared first if priority score = 0.40*destroyed-building area + 0.30*damaged-building area + 0.20*fallen-tree area + 0.10*standing-water area?",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/mayfield/images_png/10956.png"
+    ],
+    "expected_tools": [
+      "seg.building_damage_aerial",
+      "seg.building_destroyed_aerial",
+      "seg.tree_fallen_aerial",
+      "seg.water_aerial",
+      "ras.grid_windows",
+      "tool.loop",
+      "tool.reduce",
+      "tool.chart_data",
+      "vis.bar_chart"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "网格清理优先级",
+    "original_answer_category": "优先级与资源分配",
+    "sample_id": "rescuenet_small_patch_10987__mayfield_small_patch_samples_executed__r007",
+    "task_index": 0,
+    "question_id": "rescuenet_small_patch_10987__mayfield_small_patch_samples_executed__r007_task0",
+    "question": "Which 3x3 grid tile in patch 10987 should be cleared first if priority score = 0.40*destroyed-building area + 0.30*damaged-building area + 0.20*fallen-tree area + 0.10*standing-water area?",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/mayfield/images_png/10987.png"
+    ],
+    "expected_tools": [
+      "seg.building_damage_aerial",
+      "seg.building_destroyed_aerial",
+      "seg.tree_fallen_aerial",
+      "seg.water_aerial",
+      "ras.grid_windows",
+      "tool.loop",
+      "tool.reduce",
+      "tool.chart_data",
+      "vis.bar_chart"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "车队清理工时",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "rescuenet_small_patch_11111__mayfield_small_patch_samples_executed__r008",
+    "task_index": 0,
+    "question_id": "rescuenet_small_patch_11111__mayfield_small_patch_samples_executed__r008_task0",
+    "question": "If totally destroyed building rubble in patch 11111 averages 1.50 m depth, and each available vehicle (counted as connected-component clusters from seg.vehicle_free_aerial) hauls 14 m^3 per trip at 2.2 trips/hour, how many hours would the currently available vehicles need to clear the rubble?",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/mayfield/images_png/11111.png"
+    ],
+    "expected_tools": [
+      "seg.building_destroyed_aerial",
+      "ras.area",
+      "calc.volume",
+      "seg.vehicle_free_aerial",
+      "ras.vectorize",
+      "vec.connected_components",
+      "logi.truck_trips",
+      "calc.mul",
+      "calc.div"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "车队清理工时",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "rescuenet_small_patch_11111__mayfield_small_patch_samples_executed__r008",
+    "task_index": 1,
+    "question_id": "rescuenet_small_patch_11111__mayfield_small_patch_samples_executed__r008_task1",
+    "question": "Estimate how many hours the currently available vehicles (counted as connected-component clusters from seg.vehicle_free_aerial) in patch 11111 would need to clear fallen-tree debris, assuming an average biomass depth of 0.90 m, vehicle capacity of 12 m^3/trip, and 2.0 trips/hour per vehicle.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/mayfield/images_png/11111.png"
+    ],
+    "expected_tools": [
+      "seg.tree_fallen_aerial",
+      "ras.area",
+      "calc.volume",
+      "seg.vehicle_free_aerial",
+      "ras.vectorize",
+      "vec.connected_components",
+      "logi.truck_trips",
+      "calc.mul",
+      "calc.div"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "车队清理工时",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "rescuenet_small_patch_11164__mayfield_small_patch_samples_executed__r009",
+    "task_index": 0,
+    "question_id": "rescuenet_small_patch_11164__mayfield_small_patch_samples_executed__r009_task0",
+    "question": "If totally destroyed building rubble in patch 11164 averages 1.30 m depth, and each available vehicle (counted as connected-component clusters from seg.vehicle_free_aerial) hauls 12 m^3 per trip at 2.5 trips/hour, how many hours would the currently available vehicles need to clear the rubble?",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/mayfield/images_png/11164.png"
+    ],
+    "expected_tools": [
+      "seg.building_destroyed_aerial",
+      "ras.area",
+      "calc.volume",
+      "seg.vehicle_free_aerial",
+      "ras.vectorize",
+      "vec.connected_components",
+      "logi.truck_trips",
+      "calc.mul",
+      "calc.div"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "网格集结区选址",
+    "original_answer_category": "其他（体积/面积/网格等）",
+    "sample_id": "rescuenet_small_patch_11164__mayfield_small_patch_samples_executed__r009",
+    "task_index": 1,
+    "question_id": "rescuenet_small_patch_11164__mayfield_small_patch_samples_executed__r009_task1",
+    "question": "Which 4x4 grid tile in patch 11164 is the best initial staging zone if suitability score = intact-road area - fallen-tree area - standing-water area - destroyed-building area + 1000 m^2 per usable-vehicle cluster (connected-component cluster from seg.vehicle_free_aerial within each tile)?",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/mayfield/images_png/11164.png"
+    ],
+    "expected_tools": [
+      "seg.road_intact_aerial",
+      "seg.vehicle_free_aerial",
+      "seg.tree_fallen_aerial",
+      "seg.water_aerial",
+      "seg.building_destroyed_aerial",
+      "ras.grid_windows",
+      "tool.loop",
+      "tool.reduce"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "网格集结区选址",
+    "original_answer_category": "其他（体积/面积/网格等）",
+    "sample_id": "rescuenet_small_patch_11175__mayfield_small_patch_samples_executed__r010",
+    "task_index": 0,
+    "question_id": "rescuenet_small_patch_11175__mayfield_small_patch_samples_executed__r010_task0",
+    "question": "Which 3x3 grid tile in patch 11175 is the best initial staging zone if suitability score = intact-road area - fallen-tree area - standing-water area - destroyed-building area + 1000 m^2 per usable-vehicle cluster (connected-component cluster from seg.vehicle_free_aerial within each tile)?",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/mayfield/images_png/11175.png"
+    ],
+    "expected_tools": [
+      "seg.road_intact_aerial",
+      "seg.vehicle_free_aerial",
+      "seg.tree_fallen_aerial",
+      "seg.water_aerial",
+      "seg.building_destroyed_aerial",
+      "ras.grid_windows",
+      "tool.loop",
+      "tool.reduce"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "网格清理优先级",
+    "original_answer_category": "优先级与资源分配",
+    "sample_id": "rescuenet_small_patch_11175__mayfield_small_patch_samples_executed__r010",
+    "task_index": 1,
+    "question_id": "rescuenet_small_patch_11175__mayfield_small_patch_samples_executed__r010_task1",
+    "question": "Which 4x4 grid tile in patch 11175 should be cleared first if priority score = 0.40*destroyed-building area + 0.30*damaged-building area + 0.20*fallen-tree area + 0.10*standing-water area?",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/mayfield/images_png/11175.png"
+    ],
+    "expected_tools": [
+      "seg.building_damage_aerial",
+      "seg.building_destroyed_aerial",
+      "seg.tree_fallen_aerial",
+      "seg.water_aerial",
+      "ras.grid_windows",
+      "tool.loop",
+      "tool.reduce",
+      "tool.chart_data",
+      "vis.bar_chart"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "网格建筑密度选址",
+    "original_answer_category": "其他（体积/面积/网格等）",
+    "sample_id": "houston4_planet__planet_planet_executed__r004",
+    "task_index": 0,
+    "question_id": "houston4_planet__planet_planet_executed__r004_task0",
+    "question": "Divide this area into a 4x4 grid, compute building density (total building pixel count from seg.building_lowres, class 255) for each cell, and report the geographic center of the densest cell to prioritize post-flood damage assessment.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/planet/data/houston4/houston4.tif",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/planet/data/houston4/osm/buildings.shp",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/planet/data/houston4/osm/roads.shp",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/planet/data/houston4/osm/landuse.shp",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/planet/data/houston4/osm/natural.shp",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/planet/data/houston4/osm/railways.shp",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/planet/data/houston4/osm/places.shp",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/planet/data/houston4/osm/points.shp"
+    ],
+    "expected_tools": [
+      "seg.building_lowres",
+      "ras.grid_windows",
+      "tool.loop",
+      "tool.reduce",
+      "vec.pixel_to_world"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "guatemala_volcano_00000004__xbd_agent_benchv1_xbd_agent_benchv2_executed__r001",
+    "task_index": 0,
+    "question_id": "guatemala_volcano_00000004__xbd_agent_benchv1_xbd_agent_benchv2_executed__r001_task0",
+    "question": "Estimate the number of truck trips required to clear the largest contiguous lava deposit (i.e., newly formed volcanic lava detected by comparing pre- and post-disaster imagery), assuming an average depth of 2.5 meters and a truck capacity of 15 cubic meters.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/guatemala_volcano_00000004_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/guatemala_volcano_00000004_post.png"
+    ],
+    "expected_tools": [
+      "seg.lava",
+      "ras.vectorize",
+      "vec.max_polygon",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "guatemala_volcano_00000018__xbd_agent_benchv1_xbd_agent_benchv2_executed__r002",
+    "task_index": 0,
+    "question_id": "guatemala_volcano_00000018__xbd_agent_benchv1_xbd_agent_benchv2_executed__r002_task0",
+    "question": "Estimate the total volume of lava deposits (i.e., newly formed volcanic lava detected by comparing pre- and post-disaster imagery) assuming an average depth of 2.5 meters, and determine the number of 15-cubic-meter truck loads required to clear this material.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/guatemala_volcano_00000018_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/guatemala_volcano_00000018_post.png"
+    ],
+    "expected_tools": [
+      "seg.lava",
+      "ras.area",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "hurricane_florence_00000048__xbd_agent_benchv1_xbd_agent_benchv2_executed__r004",
+    "task_index": 0,
+    "question_id": "hurricane_florence_00000048__xbd_agent_benchv1_xbd_agent_benchv2_executed__r004_task0",
+    "question": "Estimate the number of truck trips required to clear debris from all damaged road segments (flooded or blocked), assuming a debris depth of 0.5 meters and a truck capacity of 15 cubic meters.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/hurricane_florence_00000048_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_florence_00000048_post.png"
+    ],
+    "expected_tools": [
+      "seg.road_damage",
+      "ras.area",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "hurricane_florence_00000268__xbd_agent_benchv1_xbd_agent_benchv2_executed__r012",
+    "task_index": 0,
+    "question_id": "hurricane_florence_00000268__xbd_agent_benchv1_xbd_agent_benchv2_executed__r012_task0",
+    "question": "Estimate the total volume of floodwater in the area assuming an average water depth of 0.5 meters, and calculate the number of 15-cubic-meter tanker truck trips required to remove it.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/hurricane_florence_00000268_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_florence_00000268_post.png"
+    ],
+    "expected_tools": [
+      "seg.flood",
+      "ras.area",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "hurricane_florence_00000361__xbd_agent_benchv1_xbd_agent_benchv2_executed__r013",
+    "task_index": 0,
+    "question_id": "hurricane_florence_00000361__xbd_agent_benchv1_xbd_agent_benchv2_executed__r013_task0",
+    "question": "Estimate the number of 20m^3 tanker trips required to drain the floodwater covering the road network, assuming an average flood depth of 0.5 meters.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/hurricane_florence_00000361_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_florence_00000361_post.png"
+    ],
+    "expected_tools": [
+      "seg.road_damage",
+      "ras.vectorize",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "hurricane_florence_00000374__xbd_agent_benchv1_xbd_agent_benchv2_executed__r014",
+    "task_index": 0,
+    "question_id": "hurricane_florence_00000374__xbd_agent_benchv1_xbd_agent_benchv2_executed__r014_task0",
+    "question": "Estimate the number of truck trips required to clear debris from totally destroyed buildings, assuming an average debris height of 2.5 meters and a truck capacity of 15 cubic meters.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/hurricane_florence_00000374_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_florence_00000374_post.png"
+    ],
+    "expected_tools": [
+      "seg.building_damage",
+      "ras.area",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "hurricane_florence_00000473__xbd_agent_benchv1_xbd_agent_benchv2_executed__r022",
+    "task_index": 0,
+    "question_id": "hurricane_florence_00000473__xbd_agent_benchv1_xbd_agent_benchv2_executed__r022_task0",
+    "question": "Estimate the number of 15-cubic-meter truck trips required to clear water from flooded road segments, assuming an average water depth of 0.5 meters.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/hurricane_florence_00000473_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_florence_00000473_post.png"
+    ],
+    "expected_tools": [
+      "seg.road_damage",
+      "ras.area",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "hurricane_harvey_00000001__xbd_agent_benchv1_xbd_agent_benchv2_executed__r024",
+    "task_index": 0,
+    "question_id": "hurricane_harvey_00000001__xbd_agent_benchv1_xbd_agent_benchv2_executed__r024_task0",
+    "question": "Estimate the number of truck trips required to pump out the floodwater, assuming an average flood depth of 0.5 meters and a standard tanker truck capacity of 20 cubic meters.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/hurricane_harvey_00000001_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_harvey_00000001_post.png"
+    ],
+    "expected_tools": [
+      "seg.flood",
+      "ras.area",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "hurricane_harvey_00000114__xbd_agent_benchv1_xbd_agent_benchv2_executed__r025",
+    "task_index": 0,
+    "question_id": "hurricane_harvey_00000114__xbd_agent_benchv1_xbd_agent_benchv2_executed__r025_task0",
+    "question": "How many 20m^3 dump truck loads are needed to clear the debris from totally destroyed buildings, assuming a debris height of 3 meters?",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/hurricane_harvey_00000114_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_harvey_00000114_post.png"
+    ],
+    "expected_tools": [
+      "seg.building_damage",
+      "ras.area",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "建筑与道路最近接入",
+    "original_answer_category": "其他（体积/面积/网格等）",
+    "sample_id": "hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028",
+    "task_index": 0,
+    "question_id": "hurricane_matthew_00000065__xbd_agent_benchv1_xbd_agent_benchv2_executed__r028_task0",
+    "question": "For each destroyed building, find the nearest intact road segment to facilitate access planning and generate a connection map.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/hurricane_matthew_00000065_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_matthew_00000065_post.png"
+    ],
+    "expected_tools": [
+      "seg.building_damage",
+      "ras.vectorize",
+      "seg.road_damage",
+      "vec.road_centerline_extraction",
+      "vec.nearest"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "最大连通区与中心选址",
+    "original_answer_category": "其他（体积/面积/网格等）",
+    "sample_id": "hurricane_matthew_00000088__xbd_agent_benchv1_xbd_agent_benchv2_executed__r029",
+    "task_index": 0,
+    "question_id": "hurricane_matthew_00000088__xbd_agent_benchv1_xbd_agent_benchv2_executed__r029_task0",
+    "question": "Identify the single largest contiguous area of totally destroyed buildings to prioritize for heavy machinery deployment.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/hurricane_matthew_00000088_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_matthew_00000088_post.png"
+    ],
+    "expected_tools": [
+      "seg.building_damage",
+      "ras.vectorize",
+      "vec.max_polygon"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "道路邻域救援可达性",
+    "original_answer_category": "其他（体积/面积/网格等）",
+    "sample_id": "hurricane_michael_00000165__xbd_agent_benchv1_xbd_agent_benchv2_executed__r033",
+    "task_index": 0,
+    "question_id": "hurricane_michael_00000165__xbd_agent_benchv1_xbd_agent_benchv2_executed__r033_task0",
+    "question": "Calculate the total area of partially damaged buildings that are located within 40 meters of any road (intact or damaged) to prioritize structural inspections.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/hurricane_michael_00000165_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_michael_00000165_post.png"
+    ],
+    "expected_tools": [
+      "seg.road_damage",
+      "ras.vectorize",
+      "vec.buffer",
+      "seg.building_damage",
+      "ras.vectorize",
+      "vec.intersect"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "道路邻域救援可达性",
+    "original_answer_category": "其他（体积/面积/网格等）",
+    "sample_id": "hurricane_michael_00000211__xbd_agent_benchv1_xbd_agent_benchv2_executed__r034",
+    "task_index": 0,
+    "question_id": "hurricane_michael_00000211__xbd_agent_benchv1_xbd_agent_benchv2_executed__r034_task0",
+    "question": "Calculate the total area of totally destroyed buildings that are located within 40 meters of intact roads to prioritize accessibility for search teams.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/hurricane_michael_00000211_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_michael_00000211_post.png"
+    ],
+    "expected_tools": [
+      "seg.building_damage",
+      "ras.vectorize",
+      "seg.road_damage",
+      "ras.vectorize",
+      "vec.buffer",
+      "vec.intersect"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "hurricane_michael_00000212__xbd_agent_benchv1_xbd_agent_benchv2_executed__r035",
+    "task_index": 0,
+    "question_id": "hurricane_michael_00000212__xbd_agent_benchv1_xbd_agent_benchv2_executed__r035_task0",
+    "question": "Estimate the number of heavy-duty truck trips required to clear debris from totally destroyed buildings, assuming an average debris height of 3 meters and a truck capacity of 20 cubic meters.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/hurricane_michael_00000212_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_michael_00000212_post.png"
+    ],
+    "expected_tools": [
+      "seg.building_damage",
+      "ras.vectorize",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "joplin_tornado_00000011__xbd_agent_benchv1_xbd_agent_benchv2_executed__r039",
+    "task_index": 0,
+    "question_id": "joplin_tornado_00000011__xbd_agent_benchv1_xbd_agent_benchv2_executed__r039_task0",
+    "question": "Estimate the number of truck trips required to clear debris from all totally destroyed buildings, assuming an average debris height of 3 meters and a truck capacity of 15 cubic meters.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/joplin_tornado_00000011_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/joplin_tornado_00000011_post.png"
+    ],
+    "expected_tools": [
+      "seg.building_damage",
+      "ras.vectorize",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "joplin_tornado_00000014__xbd_agent_benchv1_xbd_agent_benchv2_executed__r040",
+    "task_index": 0,
+    "question_id": "joplin_tornado_00000014__xbd_agent_benchv1_xbd_agent_benchv2_executed__r040_task0",
+    "question": "Estimate the volume of debris on blocked roads and the number of truck trips required to clear it, assuming an average debris depth of 1.2 meters and a truck capacity of 20 cubic meters.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/joplin_tornado_00000014_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/joplin_tornado_00000014_post.png"
+    ],
+    "expected_tools": [
+      "seg.road_damage",
+      "ras.area",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "道路邻域救援可达性",
+    "original_answer_category": "其他（体积/面积/网格等）",
+    "sample_id": "joplin_tornado_00000020__xbd_agent_benchv1_xbd_agent_benchv2_executed__r041",
+    "task_index": 0,
+    "question_id": "joplin_tornado_00000020__xbd_agent_benchv1_xbd_agent_benchv2_executed__r041_task0",
+    "question": "Calculate the total area of damaged buildings (partial or total) that lie within 40 meters of intact roads, to prioritize clearance for route safety.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/joplin_tornado_00000020_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/joplin_tornado_00000020_post.png"
+    ],
+    "expected_tools": [
+      "seg.road_damage",
+      "ras.vectorize",
+      "vec.buffer",
+      "seg.building_damage",
+      "ras.vectorize",
+      "vec.intersect"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "joplin_tornado_00000071__xbd_agent_benchv1_xbd_agent_benchv2_executed__r043",
+    "task_index": 0,
+    "question_id": "joplin_tornado_00000071__xbd_agent_benchv1_xbd_agent_benchv2_executed__r043_task0",
+    "question": "Estimate the number of heavy-duty truck trips required to clear debris from all totally destroyed buildings, assuming an average debris pile height of 2.5 meters and a truck capacity of 20 cubic meters.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/joplin_tornado_00000071_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/joplin_tornado_00000071_post.png"
+    ],
+    "expected_tools": [
+      "seg.building_damage",
+      "ras.vectorize",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "道路邻域救援可达性",
+    "original_answer_category": "其他（体积/面积/网格等）",
+    "sample_id": "joplin_tornado_00000089__xbd_agent_benchv1_xbd_agent_benchv2_executed__r044",
+    "task_index": 0,
+    "question_id": "joplin_tornado_00000089__xbd_agent_benchv1_xbd_agent_benchv2_executed__r044_task0",
+    "question": "Calculate the total area of totally destroyed buildings that are located within 40 meters of an intact road, to prioritize search and rescue operations in accessible areas.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/joplin_tornado_00000089_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/joplin_tornado_00000089_post.png"
+    ],
+    "expected_tools": [
+      "seg.building_damage",
+      "ras.vectorize",
+      "seg.road_damage",
+      "vec.road_centerline_extraction",
+      "vec.buffer",
+      "vec.intersect"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "道路邻域救援可达性",
+    "original_answer_category": "其他（体积/面积/网格等）",
+    "sample_id": "joplin_tornado_00000127__xbd_agent_benchv1_xbd_agent_benchv2_executed__r045",
+    "task_index": 0,
+    "question_id": "joplin_tornado_00000127__xbd_agent_benchv1_xbd_agent_benchv2_executed__r045_task0",
+    "question": "Calculate the total area of totally destroyed buildings located within 30 meters of intact roads to prioritize accessibility for search and rescue operations.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/joplin_tornado_00000127_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/joplin_tornado_00000127_post.png"
+    ],
+    "expected_tools": [
+      "seg.building_damage",
+      "ras.vectorize",
+      "seg.road_damage",
+      "ras.vectorize",
+      "vec.buffer",
+      "vec.intersect"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "joplin_tornado_00000142__xbd_agent_benchv1_xbd_agent_benchv2_executed__r047",
+    "task_index": 0,
+    "question_id": "joplin_tornado_00000142__xbd_agent_benchv1_xbd_agent_benchv2_executed__r047_task0",
+    "question": "Estimate the number of truck trips required to clear debris from all totally destroyed buildings, assuming an average debris depth of 2.5 meters and a truck capacity of 20 cubic meters.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/joplin_tornado_00000142_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/joplin_tornado_00000142_post.png"
+    ],
+    "expected_tools": [
+      "seg.building_damage",
+      "ras.area",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "joplin_tornado_00000145__xbd_agent_benchv1_xbd_agent_benchv2_executed__r048",
+    "task_index": 0,
+    "question_id": "joplin_tornado_00000145__xbd_agent_benchv1_xbd_agent_benchv2_executed__r048_task0",
+    "question": "Estimate the total volume of debris generated by totally destroyed buildings, assuming an average debris pile height of 3 meters, and determine the number of 20-cubic-meter truck trips required to clear it.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/joplin_tornado_00000145_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/joplin_tornado_00000145_post.png"
+    ],
+    "expected_tools": [
+      "seg.building_damage",
+      "ras.area",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "lower_puna_volcano_00000068__xbd_agent_benchv1_xbd_agent_benchv2_executed__r051",
+    "task_index": 0,
+    "question_id": "lower_puna_volcano_00000068__xbd_agent_benchv1_xbd_agent_benchv2_executed__r051_task0",
+    "question": "Estimate the number of standard dump truck trips required to clear debris from all totally destroyed buildings, assuming an average debris height of 2.5 meters and a truck capacity of 15 cubic meters.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/lower_puna_volcano_00000068_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/lower_puna_volcano_00000068_post.png"
+    ],
+    "expected_tools": [
+      "seg.building_damage",
+      "ras.vectorize",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "lower_puna_volcano_00000091__xbd_agent_benchv1_xbd_agent_benchv2_executed__r052",
+    "task_index": 0,
+    "question_id": "lower_puna_volcano_00000091__xbd_agent_benchv1_xbd_agent_benchv2_executed__r052_task0",
+    "question": "Estimate the total volume of lava deposit (i.e., newly formed volcanic lava detected by comparing pre- and post-disaster imagery) in the area assuming an average flow depth of 4.5 meters, and calculate the number of 25 m^3 capacity truck trips required to clear this material.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/lower_puna_volcano_00000091_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/lower_puna_volcano_00000091_post.png"
+    ],
+    "expected_tools": [
+      "seg.lava",
+      "ras.area",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "lower_puna_volcano_00000135__xbd_agent_benchv1_xbd_agent_benchv2_executed__r054",
+    "task_index": 0,
+    "question_id": "lower_puna_volcano_00000135__xbd_agent_benchv1_xbd_agent_benchv2_executed__r054_task0",
+    "question": "Estimate the total volume of lava deposit (i.e., newly formed volcanic lava detected by comparing pre- and post-disaster imagery) in the area assuming an average depth of 5 meters, and calculate the number of 25-cubic-meter truck trips required to remove this material.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/lower_puna_volcano_00000135_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/lower_puna_volcano_00000135_post.png"
+    ],
+    "expected_tools": [
+      "seg.lava",
+      "ras.area",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "lower_puna_volcano_00000142__xbd_agent_benchv1_xbd_agent_benchv2_executed__r055",
+    "task_index": 0,
+    "question_id": "lower_puna_volcano_00000142__xbd_agent_benchv1_xbd_agent_benchv2_executed__r055_task0",
+    "question": "Assuming the newly deposited lava has an average depth of 4 meters, how many trips by 25-cubic-meter capacity trucks would be required to remove the entire volume of lava (i.e., newly formed volcanic lava detected by comparing pre- and post-disaster imagery) detected in the area?",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/lower_puna_volcano_00000142_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/lower_puna_volcano_00000142_post.png"
+    ],
+    "expected_tools": [
+      "seg.lava",
+      "ras.area",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "lower_puna_volcano_00000249__xbd_agent_benchv1_xbd_agent_benchv2_executed__r060",
+    "task_index": 0,
+    "question_id": "lower_puna_volcano_00000249__xbd_agent_benchv1_xbd_agent_benchv2_executed__r060_task0",
+    "question": "Assuming the lava flow (i.e., newly formed volcanic lava detected by comparing pre- and post-disaster imagery) has an average depth of 4.5 meters, estimate the total volume of lava in the area and the number of 25-cubic-meter truck trips required to remove it.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/lower_puna_volcano_00000249_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/lower_puna_volcano_00000249_post.png"
+    ],
+    "expected_tools": [
+      "seg.lava",
+      "ras.area",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "lower_puna_volcano_00000269__xbd_agent_benchv1_xbd_agent_benchv2_executed__r062",
+    "task_index": 0,
+    "question_id": "lower_puna_volcano_00000269__xbd_agent_benchv1_xbd_agent_benchv2_executed__r062_task0",
+    "question": "Estimate the number of truck trips required to clear the lava covering the roads, assuming the lava is 2 meters deep and each truck can carry 15 cubic meters.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/lower_puna_volcano_00000269_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/lower_puna_volcano_00000269_post.png"
+    ],
+    "expected_tools": [
+      "seg.road_damage",
+      "ras.area",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "mexico_earthquake_00000142__xbd_agent_benchv1_xbd_agent_benchv2_executed__r064",
+    "task_index": 0,
+    "question_id": "mexico_earthquake_00000142__xbd_agent_benchv1_xbd_agent_benchv2_executed__r064_task0",
+    "question": "Estimate the debris volume generated by totally destroyed buildings and the number of standard 20m^3 dump trucks required to clear it, assuming an average debris height of 3 meters.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/mexico_earthquake_00000142_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/mexico_earthquake_00000142_post.png"
+    ],
+    "expected_tools": [
+      "seg.building_damage",
+      "ras.vectorize",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "midwest_flooding_00000215__xbd_agent_benchv1_xbd_agent_benchv2_executed__r066",
+    "task_index": 0,
+    "question_id": "midwest_flooding_00000215__xbd_agent_benchv1_xbd_agent_benchv2_executed__r066_task0",
+    "question": "Estimate the number of truck trips required to clear debris from totally destroyed buildings, assuming an average debris height of 2.5 meters and truck capacity of 20 cubic meters.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/midwest_flooding_00000215_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/midwest_flooding_00000215_post.png"
+    ],
+    "expected_tools": [
+      "seg.building_damage",
+      "ras.area",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "midwest_flooding_00000230__xbd_agent_benchv1_xbd_agent_benchv2_executed__r067",
+    "task_index": 0,
+    "question_id": "midwest_flooding_00000230__xbd_agent_benchv1_xbd_agent_benchv2_executed__r067_task0",
+    "question": "Estimate the number of 15-cubic-meter tanker trips required to remove water from all flooded road sections, assuming an average water depth of 0.5 meters.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/midwest_flooding_00000230_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/midwest_flooding_00000230_post.png"
+    ],
+    "expected_tools": [
+      "seg.road_damage",
+      "ras.area",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "midwest_flooding_00000297__xbd_agent_benchv1_xbd_agent_benchv2_executed__r069",
+    "task_index": 0,
+    "question_id": "midwest_flooding_00000297__xbd_agent_benchv1_xbd_agent_benchv2_executed__r069_task0",
+    "question": "Estimate the number of 20m^3 tanker truck trips required to pump out the single largest contiguous flooded region, assuming an average depth of 0.5 meters.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/midwest_flooding_00000297_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/midwest_flooding_00000297_post.png"
+    ],
+    "expected_tools": [
+      "seg.flood",
+      "ras.vectorize",
+      "vec.max_polygon",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "midwest_flooding_00000369__xbd_agent_benchv1_xbd_agent_benchv2_executed__r070",
+    "task_index": 0,
+    "question_id": "midwest_flooding_00000369__xbd_agent_benchv1_xbd_agent_benchv2_executed__r070_task0",
+    "question": "Assuming an average flood depth of 0.5 meters across the detected flooded area, calculate the total volume of water and the number of 15 m^3 tanker trips required to drain it.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/midwest_flooding_00000369_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/midwest_flooding_00000369_post.png"
+    ],
+    "expected_tools": [
+      "seg.flood",
+      "ras.area",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "midwest_flooding_00000410__xbd_agent_benchv1_xbd_agent_benchv2_executed__r072",
+    "task_index": 0,
+    "question_id": "midwest_flooding_00000410__xbd_agent_benchv1_xbd_agent_benchv2_executed__r072_task0",
+    "question": "Estimate the number of truck trips required to pump out floodwater covering playgrounds, assuming a flood depth of 0.5 meters and a truck capacity of 15 cubic meters.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/midwest_flooding_00000410_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/midwest_flooding_00000410_post.png"
+    ],
+    "expected_tools": [
+      "seg.playground",
+      "ras.vectorize",
+      "seg.flood",
+      "ras.vectorize",
+      "vec.intersect",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "道路邻域救援可达性",
+    "original_answer_category": "其他（体积/面积/网格等）",
+    "sample_id": "moore_tornado_00000056__xbd_agent_benchv1_xbd_agent_benchv2_executed__r074",
+    "task_index": 0,
+    "question_id": "moore_tornado_00000056__xbd_agent_benchv1_xbd_agent_benchv2_executed__r074_task0",
+    "question": "Calculate the total area of partially damaged buildings that are located within 30 meters of intact roads, to prioritize structural assessments.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/moore_tornado_00000056_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/moore_tornado_00000056_post.png"
+    ],
+    "expected_tools": [
+      "seg.road_damage",
+      "vec.road_centerline_extraction",
+      "vec.buffer",
+      "seg.building_damage",
+      "ras.vectorize",
+      "vec.intersect"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "道路邻域救援可达性",
+    "original_answer_category": "其他（体积/面积/网格等）",
+    "sample_id": "moore_tornado_00000057__xbd_agent_benchv1_xbd_agent_benchv2_executed__r075",
+    "task_index": 0,
+    "question_id": "moore_tornado_00000057__xbd_agent_benchv1_xbd_agent_benchv2_executed__r075_task0",
+    "question": "Calculate the total area of partially damaged buildings that are located within 40 meters of intact road segments to prioritize them for structural safety assessments.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/moore_tornado_00000057_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/moore_tornado_00000057_post.png"
+    ],
+    "expected_tools": [
+      "seg.building_damage",
+      "ras.vectorize",
+      "seg.road_damage",
+      "ras.vectorize",
+      "vec.buffer",
+      "vec.intersect"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "moore_tornado_00000125__xbd_agent_benchv1_xbd_agent_benchv2_executed__r078",
+    "task_index": 0,
+    "question_id": "moore_tornado_00000125__xbd_agent_benchv1_xbd_agent_benchv2_executed__r078_task0",
+    "question": "How many 20-cubic-meter truck loads are estimated to be required to clear debris from totally destroyed buildings, assuming an average debris height of 2.5 meters?",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/moore_tornado_00000125_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/moore_tornado_00000125_post.png"
+    ],
+    "expected_tools": [
+      "seg.building_damage",
+      "ras.area",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "nepal_flooding_00000031__xbd_agent_benchv1_xbd_agent_benchv2_executed__r079",
+    "task_index": 0,
+    "question_id": "nepal_flooding_00000031__xbd_agent_benchv1_xbd_agent_benchv2_executed__r079_task0",
+    "question": "Estimate the number of 12-cubic-meter truck trips required to clear debris from blocked roads, assuming an average debris depth of 1.0 meter.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/nepal_flooding_00000031_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/nepal_flooding_00000031_post.png"
+    ],
+    "expected_tools": [
+      "seg.road_damage",
+      "ras.area",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "nepal_flooding_00000190__xbd_agent_benchv1_xbd_agent_benchv2_executed__r080",
+    "task_index": 0,
+    "question_id": "nepal_flooding_00000190__xbd_agent_benchv1_xbd_agent_benchv2_executed__r080_task0",
+    "question": "Estimate the total volume of floodwater in the region assuming an average depth of 0.5 meters, and determine the number of 15-cubic-meter tanker trips required to drain it.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/nepal_flooding_00000190_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/nepal_flooding_00000190_post.png"
+    ],
+    "expected_tools": [
+      "seg.flood",
+      "ras.area",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "palu_tsunami_00000004__xbd_agent_benchv1_xbd_agent_benchv2_executed__r082",
+    "task_index": 0,
+    "question_id": "palu_tsunami_00000004__xbd_agent_benchv1_xbd_agent_benchv2_executed__r082_task0",
+    "question": "Estimate the number of truck trips required to clear all debris-blocked road segments, assuming an average debris depth of 0.5 meters and a truck capacity of 12 cubic meters.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/palu_tsunami_00000004_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/palu_tsunami_00000004_post.png"
+    ],
+    "expected_tools": [
+      "seg.road_damage",
+      "ras.area",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "palu_tsunami_00000053__xbd_agent_benchv1_xbd_agent_benchv2_executed__r088",
+    "task_index": 0,
+    "question_id": "palu_tsunami_00000053__xbd_agent_benchv1_xbd_agent_benchv2_executed__r088_task0",
+    "question": "Estimate the number of truck trips required to remove debris from totally destroyed buildings, assuming an average debris height of 2.0 meters and a truck capacity of 15 cubic meters.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/palu_tsunami_00000053_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/palu_tsunami_00000053_post.png"
+    ],
+    "expected_tools": [
+      "seg.building_damage",
+      "ras.vectorize",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "palu_tsunami_00000066__xbd_agent_benchv1_xbd_agent_benchv2_executed__r092",
+    "task_index": 0,
+    "question_id": "palu_tsunami_00000066__xbd_agent_benchv1_xbd_agent_benchv2_executed__r092_task0",
+    "question": "Estimate the debris volume generated by totally destroyed buildings (assuming 1.5m average debris height) and calculate the number of truck trips required to clear it (15 m^3 capacity per truck).",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/palu_tsunami_00000066_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/palu_tsunami_00000066_post.png"
+    ],
+    "expected_tools": [
+      "seg.building_damage",
+      "ras.vectorize",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "palu_tsunami_00000138__xbd_agent_benchv1_xbd_agent_benchv2_executed__r096",
+    "task_index": 0,
+    "question_id": "palu_tsunami_00000138__xbd_agent_benchv1_xbd_agent_benchv2_executed__r096_task0",
+    "question": "Estimate the number of truck trips (15 m^3 capacity) required to clear debris-blocked roads (assuming 1m depth) that are located within 100 meters of totally destroyed buildings.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/palu_tsunami_00000138_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/palu_tsunami_00000138_post.png"
+    ],
+    "expected_tools": [
+      "seg.building_damage",
+      "ras.vectorize",
+      "vec.buffer",
+      "seg.road_damage",
+      "ras.vectorize",
+      "vec.intersect",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "palu_tsunami_00000166__xbd_agent_benchv1_xbd_agent_benchv2_executed__r100",
+    "task_index": 0,
+    "question_id": "palu_tsunami_00000166__xbd_agent_benchv1_xbd_agent_benchv2_executed__r100_task0",
+    "question": "Estimate the number of 15-cubic-meter truck trips required to clear the debris from all totally destroyed buildings, assuming an average debris height of 2.0 meters.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/palu_tsunami_00000166_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/palu_tsunami_00000166_post.png"
+    ],
+    "expected_tools": [
+      "seg.building_damage",
+      "ras.vectorize",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "palu_tsunami_00000168__xbd_agent_benchv1_xbd_agent_benchv2_executed__r101",
+    "task_index": 0,
+    "question_id": "palu_tsunami_00000168__xbd_agent_benchv1_xbd_agent_benchv2_executed__r101_task0",
+    "question": "Estimate the number of truck trips required to clear debris from all totally destroyed buildings, assuming an average debris height of 1.5 meters and a truck capacity of 20 cubic meters.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/palu_tsunami_00000168_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/palu_tsunami_00000168_post.png"
+    ],
+    "expected_tools": [
+      "seg.building_damage",
+      "ras.area",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "palu_tsunami_00000180__xbd_agent_benchv1_xbd_agent_benchv2_executed__r104",
+    "task_index": 0,
+    "question_id": "palu_tsunami_00000180__xbd_agent_benchv1_xbd_agent_benchv2_executed__r104_task0",
+    "question": "Estimate the number of truck trips required to clear the debris from totally destroyed buildings, assuming an average debris height of 1.5 meters and a truck capacity of 15 cubic meters.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/palu_tsunami_00000180_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/palu_tsunami_00000180_post.png"
+    ],
+    "expected_tools": [
+      "seg.building_damage",
+      "ras.vectorize",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "最大连通区与中心选址",
+    "original_answer_category": "其他（体积/面积/网格等）",
+    "sample_id": "palu_tsunami_00000182__xbd_agent_benchv1_xbd_agent_benchv2_executed__r105",
+    "task_index": 0,
+    "question_id": "palu_tsunami_00000182__xbd_agent_benchv1_xbd_agent_benchv2_executed__r105_task0",
+    "question": "Identify the single largest contiguous area of totally destroyed buildings to prioritize search and rescue operations.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/palu_tsunami_00000182_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/palu_tsunami_00000182_post.png"
+    ],
+    "expected_tools": [
+      "seg.building_damage",
+      "ras.vectorize",
+      "vec.max_polygon"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "portugal_wildfire_00000174__xbd_agent_benchv1_xbd_agent_benchv2_executed__r106",
+    "task_index": 0,
+    "question_id": "portugal_wildfire_00000174__xbd_agent_benchv1_xbd_agent_benchv2_executed__r106_task0",
+    "question": "Estimate the potential water supply available for firefighting from swimming pools. Calculate the total volume assuming an average depth of 2 meters, and determine how many 12-cubic-meter tanker trucks could be filled.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/portugal_wildfire_00000174_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/portugal_wildfire_00000174_post.png"
+    ],
+    "expected_tools": [
+      "seg.swimming_pool",
+      "ras.area",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "santa_rosa_wildfire_00000035__xbd_agent_benchv1_xbd_agent_benchv2_executed__r110",
+    "task_index": 0,
+    "question_id": "santa_rosa_wildfire_00000035__xbd_agent_benchv1_xbd_agent_benchv2_executed__r110_task0",
+    "question": "Estimate the number of heavy-duty truck trips required to clear the debris from all totally destroyed buildings, assuming an average debris pile height of 2.5 meters and a truck capacity of 15 cubic meters.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/santa_rosa_wildfire_00000035_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/santa_rosa_wildfire_00000035_post.png"
+    ],
+    "expected_tools": [
+      "seg.building_damage",
+      "ras.vectorize",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "santa_rosa_wildfire_00000036__xbd_agent_benchv1_xbd_agent_benchv2_executed__r111",
+    "task_index": 0,
+    "question_id": "santa_rosa_wildfire_00000036__xbd_agent_benchv1_xbd_agent_benchv2_executed__r111_task0",
+    "question": "Estimate the number of heavy-duty truck trips required to clear debris from all totally destroyed buildings, assuming an average debris pile height of 1.5 meters and a truck capacity of 20 cubic meters.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/santa_rosa_wildfire_00000036_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/santa_rosa_wildfire_00000036_post.png"
+    ],
+    "expected_tools": [
+      "seg.building_damage",
+      "ras.vectorize",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "santa_rosa_wildfire_00000096__xbd_agent_benchv1_xbd_agent_benchv2_executed__r118",
+    "task_index": 0,
+    "question_id": "santa_rosa_wildfire_00000096__xbd_agent_benchv1_xbd_agent_benchv2_executed__r118_task0",
+    "question": "How many 15-cubic-meter truck trips are required to clear the debris from all totally destroyed buildings, assuming an average debris height of 3 meters?",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/santa_rosa_wildfire_00000096_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/santa_rosa_wildfire_00000096_post.png"
+    ],
+    "expected_tools": [
+      "seg.building_damage",
+      "ras.vectorize",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "santa_rosa_wildfire_00000147__xbd_agent_benchv1_xbd_agent_benchv2_executed__r120",
+    "task_index": 0,
+    "question_id": "santa_rosa_wildfire_00000147__xbd_agent_benchv1_xbd_agent_benchv2_executed__r120_task0",
+    "question": "How many truck trips are required to clear the debris from all totally destroyed buildings, assuming a debris depth of 2.5 meters and a truck capacity of 15 cubic meters?",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/santa_rosa_wildfire_00000147_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/santa_rosa_wildfire_00000147_post.png"
+    ],
+    "expected_tools": [
+      "seg.building_damage",
+      "ras.vectorize",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "建筑与道路最近接入",
+    "original_answer_category": "其他（体积/面积/网格等）",
+    "sample_id": "santa_rosa_wildfire_00000280__xbd_agent_benchv1_xbd_agent_benchv2_executed__r122",
+    "task_index": 0,
+    "question_id": "santa_rosa_wildfire_00000280__xbd_agent_benchv1_xbd_agent_benchv2_executed__r122_task0",
+    "question": "Identify totally destroyed buildings and determine the distance from each to the nearest intact road segment to plan inspection access.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/santa_rosa_wildfire_00000280_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/santa_rosa_wildfire_00000280_post.png"
+    ],
+    "expected_tools": [
+      "seg.building_damage",
+      "ras.vectorize",
+      "seg.road_damage",
+      "ras.vectorize",
+      "vec.nearest"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "santa_rosa_wildfire_00000342__xbd_agent_benchv1_xbd_agent_benchv2_executed__r124",
+    "task_index": 0,
+    "question_id": "santa_rosa_wildfire_00000342__xbd_agent_benchv1_xbd_agent_benchv2_executed__r124_task0",
+    "question": "Estimate the number of heavy-duty truck trips required to clear debris from all totally destroyed buildings, assuming an average debris height of 2.5 meters and a truck capacity of 20 cubic meters.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/santa_rosa_wildfire_00000342_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/santa_rosa_wildfire_00000342_post.png"
+    ],
+    "expected_tools": [
+      "seg.building_damage",
+      "ras.vectorize",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "建筑与道路最近接入",
+    "original_answer_category": "其他（体积/面积/网格等）",
+    "sample_id": "socal_fire_00000049__xbd_agent_benchv1_xbd_agent_benchv2_executed__r125",
+    "task_index": 0,
+    "question_id": "socal_fire_00000049__xbd_agent_benchv1_xbd_agent_benchv2_executed__r125_task0",
+    "question": "Calculate the total straight-line distance required to connect all totally destroyed buildings to the nearest intact road segment for emergency access planning.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/socal_fire_00000049_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/socal_fire_00000049_post.png"
+    ],
+    "expected_tools": [
+      "seg.building_damage",
+      "ras.vectorize",
+      "seg.road_damage",
+      "ras.vectorize",
+      "vec.nearest",
+      "vec.length"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "socal_fire_00000350__xbd_agent_benchv1_xbd_agent_benchv2_executed__r126",
+    "task_index": 0,
+    "question_id": "socal_fire_00000350__xbd_agent_benchv1_xbd_agent_benchv2_executed__r126_task0",
+    "question": "Estimate the number of 20-cubic-meter truck trips required to clear all debris-blocked road segments, assuming an average debris depth of 0.5 meters.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/socal_fire_00000350_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/socal_fire_00000350_post.png"
+    ],
+    "expected_tools": [
+      "seg.road_damage",
+      "ras.vectorize",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "tuscaloosa_tornado_00000259__xbd_agent_benchv1_xbd_agent_benchv2_executed__r129",
+    "task_index": 0,
+    "question_id": "tuscaloosa_tornado_00000259__xbd_agent_benchv1_xbd_agent_benchv2_executed__r129_task0",
+    "question": "Estimate the number of 15 m^3 capacity truck trips required to clear all debris-blocked roads, assuming an average debris depth of 0.5 meters.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/tuscaloosa_tornado_00000259_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/tuscaloosa_tornado_00000259_post.png"
+    ],
+    "expected_tools": [
+      "seg.road_damage",
+      "ras.area",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "tuscaloosa_tornado_00000318__xbd_agent_benchv1_xbd_agent_benchv2_executed__r130",
+    "task_index": 0,
+    "question_id": "tuscaloosa_tornado_00000318__xbd_agent_benchv1_xbd_agent_benchv2_executed__r130_task0",
+    "question": "Assuming a debris depth of 2.5 meters for all totally destroyed buildings, how many 15-cubic-meter truck trips are needed to clear the rubble?",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/tuscaloosa_tornado_00000318_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/tuscaloosa_tornado_00000318_post.png"
+    ],
+    "expected_tools": [
+      "seg.building_damage",
+      "ras.vectorize",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "阻断道路清障规模",
+    "original_answer_category": "其他（体积/面积/网格等）",
+    "sample_id": "woolsey_fire_00000702__xbd_agent_benchv1_xbd_agent_benchv2_executed__r132",
+    "task_index": 0,
+    "question_id": "woolsey_fire_00000702__xbd_agent_benchv1_xbd_agent_benchv2_executed__r132_task0",
+    "question": "Calculate the total length of road segments that are blocked by debris to estimate the scale of necessary clearing operations.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/woolsey_fire_00000702_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/woolsey_fire_00000702_post.png"
+    ],
+    "expected_tools": [
+      "seg.road_damage",
+      "vec.road_centerline_extraction",
+      "vec.length"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "woolsey_fire_00000702__xbd_agent_benchv1_xbd_agent_benchv2_executed__r132",
+    "task_index": 1,
+    "question_id": "woolsey_fire_00000702__xbd_agent_benchv1_xbd_agent_benchv2_executed__r132_task1",
+    "question": "Estimate the number of 20-cubic-meter truck trips required to remove debris from all totally destroyed buildings, assuming an average debris depth of 3 meters.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/woolsey_fire_00000702_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/woolsey_fire_00000702_post.png"
+    ],
+    "expected_tools": [
+      "seg.building_damage",
+      "ras.area",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "hurricane_harvey_00000248_augbench09__xbd_agent_benchv1_xbd_agent_benchv2_executed__r141",
+    "task_index": 0,
+    "question_id": "hurricane_harvey_00000248_augbench09__xbd_agent_benchv1_xbd_agent_benchv2_executed__r141_task0",
+    "question": "Estimate the dewatering workload for flooded playgrounds or sports fields in this hurricane-impact scene. Assume an average water depth of 0.5 meters, compute the haul-out volume, estimate truck trips with a 15-cubic-meter capacity.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/hurricane_harvey_00000248_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_harvey_00000248_post.png"
+    ],
+    "expected_tools": [
+      "seg.playground",
+      "vis.damage_map",
+      "ras.vectorize",
+      "seg.flood",
+      "vis.damage_map",
+      "ras.vectorize",
+      "vec.intersect",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "palu_tsunami_00000053_augbench10__xbd_agent_benchv1_xbd_agent_benchv2_executed__r142",
+    "task_index": 0,
+    "question_id": "palu_tsunami_00000053_augbench10__xbd_agent_benchv1_xbd_agent_benchv2_executed__r142_task0",
+    "question": "Estimate the dewatering workload for flooded playgrounds or sports fields in this tsunami-impact scene. Assume an average water depth of 0.75 meters, compute the haul-out volume, estimate truck trips with a 20-cubic-meter capacity.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/palu_tsunami_00000053_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/palu_tsunami_00000053_post.png"
+    ],
+    "expected_tools": [
+      "seg.playground",
+      "vis.damage_map",
+      "ras.vectorize",
+      "seg.flood",
+      "vis.damage_map",
+      "ras.vectorize",
+      "vec.intersect",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "midwest_flooding_00000373_augbench12__xbd_agent_benchv1_xbd_agent_benchv2_executed__r144",
+    "task_index": 0,
+    "question_id": "midwest_flooding_00000373_augbench12__xbd_agent_benchv1_xbd_agent_benchv2_executed__r144_task0",
+    "question": "Estimate the dewatering workload for flooded harbor infrastructure in this flood-impact scene. Assume an average flood depth of 0.6 meters, calculate the flooded harbor volume, estimate truck trips at 15 cubic meters per load.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/midwest_flooding_00000373_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/midwest_flooding_00000373_post.png"
+    ],
+    "expected_tools": [
+      "seg.harbor",
+      "vis.damage_map",
+      "ras.vectorize",
+      "seg.flood",
+      "vis.damage_map",
+      "ras.vectorize",
+      "vec.intersect",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "midwest_flooding_00000410_augbench23__xbd_agent_benchv1_xbd_agent_benchv2_executed__r155",
+    "task_index": 0,
+    "question_id": "midwest_flooding_00000410_augbench23__xbd_agent_benchv1_xbd_agent_benchv2_executed__r155_task0",
+    "question": "Estimate the dewatering workload for flooded playgrounds or sports fields in this flood-impact scene. Assume an average water depth of 0.4 meters, compute the haul-out volume, estimate truck trips with a 12-cubic-meter capacity.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/midwest_flooding_00000410_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/midwest_flooding_00000410_post.png"
+    ],
+    "expected_tools": [
+      "seg.playground",
+      "vis.damage_map",
+      "ras.vectorize",
+      "seg.flood",
+      "vis.damage_map",
+      "ras.vectorize",
+      "vec.intersect",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "体积与运输趟次",
+    "original_answer_category": "运输类（含清理工时）",
+    "sample_id": "palu_tsunami_00000060_augbench34__xbd_agent_benchv1_xbd_agent_benchv2_executed__r166",
+    "task_index": 0,
+    "question_id": "palu_tsunami_00000060_augbench34__xbd_agent_benchv1_xbd_agent_benchv2_executed__r166_task0",
+    "question": "Estimate the dewatering workload for flooded harbor infrastructure in this tsunami-impact scene. Assume an average flood depth of 0.9 meters, calculate the flooded harbor volume, estimate truck trips at 18 cubic meters per load.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/palu_tsunami_00000060_pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/palu_tsunami_00000060_post.png"
+    ],
+    "expected_tools": [
+      "seg.harbor",
+      "vis.damage_map",
+      "ras.vectorize",
+      "seg.flood",
+      "vis.damage_map",
+      "ras.vectorize",
+      "vec.intersect",
+      "calc.volume",
+      "logi.truck_trips"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "区域优先级与资源分配",
+    "original_answer_category": "优先级与资源分配",
+    "sample_id": "multi_district_priority_ext__extension__r005",
+    "task_index": 0,
+    "question_id": "multi_district_priority_ext__extension__r005_task0",
+    "question": "Given five simulated districts with normalised building loss, road loss, and population-affected scores, compute a weighted severity index for each district (weights: building=0.5, road=0.3, population=0.2), rank them by priority, and allocate 200 rescue units proportionally to their need with a minimum of 10 units per district. Report the priority ranking of the five districts, the top-priority district, and the allocated rescue units per district.",
+    "input_files": [],
+    "expected_tools": [
+      "calc.weighted_sum",
+      "calc.weighted_sum",
+      "calc.weighted_sum",
+      "calc.weighted_sum",
+      "calc.weighted_sum",
+      "logi.priority_score",
+      "logi.resource_allocation"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "路网最小修复",
+    "original_answer_category": "其他（体积/面积/网格等）",
+    "sample_id": "beirut_road_repair_ext__extension__r006",
+    "task_index": 0,
+    "question_id": "beirut_road_repair_ext__extension__r006_task0",
+    "question": "Using the Beirut pre/post optical imagery, segment road damage, extract road centerlines, build a road graph, and determine the minimum set of edges to repair in order to restore full connectivity of the road network. Report the road-graph node and edge counts, the number of edges that need to be repaired, and the length of the restored route in metres.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_pre.tif",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_post.tif"
+    ],
+    "expected_tools": [
+      "seg.road_damage",
+      "vec.road_centerline_extraction",
+      "vec.build_graph",
+      "vec.repair_min_edges"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "最短可达路径",
+    "original_answer_category": "像素起终点最短路线",
+    "sample_id": "hurricane_florence_00000162__xbd_agent_benchv1_road_routine__r001",
+    "task_index": 0,
+    "question_id": "hurricane_florence_00000162__xbd_agent_benchv1_road_routine__r001_task0",
+    "question": "Widespread flooding from Hurricane Florence has submerged low-lying road segments throughout this residential area in North Carolina; identify the shortest intact route from pixel location (row=16, col=743) to pixel location (row=246, col=956) for emergency vehicle access.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/road_routine/hurricane_florence_00000162/pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/road_routine/hurricane_florence_00000162/post.png"
+    ],
+    "expected_tools": [
+      "seg.road_damage",
+      "vec.road_centerline_extraction",
+      "vec.build_graph",
+      "vec.graph_shortest_path"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "最短可达路径",
+    "original_answer_category": "像素起终点最短路线",
+    "sample_id": "hurricane_michael_00000023__xbd_agent_benchv1_road_routine__r002",
+    "task_index": 0,
+    "question_id": "hurricane_michael_00000023__xbd_agent_benchv1_road_routine__r002_task0",
+    "question": "Hurricane Michael's Category 5 winds have toppled trees and utility poles across roadways in the Florida Panhandle; determine the shortest navigable route from pixel location (row=92, col=783) to pixel location (row=834, col=91) so that power-restoration crews can reach the affected substation. Route only along centerlines of intact road pixels (flooded and debris-blocked roads are impassable) and convert pixel lengths to meters at 0.8 m per pixel.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/road_routine/hurricane_michael_00000023/pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/road_routine/hurricane_michael_00000023/post.png"
+    ],
+    "expected_tools": [
+      "seg.road_damage",
+      "vec.road_centerline_extraction",
+      "vec.build_graph",
+      "vec.graph_shortest_path"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "最短可达路径",
+    "original_answer_category": "像素起终点最短路线",
+    "sample_id": "joplin_tornado_00000000__xbd_agent_benchv1_road_routine__r003",
+    "task_index": 0,
+    "question_id": "joplin_tornado_00000000__xbd_agent_benchv1_road_routine__r003_task0",
+    "question": "The EF5 tornado has leveled structures and scattered debris across road corridors in this Joplin neighborhood; find the shortest passable route from pixel location (row=862, col=831) to pixel location (row=297, col=65) for search-and-rescue teams.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/road_routine/joplin_tornado_00000000/pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/road_routine/joplin_tornado_00000000/post.png"
+    ],
+    "expected_tools": [
+      "seg.road_damage",
+      "vec.road_centerline_extraction",
+      "vec.build_graph",
+      "vec.graph_shortest_path"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "最短可达路径",
+    "original_answer_category": "像素起终点最短路线",
+    "sample_id": "moore_tornado_00000016__xbd_agent_benchv1_road_routine__r004",
+    "task_index": 0,
+    "question_id": "moore_tornado_00000016__xbd_agent_benchv1_road_routine__r004_task0",
+    "question": "A violent tornado has cut a wide swath of destruction through Moore, Oklahoma, blocking multiple road segments with structural debris; compute the shortest still-intact driving path from pixel location (row=432, col=835) to pixel location (row=982, col=183) for medical supply delivery.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/road_routine/moore_tornado_00000016/pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/road_routine/moore_tornado_00000016/post.png"
+    ],
+    "expected_tools": [
+      "seg.road_damage",
+      "vec.road_centerline_extraction",
+      "vec.build_graph",
+      "vec.graph_shortest_path"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "最短可达路径",
+    "original_answer_category": "像素起终点最短路线",
+    "sample_id": "palu_tsunami_00000002__xbd_agent_benchv1_road_routine__r005",
+    "task_index": 0,
+    "question_id": "palu_tsunami_00000002__xbd_agent_benchv1_road_routine__r005_task0",
+    "question": "The tsunami triggered by the Palu earthquake has inundated coastal roads with water and sediment deposits in Central Sulawesi; identify the shortest traversable route from pixel location (row=800, col=909) to pixel location (row=697, col=367) for humanitarian aid convoy dispatch.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/road_routine/palu_tsunami_00000002/pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/road_routine/palu_tsunami_00000002/post.png"
+    ],
+    "expected_tools": [
+      "seg.road_damage",
+      "vec.road_centerline_extraction",
+      "vec.build_graph",
+      "vec.graph_shortest_path"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "最短可达路径",
+    "original_answer_category": "像素起终点最短路线",
+    "sample_id": "lower_puna_volcano_00000142__xbd_agent_benchv1_road_routine__r006",
+    "task_index": 0,
+    "question_id": "lower_puna_volcano_00000142__xbd_agent_benchv1_road_routine__r006_task0",
+    "question": "Lava flows from the Kilauea eruption have severed several road links in the Lower Puna district of Hawaii; determine the shortest remaining intact route from pixel location (row=1003, col=991) to pixel location (row=291, col=368) for resident evacuation.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/road_routine/lower_puna_volcano_00000142/pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/road_routine/lower_puna_volcano_00000142/post.png"
+    ],
+    "expected_tools": [
+      "seg.road_damage",
+      "vec.road_centerline_extraction",
+      "vec.build_graph",
+      "vec.graph_shortest_path"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "最短可达路径",
+    "original_answer_category": "像素起终点最短路线",
+    "sample_id": "portugal_wildfire_00000174__xbd_agent_benchv1_road_routine__r007",
+    "task_index": 0,
+    "question_id": "portugal_wildfire_00000174__xbd_agent_benchv1_road_routine__r007_task0",
+    "question": "Intense wildfire has scorched vegetation along rural roads in central Portugal, leaving heat-damaged pavement and fallen burnt trees as obstacles; find the shortest unobstructed route from pixel location (row=737, col=153) to pixel location (row=264, col=110) for firefighting tanker access.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/road_routine/portugal_wildfire_00000174/pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/road_routine/portugal_wildfire_00000174/post.png"
+    ],
+    "expected_tools": [
+      "seg.road_damage",
+      "vec.road_centerline_extraction",
+      "vec.build_graph",
+      "vec.graph_shortest_path"
+    ]
+  },
+  {
+    "dimension": "t3",
+    "category": "最短可达路径",
+    "original_answer_category": "像素起终点最短路线",
+    "sample_id": "midwest_flooding_00000000__xbd_agent_benchv1_road_routine__r008",
+    "task_index": 0,
+    "question_id": "midwest_flooding_00000000__xbd_agent_benchv1_road_routine__r008_task0",
+    "question": "Prolonged river flooding across the Midwest has submerged low-elevation road crossings and compromised bridge approaches; calculate the shortest flood-free route from pixel location (row=535, col=23) to pixel location (row=234, col=704) for emergency supply trucks. Route only along centerlines of intact road pixels (flooded and debris-blocked roads are impassable) and convert pixel lengths to meters at 0.8 m per pixel.",
+    "input_files": [
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/road_routine/midwest_flooding_00000000/pre.png",
+      "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/road_routine/midwest_flooding_00000000/post.png"
+    ],
+    "expected_tools": [
+      "seg.road_damage",
+      "vec.road_centerline_extraction",
+      "vec.build_graph",
+      "vec.graph_shortest_path"
+    ]
+  }
+]

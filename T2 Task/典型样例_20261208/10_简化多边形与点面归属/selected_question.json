@@ -1,0 +1,24 @@
+{
+  "dimension": "t2",
+  "category": "简化多边形与点面归属",
+  "original_answer_category": null,
+  "sample_id": "beirut_damage_simplify_ext__extension__r004",
+  "task_index": 0,
+  "question_id": "beirut_damage_simplify_ext__extension__r004_task0",
+  "question": "Segment and vectorize damaged buildings from the Beirut pre/post optical pair, simplify the damaged-building polygons with a 2 m tolerance, then identify which POIs from the OSM POI file lie inside the simplified damaged-building polygons. Report the number of damaged-building polygons, the original and simplified vertex counts, and the number of POIs inside the simplified damage zones.",
+  "input_files": [
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_pre.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_post.tif",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_osm_poi.geojson"
+  ],
+  "expected_tools": [
+    "seg.building_damage",
+    "ras.vectorize",
+    "vec.simplify",
+    "poi.to_vector",
+    "vec.point_in_polygon"
+  ],
+  "order": 10,
+  "selection_reason": "该类唯一题，损毁区简化及POI点面归属。",
+  "case_dir": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/T2 Task/典型样例_20261208/10_简化多边形与点面归属"
+}

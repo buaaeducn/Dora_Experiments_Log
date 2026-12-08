@@ -1,0 +1,23 @@
+{
+  "dimension": "t2",
+  "category": "直接叠置与覆盖量测",
+  "original_answer_category": null,
+  "sample_id": "hurricane_florence_00000089__xbd_agent_benchv1_xbd_agent_benchv2_executed__r006",
+  "task_index": 0,
+  "question_id": "hurricane_florence_00000089__xbd_agent_benchv1_xbd_agent_benchv2_executed__r006_task0",
+  "question": "Calculate the total area of damaged building footprints (partially damaged or totally destroyed) that are directly intersected by floodwaters.",
+  "input_files": [
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/hurricane_florence_00000089_pre.png",
+    "/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_florence_00000089_post.png"
+  ],
+  "expected_tools": [
+    "seg.building_damage",
+    "ras.vectorize",
+    "seg.flood",
+    "ras.vectorize",
+    "vec.intersect"
+  ],
+  "order": 2,
+  "selection_reason": "损毁建筑与洪水直接相交面积。",
+  "case_dir": "/mnt/d/Shanghai_PJ_LAB/毕设/Results/T2 Task/典型样例_20261208/02_直接叠置与覆盖量测"
+}

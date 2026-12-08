@@ -1,0 +1,358 @@
+{
+  "question_id": "multi_district_priority_ext__extension__r005_task0",
+  "task_scoped_question_id": "t3_operational_planning::multi_district_priority_ext__extension__r005_task0",
+  "task_category": "t3_operational_planning",
+  "task_category_code": "T3",
+  "sample_id": "multi_district_priority_ext__extension__r005",
+  "worker_id": 0,
+  "question": "Given five simulated districts with normalised building loss, road loss, and population-affected scores, compute a weighted severity index for each district (weights: building=0.5, road=0.3, population=0.2), rank them by priority, and allocate 200 rescue units proportionally to their need with a minimum of 10 units per district. Report the priority ranking of the five districts, the top-priority district, and the allocated rescue units per district.",
+  "predicted_answer": {
+    "priority_ranking": [
+      "district_C",
+      "district_A",
+      "district_E",
+      "district_B",
+      "district_D"
+    ],
+    "top_priority_district": "district_C",
+    "top_priority_score": 0.846,
+    "allocations": {
+      "district_A": 46.703,
+      "district_B": 33.583,
+      "district_C": 57.511,
+      "district_D": 20.734,
+      "district_E": 41.469
+    },
+    "allocated_total": 200.0
+  },
+  "error": null,
+  "trajectory": [
+    {
+      "call": "calc_weighted_sum(values, weights, normalize)",
+      "args": {
+        "values": [
+          0.72,
+          0.55,
+          0.81
+        ],
+        "weights": [
+          0.5,
+          0.3,
+          0.2
+        ],
+        "normalize": false
+      },
+      "obs": {
+        "tool": "calc.weighted_sum",
+        "score": 0.687,
+        "normalized": false
+      }
+    },
+    {
+      "call": "calc_weighted_sum(values, weights, normalize)",
+      "args": {
+        "values": [
+          0.41,
+          0.63,
+          0.5
+        ],
+        "weights": [
+          0.5,
+          0.3,
+          0.2
+        ],
+        "normalize": false
+      },
+      "obs": {
+        "tool": "calc.weighted_sum",
+        "score": 0.494,
+        "normalized": false
+      }
+    },
+    {
+      "call": "calc_weighted_sum(values, weights, normalize)",
+      "args": {
+        "values": [
+          0.88,
+          0.74,
+          0.92
+        ],
+        "weights": [
+          0.5,
+          0.3,
+          0.2
+        ],
+        "normalize": false
+      },
+      "obs": {
+        "tool": "calc.weighted_sum",
+        "score": 0.8460000000000001,
+        "normalized": false
+      }
+    },
+    {
+      "call": "calc_weighted_sum(values, weights, normalize)",
+      "args": {
+        "values": [
+          0.3,
+          0.25,
+          0.4
+        ],
+        "weights": [
+          0.5,
+          0.3,
+          0.2
+        ],
+        "normalize": false
+      },
+      "obs": {
+        "tool": "calc.weighted_sum",
+        "score": 0.305,
+        "normalized": false
+      }
+    },
+    {
+      "call": "calc_weighted_sum(values, weights, normalize)",
+      "args": {
+        "values": [
+          0.6,
+          0.58,
+          0.68
+        ],
+        "weights": [
+          0.5,
+          0.3,
+          0.2
+        ],
+        "normalize": false
+      },
+      "obs": {
+        "tool": "calc.weighted_sum",
+        "score": 0.61,
+        "normalized": false
+      }
+    },
+    {
+      "call": "logi_priority_score(items, criteria)",
+      "args": {
+        "items": [
+          {
+            "id": "district_A",
+            "building_loss": 0.72,
+            "road_loss": 0.55,
+            "population_affected": 0.81,
+            "severity": 0.687
+          },
+          {
+            "id": "district_B",
+            "building_loss": 0.41,
+            "road_loss": 0.63,
+            "population_affected": 0.5,
+            "severity": 0.494
+          },
+          {
+            "id": "district_C",
+            "building_loss": 0.88,
+            "road_loss": 0.74,
+            "population_affected": 0.92,
+            "severity": 0.846
+          },
+          {
+            "id": "district_D",
+            "building_loss": 0.3,
+            "road_loss": 0.25,
+            "population_affected": 0.4,
+            "severity": 0.305
+          },
+          {
+            "id": "district_E",
+            "building_loss": 0.6,
+            "road_loss": 0.58,
+            "population_affected": 0.68,
+            "severity": 0.61
+          }
+        ],
+        "criteria": {
+          "building_loss": 0.5,
+          "road_loss": 0.3,
+          "population_affected": 0.2
+        }
+      },
+      "obs": {
+        "tool": "logi.priority_score",
+        "ranked": [
+          {
+            "id": "district_C",
+            "building_loss": 0.88,
+            "road_loss": 0.74,
+            "population_affected": 0.92,
+            "severity": 0.846,
+            "priority_score": 0.8460000000000001
+          },
+          {
+            "id": "district_A",
+            "building_loss": 0.72,
+            "road_loss": 0.55,
+            "population_affected": 0.81,
+            "severity": 0.687,
+            "priority_score": 0.687
+          },
+          {
+            "id": "district_E",
+            "building_loss": 0.6,
+            "road_loss": 0.58,
+            "population_affected": 0.68,
+            "severity": 0.61,
+            "priority_score": 0.61
+          },
+          {
+            "id": "district_B",
+            "building_loss": 0.41,
+            "road_loss": 0.63,
+            "population_affected": 0.5,
+            "severity": 0.494,
+            "priority_score": 0.494
+          },
+          {
+            "id": "district_D",
+            "building_loss": 0.3,
+            "road_loss": 0.25,
+            "population_affected": 0.4,
+            "severity": 0.305,
+            "priority_score": 0.305
+          }
+        ],
+        "count": 5
+      }
+    },
+    {
+      "call": "logi_resource_allocation(demands, total_supply, min_per_site)",
+      "args": {
+        "demands": [
+          {
+            "id": "district_A",
+            "need": 0.687
+          },
+          {
+            "id": "district_B",
+            "need": 0.494
+          },
+          {
+            "id": "district_C",
+            "need": 0.846
+          },
+          {
+            "id": "district_D",
+            "need": 0.305
+          },
+          {
+            "id": "district_E",
+            "need": 0.61
+          }
+        ],
+        "total_supply": 200,
+        "min_per_site": 10
+      },
+      "obs": {
+        "tool": "logi.resource_allocation",
+        "allocations": [
+          {
+            "id": "district_A",
+            "need": 0.687,
+            "allocated": 10.0
+          },
+          {
+            "id": "district_B",
+            "need": 0.494,
+            "allocated": 10.0
+          },
+          {
+            "id": "district_C",
+            "need": 0.846,
+            "allocated": 10.0
+          },
+          {
+            "id": "district_D",
+            "need": 0.305,
+            "allocated": 10.0
+          },
+          {
+            "id": "district_E",
+            "need": 0.61,
+            "allocated": 10.0
+          }
+        ],
+        "allocated_total": 50.0,
+        "unallocated": 150.0
+      }
+    },
+    {
+      "call": "logi_resource_allocation(demands, min_per_site, total_supply)",
+      "args": {
+        "demands": [
+          {
+            "cap": 67.98,
+            "id": "district_A",
+            "need": 46.703
+          },
+          {
+            "cap": 67.98,
+            "id": "district_B",
+            "need": 33.583
+          },
+          {
+            "cap": 67.98,
+            "id": "district_C",
+            "need": 57.511
+          },
+          {
+            "cap": 67.98,
+            "id": "district_D",
+            "need": 20.734
+          },
+          {
+            "cap": 67.98,
+            "id": "district_E",
+            "need": 41.469
+          }
+        ],
+        "min_per_site": 10,
+        "total_supply": 200
+      },
+      "obs": {
+        "tool": "logi.resource_allocation",
+        "allocations": [
+          {
+            "id": "district_A",
+            "need": 46.703,
+            "allocated": 46.703
+          },
+          {
+            "id": "district_B",
+            "need": 33.583,
+            "allocated": 33.583
+          },
+          {
+            "id": "district_C",
+            "need": 57.511,
+            "allocated": 57.511
+          },
+          {
+            "id": "district_D",
+            "need": 20.734,
+            "allocated": 20.734
+          },
+          {
+            "id": "district_E",
+            "need": 41.469,
+            "allocated": 41.469
+          }
+        ],
+        "allocated_total": 200.0,
+        "unallocated": 0.0
+      }
+    }
+  ],
+  "elapsed_time": 37.57146428099986,
+  "timestamp": "2026-12-08T21:42:57.725990"
+}
