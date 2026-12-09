@@ -1,0 +1,561 @@
+{
+  "sample_id": "lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149",
+  "task_index": 0,
+  "question_id": "lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0",
+  "category": "清障体积与运输需求",
+  "question": "Create a lava-clearing hotspot briefing for this volcanic-impact scene. Chart the three largest lava lobes (i.e., newly formed volcanic lava detected by comparing pre- and post-disaster imagery), estimate the clearance volume of the largest lobe assuming 1.5 meters average depth, convert that to 12-cubic-meter truck trips, summarize the evidence, and render a one-page report.",
+  "input_files": [
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/post/lower_puna_volcano_00000068_post.png",
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/pre/lower_puna_volcano_00000068_pre.png"
+  ],
+  "expected_tools": [
+    "seg.lava",
+    "vis.damage_map",
+    "ras.vectorize",
+    "vec.max_polygon",
+    "tool.chart_data",
+    "vis.bar_chart",
+    "calc.volume",
+    "logi.truck_trips",
+    "model.summarize",
+    "vis.report_page"
+  ],
+  "original_task_category": "t5_multi_modal_report_synthesis",
+  "task_category_code": "T5",
+  "order": 8,
+  "selection_reason": "新增熔岩前三大斑块、最大斑块体积及12立方米卡车趟次。",
+  "case_dir": "/mnt/d/shanghai_pj_lab/毕设/Results/T5 Task/题目：清障体积与运输需求",
+  "status": "completed",
+  "predicted_answer": {
+    "largest_lava_lobe_m2": 34128.64,
+    "estimated_clearance_volume_m3": 51192.96,
+    "truck_trips_required": 4267,
+    "lava_hotspot_count": 3
+  },
+  "answer_score": 1.0,
+  "field_scores": {
+    "largest_lava_lobe_m2": 1.0,
+    "estimated_clearance_volume_m3": 1.0,
+    "truck_trips_required": 1.0,
+    "lava_hotspot_count": 1.0
+  },
+  "trajectory_metrics": {
+    "t_any": 1.0,
+    "t_ord": 0.9,
+    "t_em": 0.5,
+    "par_acc": 0.45,
+    "eff": 1.0
+  },
+  "agent_error": null,
+  "elapsed_time_s": 127.80520176000027,
+  "trajectory": [
+    {
+      "call": "seg_lava(pre_image_path, post_image_path)",
+      "args": {
+        "pre_image_path": "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/pre/lower_puna_volcano_00000068_pre.png",
+        "post_image_path": "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/post/lower_puna_volcano_00000068_post.png"
+      },
+      "obs": {
+        "tool": "seg.lava",
+        "mask_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0/seg_lava_mask_57f335.png",
+        "classes": {
+          "0": "non-lava",
+          "255": "lava"
+        },
+        "_meta": {
+          "question_id": "lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0",
+          "worker_id": 0,
+          "pid": 14508,
+          "gpu_slot": 0,
+          "lock_wait_ms": 0.0,
+          "forward_ms": 3195.26
+        }
+      }
+    },
+    {
+      "call": "vis_damage_map(base_image_path, overlay_mask_path, title, pixel_size_m, class_labels, alpha)",
+      "args": {
+        "base_image_path": "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/post/lower_puna_volcano_00000068_post.png",
+        "overlay_mask_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0/seg_lava_mask_57f335.png",
+        "title": "Lava Inundation Map - Lower Puna, Hawaii",
+        "pixel_size_m": 0.8,
+        "class_labels": {
+          "255": "lava",
+          "0": "non-lava"
+        },
+        "alpha": 0.45
+      },
+      "obs": {
+        "tool": "vis.damage_map",
+        "output_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0/damage_map_bc48dd29.png",
+        "title": "Lava Inundation Map - Lower Puna, Hawaii",
+        "has_legend": true,
+        "legend_alpha": 0.45,
+        "point_marker_count": 0,
+        "point_marker_labels": [],
+        "north_arrow": true,
+        "scale_bar": true,
+        "layers": [
+          "base_image",
+          "overlay_mask"
+        ]
+      }
+    },
+    {
+      "call": "ras_vectorize(mask_path, classes, pixel_size_m)",
+      "args": {
+        "mask_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0/seg_lava_mask_57f335.png",
+        "classes": [
+          255
+        ],
+        "pixel_size_m": 0.8
+      },
+      "obs": {
+        "tool": "ras.vectorize",
+        "vector_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0/seg_lava_mask_57f335_class_255_e309b9.geojson",
+        "count": 3,
+        "total_pixels": 55248,
+        "total_area_m2": 35358.72
+      }
+    },
+    {
+      "call": "vec_max_polygon(vector_path, pixel_size_m, topk)",
+      "args": {
+        "vector_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0/seg_lava_mask_57f335_class_255_e309b9.geojson",
+        "pixel_size_m": 0.8,
+        "topk": 3
+      },
+      "obs": {
+        "tool": "vec.max_polygon",
+        "max_area_m2": 34128.64,
+        "max_pixel_count": 53326,
+        "topk_polygons": [
+          {
+            "id": 1,
+            "class": 255,
+            "pixel_count": 53326,
+            "area_m2": 34128.64
+          },
+          {
+            "id": 3,
+            "class": 255,
+            "pixel_count": 1578,
+            "area_m2": 1009.92
+          },
+          {
+            "id": 2,
+            "class": 255,
+            "pixel_count": 344,
+            "area_m2": 220.16
+          }
+        ],
+        "total_polygons": 3,
+        "vector_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0/seg_lava_mask_57f335_class_255_e309b9.geojson"
+      }
+    },
+    {
+      "call": "tool_chart_data(values, value_field, label_template, sort_by, descending, round_digits)",
+      "args": {
+        "values": [
+          {
+            "id": 1,
+            "class": 255,
+            "pixel_count": 53326,
+            "area_m2": 34128.64
+          },
+          {
+            "id": 3,
+            "class": 255,
+            "pixel_count": 1578,
+            "area_m2": 1009.92
+          },
+          {
+            "id": 2,
+            "class": 255,
+            "pixel_count": 344,
+            "area_m2": 220.16
+          }
+        ],
+        "value_field": "area_m2",
+        "label_template": "Lobe {id}",
+        "sort_by": "area_m2",
+        "descending": true,
+        "round_digits": 2
+      },
+      "obs": {
+        "tool": "tool.chart_data",
+        "data": {
+          "Lobe 1": 34128.64,
+          "Lobe 3": 1009.92,
+          "Lobe 2": 220.16
+        },
+        "records": [
+          {
+            "rank": 1,
+            "label": "Lobe 1",
+            "value": 34128.64,
+            "source_index": 0
+          },
+          {
+            "rank": 2,
+            "label": "Lobe 3",
+            "value": 1009.92,
+            "source_index": 1
+          },
+          {
+            "rank": 3,
+            "label": "Lobe 2",
+            "value": 220.16,
+            "source_index": 2
+          }
+        ],
+        "source_count": 3,
+        "kept_count": 3,
+        "value_field": "area_m2",
+        "sort_by": "area_m2",
+        "descending": true
+      }
+    },
+    {
+      "call": "calc_volume(area_m2, depth_m)",
+      "args": {
+        "area_m2": 34128.64,
+        "depth_m": 1.5
+      },
+      "obs": {
+        "tool": "calc.volume",
+        "volume_m3": 51192.96,
+        "area_m2": 34128.64,
+        "depth_m": 1.5
+      }
+    },
+    {
+      "call": "logi_truck_trips(volume_m3, capacity_m3)",
+      "args": {
+        "volume_m3": 51192.96,
+        "capacity_m3": 12
+      },
+      "obs": {
+        "tool": "logi.truck_trips",
+        "trips_required": 4267,
+        "volume_m3": 51192.96,
+        "capacity_m3": 12.0
+      }
+    },
+    {
+      "call": "vis_bar_chart(data, title)",
+      "args": {
+        "data": {
+          "Lobe 1": 34128.64,
+          "Lobe 3": 1009.92,
+          "Lobe 2": 220.16
+        },
+        "title": "Top 3 Lava Lobes by Area (m²) - Lower Puna, Hawaii"
+      },
+      "obs": {
+        "tool": "vis.bar_chart",
+        "output_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0/bar_chart_3b990a53.png",
+        "chart_type": "bar",
+        "statistics": {
+          "Lobe 1": 34128.64,
+          "Lobe 3": 1009.92,
+          "Lobe 2": 220.16
+        },
+        "title": "Top 3 Lava Lobes by Area (m²) - Lower Puna, Hawaii"
+      }
+    },
+    {
+      "call": "model_summarize(task_question, trajectory, image_paths, final_answer_template)",
+      "args": {
+        "task_question": "Create a lava-clearing hotspot briefing for the Lower Puna, Hawaii volcanic-impact scene: chart the three largest lava lobes, estimate clearance volume of the largest lobe at 1.5 m average depth, convert to 12 m³ truck trips, and summarize the evidence.",
+        "trajectory": [
+          {
+            "step": "seg_lava",
+            "tool": "seg_lava",
+            "observation": "Lava segmented from pre/post optical imagery (0.8 m resolution); classes: 0=non-lava, 255=lava; mask saved to seg_lava_mask_57f335.png"
+          },
+          {
+            "step": "vis_damage_map",
+            "tool": "vis_damage_map",
+            "observation": "Lava inundation overlay map rendered on post-disaster image with legend, north arrow, and scale bar"
+          },
+          {
+            "step": "ras_vectorize",
+            "tool": "ras_vectorize",
+            "observation": "Vectorized class 255: 3 polygons, total_pixels=55248, total_area_m2=35358.72"
+          },
+          {
+            "step": "vec_max_polygon",
+            "tool": "vec_max_polygon",
+            "observation": "Top-3 lobes by area: Lobe 1 = 34128.64 m² (53326 px), Lobe 3 = 1009.92 m² (1578 px), Lobe 2 = 220.16 m² (344 px); max_area_m2 = 34128.64"
+          },
+          {
+            "step": "calc_volume",
+            "tool": "calc_volume",
+            "observation": "Largest lobe 34128.64 m² × 1.5 m depth = 51192.96 m³ clearance volume"
+          },
+          {
+            "step": "logi_truck_trips",
+            "tool": "logi_truck_trips",
+            "observation": "51192.96 m³ ÷ 12 m³ per truck = 4267 trips (ceil)"
+          }
+        ],
+        "image_paths": [
+          "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0/damage_map_bc48dd29.png",
+          "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0/bar_chart_3b990a53.png"
+        ],
+        "final_answer_template": {
+          "largest_lava_lobe_m2": "float",
+          "estimated_clearance_volume_m3": "float",
+          "truck_trips_required": "integer",
+          "lava_hotspot_count": "integer"
+        }
+      },
+      "obs": {
+        "summary": "The supplied artifacts identify a damage/hazard map and a bar chart, but no pixel content, legends, axes, vector polygons, or computed statistics were provided; only the six-step processing trajectory is available. Therefore the three largest lava lobes cannot be ranked, the largest-lobe area is unknown, and clearance volume and truck trips cannot be quantified. If the missing largest-lobe area A in square metres is exported, the intended estimates are volume = 1.5 × A and truck trips = ceil(volume / 12). These figures should not be used for operational logistics until the segmentation and vectorization outputs are rerun and attached.",
+        "image_observations": [
+          "Damage/hazard map reference is provided, but no legend, scale, pixel values, or hotspot classes were supplied.",
+          "Bar-chart reference is provided, but no axes, labels, lobe areas, or hotspot counts were supplied.",
+          "No raw pre/post scenes or derived vector polygons are attached, so visible built- and natural-environment impact patterns cannot be independently described."
+        ],
+        "key_findings": [
+          "Lava-hotspot count is unavailable, and the three largest lobes cannot be charted from the supplied evidence.",
+          "Largest-lobe clearance volume and the 12 m³ truck-trip requirement are not computable without the largest polygon area.",
+          "The tool trajectory confirms the intended workflow: lava segmentation, damage-map visualization, vectorization, largest-polygon extraction, volume estimation, then truck-trip logistics.",
+          "Assumed planning parameters for the missing calculation are 1.5 m average lava depth and 12 m³ per truck trip."
+        ],
+        "statistics": {
+          "largest_lava_lobe_m2": null,
+          "estimated_clearance_volume_m3": null,
+          "truck_trips_required": null,
+          "lava_hotspot_count": null,
+          "assumed_average_lava_depth_m": 1.5,
+          "truck_capacity_m3": 12
+        },
+        "recommendations": [
+          "Rerun the lava segmentation and vectorization, then export polygon areas ranked in descending order, including the largest lobe area in square metres.",
+          "Compute clearance volume as largest_lobe_area_m2 × 1.5 and truck trips as ceil(volume / 12), then validate against the damage map and bar-chart legends before tasking trucks.",
+          "Supply pixel data or georeferenced layers if hotspot mapping and built/natural-environment impact assessment are required."
+        ],
+        "confidence": "low",
+        "tool": "model.summarize",
+        "model": "deepseek-v4.1-flash",
+        "image_input_count": 0,
+        "image_source_count": 2,
+        "summary_input_mode": "structured_tool_evidence_text",
+        "runtime_adapter": "external_deepseek_t5_20261209"
+      }
+    },
+    {
+      "call": "vis_report_page(chart_image_path, key_statistics, map_image_path, summary_text, title)",
+      "args": {
+        "chart_image_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0/bar_chart_3b990a53.png",
+        "key_statistics": {
+          "total_lava_area_m2": 35358.72,
+          "lava_hotspot_count": 3,
+          "largest_lava_lobe_m2": 34128.64,
+          "second_lobe_m2": 1009.92,
+          "third_lobe_m2": 220.16,
+          "assumed_average_depth_m": 1.5,
+          "estimated_clearance_volume_m3": 51192.96,
+          "truck_capacity_m3": 12,
+          "truck_trips_required": 4267
+        },
+        "map_image_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0/damage_map_bc48dd29.png",
+        "summary_text": "LAVA-CLEARING HOTSPOT BRIEFING — Lower Puna, Hawaii (19.47°N, 154.89°W). Comparison of pre- and post-eruption optical imagery (0.8 m resolution) detected 3 newly formed lava lobes covering 35,358.72 m² in total. Lobe 1 dominates the flow field at 34,128.64 m² (~96.5% of all lava); Lobe 3 covers 1,009.92 m² and Lobe 2 covers 220.16 m². Assuming a 1.5 m average lava depth, the largest lobe holds an estimated clearance volume of 51,192.96 m³. Hauling this volume with 12 m³ dump trucks requires 4,267 trips. Priority: concentrate clearing assets on Lobe 1; treat the two smaller lobes as secondary mop-up zones.",
+        "title": "Lava-Clearing Hotspot Briefing - Lower Puna, Hawaii"
+      },
+      "obs": {
+        "tool": "vis.report_page",
+        "output_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0/report_page_a9a1ff8d.png",
+        "title": "Lava-Clearing Hotspot Briefing - Lower Puna, Hawaii",
+        "components": {
+          "map": true,
+          "chart": true,
+          "summary_text": true,
+          "key_statistics": true
+        }
+      }
+    }
+  ],
+  "tool_issues": [],
+  "reference_answer": {
+    "largest_lava_lobe_m2": 34135.68,
+    "estimated_clearance_volume_m3": 51203.52,
+    "truck_trips_required": 4267,
+    "lava_hotspot_count": 4,
+    "narrative_summary": "This briefing details the volcanic impact in the Lower Puna region, where active lava flows have inundated approximately 35,373 square meters of residential and forested land. Analysis identifies three primary lava lobes, with the largest (Lobe 2) accounting for over 96% of the total impacted area. Clearing this primary lobe will require a massive logistical operation involving over 4,200 truck trips to remove an estimated 51,200 cubic meters of material.",
+    "map_image_path": "lava_hotspot_map.png",
+    "chart_image_path": "lava_hotspot_chart.png",
+    "report_image_path": "lava_hotspot_report.png"
+  },
+  "eval_spec": {
+    "largest_lava_lobe_m2": "scalar_continuous",
+    "estimated_clearance_volume_m3": "scalar_continuous",
+    "truck_trips_required": "scalar_count",
+    "lava_hotspot_count": "scalar_count",
+    "narrative_summary": "ignore",
+    "map_image_path": "ignore",
+    "chart_image_path": "ignore",
+    "report_image_path": "ignore"
+  },
+  "review_notes": [
+    "4个计分字段均获得1.0。本轮最大熔岩斑块34128.64平方米，参考34135.68平方米；按假定1.5米厚度得51192.96立方米，参考51203.52立方米；两者按12立方米容量向上取整均为4267趟。独立像素/几何面积、体积和趟次检查通过。",
+    "实际检出3个斑块，面积依次为34128.64、1009.92、220.16平方米，均真实进入前三大图表。参考斑块总数为4，官方计数容差接受3与4的差异；满分不意味着检出斑块集合完全一致。",
+    "本轮完整生成熔岩地图、面积柱状图、DeepSeek摘要与报告页。运输数值只覆盖最大斑块及题面给定厚度/容量假设，没有计入其他斑块、道路接入、装卸时间或车队工时。"
+  ],
+  "supplementary_checks": {},
+  "diagnostic_trajectory": [],
+  "diagnostic_tool_issues": [],
+  "independent_checks": [
+    {
+      "step": 3,
+      "label": "vector_feature_count",
+      "expected": 3.0,
+      "actual": 3,
+      "passed": true
+    },
+    {
+      "step": 3,
+      "label": "vector_geometry_area_m2",
+      "expected": 35358.72000000001,
+      "actual": 35358.72,
+      "passed": true
+    },
+    {
+      "step": 6,
+      "label": "volume_from_area_depth",
+      "expected": 51192.96,
+      "actual": 51192.96,
+      "passed": true
+    },
+    {
+      "step": 7,
+      "label": "trips_ceiling",
+      "expected": 4267.0,
+      "actual": 4267,
+      "passed": true
+    }
+  ],
+  "audit_file_provenance": "逐调用快照",
+  "artifacts": [
+    {
+      "field": "mask_path",
+      "original_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0/seg_lava_mask_57f335.png",
+      "exists": true,
+      "from_this_run": true,
+      "sha256": "c741769effeec122667c62f8cb7db815e95e88c2713fcd850b1fb32fa6a2cce6",
+      "relative_path": "attachments/c741769eff_seg_lava_mask_57f335.png",
+      "copy_verified": true,
+      "image_decodes": true
+    },
+    {
+      "field": "output_path",
+      "original_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0/damage_map_bc48dd29.png",
+      "exists": true,
+      "from_this_run": true,
+      "sha256": "711abae7693ed1128a52691b5c83b30e3da70f49d8c9e0c4a24e8b2aaa4932f0",
+      "relative_path": "attachments/711abae769_damage_map_bc48dd29.png",
+      "copy_verified": true,
+      "image_decodes": true
+    },
+    {
+      "field": "vector_path",
+      "original_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0/seg_lava_mask_57f335_class_255_e309b9.geojson",
+      "exists": true,
+      "from_this_run": true,
+      "sha256": "6a301823294e05dc53af0827921ec03cbfbea20d24b61c36defdad4d8c99305c",
+      "relative_path": "attachments/6a30182329_seg_lava_mask_57f335_class_255_e309b9.geojson",
+      "copy_verified": true
+    },
+    {
+      "field": "output_path",
+      "original_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0/bar_chart_3b990a53.png",
+      "exists": true,
+      "from_this_run": true,
+      "sha256": "2fee51ce09ba5eec59bbd9f3151753b4f932f48d2bfe2e1afeda0a0bb793916c",
+      "relative_path": "attachments/2fee51ce09_bar_chart_3b990a53.png",
+      "copy_verified": true,
+      "image_decodes": true
+    },
+    {
+      "field": "output_path",
+      "original_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0/report_page_a9a1ff8d.png",
+      "exists": true,
+      "from_this_run": true,
+      "sha256": "0836c2d8181e291d183cfad1f96f99580d020131f601c4c627f42c169e9a05c9",
+      "relative_path": "attachments/0836c2d818_report_page_a9a1ff8d.png",
+      "copy_verified": true,
+      "image_decodes": true
+    }
+  ],
+  "file_versions": [
+    {
+      "original_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0/seg_lava_mask_57f335.png",
+      "snapshot_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/file_versions/lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0/c741769effeec122667c62f8cb7db815e95e88c2713fcd850b1fb32fa6a2cce6.png",
+      "sha256": "c741769effeec122667c62f8cb7db815e95e88c2713fcd850b1fb32fa6a2cce6"
+    },
+    {
+      "original_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0/damage_map_bc48dd29.png",
+      "snapshot_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/file_versions/lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0/711abae7693ed1128a52691b5c83b30e3da70f49d8c9e0c4a24e8b2aaa4932f0.png",
+      "sha256": "711abae7693ed1128a52691b5c83b30e3da70f49d8c9e0c4a24e8b2aaa4932f0"
+    },
+    {
+      "original_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0/seg_lava_mask_57f335_class_255_e309b9.geojson",
+      "snapshot_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/file_versions/lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0/6a301823294e05dc53af0827921ec03cbfbea20d24b61c36defdad4d8c99305c.geojson",
+      "sha256": "6a301823294e05dc53af0827921ec03cbfbea20d24b61c36defdad4d8c99305c"
+    },
+    {
+      "original_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0/seg_lava_mask_57f335_class_255_e309b9.geojson",
+      "snapshot_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/file_versions/lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0/6a301823294e05dc53af0827921ec03cbfbea20d24b61c36defdad4d8c99305c.geojson",
+      "sha256": "6a301823294e05dc53af0827921ec03cbfbea20d24b61c36defdad4d8c99305c"
+    },
+    {
+      "original_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0/bar_chart_3b990a53.png",
+      "snapshot_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/file_versions/lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0/2fee51ce09ba5eec59bbd9f3151753b4f932f48d2bfe2e1afeda0a0bb793916c.png",
+      "sha256": "2fee51ce09ba5eec59bbd9f3151753b4f932f48d2bfe2e1afeda0a0bb793916c"
+    },
+    {
+      "original_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0/report_page_a9a1ff8d.png",
+      "snapshot_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/file_versions/lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0/0836c2d8181e291d183cfad1f96f99580d020131f601c4c627f42c169e9a05c9.png",
+      "sha256": "0836c2d8181e291d183cfad1f96f99580d020131f601c4c627f42c169e9a05c9"
+    }
+  ],
+  "delivery_checks": [
+    {
+      "field": "map_image_path",
+      "submitted": null,
+      "required_by_original_answer_fields": false,
+      "exists": false,
+      "from_this_run": false,
+      "copy_verified": false
+    },
+    {
+      "field": "chart_image_path",
+      "submitted": null,
+      "required_by_original_answer_fields": false,
+      "exists": false,
+      "from_this_run": false,
+      "copy_verified": false
+    },
+    {
+      "field": "report_image_path",
+      "submitted": null,
+      "required_by_original_answer_fields": false,
+      "exists": false,
+      "from_this_run": false,
+      "copy_verified": false
+    }
+  ],
+  "summary_calls": [
+    {
+      "model": "deepseek-v4.1-flash",
+      "status": null,
+      "error": null,
+      "summary_input_mode": "structured_tool_evidence_text",
+      "image_input_count": 0,
+      "image_source_count": 2,
+      "runtime_adapter": "external_deepseek_t5_20261209"
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "full_dimension": {
+    "dim_score": 0.063864,
+    "n_tasks": 114,
+    "n_scored_tasks": 113,
+    "t_any": 0.083124,
+    "t_ord": 0.077908,
+    "t_em": 0.041443,
+    "par_acc": 0.036644,
+    "eff": 0.977281
+  },
+  "selected_tasks": [
+    {
+      "sample_id": "beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001",
+      "task_idx": 0,
+      "task_score": 0.333333,
+      "field_scores": {
+        "damaged_building_area_m2": 0.0,
+        "damaged_road_area_m2": 0.0,
+        "total_evidence_items": 1.0
+      },
+      "n_scored_fields": 3,
+      "t_any": 1.0,
+      "t_ord": 0.941176,
+      "t_em": 0.235294,
+      "par_acc": 0.235294,
+      "eff": 0.298246
+    },
+    {
+      "sample_id": "ian_hurricane_box4__disasterm3_disasterm3_report_vis_executed__r002",
+      "task_idx": 0,
+      "task_score": 0.333333,
+      "field_scores": {
+        "damaged_building_area_m2": 0.0,
+        "damaged_road_area_m2": 0.0,
+        "total_evidence_items": 1.0
+      },
+      "n_scored_fields": 3,
+      "t_any": 1.0,
+      "t_ord": 0.923077,
+      "t_em": 0.307692,
+      "par_acc": 0.25641,
+      "eff": 0.590909
+    },
+    {
+      "sample_id": "rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001",
+      "task_idx": 0,
+      "task_score": 0.8,
+      "field_scores": {
+        "damaged_building_area_m2": 1.0,
+        "destroyed_building_area_m2": 1.0,
+        "fallen_tree_area_m2": 0.0,
+        "standing_water_area_m2": 1.0,
+        "usable_vehicle_clusters": 1.0
+      },
+      "n_scored_fields": 5,
+      "t_any": 1.0,
+      "t_ord": 0.8125,
+      "t_em": 0.1875,
+      "par_acc": 0.25,
+      "eff": 0.842105
+    },
+    {
+      "sample_id": "joplin_tornado_00000020_augbench01__xbd_agent_benchv1_xbd_agent_benchv2_executed__r133",
+      "task_idx": 0,
+      "task_score": 1.0,
+      "field_scores": {
+        "largest_destroyed_area_m2": 1.0,
+        "screened_destroyed_polygons": 1.0,
+        "total_evidence_items": 1.0
+      },
+      "n_scored_fields": 3,
+      "t_any": 1.0,
+      "t_ord": 1.0,
+      "t_em": 1.0,
+      "par_acc": 0.666667,
+      "eff": 1.0
+    },
+    {
+      "sample_id": "joplin_tornado_00000027_augbench07__xbd_agent_benchv1_xbd_agent_benchv2_executed__r139",
+      "task_idx": 0,
+      "task_score": 1.0,
+      "field_scores": {
+        "intact_components": 1.0,
+        "intact_road_length_m": 1.0,
+        "total_evidence_items": 1.0
+      },
+      "n_scored_fields": 3,
+      "t_any": 1.0,
+      "t_ord": 1.0,
+      "t_em": 0.375,
+      "par_acc": 0.333333,
+      "eff": 0.8
+    },
+    {
+      "sample_id": "portugal_wildfire_00000174_augbench13__xbd_agent_benchv1_xbd_agent_benchv2_executed__r145",
+      "task_idx": 0,
+      "task_score": 1.0,
+      "field_scores": {
+        "largest_pool_area_m2": 1.0,
+        "equivalent_tanker_loads": 1.0
+      },
+      "n_scored_fields": 2,
+      "t_any": 1.0,
+      "t_ord": 0.9,
+      "t_em": 0.5,
+      "par_acc": 0.466667,
+      "eff": 1.0
+    },
+    {
+      "sample_id": "lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149",
+      "task_idx": 0,
+      "task_score": 1.0,
+      "field_scores": {
+        "largest_lava_lobe_m2": 1.0,
+        "estimated_clearance_volume_m3": 1.0,
+        "truck_trips_required": 1.0,
+        "lava_hotspot_count": 1.0
+      },
+      "n_scored_fields": 4,
+      "t_any": 1.0,
+      "t_ord": 0.9,
+      "t_em": 0.5,
+      "par_acc": 0.45,
+      "eff": 1.0
+    },
+    {
+      "sample_id": "hurricane_florence_00000120__xbd_agent_benchv1_xbd_report_vis_executed__r003",
+      "task_idx": 0,
+      "task_score": 0.0,
+      "field_scores": {
+        "flooded_area_m2": 0.0,
+        "buildings_in_30m_zone": 0.0,
+        "building_footprint_in_30m_zone_m2": 0.0,
+        "total_evidence_items": 0.0,
+        "statistics": 0.0
+      },
+      "n_scored_fields": 5,
+      "t_any": 0.0,
+      "t_ord": 0.0,
+      "t_em": 0.0,
+      "par_acc": 0.0,
+      "eff": 1.0
+    },
+    {
+      "sample_id": "hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004",
+      "task_idx": 0,
+      "task_score": 0.0,
+      "field_scores": {
+        "route_length_m": 0.0,
+        "straight_line_baseline_m": 0.0,
+        "detour_penalty_m": 0.0,
+        "detour_factor": 0.0,
+        "statistics": 0.0
+      },
+      "n_scored_fields": 5,
+      "t_any": 0.642857,
+      "t_ord": 0.571429,
+      "t_em": 0.285714,
+      "par_acc": 0.285714,
+      "eff": 0.212121
+    },
+    {
+      "sample_id": "tokyo_heat_island_09LD1823__heatisland_heatisland_vis_executed__r003__new_t5",
+      "task_idx": 0,
+      "task_score": 0.0,
+      "field_scores": {
+        "mean_tmrt_celsius": 0.0,
+        "max_tmrt_celsius": 0.0,
+        "hotspot_area_m2": 0.0,
+        "total_valid_pixels": 0.0,
+        "std_deviation_celsius": 0.0
+      },
+      "n_scored_fields": 5,
+      "t_any": 0.0,
+      "t_ord": 0.0,
+      "t_em": 0.0,
+      "par_acc": 0.0,
+      "eff": 1.0
+    },
+    {
+      "sample_id": "nepal_flooding_00000584__multi_temp_multi_temp_flood_executed__r009__new_t5",
+      "task_idx": 0,
+      "task_score": 1.0,
+      "field_scores": {
+        "damage_classes_identified": 1.0,
+        "map_layers_count": 1.0,
+        "legend_transparency_alpha": 1.0
+      },
+      "n_scored_fields": 3,
+      "t_any": 0.833333,
+      "t_ord": 0.833333,
+      "t_em": 0.333333,
+      "par_acc": 0.233333,
+      "eff": 1.0
+    },
+    {
+      "sample_id": "houston2_planet__planet_planet_executed__r002",
+      "task_idx": 0,
+      "task_score": 0.75,
+      "field_scores": {
+        "poi_count": 1.0,
+        "total_osm_buildings": 1.0,
+        "undetectable_buildings": 0.0,
+        "detectable_buildings": 1.0,
+        "undetectable_pct": 0.0,
+        "pixel_area_m2": 1.0,
+        "detection_threshold_m2": 1.0,
+        "detection_threshold_pixels": 1.0
+      },
+      "n_scored_fields": 8,
+      "t_any": 1.0,
+      "t_ord": 1.0,
+      "t_em": 1.0,
+      "par_acc": 1.0,
+      "eff": 0.666667
+    }
+  ],
+  "note": "官方全量口径纳入未运行题，不能将该dim_score当作12题均分。"
+}

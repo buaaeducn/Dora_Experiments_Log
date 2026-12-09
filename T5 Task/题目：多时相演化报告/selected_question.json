@@ -1,0 +1,29 @@
+{
+  "sample_id": "nepal_flooding_00000584__multi_temp_multi_temp_flood_executed__r009__new_t5",
+  "task_index": 0,
+  "question_id": "nepal_flooding_00000584__multi_temp_multi_temp_flood_executed__r009__new_t5_task0",
+  "category": "多时相演化报告",
+  "question": "Create a one-page building damage evolution report for nepal_flooding_00000584 across phases t1-t4: track the affected building area at each phase, produce a line chart of building damage trends, overlay the worst-phase building damage on the post-disaster image, and summarize the progression.",
+  "input_files": [
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/multi_temp/nepal_flooding_00000584/nepal_flooding_00000584_post_disaster.png",
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/multi_temp/nepal_flooding_00000584/nepal_flooding_00000584_pre_disaster.png",
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/multi_temp/nepal_flooding_00000584/nepal_flooding_00000584_t1.png",
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/multi_temp/nepal_flooding_00000584/nepal_flooding_00000584_t2.png",
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/multi_temp/nepal_flooding_00000584/nepal_flooding_00000584_t3.png",
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/multi_temp/nepal_flooding_00000584/nepal_flooding_00000584_t4.png"
+  ],
+  "expected_tools": [
+    "tool.loop",
+    "tool.chart_data",
+    "vis.line_chart",
+    "seg.building_damage",
+    "vis.damage_map",
+    "model.summarize",
+    "vis.report_page"
+  ],
+  "original_task_category": "t5_multi_modal_report_synthesis",
+  "task_category_code": "T5",
+  "order": 2,
+  "selection_reason": "四期建筑损毁面积演化，代表循环统计、趋势图、最严重阶段地图及叙述的组合。",
+  "case_dir": "/mnt/d/shanghai_pj_lab/毕设/Results/T5 Task/题目：多时相演化报告"
+}

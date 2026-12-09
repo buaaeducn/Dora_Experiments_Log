@@ -1,0 +1,27 @@
+{
+  "sample_id": "portugal_wildfire_00000174_augbench13__xbd_agent_benchv1_xbd_agent_benchv2_executed__r145",
+  "task_index": 0,
+  "question_id": "portugal_wildfire_00000174_augbench13__xbd_agent_benchv1_xbd_agent_benchv2_executed__r145_task0",
+  "category": "水源储量与污染风险",
+  "question": "Prepare an emergency water-supply briefing for swimming pools visible in this wildfire scene. Rank the three largest pools by area, chart them, estimate the tanker-load equivalent of the largest pool assuming 1.5 meters average depth and 10 cubic meters per tanker, summarize the findings, and render a one-page report.",
+  "input_files": [
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/post/portugal_wildfire_00000174_post.png"
+  ],
+  "expected_tools": [
+    "seg.swimming_pool",
+    "vis.damage_map",
+    "ras.vectorize",
+    "vec.max_polygon",
+    "tool.chart_data",
+    "vis.bar_chart",
+    "calc.volume",
+    "logi.truck_trips",
+    "model.summarize",
+    "vis.report_page"
+  ],
+  "original_task_category": "t5_multi_modal_report_synthesis",
+  "task_category_code": "T5",
+  "order": 7,
+  "selection_reason": "前三大泳池面积、最大水源体积和运水车当量，区分水源容量与清障运输。",
+  "case_dir": "/mnt/d/shanghai_pj_lab/毕设/Results/T5 Task/题目：水源储量与污染风险"
+}

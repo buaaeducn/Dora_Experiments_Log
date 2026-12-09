@@ -4,7 +4,7 @@
 <p><a href="../典型样例总览/report.html">← 返回T2分类总报告</a> · <a href="../index.html">T2 目录</a> · <a href="../../index.html">首页</a></p><h1>距离筛选与设施完好性：典型样例实跑</h1><p class="mono">beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0</p>
 <div class="metrics"><div><small>本题答案分（0–1）</small><strong>0.1667</strong></div><div><small>实际工具调用 / 耗时</small><strong>32 / 127.3s</strong></div><div><small>独立检查未通过</small><strong>1 / 11</strong></div></div>
 <section id="question"><h2>01　题目与实验设置</h2><p><strong>列出贝鲁特港粮仓爆炸中心800米以内、建筑状态完好的医院。</strong></p><details><summary>英文原题</summary><p>Find all undamaged hospitals within 800 meters of the Beirut Port Grain Silos explosion center.</p></details><p>选题依据：爆炸中心800米内医院，叠加建筑完好性判断。</p><p>使用 DeepSeek V4.1 Flash Max，OpenCode Go，IF模式，单worker，本机RTX 4060 GPU。IF提供参考工具顺序；具体参数与答案由agent产生。该题运行记录与今天旧报告独立保存。为避免8GB显存竞争，本轮续跑对顶层感知工具加串行调度，工具实现和提示保持不变。</p><p>顶层异常：<span class="pass">无</span></p><div class="table"><table><tr><th>实际输入文件</th><th>本地文件元数据</th></tr><tr><td><span title="本地保留，不随报告提交">beriut_explosion_pre.tif</span></td><td>3220×3220，3波段；CRS=EPSG:32636；仿射分辨率=0.5×0.5</td></tr><tr><td><span title="本地保留，不随报告提交">beriut_explosion_post.tif</span></td><td>3220×3220，4波段；CRS=EPSG:32636；仿射分辨率=0.5×0.5</td></tr><tr><td><span title="本地保留，不随报告提交">beriut_explosion_osm_poi.geojson</span></td><td>矢量/结构化输入</td></tr></table></div></section>
-<section id="method"><h2>02　参考流程与实际轨迹</h2><p>先按POI名称与类型、地理距离筛医院，再把点转换为像素抽样建筑状态。距离条件和完好条件需要同时成立。</p><p class="flow">poi.search_by_name → poi.to_vector → vec.filter_by_attribute → vec.filter_by_distance → seg.building_damage → poi.world_to_pixel → tool.loop → poi.filter_by_intact</p><p>以下为实际调用，包括错误尝试、重试和额外检查；完整观测可展开查看。</p><details><summary>01　poi_search_by_name(geojson_path, name)</summary><h4>实际参数</h4><pre>{
+<section id="method"><h2>02　参考流程与实际轨迹</h2><p>先按POI名称与类型、地理距离筛医院，再把点转换为像素抽样建筑状态。距离条件和完好条件需要同时成立。</p><p class="flow">poi.search_by_name → poi.to_vector → vec.filter_by_attribute → vec.filter_by_distance → seg.building_damage → poi.world_to_pixel → tool.loop → poi.filter_by_intact</p><div class="table"><table><thead><tr><th>工具</th><th>工具内容（输入→输出）</th><th>本题关键参数与返回</th></tr></thead><tbody><tr><th><code>poi.search_by_name</code></th><td>按名称在POI GeoJSON中搜索（大小写不敏感，模糊/精确匹配）。</td><td>beriut_explosion_osm_poi.geojson 搜 <code>hospital</code>（模糊）→ total_found <code>7</code>（含 restaurant、atm 等同名噪声）</td></tr><tr><th><code>poi.to_vector</code></th><td>把POI GeoJSON/Shapefile转为矢量GeoJSON；可按名称过滤；返回要素count。</td><td>beriut_explosion_osm_poi.geojson 不过滤 → count <code>1471</code></td></tr><tr><th><code>vec.filter_by_attribute</code></th><td>按属性字段允许值列表筛选矢量要素（如types中的商业设施类型）。</td><td>fclass 允许 <code>["hospital"]</code> → <code>1471</code> 筛剩 <code>32</code></td></tr><tr><th><code>vec.filter_by_distance</code></th><td>按到WGS84中心点的距离≤max_distance_m筛选要素；返回筛选后矢量与输入/保留计数。</td><td>中心 <code>33.9009381, 35.5182691</code>、max_distance_m <code>800</code> → <code>32</code> 筛剩 <code>5</code>（最近 <code>614.63</code> m、最远 <code>668.65</code> m）</td></tr><tr><th><code>seg.building_damage</code></th><td>输入灾前/灾后光学影像，基于变化检测输出建筑损毁掩膜：1=完好、2=部分损毁、3=完全损毁；标称分辨率0.8 m。</td><td>beriut_explosion_pre.tif 与 post.tif → seg_building_damage_mask_829de6.tif，类别 <code>1/2/3</code></td></tr><tr><th><code>poi.world_to_pixel</code></th><td>把WGS84 POI坐标转为参考栅格像素坐标（pixel_row/pixel_col及utm_x/utm_y）；影像范围外的点被过滤。</td><td>5 个医院点 → 像素坐标（如 row <code>2837</code>、col <code>1748</code>），valid_points <code>5</code>、filtered_points <code>0</code></td></tr><tr><th><code>tool.loop</code></th><td>对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</td><td>bind row/col 循环 ras_sample_point（5 点）→ 错误 <code>ras_sample_point() missing 2 required positional arguments: 'row' and 'col'</code></td></tr><tr><th><code>ras.sample_point</code></th><td>读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</td><td>首次 row <code>2837</code>、col <code>1748</code> → pixel_values <code>{1:2}</code>（部分损毁）；共 <code>24</code> 次采样，is_inside 均 true</td></tr><tr><th><code>poi.filter_by_intact</code></th><td>从tool.loop结果保留位于完好建筑（damage_class==1）的POI。</td><td>输入 <code>5</code> 点 → 完好 <code>1</code> 个（باستور，damage_class <code>1</code>）</td></tr></tbody></table></div><p>以下为实际调用，包括错误尝试、重试和额外检查；完整观测可展开查看。</p><details><summary>01　poi_search_by_name(geojson_path, name)</summary><p class="muted">工具内容：按名称在POI GeoJSON中搜索（大小写不敏感，模糊/精确匹配）。</p><h4>实际参数</h4><pre>{
   &quot;geojson_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_osm_poi.geojson&quot;,
   &quot;name&quot;: &quot;hospital&quot;
 }</pre><h4>实际返回</h4><pre>{
@@ -85,7 +85,7 @@
     }
   ],
   &quot;output_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/poi_search_beriut_explosion_osm_poi_a4fcf2.geojson&quot;
-}</pre></details><details><summary>02　poi_to_vector(geojson_path)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>02　poi_to_vector(geojson_path)</summary><p class="muted">工具内容：把POI GeoJSON/Shapefile转为矢量GeoJSON；可按名称过滤；返回要素count。</p><h4>实际参数</h4><pre>{
   &quot;geojson_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_osm_poi.geojson&quot;
 }</pre><h4>实际返回</h4><pre>{
   &quot;tool&quot;: &quot;poi.to_vector&quot;,
@@ -93,7 +93,7 @@
   &quot;count&quot;: 1471,
   &quot;name_filter&quot;: null,
   &quot;exact_match&quot;: false
-}</pre></details><details><summary>03　vec_filter_by_attribute(vector_path, attribute_name, allowed_values)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>03　vec_filter_by_attribute(vector_path, attribute_name, allowed_values)</summary><p class="muted">工具内容：按属性字段允许值列表筛选矢量要素（如types中的商业设施类型）。</p><h4>实际参数</h4><pre>{
   &quot;vector_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/poi_vector_beriut_explosion_osm_poi_320c21.geojson&quot;,
   &quot;attribute_name&quot;: &quot;fclass&quot;,
   &quot;allowed_values&quot;: [
@@ -108,7 +108,7 @@
   ],
   &quot;total_input&quot;: 1471,
   &quot;total_filtered&quot;: 32
-}</pre></details><details><summary>04　vec_filter_by_distance(center_lat, center_lon, max_distance_m, vector_path)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>04　vec_filter_by_distance(center_lat, center_lon, max_distance_m, vector_path)</summary><p class="muted">工具内容：按到WGS84中心点的距离≤max_distance_m筛选要素；返回筛选后矢量与输入/保留计数。</p><h4>实际参数</h4><pre>{
   &quot;center_lat&quot;: 33.9009381,
   &quot;center_lon&quot;: 35.5182691,
   &quot;max_distance_m&quot;: 800,
@@ -123,7 +123,7 @@
   &quot;total_filtered&quot;: 5,
   &quot;nearest_distance_m&quot;: 614.631863917989,
   &quot;farthest_distance_m&quot;: 668.6539305486973
-}</pre></details><details><summary>05　seg_building_damage(pre_image_path, post_image_path)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>05　seg_building_damage(pre_image_path, post_image_path)</summary><p class="muted">工具内容：输入灾前/灾后光学影像，基于变化检测输出建筑损毁掩膜：1=完好、2=部分损毁、3=完全损毁；标称分辨率0.8 m。</p><h4>实际参数</h4><pre>{
   &quot;pre_image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_pre.tif&quot;,
   &quot;post_image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_post.tif&quot;
 }</pre><h4>实际返回</h4><pre>{
@@ -142,7 +142,7 @@
     &quot;lock_wait_ms&quot;: 0.0,
     &quot;forward_ms&quot;: 15475.69
   }
-}</pre></details><details><summary>06　poi_world_to_pixel(geojson_path, raster_path)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>06　poi_world_to_pixel(geojson_path, raster_path)</summary><p class="muted">工具内容：把WGS84 POI坐标转为参考栅格像素坐标（pixel_row/pixel_col及utm_x/utm_y）；影像范围外的点被过滤。</p><h4>实际参数</h4><pre>{
   &quot;geojson_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/filtered_by_distance_499bed.geojson&quot;,
   &quot;raster_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif&quot;
 }</pre><h4>实际返回</h4><pre>{
@@ -275,7 +275,7 @@
   ],
   &quot;source_crs&quot;: &quot;EPSG:4326&quot;,
   &quot;target_crs&quot;: &quot;EPSG:32636&quot;
-}</pre></details><details><summary>07　tool_loop(calls, loop_over, bind)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>07　tool_loop(calls, loop_over, bind)</summary><p class="muted">工具内容：对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</p><h4>实际参数</h4><pre>{
   &quot;calls&quot;: [
     {
       &quot;tool&quot;: &quot;ras_sample_point&quot;,
@@ -363,7 +363,7 @@
     &quot;grid_n&quot;: null
   },
   &quot;error&quot;: &quot;ras_sample_point() missing 2 required positional arguments: &#x27;row&#x27; and &#x27;col&#x27;&quot;
-}</pre></details><details><summary>08　ras_sample_point(image_path, row, col)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>08　ras_sample_point(image_path, row, col)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
   &quot;image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif&quot;,
   &quot;row&quot;: 2837,
   &quot;col&quot;: 1748
@@ -375,7 +375,7 @@
     &quot;1&quot;: 2
   },
   &quot;is_inside&quot;: true
-}</pre></details><details><summary>09　ras_sample_point(image_path, row, col)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>09　ras_sample_point(image_path, row, col)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
   &quot;image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif&quot;,
   &quot;row&quot;: 2794,
   &quot;col&quot;: 1723
@@ -387,7 +387,7 @@
     &quot;1&quot;: 2
   },
   &quot;is_inside&quot;: true
-}</pre></details><details><summary>10　ras_sample_point(image_path, row, col)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>10　ras_sample_point(image_path, row, col)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
   &quot;image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif&quot;,
   &quot;row&quot;: 2780,
   &quot;col&quot;: 1723
@@ -399,7 +399,7 @@
     &quot;1&quot;: 0
   },
   &quot;is_inside&quot;: true
-}</pre></details><details><summary>11　ras_sample_point(image_path, row, col)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>11　ras_sample_point(image_path, row, col)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
   &quot;image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif&quot;,
   &quot;row&quot;: 2780,
   &quot;col&quot;: 1766
@@ -411,7 +411,7 @@
     &quot;1&quot;: 2
   },
   &quot;is_inside&quot;: true
-}</pre></details><details><summary>12　ras_sample_point(image_path, row, col)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>12　ras_sample_point(image_path, row, col)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
   &quot;image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif&quot;,
   &quot;row&quot;: 2831,
   &quot;col&quot;: 2084
@@ -423,7 +423,7 @@
     &quot;1&quot;: 0
   },
   &quot;is_inside&quot;: true
-}</pre></details><details><summary>13　ras_sample_point(col, image_path, row)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>13　ras_sample_point(col, image_path, row)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
   &quot;col&quot;: 1731,
   &quot;image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif&quot;,
   &quot;row&quot;: 2780
@@ -435,7 +435,7 @@
     &quot;1&quot;: 2
   },
   &quot;is_inside&quot;: true
-}</pre></details><details><summary>14　ras_sample_point(col, image_path, row)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>14　ras_sample_point(col, image_path, row)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
   &quot;col&quot;: 1715,
   &quot;image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif&quot;,
   &quot;row&quot;: 2780
@@ -447,7 +447,7 @@
     &quot;1&quot;: 0
   },
   &quot;is_inside&quot;: true
-}</pre></details><details><summary>15　ras_sample_point(col, image_path, row)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>15　ras_sample_point(col, image_path, row)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
   &quot;col&quot;: 1723,
   &quot;image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif&quot;,
   &quot;row&quot;: 2772
@@ -459,7 +459,7 @@
     &quot;1&quot;: 0
   },
   &quot;is_inside&quot;: true
-}</pre></details><details><summary>16　ras_sample_point(col, image_path, row)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>16　ras_sample_point(col, image_path, row)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
   &quot;col&quot;: 1723,
   &quot;image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif&quot;,
   &quot;row&quot;: 2788
@@ -471,7 +471,7 @@
     &quot;1&quot;: 2
   },
   &quot;is_inside&quot;: true
-}</pre></details><details><summary>17　ras_sample_point(col, image_path, row)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>17　ras_sample_point(col, image_path, row)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
   &quot;col&quot;: 2092,
   &quot;image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif&quot;,
   &quot;row&quot;: 2831
@@ -483,7 +483,7 @@
     &quot;1&quot;: 1
   },
   &quot;is_inside&quot;: true
-}</pre></details><details><summary>18　ras_sample_point(col, image_path, row)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>18　ras_sample_point(col, image_path, row)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
   &quot;col&quot;: 2076,
   &quot;image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif&quot;,
   &quot;row&quot;: 2831
@@ -495,7 +495,7 @@
     &quot;1&quot;: 0
   },
   &quot;is_inside&quot;: true
-}</pre></details><details><summary>19　ras_sample_point(col, image_path, row)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>19　ras_sample_point(col, image_path, row)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
   &quot;col&quot;: 2084,
   &quot;image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif&quot;,
   &quot;row&quot;: 2823
@@ -507,7 +507,7 @@
     &quot;1&quot;: 0
   },
   &quot;is_inside&quot;: true
-}</pre></details><details><summary>20　ras_sample_point(col, image_path, row)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>20　ras_sample_point(col, image_path, row)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
   &quot;col&quot;: 2084,
   &quot;image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif&quot;,
   &quot;row&quot;: 2839
@@ -519,7 +519,7 @@
     &quot;1&quot;: 0
   },
   &quot;is_inside&quot;: true
-}</pre></details><details><summary>21　ras_sample_point(col, image_path, row)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>21　ras_sample_point(col, image_path, row)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
   &quot;col&quot;: 2100,
   &quot;image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif&quot;,
   &quot;row&quot;: 2831
@@ -531,7 +531,7 @@
     &quot;1&quot;: 1
   },
   &quot;is_inside&quot;: true
-}</pre></details><details><summary>22　ras_sample_point(col, image_path, row)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>22　ras_sample_point(col, image_path, row)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
   &quot;col&quot;: 2092,
   &quot;image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif&quot;,
   &quot;row&quot;: 2839
@@ -543,7 +543,7 @@
     &quot;1&quot;: 1
   },
   &quot;is_inside&quot;: true
-}</pre></details><details><summary>23　ras_sample_point(col, image_path, row)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>23　ras_sample_point(col, image_path, row)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
   &quot;col&quot;: 2092,
   &quot;image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif&quot;,
   &quot;row&quot;: 2823
@@ -555,7 +555,7 @@
     &quot;1&quot;: 0
   },
   &quot;is_inside&quot;: true
-}</pre></details><details><summary>24　ras_sample_point(col, image_path, row)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>24　ras_sample_point(col, image_path, row)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
   &quot;col&quot;: 2108,
   &quot;image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif&quot;,
   &quot;row&quot;: 2831
@@ -567,7 +567,7 @@
     &quot;1&quot;: 0
   },
   &quot;is_inside&quot;: true
-}</pre></details><details><summary>25　ras_sample_point(col, image_path, row)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>25　ras_sample_point(col, image_path, row)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
   &quot;col&quot;: 2068,
   &quot;image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif&quot;,
   &quot;row&quot;: 2831
@@ -579,7 +579,7 @@
     &quot;1&quot;: 0
   },
   &quot;is_inside&quot;: true
-}</pre></details><details><summary>26　ras_sample_point(col, image_path, row)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>26　ras_sample_point(col, image_path, row)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
   &quot;col&quot;: 2084,
   &quot;image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif&quot;,
   &quot;row&quot;: 2815
@@ -591,7 +591,7 @@
     &quot;1&quot;: 0
   },
   &quot;is_inside&quot;: true
-}</pre></details><details><summary>27　ras_sample_point(col, image_path, row)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>27　ras_sample_point(col, image_path, row)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
   &quot;col&quot;: 2084,
   &quot;image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif&quot;,
   &quot;row&quot;: 2847
@@ -603,7 +603,7 @@
     &quot;1&quot;: 0
   },
   &quot;is_inside&quot;: true
-}</pre></details><details><summary>28　ras_sample_point(col, image_path, row)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>28　ras_sample_point(col, image_path, row)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
   &quot;col&quot;: 2100,
   &quot;image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif&quot;,
   &quot;row&quot;: 2839
@@ -615,7 +615,7 @@
     &quot;1&quot;: 1
   },
   &quot;is_inside&quot;: true
-}</pre></details><details><summary>29　ras_sample_point(col, image_path, row)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>29　ras_sample_point(col, image_path, row)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
   &quot;col&quot;: 2100,
   &quot;image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif&quot;,
   &quot;row&quot;: 2823
@@ -627,7 +627,7 @@
     &quot;1&quot;: 0
   },
   &quot;is_inside&quot;: true
-}</pre></details><details><summary>30　ras_sample_point(col, image_path, row)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>30　ras_sample_point(col, image_path, row)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
   &quot;col&quot;: 2084,
   &quot;image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif&quot;,
   &quot;row&quot;: 2807
@@ -639,7 +639,7 @@
     &quot;1&quot;: 0
   },
   &quot;is_inside&quot;: true
-}</pre></details><details><summary>31　ras_sample_point(col, image_path, row)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>31　ras_sample_point(col, image_path, row)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
   &quot;col&quot;: 2116,
   &quot;image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_executed__r001_task0/seg_building_damage_mask_829de6.tif&quot;,
   &quot;row&quot;: 2831
@@ -651,7 +651,7 @@
     &quot;1&quot;: 0
   },
   &quot;is_inside&quot;: true
-}</pre></details><details><summary>32　poi_filter_by_intact(data)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>32　poi_filter_by_intact(data)</summary><p class="muted">工具内容：从tool.loop结果保留位于完好建筑（damage_class==1）的POI。</p><h4>实际参数</h4><pre>{
   &quot;data&quot;: [
     {
       &quot;item&quot;: {

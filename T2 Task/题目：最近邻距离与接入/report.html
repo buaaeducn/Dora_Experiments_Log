@@ -4,7 +4,7 @@
 <p><a href="../典型样例总览/report.html">← 返回T2分类总报告</a> · <a href="../index.html">T2 目录</a> · <a href="../../index.html">首页</a></p><h1>最近邻距离与接入：典型样例实跑</h1><p class="mono">palu_tsunami_00000170__xbd_agent_benchv1_xbd_agent_benchv2_executed__r103_task0</p>
 <div class="metrics"><div><small>本题答案分（0–1）</small><strong>1.0000</strong></div><div><small>实际工具调用 / 耗时</small><strong>5 / 50.8s</strong></div><div><small>独立检查未通过</small><strong>0 / 22</strong></div></div>
 <section id="question"><h2>01　题目与实验设置</h2><p><strong>计算Palu海啸后运动场到最近完全损毁建筑的最短几何距离，评估碎屑侵入风险。</strong></p><details><summary>英文原题</summary><p>Determine the distance from the sports track to the nearest totally destroyed building to assess the risk of debris encroachment.</p></details><p>选题依据：运动场到最近完全损毁建筑的几何距离。</p><p>使用 DeepSeek V4.1 Flash Max，OpenCode Go，IF模式，单worker，本机RTX 4060 GPU。IF提供参考工具顺序；具体参数与答案由agent产生。该题运行记录与今天旧报告独立保存。为避免8GB显存竞争，本轮续跑对顶层感知工具加串行调度，工具实现和提示保持不变。</p><p>顶层异常：<span class="pass">无</span></p><div class="table"><table><tr><th>实际输入文件</th><th>本地文件元数据</th></tr><tr><td><span title="本地保留，不随报告提交">palu_tsunami_00000170_pre.png</span></td><td>1024×1024，4波段；CRS=无；像素尺度需按题面/元数据提供</td></tr><tr><td><span title="本地保留，不随报告提交">palu_tsunami_00000170_post.png</span></td><td>1024×1024，4波段；CRS=无；像素尺度需按题面/元数据提供</td></tr></table></div></section>
-<section id="method"><h2>02　参考流程与实际轨迹</h2><p>对两类预测几何求最近边界距离；有一侧为空时距离未定义，不能把无目标解释为零距离。</p><p class="flow">seg.playground → ras.vectorize → seg.building_damage → ras.vectorize → vec.nearest</p><p>以下为实际调用，包括错误尝试、重试和额外检查；完整观测可展开查看。</p><details><summary>01　seg_playground(post_image_path)</summary><h4>实际参数</h4><pre>{
+<section id="method"><h2>02　参考流程与实际轨迹</h2><p>对两类预测几何求最近边界距离；有一侧为空时距离未定义，不能把无目标解释为零距离。</p><p class="flow">seg.playground → ras.vectorize → seg.building_damage → ras.vectorize → vec.nearest</p><div class="table"><table><thead><tr><th>工具</th><th>工具内容（输入→输出）</th><th>本题关键参数与返回</th></tr></thead><tbody><tr><th><code>seg.playground</code></th><td>输入灾后光学影像，输出运动场掩膜（255=目标；类别3棒球场、4网球场、5篮球场、6田径场、13足球场）。</td><td>palu_tsunami_00000170_post.png → seg_playground_mask_ba829c.png，mask_value <code>255</code>（运动场合并二值）</td></tr><tr><th><code>seg.building_damage</code></th><td>输入灾前/灾后光学影像，基于变化检测输出建筑损毁掩膜：1=完好、2=部分损毁、3=完全损毁；标称分辨率0.8 m。</td><td>palu_tsunami_00000170_pre.png 与 _post.png → seg_building_damage_mask_62024b.png，类别 <code>1/2/3</code></td></tr><tr><th><code>ras.vectorize</code></th><td>把栅格掩膜的指定类别转为矢量多边形GeoJSON；给pixel_size_m时按像素尺度计算每要素area_m2。</td><td>运动场 classes <code>[255]</code>、pixel_size_m <code>0.8</code> → <code>2</code> 面、<code>18534.4</code> m²；完全损毁 classes <code>[3]</code> → <code>37</code> 面、<code>22162.56</code> m²</td></tr><tr><th><code>vec.nearest</code></th><td>对A中每个要素按像素空间欧氏距离找B中top-k最近要素；返回距离表CSV；是直线距离，不含路网连通性。</td><td>topk <code>1</code>、pixel_size_m <code>0.8</code> → 最近距离 <code>319.52</code> m（<code>399.40</code> px）、pair_count <code>2</code>，输出距离表 CSV</td></tr></tbody></table></div><p>以下为实际调用，包括错误尝试、重试和额外检查；完整观测可展开查看。</p><details><summary>01　seg_playground(post_image_path)</summary><p class="muted">工具内容：输入灾后光学影像，输出运动场掩膜（255=目标；类别3棒球场、4网球场、5篮球场、6田径场、13足球场）。</p><h4>实际参数</h4><pre>{
   &quot;post_image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/palu_tsunami_00000170_post.png&quot;
 }</pre><h4>实际返回</h4><pre>{
   &quot;mask_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/palu_tsunami_00000170__xbd_agent_benchv1_xbd_agent_benchv2_executed__r103_task0/seg_playground_mask_ba829c.png&quot;,
@@ -19,7 +19,7 @@
     &quot;forward_ms&quot;: 1775.11
   },
   &quot;tool&quot;: &quot;seg.playground&quot;
-}</pre></details><details><summary>02　seg_building_damage(pre_image_path, post_image_path)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>02　seg_building_damage(pre_image_path, post_image_path)</summary><p class="muted">工具内容：输入灾前/灾后光学影像，基于变化检测输出建筑损毁掩膜：1=完好、2=部分损毁、3=完全损毁；标称分辨率0.8 m。</p><h4>实际参数</h4><pre>{
   &quot;pre_image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/palu_tsunami_00000170_pre.png&quot;,
   &quot;post_image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/palu_tsunami_00000170_post.png&quot;
 }</pre><h4>实际返回</h4><pre>{
@@ -38,7 +38,7 @@
     &quot;lock_wait_ms&quot;: 0.0,
     &quot;forward_ms&quot;: 2285.23
   }
-}</pre></details><details><summary>03　ras_vectorize(mask_path, classes, pixel_size_m)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>03　ras_vectorize(mask_path, classes, pixel_size_m)</summary><p class="muted">工具内容：把栅格掩膜的指定类别转为矢量多边形GeoJSON；给pixel_size_m时按像素尺度计算每要素area_m2。</p><h4>实际参数</h4><pre>{
   &quot;mask_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/palu_tsunami_00000170__xbd_agent_benchv1_xbd_agent_benchv2_executed__r103_task0/seg_playground_mask_ba829c.png&quot;,
   &quot;classes&quot;: [
     255
@@ -50,7 +50,7 @@
   &quot;count&quot;: 2,
   &quot;total_pixels&quot;: 28960,
   &quot;total_area_m2&quot;: 18534.399999999998
-}</pre></details><details><summary>04　ras_vectorize(mask_path, classes, pixel_size_m)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>04　ras_vectorize(mask_path, classes, pixel_size_m)</summary><p class="muted">工具内容：把栅格掩膜的指定类别转为矢量多边形GeoJSON；给pixel_size_m时按像素尺度计算每要素area_m2。</p><h4>实际参数</h4><pre>{
   &quot;mask_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/palu_tsunami_00000170__xbd_agent_benchv1_xbd_agent_benchv2_executed__r103_task0/seg_building_damage_mask_62024b.png&quot;,
   &quot;classes&quot;: [
     3
@@ -62,7 +62,7 @@
   &quot;count&quot;: 37,
   &quot;total_pixels&quot;: 34629,
   &quot;total_area_m2&quot;: 22162.559999999998
-}</pre></details><details><summary>05　vec_nearest(vector_a_path, vector_b_path, pixel_size_m, topk)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>05　vec_nearest(vector_a_path, vector_b_path, pixel_size_m, topk)</summary><p class="muted">工具内容：对A中每个要素按像素空间欧氏距离找B中top-k最近要素；返回距离表CSV；是直线距离，不含路网连通性。</p><h4>实际参数</h4><pre>{
   &quot;vector_a_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/palu_tsunami_00000170__xbd_agent_benchv1_xbd_agent_benchv2_executed__r103_task0/seg_playground_mask_ba829c_class_255_230c2c.geojson&quot;,
   &quot;vector_b_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/palu_tsunami_00000170__xbd_agent_benchv1_xbd_agent_benchv2_executed__r103_task0/seg_building_damage_mask_62024b_class_3_586e9c.geojson&quot;,
   &quot;pixel_size_m&quot;: 0.8,

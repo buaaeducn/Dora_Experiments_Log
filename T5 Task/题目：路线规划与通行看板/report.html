@@ -1,0 +1,2429 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>路线规划与通行看板 · T5 实跑报告</title>
+<style>:root{--paper:#f7fafc;--ink:#172c40;--muted:#647789;--green:#087f67;--gold:#e4a527;--red:#bb455d;--line:rgba(23,44,64,.13)}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:26px}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;font-size:15px;line-height:1.8}a{color:var(--green);text-underline-offset:4px}img{max-width:100%;height:auto;display:block}pre,code,.mono{font-family:"Cascadia Code",Consolas,monospace}code{font-size:.9em;overflow-wrap:anywhere}pre{margin:12px 0;padding:16px;background:#edf2f6;overflow:auto;font-size:12px;line-height:1.7;border-radius:6px;max-height:480px;white-space:pre-wrap;overflow-wrap:anywhere}h1,h2,h3,p{margin-top:0}h1,h2{font-family:Georgia,"Noto Serif CJK SC","Songti SC",serif}h1{font-size:clamp(30px,3.2vw,44px);font-weight:650;line-height:1.3;letter-spacing:-.02em;margin-bottom:16px}h2{font-size:27px;line-height:1.45;margin-bottom:16px}h3{font-size:17px;margin-bottom:10px}p{margin-bottom:13px}.subtle,.muted{color:var(--muted)}.eyebrow{font:12px/1.5 Consolas,monospace;letter-spacing:.08em;color:var(--muted);margin-bottom:14px;overflow-wrap:anywhere}.shell{display:grid;grid-template-columns:210px minmax(0,1fr);max-width:1550px;margin:auto}.sidebar{padding:36px 24px;border-right:1px solid var(--line)}.side-inner{position:sticky;top:30px}.brand{font-family:Georgia,serif;font-size:32px;letter-spacing:.06em;line-height:1}.brand span{font:12px/1.5 system-ui;color:var(--muted);display:block;margin:10px 0 26px}.toc a{display:block;text-decoration:none;color:var(--muted);font-size:13px;padding:8px 0}.toc a:hover{color:var(--green)}.toc b{font:11px Consolas,monospace;margin-right:8px;color:var(--green)}.side-note{font-size:11px;color:var(--muted);margin-top:32px;line-height:1.8}.main{padding:44px clamp(22px,4vw,62px) 60px;min-width:0}.intro{max-width:920px;margin-bottom:24px}.status{display:inline-block;padding:6px 14px;border-radius:6px;font-size:13px;font-weight:600;margin-top:6px}.status.ok{background:#e2eeea;color:var(--green)}.status.warn{background:#faf3df;color:#9a6b0f}.status.bad{background:#f6e3e8;color:var(--red)}.result-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-block:1px solid var(--line);padding:20px 0;margin:24px 0}.metric small{color:var(--muted);font-size:12px}.metric strong{display:block;font:600 30px/1.4 Consolas,monospace}.metric strong em{font-size:15px;font-style:normal;color:var(--muted)}.metric em{display:block;font-size:12px;color:var(--muted);font-style:normal}.section{border-top:1px solid var(--line);padding-top:26px;margin-top:42px}.section-number{font:12px/1.5 Consolas,monospace;letter-spacing:.1em;color:var(--green);margin-bottom:10px}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:28px}.fact-list{display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px 14px;font-size:13px;margin:0}.fact-list dt{color:var(--muted)}.fact-list dd{margin:0;overflow-wrap:anywhere}.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));border:1px solid var(--line);border-radius:8px;background:white;margin:18px 0;overflow:hidden}.flow-item{padding:14px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.flow-item .order{font:11px Consolas,monospace;color:var(--green);letter-spacing:.06em}.flow-item strong{display:block;font-size:14px;margin:4px 0}.flow-item small{color:var(--muted);font-size:12px;display:block;overflow-wrap:anywhere}.table-scroll{overflow:auto;margin:16px 0}table{border-collapse:collapse;width:100%;background:white;font-size:13px}td,th{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:11px;overflow-wrap:anywhere}thead th{background:#edf3f6;white-space:nowrap}tbody th{background:#f6f9fa;font-weight:600;white-space:nowrap}.pass{color:var(--green);font-weight:600}.fail{color:var(--red);font-weight:600}.warn{color:#9a6b0f;font-weight:600}.finding{border-left:4px solid var(--gold);background:#faf3df;padding:14px 18px;border-radius:0 6px 6px 0;margin:16px 0}.note{border-left:3px solid var(--gold);padding:12px 16px;background:#faf3df;margin:16px 0;font-size:13px}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:16px;margin:18px 0}.gallery figure{margin:0}.gallery img{border:1px solid var(--line);border-radius:6px;background:white}.gallery figcaption{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.6}.gallery figure.wide{grid-column:1/-1}.pair-images{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}.pair-images figure{margin:0}.pair-images img{border:1px solid var(--line);border-radius:6px}.pair-images figcaption{font-size:12px;color:var(--muted);margin-top:6px}.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:10px;margin:16px 0}.files a{display:block;background:white;border:1px solid var(--line);border-radius:6px;padding:10px 12px;text-decoration:none}.files a strong{display:block;color:var(--green);font-size:13px}.files a span{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.download-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0;font-size:13px}.caption{font-size:12px;color:var(--muted)}details{padding:9px 0;border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:600;font-size:14px}details details{margin-left:14px}footer{font-size:13px;color:var(--muted);margin-top:44px;border-top:1px solid var(--line);padding-top:18px}@media(max-width:1150px){.shell{grid-template-columns:175px minmax(0,1fr)}}@media(max-width:850px){.shell{display:block}.sidebar{border-right:0;border-bottom:1px solid var(--line);padding:20px 22px}.side-inner{position:static}.toc{display:flex;flex-wrap:wrap;gap:2px 15px}.side-note{display:none}.two-col{grid-template-columns:1fr}.result-strip{gap:14px}.metric strong{font-size:23px}}@media(max-width:600px){.main{padding:26px 16px 40px}.result-strip{grid-template-columns:1fr 1fr}.pair-images{grid-template-columns:1fr}h2{font-size:23px}}</style></head>
+<body><div class="shell">
+<aside class="sidebar"><div class="side-inner"><div class="brand">DORA<span>T5 多模态报告 · 实跑报告</span></div>
+<nav class="toc" aria-label="报告目录"><a href="#result"><b>结果</b> 答案与交付</a><a href="#task"><b>01</b> 题目与输入</a><a href="#pipeline"><b>02</b> 工具执行过程</a><a href="#viz"><b>03</b> 可视化中间过程</a><a href="#audit"><b>04</b> 独立复核与交付</a><a href="#reading"><b>05</b> 结果解读</a><a href="#evaluation"><b>06</b> 评分怎样理解</a><a href="#files"><b>07</b> 文件与复现</a></nav>
+<p class="side-note">hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0<br><br>模型：DeepSeek V4.1 Flash Max · IF<br>摘要：同一DeepSeek · 结构化证据文本<br><br>本页在本地打开即可使用，图片均指向本轮附件。</p></div></aside>
+<main class="main">
+<header class="intro" id="result"><div class="eyebrow">hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0</div><h1>路线规划与通行看板</h1><p>Matthew飓风道路场景：求指定起终点之间沿完好道路中心线的最短路线，并产出报告看板。本次66次调用中52次为最短路查询，不断更换中间点与吸附半径，最终未交付结构化答案；两张路线图真实生成，但末尾路线含一段未经连通性验证的直线桥接。</p><div class="status bad">未交付结构化答案</div></header>
+<div class="result-strip"><div class="metric"><small>官方单题答案分</small><strong>0.000 <em>/ 1</em></strong><em>5 个计分字段取平均</em></div><div class="metric"><small>工具调用</small><strong>66 <em>次</em></strong><em>9 种工具</em></div><div class="metric"><small>运行用时</small><strong>873.2 <em>s</em></strong><em>未交付结构化答案</em></div></div>
+<section class="section" id="task"><div class="section-number">01 / 题目与输入</div><h2>这道题要求做什么</h2>
+<div class="two-col"><div><p lang="en">Given the diagonal road layout and clear conditions, determine the shortest intact road route for our hurricane response unit to travel from pixel location (row=132, col=770) to pixel location (row=835, col=592). Then create a report-ready route visualization board based on the rerun shortest-path result.</p><p>Matthew飓风道路场景，检验路线、绕行指标和报告看板是否一致。</p></div>
+<dl class="fact-list"><dt>题目ID</dt><dd><code>hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0</code></dd><dt>题型</dt><dd>路线规划与通行看板（T5 多模态报告综合）</dd><dt>运行模式</dt><dd>IF · DeepSeek V4.1 Flash Max · 单worker串行</dd><dt>像素尺度</dt><dd><code>0.8 m/px</code>（取自实际调用参数）</dd><dt>预期工具链</dt><dd>14 个工具（含可选可视化/摘要）</dd><dt>输入文件</dt><dd>hurricane_matthew_00000065_post.png<br>hurricane_matthew_00000065_pre.png</dd></dl></div>
+<div class="pair-images"><figure><a href="visualizations/hurricane_matthew_00000065_post.png"><img loading="lazy" src="visualizations/hurricane_matthew_00000065_post.png" alt="hurricane_matthew_00000065_post.png"></a><figcaption>输入：hurricane_matthew_00000065_post.png</figcaption></figure><figure><a href="visualizations/hurricane_matthew_00000065_pre.png"><img loading="lazy" src="visualizations/hurricane_matthew_00000065_pre.png" alt="hurricane_matthew_00000065_pre.png"></a><figcaption>输入：hurricane_matthew_00000065_pre.png</figcaption></figure></div>
+<details><summary>预期工具链与题目元数据</summary><pre>[
+  &quot;seg.road_damage&quot;,
+  &quot;vec.road_centerline_extraction&quot;,
+  &quot;vec.build_graph&quot;,
+  &quot;vec.graph_shortest_path&quot;,
+  &quot;calc.point_distance&quot;,
+  &quot;calc.sub&quot;,
+  &quot;calc.div&quot;,
+  &quot;tool.chart_data&quot;,
+  &quot;vis.route_map&quot;,
+  &quot;vis.before_after_panel&quot;,
+  &quot;vis.bar_chart&quot;,
+  &quot;vis.temporal_panel&quot;,
+  &quot;model.summarize&quot;,
+  &quot;vis.report_page&quot;
+]</pre><p class="subtle">预期工具链来自题目构造器，实际调用以轨迹为准；ignore 字段不计分。</p></details></section>
+<section class="section" id="pipeline"><div class="section-number">02 / 工具执行过程</div><h2>模型实际调用了哪些工具，各做了什么</h2>
+<p class="method">IF 模式给出工具名称与顺序，模型自行绑定路径、类别与数值参数。本次运行用时 <strong>873.2 秒</strong>，共 <strong>66 次调用、9 种工具</strong>。下表先说明每种工具的内容（输入→输出），再给出本题关键参数与结果；逐调用完整参数与返回可展开。</p>
+<div class="flow"><div class="flow-item"><span class="order">1 / PERCEIVE</span><strong>道路损伤分割</strong><small>2次 · seg_road_damage_mask_dbc22d.png</small></div><div class="flow-item"><span class="order">2 / VECTORIZE</span><strong>道路中心线提取</strong><small>3次 · edge_count=891</small></div><div class="flow-item"><span class="order">3 / GRAPH</span><strong>路网图构建</strong><small>2次 · edge_count=891 · node_count=893</small></div><div class="flow-item"><span class="order">4 / GRAPH</span><strong>路网最短路</strong><small>52次 · snap_failed=false · snapped_start=[135,773] · snapped_end=[8</small></div><div class="flow-item"><span class="order">5 / MEASURE</span><strong>点间直线距离</strong><small>2次 · distance_m=580.1478 · distance_px=725.1848</small></div><div class="flow-item"><span class="order">6 / VISUALIZE</span><strong>路线地图</strong><small>2次 · route_map_35757a47.png</small></div><div class="flow-item"><span class="order">7 / SUMMARIZE</span><strong>LLM摘要</strong><small>1次 · （无关键数值返回）</small></div><div class="flow-item"><span class="order">8 / MEASURE</span><strong>减法</strong><small>1次 · （无关键数值返回）</small></div><div class="flow-item"><span class="order">9 / MEASURE</span><strong>除法</strong><small>1次 · （无关键数值返回）</small></div></div>
+<div class="table-scroll"><table><thead><tr><th>工具</th><th>工具内容（输入→输出）</th><th>本题关键参数与结果</th></tr></thead><tbody><tr><th><code>seg.road_damage</code></th><td>输入灾前/灾后光学影像，输出道路损伤掩膜：1=完好、2=淹没、3=碎屑阻断；标称分辨率0.5–1.0 m。</td><td>pre_image_path=hurricane_matthew_00000065_pre.png, post_image_path=hurricane_matthew_00000065_post.png → seg_road_damage_mask_dbc22d.png</td></tr><tr><th><code>vec.road_centerline_extraction</code></th><td>对道路掩膜骨架化提取中心线GeoJSON LineString；须给intact/damaged类别列表；边保留损伤属性。</td><td>mask_path=seg_road_damage_mask_dbc22d.png, intact_classes={…}, damaged_classes={…} → edge_count=891</td></tr><tr><th><code>vec.build_graph</code></th><td>中心线端点转节点、线段转边，构建路网GraphML；边携带像素序列与长度。</td><td>centerline_path=road_centerline_ad66fb.geojson → edge_count=891 · node_count=893</td></tr><tr><th><code>vec.graph_shortest_path</code></th><td>在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</td><td>graph_path=road_graph_6595df.graphml, start={…}, end={…}, pixel_size_m=0.8 → snap_failed=false · snapped_start=[135,773] · snapped_end=[837,595] · road_path_cc64ea.geojson（共52次调用，参数多次变化，见调用日志）</td></tr><tr><th><code>calc.point_distance</code></th><td>两个像素点[row,col]间的欧氏直线距离（不检查道路连通性）；返回distance_px与distance_m。</td><td>point_a={…}, point_b={…}, pixel_size_m=0.8 → distance_m=580.1478 · distance_px=725.1848</td></tr><tr><th><code>vis.route_map</code></th><td>在底图上渲染最短路路线，可叠加损伤掩膜；返回output_path。</td><td>base_image_path=hurricane_matthew_00000065_post.png, path_pixels={…}, start_point={…}, end_point={…} → route_map_35757a47.png</td></tr><tr><th><code>model.summarize</code></th><td>调用LLM基于任务问题与工具轨迹生成灾情摘要；本实验仅传入结构化证据文本，不直接读取图像像素。</td><td>image_paths={…}, task_question=extent of flooded or debris-blocked segments and whether they interrupt the roads connecting the two markers, (d) what the shortest sensible road-following route between the two markers looks like., trajectory={…} → （无关键数值返回）</td></tr><tr><th><code>calc.sub</code></th><td>减法a−b，返回difference。</td><td>a=835.591890379408, b=580.14784322619 → （无关键数值返回）</td></tr><tr><th><code>calc.div</code></th><td>除法a/b，返回ratio。</td><td>a=835.591890379408, b=580.14784322619 → （无关键数值返回）</td></tr></tbody></table></div>
+<div class="table-scroll"><table><thead><tr><th>#</th><th>工具</th><th>关键参数</th><th>关键返回/产物</th></tr></thead><tbody><tr><td>1</td><td><code>seg.road_damage</code></td><td>pre_image_path=hurricane_matthew_00000065_pre.png, post_image_path=hurricane_matthew_00000065_post.png</td><td>seg_road_damage_mask_dbc22d.png</td></tr><tr><td>2</td><td><code>vec.road_centerline_extraction</code></td><td>mask_path=seg_road_damage_mask_dbc22d.png, intact_classes={…}, damaged_classes={…}</td><td>edge_count=891</td></tr><tr><td>3</td><td><code>vec.build_graph</code></td><td>centerline_path=road_centerline_ad66fb.geojson</td><td>edge_count=891 · node_count=893</td></tr><tr><td>4</td><td><code>vec.graph_shortest_path</code></td><td>graph_path=road_graph_6595df.graphml, start={…}, end={…}, pixel_size_m=0.8</td><td>snap_failed=false · snapped_start=[135,773] · snapped_end=[837,595] · road_path_cc64ea.geojson</td></tr><tr><td>5</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=60</td><td>snap_failed=false · snapped_start=[135,773] · snapped_end=[837,595] · road_path_cc64ea.geojson</td></tr><tr><td>6</td><td><code>vec.road_centerline_extraction</code></td><td>intact_classes={…}, mask_path=seg_road_damage_mask_dbc22d.png</td><td>edge_count=891</td></tr><tr><td>7</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=30</td><td>snap_failed=true · snapped_start=[132,770] · snapped_end=[480,680] · road_path_cc64ea.geojson</td></tr><tr><td>8</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=30</td><td>snap_failed=true · snapped_start=[835,592] · snapped_end=[480,680] · road_path_cc64ea.geojson</td></tr><tr><td>9</td><td><code>vec.road_centerline_extraction</code></td><td>damaged_classes={…}, intact_classes={…}, mask_path=seg_road_damage_mask_dbc22d.png</td><td>edge_count=891</td></tr><tr><td>10</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=15</td><td>snap_failed=true · snapped_start=[135,773] · snapped_end=[235,748] · road_path_cc64ea.geojson</td></tr><tr><td>11</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=15</td><td>snap_failed=true · snapped_start=[735,614] · snapped_end=[837,595] · road_path_cc64ea.geojson</td></tr><tr><td>12</td><td><code>vec.build_graph</code></td><td>centerline_path=road_centerline_ad66fb.geojson</td><td>edge_count=891 · node_count=893</td></tr><tr><td>13</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=10</td><td>snap_failed=false · snapped_start=[135,773] · snapped_end=[837,595] · road_path_cc64ea.geojson</td></tr><tr><td>14</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=10</td><td>snap_failed=true · snapped_start=[770,132] · snapped_end=[592,835] · road_path_cc64ea.geojson</td></tr><tr><td>15</td><td><code>seg.road_damage</code></td><td>post_image_path=hurricane_matthew_00000065_post.png, pre_image_path=hurricane_matthew_00000065_pre.png</td><td>seg_road_damage_mask_dbc22d.png</td></tr><tr><td>16</td><td><code>calc.point_distance</code></td><td>point_a={…}, point_b={…}, pixel_size_m=0.8</td><td>distance_m=580.1478 · distance_px=725.1848</td></tr><tr><td>17</td><td><code>vis.route_map</code></td><td>base_image_path=hurricane_matthew_00000065_post.png, path_pixels={…}, start_point={…}, end_point={…}</td><td>route_map_35757a47.png</td></tr><tr><td>18</td><td><code>model.summarize</code></td><td>image_paths={…}, task_question=extent of flooded or debris-blocked segments and whether they interrupt the roads connecting the two markers, (d) what </td><td>（无关键数值返回）</td></tr><tr><td>19</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=20</td><td>snap_failed=true · snapped_start=[200,800] · snapped_end=[132,770] · road_path_cc64ea.geojson</td></tr><tr><td>20</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=20</td><td>snap_failed=true · snapped_start=[250,820] · snapped_end=[132,770] · road_path_cc64ea.geojson</td></tr><tr><td>21</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=20</td><td>snap_failed=true · snapped_start=[300,840] · snapped_end=[132,770] · road_path_cc64ea.geojson</td></tr><tr><td>22</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=20</td><td>snap_failed=true · snapped_start=[750,560] · snapped_end=[835,592] · road_path_cc64ea.geojson</td></tr><tr><td>23</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=20</td><td>snap_failed=true · snapped_start=[700,540] · snapped_end=[835,592] · road_path_cc64ea.geojson</td></tr><tr><td>24</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=20</td><td>snap_failed=true · snapped_start=[650,520] · snapped_end=[835,592] · road_path_cc64ea.geojson</td></tr><tr><td>25</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=100</td><td>distance_m=238.4252 · distance_px=298.0315 · snap_failed=false · road_path_781d76.geojson</td></tr><tr><td>26</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=100</td><td>snap_failed=false · snapped_start=[506,723] · snapped_end=[135,773] · road_path_cc64ea.geojson</td></tr><tr><td>27</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=100</td><td>snap_failed=false · snapped_start=[651,586] · snapped_end=[135,773] · road_path_cc64ea.geojson</td></tr><tr><td>28</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=100</td><td>snap_failed=false · snapped_start=[688,613] · snapped_end=[135,773] · road_path_cc64ea.geojson</td></tr><tr><td>29</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=100</td><td>snap_failed=false · snapped_start=[833,601] · snapped_end=[135,773] · road_path_cc64ea.geojson</td></tr><tr><td>30</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=100</td><td>distance_m=362.3172 · distance_px=452.8965 · snap_failed=false · road_path_781d76.geojson</td></tr><tr><td>31</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=100</td><td>distance_m=388.9446 · distance_px=486.1808 · snap_failed=false · road_path_781d76.geojson</td></tr><tr><td>32</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=100</td><td>distance_m=416.7034 · distance_px=520.8793 · snap_failed=false · road_path_781d76.geojson</td></tr><tr><td>33</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=100</td><td>snap_failed=false · snapped_start=[502,818] · snapped_end=[135,773] · road_path_cc64ea.geojson</td></tr><tr><td>34</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=100</td><td>snap_failed=false · snapped_start=[457,782] · snapped_end=[135,773] · road_path_cc64ea.geojson</td></tr><tr><td>35</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=100</td><td>distance_m=319.7134 · distance_px=399.6417 · snap_failed=false · road_path_781d76.geojson</td></tr><tr><td>36</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=100</td><td>snap_failed=false · snapped_start=[536,843] · snapped_end=[135,773] · road_path_cc64ea.geojson</td></tr><tr><td>37</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=100</td><td>snap_failed=false · snapped_start=[502,818] · snapped_end=[837,595] · road_path_cc64ea.geojson</td></tr><tr><td>38</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=100</td><td>snap_failed=false · snapped_start=[536,843] · snapped_end=[837,595] · road_path_cc64ea.geojson</td></tr><tr><td>39</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=100</td><td>snap_failed=false · snapped_start=[457,782] · snapped_end=[837,595] · road_path_cc64ea.geojson</td></tr><tr><td>40</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=100</td><td>snap_failed=false · snapped_start=[506,723] · snapped_end=[837,595] · road_path_cc64ea.geojson</td></tr><tr><td>41</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=100</td><td>distance_m=221.4311 · distance_px=276.7889 · snap_failed=false · road_path_781d76.geojson</td></tr><tr><td>42</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=100</td><td>distance_m=182.8841 · distance_px=228.6051 · snap_failed=false · road_path_781d76.geojson</td></tr><tr><td>43</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=60</td><td>snap_failed=false · snapped_start=[506,723] · snapped_end=[536,843] · road_path_cc64ea.geojson</td></tr><tr><td>44</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=60</td><td>distance_m=47.9294 · distance_px=59.9117 · snap_failed=false · road_path_781d76.geojson</td></tr><tr><td>45</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=100</td><td>snap_failed=false · snapped_start=[592,790] · snapped_end=[837,595] · road_path_cc64ea.geojson</td></tr><tr><td>46</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=100</td><td>snap_failed=false · snapped_start=[602,796] · snapped_end=[837,595] · road_path_cc64ea.geojson</td></tr><tr><td>47</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=100</td><td>snap_failed=false · snapped_start=[702,677] · snapped_end=[837,595] · road_path_cc64ea.geojson</td></tr><tr><td>48</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=100</td><td>snap_failed=false · snapped_start=[529,741] · snapped_end=[837,595] · road_path_cc64ea.geojson</td></tr><tr><td>49</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=60</td><td>distance_m=159.7881 · distance_px=199.7351 · snap_failed=false · road_path_781d76.geojson</td></tr><tr><td>50</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=60</td><td>distance_m=168.5076 · distance_px=210.6346 · snap_failed=false · road_path_781d76.geojson</td></tr><tr><td>51</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=60</td><td>distance_m=225.9566 · distance_px=282.4457 · snap_failed=false · road_path_781d76.geojson</td></tr><tr><td>52</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=60</td><td>snap_failed=true · snapped_start=[620,640] · snapped_end=[835,592] · road_path_cc64ea.geojson</td></tr><tr><td>53</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=80</td><td>snap_failed=false · snapped_start=[570,773] · snapped_end=[837,595] · road_path_cc64ea.geojson</td></tr><tr><td>54</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=80</td><td>snap_failed=false · snapped_start=[558,763] · snapped_end=[837,595] · road_path_cc64ea.geojson</td></tr><tr><td>55</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=60</td><td>snap_failed=false · snapped_start=[595,552] · snapped_end=[135,773] · road_path_cc64ea.geojson</td></tr><tr><td>56</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=60</td><td>snap_failed=false · snapped_start=[553,523] · snapped_end=[135,773] · road_path_cc64ea.geojson</td></tr><tr><td>57</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=60</td><td>count=0 · note=&quot;No input data available; returning empty result.&quot;</td></tr><tr><td>58</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=60</td><td>distance_m=433.3426 · distance_px=541.6783 · snap_failed=false · road_path_781d76.geojson</td></tr><tr><td>59</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=60</td><td>distance_m=320.7075 · distance_px=400.8843 · snap_failed=false · road_path_781d76.geojson</td></tr><tr><td>60</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=60</td><td>distance_m=277.4977 · distance_px=346.8721 · snap_failed=false · road_path_781d76.geojson</td></tr><tr><td>61</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=60</td><td>distance_m=479.7524 · distance_px=599.6905 · snap_failed=false · road_path_781d76.geojson</td></tr><tr><td>62</td><td><code>vec.graph_shortest_path</code></td><td>end={…}, graph_path=road_graph_6595df.graphml, pixel_size_m=0.8, snap_buffer_px=40</td><td>distance_m=465.7642 · distance_px=582.2052 · snap_failed=false · road_path_781d76.geojson</td></tr><tr><td>63</td><td><code>calc.point_distance</code></td><td>point_a={…}, point_b={…}, pixel_size_m=0.8</td><td>distance_m=49.1203 · distance_px=61.4003</td></tr><tr><td>64</td><td><code>calc.sub</code></td><td>a=835.591890379408, b=580.14784322619</td><td>（无关键数值返回）</td></tr><tr><td>65</td><td><code>calc.div</code></td><td>a=835.591890379408, b=580.14784322619</td><td>（无关键数值返回）</td></tr><tr><td>66</td><td><code>vis.route_map</code></td><td>base_image_path=hurricane_matthew_00000065_post.png, class_labels={…}, end_point={…}, overlay_mask_path=seg_road_damage_mask_dbc22d.png</td><td>route_map_6162a2ef.png</td></tr></tbody></table></div>
+<details><summary>展开逐调用实际参数与返回摘要（66次，每次均注明工具内容）</summary><details><summary>01　seg_road_damage(pre_image_path, post_image_path)</summary><p class="muted">工具内容：输入灾前/灾后光学影像，输出道路损伤掩膜：1=完好、2=淹没、3=碎屑阻断；标称分辨率0.5–1.0 m。</p><h4>实际参数</h4><pre>{
+  &quot;pre_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/pre/hurricane_matthew_00000065_pre.png&quot;,
+  &quot;post_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_matthew_00000065_post.png&quot;
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;seg.road_damage&quot;,
+  &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/seg_road_damage_mask_dbc22d.png&quot;,
+  &quot;classes&quot;: {
+    &quot;1&quot;: &quot;intact&quot;,
+    &quot;2&quot;: &quot;flooded&quot;,
+    &quot;3&quot;: &quot;debris blocked&quot;
+  },
+  &quot;_meta&quot;: {
+    &quot;question_id&quot;: &quot;hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0&quot;,
+    &quot;worker_id&quot;: 0,
+    &quot;pid&quot;: 9132,
+    &quot;gpu_slot&quot;: 0,
+    &quot;lock_wait_ms&quot;: 0,
+    &quot;forward_ms&quot;: 3216.71
+  }
+}</pre></details><details><summary>02　vec_road_centerline_extraction(mask_path, intact_classes, damaged_classes)</summary><p class="muted">工具内容：对道路掩膜骨架化提取中心线GeoJSON LineString；须给intact/damaged类别列表；边保留损伤属性。</p><h4>实际参数</h4><pre>{
+  &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/seg_road_damage_mask_dbc22d.png&quot;,
+  &quot;intact_classes&quot;: [
+    1
+  ],
+  &quot;damaged_classes&quot;: [
+    2,
+    3
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.road_centerline_extraction&quot;,
+  &quot;centerline_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_centerline_ad66fb.geojson&quot;,
+  &quot;input_mask&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/seg_road_damage_mask_dbc22d.png&quot;,
+  &quot;edge_count&quot;: 891
+}</pre></details><details><summary>03　vec_build_graph(centerline_path)</summary><p class="muted">工具内容：中心线端点转节点、线段转边，构建路网GraphML；边携带像素序列与长度。</p><h4>实际参数</h4><pre>{
+  &quot;centerline_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_centerline_ad66fb.geojson&quot;
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.build_graph&quot;,
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;node_count&quot;: 893,
+  &quot;edge_count&quot;: 891,
+  &quot;input_centerline&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_centerline_ad66fb.geojson&quot;
+}</pre></details><details><summary>04　vec_graph_shortest_path(graph_path, start, end, pixel_size_m)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;start&quot;: [
+    132,
+    770
+  ],
+  &quot;end&quot;: [
+    835,
+    592
+  ],
+  &quot;pixel_size_m&quot;: 0.8
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: null,
+  &quot;distance_m&quot;: null,
+  &quot;path_pixels&quot;: [],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_cc64ea.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    135,
+    773
+  ],
+  &quot;snapped_end&quot;: [
+    837,
+    595
+  ],
+  &quot;snapped_on_damaged&quot;: false,
+  &quot;snap_failed&quot;: false
+}</pre></details><details><summary>05　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    835,
+    592
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 60,
+  &quot;start&quot;: [
+    132,
+    770
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: null,
+  &quot;distance_m&quot;: null,
+  &quot;path_pixels&quot;: [],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_cc64ea.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    135,
+    773
+  ],
+  &quot;snapped_end&quot;: [
+    837,
+    595
+  ],
+  &quot;snapped_on_damaged&quot;: false,
+  &quot;snap_failed&quot;: false
+}</pre></details><details><summary>06　vec_road_centerline_extraction(intact_classes, mask_path)</summary><p class="muted">工具内容：对道路掩膜骨架化提取中心线GeoJSON LineString；须给intact/damaged类别列表；边保留损伤属性。</p><h4>实际参数</h4><pre>{
+  &quot;intact_classes&quot;: [
+    1,
+    2,
+    3
+  ],
+  &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/seg_road_damage_mask_dbc22d.png&quot;
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.road_centerline_extraction&quot;,
+  &quot;centerline_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_centerline_ad66fb.geojson&quot;,
+  &quot;input_mask&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/seg_road_damage_mask_dbc22d.png&quot;,
+  &quot;edge_count&quot;: 891
+}</pre></details><details><summary>07　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    480,
+    680
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 30,
+  &quot;start&quot;: [
+    132,
+    770
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: null,
+  &quot;distance_m&quot;: null,
+  &quot;path_pixels&quot;: [],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_cc64ea.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    132,
+    770
+  ],
+  &quot;snapped_end&quot;: [
+    480,
+    680
+  ],
+  &quot;snapped_on_damaged&quot;: true,
+  &quot;snap_failed&quot;: true
+}</pre></details><details><summary>08　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    480,
+    680
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 30,
+  &quot;start&quot;: [
+    835,
+    592
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: null,
+  &quot;distance_m&quot;: null,
+  &quot;path_pixels&quot;: [],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_cc64ea.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    835,
+    592
+  ],
+  &quot;snapped_end&quot;: [
+    480,
+    680
+  ],
+  &quot;snapped_on_damaged&quot;: true,
+  &quot;snap_failed&quot;: true
+}</pre></details><details><summary>09　vec_road_centerline_extraction(damaged_classes, intact_classes, mask_path)</summary><p class="muted">工具内容：对道路掩膜骨架化提取中心线GeoJSON LineString；须给intact/damaged类别列表；边保留损伤属性。</p><h4>实际参数</h4><pre>{
+  &quot;damaged_classes&quot;: [
+    3
+  ],
+  &quot;intact_classes&quot;: [
+    1,
+    2
+  ],
+  &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/seg_road_damage_mask_dbc22d.png&quot;
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.road_centerline_extraction&quot;,
+  &quot;centerline_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_centerline_ad66fb.geojson&quot;,
+  &quot;input_mask&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/seg_road_damage_mask_dbc22d.png&quot;,
+  &quot;edge_count&quot;: 891
+}</pre></details><details><summary>10　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    235,
+    748
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 15,
+  &quot;start&quot;: [
+    135,
+    773
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: null,
+  &quot;distance_m&quot;: null,
+  &quot;path_pixels&quot;: [],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_cc64ea.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    135,
+    773
+  ],
+  &quot;snapped_end&quot;: [
+    235,
+    748
+  ],
+  &quot;snapped_on_damaged&quot;: true,
+  &quot;snap_failed&quot;: true
+}</pre></details><details><summary>11　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    837,
+    595
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 15,
+  &quot;start&quot;: [
+    735,
+    614
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: null,
+  &quot;distance_m&quot;: null,
+  &quot;path_pixels&quot;: [],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_cc64ea.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    735,
+    614
+  ],
+  &quot;snapped_end&quot;: [
+    837,
+    595
+  ],
+  &quot;snapped_on_damaged&quot;: true,
+  &quot;snap_failed&quot;: true
+}</pre></details><details><summary>12　vec_build_graph(centerline_path)</summary><p class="muted">工具内容：中心线端点转节点、线段转边，构建路网GraphML；边携带像素序列与长度。</p><h4>实际参数</h4><pre>{
+  &quot;centerline_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_centerline_ad66fb.geojson&quot;
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.build_graph&quot;,
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;node_count&quot;: 893,
+  &quot;edge_count&quot;: 891,
+  &quot;input_centerline&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_centerline_ad66fb.geojson&quot;
+}</pre></details><details><summary>13　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    835,
+    592
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 10,
+  &quot;start&quot;: [
+    132,
+    770
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: null,
+  &quot;distance_m&quot;: null,
+  &quot;path_pixels&quot;: [],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_cc64ea.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    135,
+    773
+  ],
+  &quot;snapped_end&quot;: [
+    837,
+    595
+  ],
+  &quot;snapped_on_damaged&quot;: false,
+  &quot;snap_failed&quot;: false
+}</pre></details><details><summary>14　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    592,
+    835
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 10,
+  &quot;start&quot;: [
+    770,
+    132
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: null,
+  &quot;distance_m&quot;: null,
+  &quot;path_pixels&quot;: [],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_cc64ea.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    770,
+    132
+  ],
+  &quot;snapped_end&quot;: [
+    592,
+    835
+  ],
+  &quot;snapped_on_damaged&quot;: true,
+  &quot;snap_failed&quot;: true
+}</pre></details><details><summary>15　seg_road_damage(post_image_path, pre_image_path)</summary><p class="muted">工具内容：输入灾前/灾后光学影像，输出道路损伤掩膜：1=完好、2=淹没、3=碎屑阻断；标称分辨率0.5–1.0 m。</p><h4>实际参数</h4><pre>{
+  &quot;post_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_matthew_00000065_post.png&quot;,
+  &quot;pre_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/pre/hurricane_matthew_00000065_pre.png&quot;
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;seg.road_damage&quot;,
+  &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/seg_road_damage_mask_dbc22d.png&quot;,
+  &quot;classes&quot;: {
+    &quot;1&quot;: &quot;intact&quot;,
+    &quot;2&quot;: &quot;flooded&quot;,
+    &quot;3&quot;: &quot;debris blocked&quot;
+  },
+  &quot;_meta&quot;: {
+    &quot;question_id&quot;: &quot;hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0&quot;,
+    &quot;worker_id&quot;: 0,
+    &quot;pid&quot;: 9716,
+    &quot;gpu_slot&quot;: 0,
+    &quot;lock_wait_ms&quot;: 0,
+    &quot;forward_ms&quot;: 2967.09
+  }
+}</pre></details><details><summary>16　calc_point_distance(point_a, point_b, pixel_size_m)</summary><p class="muted">工具内容：两个像素点[row,col]间的欧氏直线距离（不检查道路连通性）；返回distance_px与distance_m。</p><h4>实际参数</h4><pre>{
+  &quot;point_a&quot;: [
+    132,
+    770
+  ],
+  &quot;point_b&quot;: [
+    835,
+    592
+  ],
+  &quot;pixel_size_m&quot;: 0.8
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;calc.point_distance&quot;,
+  &quot;point_a&quot;: [
+    132,
+    770
+  ],
+  &quot;point_b&quot;: [
+    835,
+    592
+  ],
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;distance_px&quot;: 725.1848040327376,
+  &quot;distance_m&quot;: 580.14784322619
+}</pre></details><details><summary>17　vis_route_map(base_image_path, path_pixels, start_point, end_point, overlay_mask_path, class_labels, title)</summary><p class="muted">工具内容：在底图上渲染最短路路线，可叠加损伤掩膜；返回output_path。</p><h4>实际参数</h4><pre>{
+  &quot;base_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_matthew_00000065_post.png&quot;,
+  &quot;path_pixels&quot;: [],
+  &quot;start_point&quot;: [
+    132,
+    770
+  ],
+  &quot;end_point&quot;: [
+    835,
+    592
+  ],
+  &quot;overlay_mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/seg_road_damage_mask_dbc22d.png&quot;,
+  &quot;class_labels&quot;: {
+    &quot;1&quot;: &quot;intact&quot;,
+    &quot;2&quot;: &quot;flooded&quot;,
+    &quot;3&quot;: &quot;debris blocked&quot;
+  },
+  &quot;title&quot;: &quot;Situation Map: Road Damage &amp; Endpoints&quot;
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vis.route_map&quot;,
+  &quot;output_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/route_map_35757a47.png&quot;,
+  &quot;path_point_count&quot;: 0,
+  &quot;start_point&quot;: [
+    132,
+    770
+  ],
+  &quot;end_point&quot;: [
+    835,
+    592
+  ],
+  &quot;point_marker_labels&quot;: [
+    &quot;Route start&quot;,
+    &quot;Route end&quot;
+  ],
+  &quot;has_overlay&quot;: true,
+  &quot;legend_items&quot;: [
+    &quot;intact&quot;,
+    &quot;intact route&quot;,
+    &quot;route start&quot;,
+    &quot;route end&quot;
+  ]
+}</pre></details><details><summary>18　model_summarize(image_paths, task_question, trajectory)</summary><p class="muted">工具内容：调用LLM基于任务问题与工具轨迹生成灾情摘要；本实验仅传入结构化证据文本，不直接读取图像像素。</p><h4>实际参数</h4><pre>{
+  &quot;image_paths&quot;: [
+    &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/route_map_35757a47.png&quot;
+  ],
+  &quot;task_question&quot;: &quot;This is a post-disaster satellite situation map (hurricane Matthew, Jacksonville FL; 0.8 m/px) with a road damage mask overlay: class 1=intact, 2=flooded, 3=debris blocked. Start marker is at pixel (r…（截断展示）&quot;,
+  &quot;trajectory&quot;: [
+    {
+      &quot;step&quot;: &quot;seg_road_damage&quot;,
+      &quot;result&quot;: {
+        &quot;classes&quot;: {
+          &quot;1&quot;: &quot;intact&quot;,
+          &quot;2&quot;: &quot;flooded&quot;,
+          &quot;3&quot;: &quot;debris blocked&quot;
+        }
+      }
+    },
+    {
+      &quot;step&quot;: &quot;vec_graph_shortest_path&quot;,
+      &quot;result&quot;: {
+        &quot;distance_px&quot;: null,
+        &quot;snapped_start&quot;: [
+          135,
+          773
+        ],
+        &quot;snapped_end&quot;: [
+          837,
+          595
+        ],
+        &quot;note&quot;: &quot;no intact path found; graph splits into 2 components&quot;
+      }
+    },
+    {
+      &quot;step&quot;: &quot;calc_point_distance&quot;,
+      &quot;result&quot;: {
+        &quot;distance_px&quot;: 725.18,
+        &quot;distance_m&quot;: 580.15
+      }
+    }
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;summary&quot;: &quot;Only the situation-map filename and marker pixel coordinates were provided; no image pixels, road-damage mask observations, or trajectory statistics were supplied. The markers are about 725 px apart, …（截断展示）&quot;,
+  &quot;image_observations&quot;: [
+    &quot;route_map_35757a47.png is referenced as a post-hurricane Matthew Jacksonville road-damage situation map, but no visual content is attached to this request.&quot;,
+    &quot;The only usable map evidence is the marker geometry: start at row 132, col 770 and end at row 835, col 592.&quot;,
+    &quot;No road-class mask values, counts, segment lengths, or visual route traces were supplied.&quot;
+  ],
+  &quot;key_findings&quot;: [
+    &quot;Straight-line marker separation is approximately 725 px, equivalent to about 580 m at 0.8 m/px; this is not a road-following distance.&quot;,
+    &quot;The end marker lies 703 rows south and 178 columns west of the start, a down-left/SSW direction if the image is north-up.&quot;,
+    &quot;The orientation of the main diagonal roads cannot be determined from the supplied non-image evidence.&quot;,
+    &quot;The presence, extent, and connectivity impact of flooded or debris-blocked road segments cannot be determined, so it is unknown whether they interrupt the roads linking the start and end markers.&quot;,
+    &quot;The shortest sensible road-following route between the markers cannot be specified from the available evidence.&quot;
+  ],
+  &quot;statistics&quot;: {
+    &quot;start_row&quot;: 132,
+    &quot;start_col&quot;: 770,
+    &quot;end_row&quot;: 835,
+    &quot;end_col&quot;: 592,
+    &quot;row_delta&quot;: 703,
+    &quot;col_delta&quot;: -178,
+    &quot;straight_line_pixels&quot;: 725.2,
+    &quot;straight_line_meters&quot;: 580.2
+  },
+  &quot;recommendations&quot;: [
+    &quot;Load or re-review the actual route_map_35757a47.png and road-damage mask to identify the diagonal road orientations and intact corridors.&quot;,
+    &quot;Verify candidate start-to-end corridors against flooded and debris-blocked segments before using them for responder routing.&quot;,
+    &quot;Until the map is available, treat the direct down-left corridor as unverified and plan conservative detours rather than assuming passability.&quot;
+  ],
+  &quot;confidence&quot;: &quot;low&quot;,
+  &quot;tool&quot;: &quot;model.summarize&quot;,
+  &quot;model&quot;: &quot;deepseek-v4.1-flash&quot;,
+  &quot;image_input_count&quot;: 0,
+  &quot;image_source_count&quot;: 1,
+  &quot;summary_input_mode&quot;: &quot;structured_tool_evidence_text&quot;,
+  &quot;runtime_adapter&quot;: &quot;external_deepseek_t5_20261209&quot;
+}</pre></details><details><summary>19　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    132,
+    770
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 20,
+  &quot;start&quot;: [
+    200,
+    800
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: null,
+  &quot;distance_m&quot;: null,
+  &quot;path_pixels&quot;: [],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_cc64ea.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    200,
+    800
+  ],
+  &quot;snapped_end&quot;: [
+    132,
+    770
+  ],
+  &quot;snapped_on_damaged&quot;: true,
+  &quot;snap_failed&quot;: true
+}</pre></details><details><summary>20　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    132,
+    770
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 20,
+  &quot;start&quot;: [
+    250,
+    820
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: null,
+  &quot;distance_m&quot;: null,
+  &quot;path_pixels&quot;: [],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_cc64ea.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    250,
+    820
+  ],
+  &quot;snapped_end&quot;: [
+    132,
+    770
+  ],
+  &quot;snapped_on_damaged&quot;: true,
+  &quot;snap_failed&quot;: true
+}</pre></details><details><summary>21　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    132,
+    770
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 20,
+  &quot;start&quot;: [
+    300,
+    840
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: null,
+  &quot;distance_m&quot;: null,
+  &quot;path_pixels&quot;: [],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_cc64ea.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    300,
+    840
+  ],
+  &quot;snapped_end&quot;: [
+    132,
+    770
+  ],
+  &quot;snapped_on_damaged&quot;: true,
+  &quot;snap_failed&quot;: true
+}</pre></details><details><summary>22　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    835,
+    592
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 20,
+  &quot;start&quot;: [
+    750,
+    560
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: null,
+  &quot;distance_m&quot;: null,
+  &quot;path_pixels&quot;: [],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_cc64ea.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    750,
+    560
+  ],
+  &quot;snapped_end&quot;: [
+    835,
+    592
+  ],
+  &quot;snapped_on_damaged&quot;: true,
+  &quot;snap_failed&quot;: true
+}</pre></details><details><summary>23　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    835,
+    592
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 20,
+  &quot;start&quot;: [
+    700,
+    540
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: null,
+  &quot;distance_m&quot;: null,
+  &quot;path_pixels&quot;: [],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_cc64ea.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    700,
+    540
+  ],
+  &quot;snapped_end&quot;: [
+    835,
+    592
+  ],
+  &quot;snapped_on_damaged&quot;: true,
+  &quot;snap_failed&quot;: true
+}</pre></details><details><summary>24　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    835,
+    592
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 20,
+  &quot;start&quot;: [
+    650,
+    520
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: null,
+  &quot;distance_m&quot;: null,
+  &quot;path_pixels&quot;: [],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_cc64ea.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    650,
+    520
+  ],
+  &quot;snapped_end&quot;: [
+    835,
+    592
+  ],
+  &quot;snapped_on_damaged&quot;: true,
+  &quot;snap_failed&quot;: true
+}</pre></details><details><summary>25　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    132,
+    770
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 100,
+  &quot;start&quot;: [
+    350,
+    750
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: 298.03152929209,
+  &quot;distance_m&quot;: 238.42522343367202,
+  &quot;path_pixels&quot;: [
+    [
+      343,
+      759
+    ],
+    [
+      342,
+      759
+    ],
+    [
+      341,
+      758
+    ],
+    [
+      340,
+      757
+    ],
+    [
+      339,
+      756
+    ],
+    [
+      338,
+      756
+    ],
+    [
+      337,
+      755
+    ],
+    [
+      336,
+      754
+    ],
+    &quot;…（共234项，完整见 report_data.json）&quot;
+  ],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_781d76.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    343,
+    759
+  ],
+  &quot;snapped_end&quot;: [
+    135,
+    773
+  ],
+  &quot;snapped_on_damaged&quot;: false,
+  &quot;snap_failed&quot;: false
+}</pre></details><details><summary>26　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    132,
+    770
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 100,
+  &quot;start&quot;: [
+    500,
+    700
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: null,
+  &quot;distance_m&quot;: null,
+  &quot;path_pixels&quot;: [],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_cc64ea.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    506,
+    723
+  ],
+  &quot;snapped_end&quot;: [
+    135,
+    773
+  ],
+  &quot;snapped_on_damaged&quot;: false,
+  &quot;snap_failed&quot;: false
+}</pre></details><details><summary>27　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    132,
+    770
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 100,
+  &quot;start&quot;: [
+    600,
+    650
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: null,
+  &quot;distance_m&quot;: null,
+  &quot;path_pixels&quot;: [],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_cc64ea.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    651,
+    586
+  ],
+  &quot;snapped_end&quot;: [
+    135,
+    773
+  ],
+  &quot;snapped_on_damaged&quot;: false,
+  &quot;snap_failed&quot;: false
+}</pre></details><details><summary>28　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    132,
+    770
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 100,
+  &quot;start&quot;: [
+    700,
+    600
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: null,
+  &quot;distance_m&quot;: null,
+  &quot;path_pixels&quot;: [],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_cc64ea.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    688,
+    613
+  ],
+  &quot;snapped_end&quot;: [
+    135,
+    773
+  ],
+  &quot;snapped_on_damaged&quot;: false,
+  &quot;snap_failed&quot;: false
+}</pre></details><details><summary>29　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    132,
+    770
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 100,
+  &quot;start&quot;: [
+    800,
+    580
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: null,
+  &quot;distance_m&quot;: null,
+  &quot;path_pixels&quot;: [],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_cc64ea.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    833,
+    601
+  ],
+  &quot;snapped_end&quot;: [
+    135,
+    773
+  ],
+  &quot;snapped_on_damaged&quot;: false,
+  &quot;snap_failed&quot;: false
+}</pre></details><details><summary>30　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    132,
+    770
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 100,
+  &quot;start&quot;: [
+    450,
+    860
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: 452.8965363430197,
+  &quot;distance_m&quot;: 362.31722907441576,
+  &quot;path_pixels&quot;: [
+    [
+      461,
+      848
+    ],
+    [
+      460,
+      847
+    ],
+    [
+      459,
+      846
+    ],
+    [
+      458,
+      845
+    ],
+    [
+      457,
+      844
+    ],
+    [
+      456,
+      844
+    ],
+    [
+      455,
+      843
+    ],
+    [
+      454,
+      842
+    ],
+    &quot;…（共352项，完整见 report_data.json）&quot;
+  ],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_781d76.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    461,
+    848
+  ],
+  &quot;snapped_end&quot;: [
+    135,
+    773
+  ],
+  &quot;snapped_on_damaged&quot;: false,
+  &quot;snap_failed&quot;: false
+}</pre></details><details><summary>31　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    132,
+    770
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 100,
+  &quot;start&quot;: [
+    480,
+    880
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: 486.18080759041965,
+  &quot;distance_m&quot;: 388.94464607233573,
+  &quot;path_pixels&quot;: [
+    [
+      486,
+      868
+    ],
+    [
+      485,
+      867
+    ],
+    [
+      484,
+      866
+    ],
+    [
+      483,
+      865
+    ],
+    [
+      482,
+      864
+    ],
+    [
+      481,
+      863
+    ],
+    [
+      480,
+      862
+    ],
+    [
+      479,
+      862
+    ],
+    &quot;…（共377项，完整见 report_data.json）&quot;
+  ],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_781d76.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    486,
+    868
+  ],
+  &quot;snapped_end&quot;: [
+    135,
+    773
+  ],
+  &quot;snapped_on_damaged&quot;: false,
+  &quot;snap_failed&quot;: false
+}</pre></details><details><summary>32　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    132,
+    770
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 100,
+  &quot;start&quot;: [
+    520,
+    880
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: 520.8792924001897,
+  &quot;distance_m&quot;: 416.7034339201518,
+  &quot;path_pixels&quot;: [
+    [
+      512,
+      889
+    ],
+    [
+      511,
+      888
+    ],
+    [
+      510,
+      888
+    ],
+    [
+      509,
+      887
+    ],
+    [
+      508,
+      887
+    ],
+    [
+      507,
+      886
+    ],
+    [
+      506,
+      886
+    ],
+    [
+      505,
+      885
+    ],
+    &quot;…（共403项，完整见 report_data.json）&quot;
+  ],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_781d76.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    512,
+    889
+  ],
+  &quot;snapped_end&quot;: [
+    135,
+    773
+  ],
+  &quot;snapped_on_damaged&quot;: false,
+  &quot;snap_failed&quot;: false
+}</pre></details><details><summary>33　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    132,
+    770
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 100,
+  &quot;start&quot;: [
+    500,
+    820
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: null,
+  &quot;distance_m&quot;: null,
+  &quot;path_pixels&quot;: [],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_cc64ea.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    502,
+    818
+  ],
+  &quot;snapped_end&quot;: [
+    135,
+    773
+  ],
+  &quot;snapped_on_damaged&quot;: false,
+  &quot;snap_failed&quot;: false
+}</pre></details><details><summary>34　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    132,
+    770
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 100,
+  &quot;start&quot;: [
+    460,
+    780
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: null,
+  &quot;distance_m&quot;: null,
+  &quot;path_pixels&quot;: [],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_cc64ea.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    457,
+    782
+  ],
+  &quot;snapped_end&quot;: [
+    135,
+    773
+  ],
+  &quot;snapped_on_damaged&quot;: false,
+  &quot;snap_failed&quot;: false
+}</pre></details><details><summary>35　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    132,
+    770
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 100,
+  &quot;start&quot;: [
+    430,
+    800
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: 399.6417023471798,
+  &quot;distance_m&quot;: 319.71336187774386,
+  &quot;path_pixels&quot;: [
+    [
+      421,
+      816
+    ],
+    [
+      420,
+      816
+    ],
+    [
+      419,
+      815
+    ],
+    [
+      418,
+      814
+    ],
+    [
+      417,
+      813
+    ],
+    [
+      416,
+      812
+    ],
+    [
+      415,
+      812
+    ],
+    [
+      414,
+      811
+    ],
+    &quot;…（共312项，完整见 report_data.json）&quot;
+  ],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_781d76.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    421,
+    816
+  ],
+  &quot;snapped_end&quot;: [
+    135,
+    773
+  ],
+  &quot;snapped_on_damaged&quot;: false,
+  &quot;snap_failed&quot;: false
+}</pre></details><details><summary>36　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    132,
+    770
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 100,
+  &quot;start&quot;: [
+    540,
+    840
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: null,
+  &quot;distance_m&quot;: null,
+  &quot;path_pixels&quot;: [],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_cc64ea.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    536,
+    843
+  ],
+  &quot;snapped_end&quot;: [
+    135,
+    773
+  ],
+  &quot;snapped_on_damaged&quot;: false,
+  &quot;snap_failed&quot;: false
+}</pre></details><details><summary>37　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    835,
+    592
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 100,
+  &quot;start&quot;: [
+    502,
+    818
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: null,
+  &quot;distance_m&quot;: null,
+  &quot;path_pixels&quot;: [],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_cc64ea.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    502,
+    818
+  ],
+  &quot;snapped_end&quot;: [
+    837,
+    595
+  ],
+  &quot;snapped_on_damaged&quot;: false,
+  &quot;snap_failed&quot;: false
+}</pre></details><details><summary>38　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    835,
+    592
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 100,
+  &quot;start&quot;: [
+    536,
+    843
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: null,
+  &quot;distance_m&quot;: null,
+  &quot;path_pixels&quot;: [],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_cc64ea.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    536,
+    843
+  ],
+  &quot;snapped_end&quot;: [
+    837,
+    595
+  ],
+  &quot;snapped_on_damaged&quot;: false,
+  &quot;snap_failed&quot;: false
+}</pre></details><details><summary>39　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    835,
+    592
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 100,
+  &quot;start&quot;: [
+    457,
+    782
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: null,
+  &quot;distance_m&quot;: null,
+  &quot;path_pixels&quot;: [],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_cc64ea.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    457,
+    782
+  ],
+  &quot;snapped_end&quot;: [
+    837,
+    595
+  ],
+  &quot;snapped_on_damaged&quot;: false,
+  &quot;snap_failed&quot;: false
+}</pre></details><details><summary>40　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    835,
+    592
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 100,
+  &quot;start&quot;: [
+    506,
+    723
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: null,
+  &quot;distance_m&quot;: null,
+  &quot;path_pixels&quot;: [],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_cc64ea.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    506,
+    723
+  ],
+  &quot;snapped_end&quot;: [
+    837,
+    595
+  ],
+  &quot;snapped_on_damaged&quot;: false,
+  &quot;snap_failed&quot;: false
+}</pre></details><details><summary>41　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    835,
+    592
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 100,
+  &quot;start&quot;: [
+    651,
+    586
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: 276.7888886049799,
+  &quot;distance_m&quot;: 221.43111088398393,
+  &quot;path_pixels&quot;: [
+    [
+      651,
+      586
+    ],
+    [
+      652,
+      586
+    ],
+    [
+      653,
+      587
+    ],
+    [
+      654,
+      588
+    ],
+    [
+      655,
+      589
+    ],
+    [
+      656,
+      589
+    ],
+    [
+      657,
+      590
+    ],
+    [
+      658,
+      591
+    ],
+    &quot;…（共214项，完整见 report_data.json）&quot;
+  ],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_781d76.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    651,
+    586
+  ],
+  &quot;snapped_end&quot;: [
+    837,
+    595
+  ],
+  &quot;snapped_on_damaged&quot;: false,
+  &quot;snap_failed&quot;: false
+}</pre></details><details><summary>42　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    835,
+    592
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 100,
+  &quot;start&quot;: [
+    688,
+    613
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: 228.60512242098991,
+  &quot;distance_m&quot;: 182.88409793679193,
+  &quot;path_pixels&quot;: [
+    [
+      688,
+      613
+    ],
+    [
+      689,
+      614
+    ],
+    [
+      690,
+      615
+    ],
+    [
+      691,
+      616
+    ],
+    [
+      692,
+      617
+    ],
+    [
+      693,
+      618
+    ],
+    [
+      694,
+      619
+    ],
+    [
+      695,
+      620
+    ],
+    &quot;…（共177项，完整见 report_data.json）&quot;
+  ],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_781d76.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    688,
+    613
+  ],
+  &quot;snapped_end&quot;: [
+    837,
+    595
+  ],
+  &quot;snapped_on_damaged&quot;: false,
+  &quot;snap_failed&quot;: false
+}</pre></details><details><summary>43　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    536,
+    843
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 60,
+  &quot;start&quot;: [
+    506,
+    723
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: null,
+  &quot;distance_m&quot;: null,
+  &quot;path_pixels&quot;: [],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_cc64ea.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    506,
+    723
+  ],
+  &quot;snapped_end&quot;: [
+    536,
+    843
+  ],
+  &quot;snapped_on_damaged&quot;: false,
+  &quot;snap_failed&quot;: false
+}</pre></details><details><summary>44　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    502,
+    818
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 60,
+  &quot;start&quot;: [
+    457,
+    782
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: 59.91168824532001,
+  &quot;distance_m&quot;: 47.92935059625601,
+  &quot;path_pixels&quot;: [
+    [
+      457,
+      782
+    ],
+    [
+      458,
+      783
+    ],
+    [
+      459,
+      784
+    ],
+    [
+      460,
+      785
+    ],
+    [
+      461,
+      785
+    ],
+    [
+      462,
+      786
+    ],
+    [
+      463,
+      786
+    ],
+    [
+      464,
+      787
+    ],
+    &quot;…（共46项，完整见 report_data.json）&quot;
+  ],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_781d76.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    457,
+    782
+  ],
+  &quot;snapped_end&quot;: [
+    502,
+    818
+  ],
+  &quot;snapped_on_damaged&quot;: false,
+  &quot;snap_failed&quot;: false
+}</pre></details><details><summary>45　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    835,
+    592
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 100,
+  &quot;start&quot;: [
+    600,
+    780
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: null,
+  &quot;distance_m&quot;: null,
+  &quot;path_pixels&quot;: [],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_cc64ea.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    592,
+    790
+  ],
+  &quot;snapped_end&quot;: [
+    837,
+    595
+  ],
+  &quot;snapped_on_damaged&quot;: false,
+  &quot;snap_failed&quot;: false
+}</pre></details><details><summary>46　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    835,
+    592
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 100,
+  &quot;start&quot;: [
+    640,
+    740
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: null,
+  &quot;distance_m&quot;: null,
+  &quot;path_pixels&quot;: [],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_cc64ea.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    602,
+    796
+  ],
+  &quot;snapped_end&quot;: [
+    837,
+    595
+  ],
+  &quot;snapped_on_damaged&quot;: false,
+  &quot;snap_failed&quot;: false
+}</pre></details><details><summary>47　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    835,
+    592
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 100,
+  &quot;start&quot;: [
+    680,
+    700
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: null,
+  &quot;distance_m&quot;: null,
+  &quot;path_pixels&quot;: [],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_cc64ea.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    702,
+    677
+  ],
+  &quot;snapped_end&quot;: [
+    837,
+    595
+  ],
+  &quot;snapped_on_damaged&quot;: false,
+  &quot;snap_failed&quot;: false
+}</pre></details><details><summary>48　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    835,
+    592
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 100,
+  &quot;start&quot;: [
+    560,
+    700
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: null,
+  &quot;distance_m&quot;: null,
+  &quot;path_pixels&quot;: [],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_cc64ea.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    529,
+    741
+  ],
+  &quot;snapped_end&quot;: [
+    837,
+    595
+  ],
+  &quot;snapped_on_damaged&quot;: false,
+  &quot;snap_failed&quot;: false
+}</pre></details><details><summary>49　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    835,
+    592
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 60,
+  &quot;start&quot;: [
+    700,
+    640
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: 199.73506473595995,
+  &quot;distance_m&quot;: 159.78805178876797,
+  &quot;path_pixels&quot;: [
+    [
+      708,
+      633
+    ],
+    [
+      709,
+      634
+    ],
+    [
+      710,
+      635
+    ],
+    [
+      711,
+      636
+    ],
+    [
+      712,
+      636
+    ],
+    [
+      713,
+      637
+    ],
+    [
+      714,
+      637
+    ],
+    [
+      715,
+      638
+    ],
+    &quot;…（共156项，完整见 report_data.json）&quot;
+  ],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_781d76.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    708,
+    633
+  ],
+  &quot;snapped_end&quot;: [
+    837,
+    595
+  ],
+  &quot;snapped_on_damaged&quot;: false,
+  &quot;snap_failed&quot;: false
+}</pre></details><details><summary>50　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    835,
+    592
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 60,
+  &quot;start&quot;: [
+    720,
+    610
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: 210.63455967254993,
+  &quot;distance_m&quot;: 168.50764773803996,
+  &quot;path_pixels&quot;: [
+    [
+      701,
+      625
+    ],
+    [
+      701,
+      626
+    ],
+    [
+      702,
+      627
+    ],
+    [
+      703,
+      628
+    ],
+    [
+      704,
+      629
+    ],
+    [
+      705,
+      630
+    ],
+    [
+      706,
+      631
+    ],
+    [
+      707,
+      632
+    ],
+    &quot;…（共164项，完整见 report_data.json）&quot;
+  ],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_781d76.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    701,
+    625
+  ],
+  &quot;snapped_end&quot;: [
+    837,
+    595
+  ],
+  &quot;snapped_on_damaged&quot;: false,
+  &quot;snap_failed&quot;: false
+}</pre></details><details><summary>51　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    835,
+    592
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 60,
+  &quot;start&quot;: [
+    660,
+    560
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: 282.4457428544599,
+  &quot;distance_m&quot;: 225.95659428356794,
+  &quot;path_pixels&quot;: [
+    [
+      647,
+      582
+    ],
+    [
+      648,
+      583
+    ],
+    [
+      649,
+      584
+    ],
+    [
+      650,
+      585
+    ],
+    [
+      651,
+      586
+    ],
+    [
+      652,
+      586
+    ],
+    [
+      653,
+      587
+    ],
+    [
+      654,
+      588
+    ],
+    &quot;…（共218项，完整见 report_data.json）&quot;
+  ],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_781d76.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    647,
+    582
+  ],
+  &quot;snapped_end&quot;: [
+    837,
+    595
+  ],
+  &quot;snapped_on_damaged&quot;: false,
+  &quot;snap_failed&quot;: false
+}</pre></details><details><summary>52　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    835,
+    592
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 60,
+  &quot;start&quot;: [
+    620,
+    640
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: null,
+  &quot;distance_m&quot;: null,
+  &quot;path_pixels&quot;: [],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_cc64ea.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    620,
+    640
+  ],
+  &quot;snapped_end&quot;: [
+    835,
+    592
+  ],
+  &quot;snapped_on_damaged&quot;: true,
+  &quot;snap_failed&quot;: true
+}</pre></details><details><summary>53　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    835,
+    592
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 80,
+  &quot;start&quot;: [
+    620,
+    720
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: null,
+  &quot;distance_m&quot;: null,
+  &quot;path_pixels&quot;: [],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_cc64ea.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    570,
+    773
+  ],
+  &quot;snapped_end&quot;: [
+    837,
+    595
+  ],
+  &quot;snapped_on_damaged&quot;: false,
+  &quot;snap_failed&quot;: false
+}</pre></details><details><summary>54　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    835,
+    592
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 80,
+  &quot;start&quot;: [
+    560,
+    760
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: null,
+  &quot;distance_m&quot;: null,
+  &quot;path_pixels&quot;: [],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_cc64ea.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    558,
+    763
+  ],
+  &quot;snapped_end&quot;: [
+    837,
+    595
+  ],
+  &quot;snapped_on_damaged&quot;: false,
+  &quot;snap_failed&quot;: false
+}</pre></details><details><summary>55　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    132,
+    770
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 60,
+  &quot;start&quot;: [
+    600,
+    546
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: null,
+  &quot;distance_m&quot;: null,
+  &quot;path_pixels&quot;: [],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_cc64ea.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    595,
+    552
+  ],
+  &quot;snapped_end&quot;: [
+    135,
+    773
+  ],
+  &quot;snapped_on_damaged&quot;: false,
+  &quot;snap_failed&quot;: false
+}</pre></details><details><summary>56　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    132,
+    770
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 60,
+  &quot;start&quot;: [
+    560,
+    516
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: null,
+  &quot;distance_m&quot;: null,
+  &quot;path_pixels&quot;: [],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_cc64ea.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    553,
+    523
+  ],
+  &quot;snapped_end&quot;: [
+    135,
+    773
+  ],
+  &quot;snapped_on_damaged&quot;: false,
+  &quot;snap_failed&quot;: false
+}</pre></details><details><summary>57　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    132,
+    770
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 60,
+  &quot;start&quot;: [
+    520,
+    486
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;note&quot;: &quot;No input data available; returning empty result.&quot;,
+  &quot;count&quot;: 0,
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;start&quot;: [
+    520,
+    486
+  ],
+  &quot;end&quot;: [
+    132,
+    770
+  ],
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 60
+}</pre></details><details><summary>58　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    132,
+    770
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 60,
+  &quot;start&quot;: [
+    480,
+    456
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: 541.6782822733697,
+  &quot;distance_m&quot;: 433.3426258186958,
+  &quot;path_pixels&quot;: [
+    [
+      473,
+      463
+    ],
+    [
+      472,
+      463
+    ],
+    [
+      471,
+      462
+    ],
+    [
+      470,
+      461
+    ],
+    [
+      469,
+      460
+    ],
+    [
+      468,
+      459
+    ],
+    [
+      467,
+      458
+    ],
+    [
+      466,
+      457
+    ],
+    &quot;…（共418项，完整见 report_data.json）&quot;
+  ],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_781d76.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    473,
+    463
+  ],
+  &quot;snapped_end&quot;: [
+    135,
+    773
+  ],
+  &quot;snapped_on_damaged&quot;: false,
+  &quot;snap_failed&quot;: false
+}</pre></details><details><summary>59　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    835,
+    592
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 60,
+  &quot;start&quot;: [
+    553,
+    523
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: 400.88434303429005,
+  &quot;distance_m&quot;: 320.7074744274321,
+  &quot;path_pixels&quot;: [
+    [
+      553,
+      523
+    ],
+    [
+      554,
+      524
+    ],
+    [
+      555,
+      525
+    ],
+    [
+      556,
+      526
+    ],
+    [
+      557,
+      526
+    ],
+    [
+      558,
+      527
+    ],
+    [
+      559,
+      528
+    ],
+    [
+      560,
+      529
+    ],
+    &quot;…（共312项，完整见 report_data.json）&quot;
+  ],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_781d76.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    553,
+    523
+  ],
+  &quot;snapped_end&quot;: [
+    837,
+    595
+  ],
+  &quot;snapped_on_damaged&quot;: false,
+  &quot;snap_failed&quot;: false
+}</pre></details><details><summary>60　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    835,
+    592
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 60,
+  &quot;start&quot;: [
+    595,
+    552
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: 346.87214972555995,
+  &quot;distance_m&quot;: 277.497719780448,
+  &quot;path_pixels&quot;: [
+    [
+      595,
+      552
+    ],
+    [
+      596,
+      553
+    ],
+    [
+      597,
+      554
+    ],
+    [
+      598,
+      554
+    ],
+    [
+      599,
+      555
+    ],
+    [
+      600,
+      556
+    ],
+    [
+      601,
+      557
+    ],
+    [
+      602,
+      557
+    ],
+    &quot;…（共270项，完整见 report_data.json）&quot;
+  ],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_781d76.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    595,
+    552
+  ],
+  &quot;snapped_end&quot;: [
+    837,
+    595
+  ],
+  &quot;snapped_on_damaged&quot;: false,
+  &quot;snap_failed&quot;: false
+}</pre></details><details><summary>61　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    132,
+    770
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 60,
+  &quot;start&quot;: [
+    520,
+    486
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: 599.6904755820999,
+  &quot;distance_m&quot;: 479.75238046567995,
+  &quot;path_pixels&quot;: [
+    [
+      519,
+      492
+    ],
+    [
+      518,
+      492
+    ],
+    [
+      517,
+      492
+    ],
+    [
+      516,
+      491
+    ],
+    [
+      515,
+      491
+    ],
+    [
+      514,
+      491
+    ],
+    [
+      513,
+      490
+    ],
+    [
+      512,
+      489
+    ],
+    &quot;…（共464项，完整见 report_data.json）&quot;
+  ],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_781d76.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    519,
+    492
+  ],
+  &quot;snapped_end&quot;: [
+    135,
+    773
+  ],
+  &quot;snapped_on_damaged&quot;: false,
+  &quot;snap_failed&quot;: false
+}</pre></details><details><summary>62　vec_graph_shortest_path(end, graph_path, pixel_size_m, snap_buffer_px, start)</summary><p class="muted">工具内容：在完好路网图上求最短路；起终点[row,col]吸附到最近节点（默认10 px范围），排除受损边；返回distance_px/m与路径GeoJSON，不可达为null。</p><h4>实际参数</h4><pre>{
+  &quot;end&quot;: [
+    132,
+    770
+  ],
+  &quot;graph_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_graph_6595df.graphml&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;snap_buffer_px&quot;: 40,
+  &quot;start&quot;: [
+    500,
+    490
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.graph_shortest_path&quot;,
+  &quot;distance_px&quot;: 582.2051942078799,
+  &quot;distance_m&quot;: 465.76415536630395,
+  &quot;path_pixels&quot;: [
+    [
+      504,
+      486
+    ],
+    [
+      503,
+      485
+    ],
+    [
+      502,
+      484
+    ],
+    [
+      501,
+      483
+    ],
+    [
+      500,
+      482
+    ],
+    [
+      499,
+      481
+    ],
+    [
+      498,
+      481
+    ],
+    [
+      497,
+      480
+    ],
+    &quot;…（共449项，完整见 report_data.json）&quot;
+  ],
+  &quot;path_geojson&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/road_path_781d76.geojson&quot;,
+  &quot;snapped_start&quot;: [
+    504,
+    486
+  ],
+  &quot;snapped_end&quot;: [
+    135,
+    773
+  ],
+  &quot;snapped_on_damaged&quot;: false,
+  &quot;snap_failed&quot;: false
+}</pre></details><details><summary>63　calc_point_distance(point_a, point_b, pixel_size_m)</summary><p class="muted">工具内容：两个像素点[row,col]间的欧氏直线距离（不检查道路连通性）；返回distance_px与distance_m。</p><h4>实际参数</h4><pre>{
+  &quot;point_a&quot;: [
+    504,
+    486
+  ],
+  &quot;point_b&quot;: [
+    553,
+    523
+  ],
+  &quot;pixel_size_m&quot;: 0.8
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;calc.point_distance&quot;,
+  &quot;point_a&quot;: [
+    504,
+    486
+  ],
+  &quot;point_b&quot;: [
+    553,
+    523
+  ],
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;distance_px&quot;: 61.40032573203501,
+  &quot;distance_m&quot;: 49.12026058562801
+}</pre></details><details><summary>64　calc_sub(a, b)</summary><p class="muted">工具内容：减法a−b，返回difference。</p><h4>实际参数</h4><pre>{
+  &quot;a&quot;: 835.591890379408,
+  &quot;b&quot;: 580.14784322619
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;calc.sub&quot;,
+  &quot;difference&quot;: 255.44404715321798,
+  &quot;a&quot;: 835.591890379408,
+  &quot;b&quot;: 580.14784322619
+}</pre></details><details><summary>65　calc_div(a, b)</summary><p class="muted">工具内容：除法a/b，返回ratio。</p><h4>实际参数</h4><pre>{
+  &quot;a&quot;: 835.591890379408,
+  &quot;b&quot;: 580.14784322619
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;calc.div&quot;,
+  &quot;ratio&quot;: 1.440308535377291,
+  &quot;a&quot;: 835.591890379408,
+  &quot;b&quot;: 580.14784322619
+}</pre></details><details><summary>66　vis_route_map(base_image_path, class_labels, end_point, overlay_mask_path, path_pixels, pixel_size_m, start_point, title)</summary><p class="muted">工具内容：在底图上渲染最短路路线，可叠加损伤掩膜；返回output_path。</p><h4>实际参数</h4><pre>{
+  &quot;base_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_matthew_00000065_post.png&quot;,
+  &quot;class_labels&quot;: {
+    &quot;1&quot;: &quot;intact&quot;,
+    &quot;2&quot;: &quot;flooded&quot;,
+    &quot;3&quot;: &quot;debris blocked&quot;
+  },
+  &quot;end_point&quot;: [
+    835,
+    592
+  ],
+  &quot;overlay_mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/seg_road_damage_mask_dbc22d.png&quot;,
+  &quot;path_pixels&quot;: [
+    [
+      135,
+      773
+    ],
+    [
+      136,
+      772
+    ],
+    [
+      137,
+      771
+    ],
+    [
+      138,
+      770
+    ],
+    [
+      139,
+      769
+    ],
+    [
+      140,
+      768
+    ],
+    [
+      141,
+      767
+    ],
+    [
+      142,
+      766
+    ],
+    &quot;…（共770项，完整见 report_data.json）&quot;
+  ],
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;start_point&quot;: [
+    132,
+    770
+  ],
+  &quot;title&quot;: &quot;Rerun Shortest Intact Road Route - Hurricane Matthew (Jacksonville, FL)&quot;
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vis.route_map&quot;,
+  &quot;output_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0/route_map_6162a2ef.png&quot;,
+  &quot;path_point_count&quot;: 770,
+  &quot;start_point&quot;: [
+    132,
+    770
+  ],
+  &quot;end_point&quot;: [
+    835,
+    592
+  ],
+  &quot;point_marker_labels&quot;: [
+    &quot;Route start&quot;,
+    &quot;Route end&quot;
+  ],
+  &quot;has_overlay&quot;: true,
+  &quot;legend_items&quot;: [
+    &quot;intact&quot;,
+    &quot;intact route&quot;,
+    &quot;route start&quot;,
+    &quot;route end&quot;
+  ]
+}</pre></details></details>
+</section>
+<section class="section" id="viz"><div class="section-number">03 / 可视化中间过程</div><h2>从掩膜到报告页，每一步的图像证据</h2>
+<p>以下按实际调用顺序展示本轮生成的图像产物：感知掩膜 → 叠加/损毁图 → 图表 → 一页式报告页。每张图注明产生它的调用序号与工具；附件以 SHA256 核对复制自本轮 agent_run，不借用参考轨迹历史图像。运行结束后的文件；同名覆盖的早期版本不可追溯。</p>
+<div class="gallery"><figure><a href="attachments/1652463bf3_seg_road_damage_mask_dbc22d.png"><img loading="lazy" src="attachments/1652463bf3_seg_road_damage_mask_dbc22d.png" alt="1652463bf3_seg_road_damage_mask_dbc22d.png"></a><figcaption>第1次调用 · <code>seg.road_damage</code> · 道路损伤分割输出掩膜（1=intact、2=flooded、3=debris blocked）<br><span class="mono">1652463bf3_seg_road_damage_mask_dbc22d.png</span></figcaption></figure><figure><a href="attachments/4b54e3bf5b_route_map_35757a47.png"><img loading="lazy" src="attachments/4b54e3bf5b_route_map_35757a47.png" alt="4b54e3bf5b_route_map_35757a47.png"></a><figcaption>第17次调用 · <code>vis.route_map</code> · 路线地图：最短路径叠加于底图<br><span class="mono">4b54e3bf5b_route_map_35757a47.png</span></figcaption></figure><figure><a href="attachments/dd37ce56ac_route_map_6162a2ef.png"><img loading="lazy" src="attachments/dd37ce56ac_route_map_6162a2ef.png" alt="dd37ce56ac_route_map_6162a2ef.png"></a><figcaption>第66次调用 · <code>vis.route_map</code> · 路线地图：最短路径叠加于底图<br><span class="mono">dd37ce56ac_route_map_6162a2ef.png</span></figcaption></figure></div>
+<h3>矢量与表格中间产物</h3><div class="files"><a href="attachments/89552e142d_road_centerline_ad66fb.geojson"><strong>第2次 · vec.road_centerline_extraction</strong><span>89552e142d_road_centerline_ad66fb.geojson</span></a><a href="attachments/c8278ad6b5_road_graph_6595df.graphml"><strong>第3次 · vec.build_graph</strong><span>c8278ad6b5_road_graph_6595df.graphml</span></a><a href="attachments/c658bc8ce1_road_path_cc64ea.geojson"><strong>第4次 · vec.graph_shortest_path</strong><span>c658bc8ce1_road_path_cc64ea.geojson</span></a><a href="attachments/6df8d684ec_road_path_781d76.geojson"><strong>第25次 · vec.graph_shortest_path</strong><span>6df8d684ec_road_path_781d76.geojson</span></a></div>
+<p class="caption">点击任意图片可打开原图；GeoJSON/GraphML/CSV 为对应步骤的矢量与表格证据。</p></section>
+<section class="section" id="audit"><div class="section-number">04 / 独立复核与交付检查</div><h2>答案之外，还核对过什么</h2>
+<p class="subtle">本题 report_data.json 未记录独立数值复核项；下方仅展示文件来源与交付检查。独立复核不等于与参考答案一致。</p>
+<h3>最终答案字段与文件交付</h3>
+<div class="table-scroll"><table><thead><tr><th>字段</th><th>最终答案提交值</th><th>原提示要求</th><th>文件存在</th><th>复制校验</th></tr></thead><tbody><tr><td><code>map_image_path</code></td><td>未提交</td><td>否（ignore）</td><td>无</td><td>—</td></tr><tr><td><code>chart_image_path</code></td><td>未提交</td><td>否（ignore）</td><td>无</td><td>—</td></tr><tr><td><code>report_image_path</code></td><td>未提交</td><td>否（ignore）</td><td>无</td><td>—</td></tr></tbody></table></div>
+<h3>工具异常与摘要来源</h3>
+<p>原始轨迹工具异常/降级记录：0 条；诊断日志异常：0 条。无顶层异常不代表全部子工具成功。</p>
+
+<div class="table-scroll"><table><thead><tr><th>摘要模型</th><th>输入模式</th><th>图像输入</th><th>状态</th></tr></thead><tbody><tr><td>deepseek-v4.1-flash</td><td>structured_tool_evidence_text</td><td>0（来源1）</td><td>正常返回</td></tr></tbody></table></div>
+<p class="subtle">文件来源口径：运行结束后的文件；同名覆盖的早期版本不可追溯</p></section>
+<section class="section" id="reading"><div class="section-number">05 / 结果解读</div><h2>这个数字和这份交付意味着什么</h2>
+<div class="finding"><p>未交付结构化答案。末尾按 465.764155 + 49.120261 + 320.707474 拼出 835.591890 米，其中 49.12 米是 [504,486]→[553,523] 的欧氏直线距离，未经道路图连通性验证。即使数值接近参考 842.95 米，也不能用数值容差代替通行可行性。</p></div>
+<p>共66次工具调用，其中52次为最短路查询。原始起终点的多次查询没有得到完整道路通路，随后不断改中间点和吸附半径，消耗了迭代预算。最终返回“Sorry, need more steps to process this request.”，没有提交结构化答案；官方5个计分字段均为0。这是未交付答案，并非模型接口报错。</p><p>末尾按465.764155 + 49.120261 + 320.707474得到835.591890米，并计算了绕行指标。其中49.120261米来自[504,486]到[553,523]的欧氏直线距离；该段没有经过道路图连通性验证。两段真实路网路径加一段直线桥接，不能证明存在完整、连续的完好道路路线。即使此数值接近842.95米的参考值，也不能用数值容差代替通行可行性。</p><p>确实调用过一次DeepSeek摘要，未发生摘要后端错误；生成了两张路线图。但没有调用柱状图或报告页工具，最终答案也没有引用地图、图表或报告页。工具产物存在与最终交付完成是两个不同检查项。</p><p>本题启动早于逐调用文件快照。多次最短路调用覆盖了同名GeoJSON，故早期返回值以原始轨迹为准，不把最终同名文件当作每一次历史调用的几何证据。</p></section>
+<section class="section" id="evaluation"><div class="section-number">06 / 评分怎样理解</div><h2>官方按字段计分，不验证报告内容</h2>
+<p>官方对每个计分字段按规则给 0/1 分后取平均。连续量默认规则：<code>|预测 − 参考| ≤ 1.0 + 0.2 × |参考|</code>；<code>ignore</code> 字段不计分。本题计分字段 5 个，ignore 字段：<code>narrative_summary</code>、<code>map_image_path</code>、<code>chart_image_path</code>、<code>report_image_path</code>、<code>artifact_image_paths</code>。</p>
+<div class="table-scroll"><table><thead><tr><th>字段</th><th>计分类型</th><th>本次答案</th><th>参考答案</th><th>得分</th></tr></thead><tbody><tr><td><code>route_length_m</code></td><td>scalar_continuous</td><td>未交付</td><td>842.95</td><td>0</td></tr><tr><td><code>straight_line_baseline_m</code></td><td>scalar_continuous</td><td>未交付</td><td>580.1478</td><td>0</td></tr><tr><td><code>detour_penalty_m</code></td><td>scalar_continuous</td><td>未交付</td><td>262.8022</td><td>0</td></tr><tr><td><code>detour_factor</code></td><td>scalar_continuous</td><td>未交付</td><td>1.453</td><td>0</td></tr><tr><td><code>statistics</code></td><td>scalar_dict</td><td>未交付</td><td>{&quot;route_length_m&quot;:842.95,&quot;straight_line_baseline_m&quot;:580.15,&quot;detour_penalty_m&quot;:262.8,&quot;detour_factor&quot;:1.45}</td><td>0</td></tr></tbody></table></div>
+<p class="subtle">参考答案来自数据集；本次答案来自实际运行日志。官方字段评分不读取路线几何、报告页内容或叙述质量；工具产物存在与最终交付完成是两个独立检查项。</p>
+<details><summary>完整最终答案与评分规格</summary><h4>最终答案（原样）</h4><pre>&quot;Sorry, need more steps to process this request.&quot;</pre><h4>eval_spec</h4><pre>{
+  &quot;route_length_m&quot;: &quot;scalar_continuous&quot;,
+  &quot;straight_line_baseline_m&quot;: &quot;scalar_continuous&quot;,
+  &quot;detour_penalty_m&quot;: &quot;scalar_continuous&quot;,
+  &quot;detour_factor&quot;: &quot;scalar_continuous&quot;,
+  &quot;narrative_summary&quot;: &quot;ignore&quot;,
+  &quot;map_image_path&quot;: &quot;ignore&quot;,
+  &quot;chart_image_path&quot;: &quot;ignore&quot;,
+  &quot;report_image_path&quot;: &quot;ignore&quot;,
+  &quot;statistics&quot;: &quot;scalar_dict&quot;,
+  &quot;artifact_image_paths&quot;: &quot;ignore&quot;
+}</pre><h4>trajectory_metrics</h4><pre>{
+  &quot;t_any&quot;: 0.6428571428571429,
+  &quot;t_ord&quot;: 0.5714285714285714,
+  &quot;t_em&quot;: 0.2857142857142857,
+  &quot;par_acc&quot;: 0.2857142857142857,
+  &quot;eff&quot;: 0.21212121212121213
+}</pre></details></section>
+<section class="section" id="files"><div class="section-number">07 / 文件与复现</div><h2>每一步都可以追到实际文件</h2>
+<div class="files"><a href="attachments/1652463bf3_seg_road_damage_mask_dbc22d.png"><strong>seg.road_damage</strong><span>1652463bf3_seg_road_damage_mask_dbc22d.png</span></a><a href="attachments/89552e142d_road_centerline_ad66fb.geojson"><strong>vec.road_centerline_extraction</strong><span>89552e142d_road_centerline_ad66fb.geojson</span></a><a href="attachments/c8278ad6b5_road_graph_6595df.graphml"><strong>vec.build_graph</strong><span>c8278ad6b5_road_graph_6595df.graphml</span></a><a href="attachments/c658bc8ce1_road_path_cc64ea.geojson"><strong>vec.graph_shortest_path</strong><span>c658bc8ce1_road_path_cc64ea.geojson</span></a><a href="attachments/4b54e3bf5b_route_map_35757a47.png"><strong>vis.route_map</strong><span>4b54e3bf5b_route_map_35757a47.png</span></a><a href="attachments/6df8d684ec_road_path_781d76.geojson"><strong>vec.graph_shortest_path</strong><span>6df8d684ec_road_path_781d76.geojson</span></a><a href="attachments/dd37ce56ac_route_map_6162a2ef.png"><strong>vis.route_map</strong><span>dd37ce56ac_route_map_6162a2ef.png</span></a></div>
+<div class="download-links"><a href="report_data.json">完整结果与检查 JSON</a><a href="agent_trajectory.json">原始轨迹 JSON</a><span title="本地保留，不随报告提交">逐调用工具日志 JSONL（工作区留存）</span></div>
+<p class="subtle">本页由 report_data.json 等原始运行记录按 T3 报告格式重构，仅修改报告内容；典型样例_T5_20261209/make_reports.py 未改动，重新运行该脚本会覆盖本页。</p></section>
+<footer><a href="../典型样例总览/report.html">返回 T5 总报告</a> · <a href="../../index.html">Results 首页</a><br>DORA · T5 · hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0 · 本地实际推理 / IF · 附件以 SHA256 核对。</footer>
+</main></div></body></html>

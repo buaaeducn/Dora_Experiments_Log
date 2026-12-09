@@ -4,7 +4,7 @@
 <p><a href="../典型样例总览/report.html">← 返回T2分类总报告</a> · <a href="../index.html">T2 目录</a> · <a href="../../index.html">首页</a></p><h1>缓冲区邻近分析：典型样例实跑</h1><p class="mono">hurricane_florence_00000472__xbd_agent_benchv1_xbd_agent_benchv2_executed__r021_task0</p>
 <div class="metrics"><div><small>本题答案分（0–1）</small><strong>1.0000</strong></div><div><small>实际工具调用 / 耗时</small><strong>6 / 54.3s</strong></div><div><small>独立检查未通过</small><strong>0 / 21</strong></div></div>
 <section id="question"><h2>01　题目与实验设置</h2><p><strong>计算Florence飓风后处于洪水区40米邻域内的损毁建筑面积。</strong></p><details><summary>英文原题</summary><p>Calculate the total area of damaged buildings (partially damaged or totally destroyed) that are located within 40 meters of flooded areas.</p></details><p>选题依据：洪水区40米缓冲区与损毁建筑叠置。</p><p>使用 DeepSeek V4.1 Flash Max，OpenCode Go，IF模式，单worker，本机RTX 4060 GPU。IF提供参考工具顺序；具体参数与答案由agent产生。该题运行记录与今天旧报告独立保存。为避免8GB显存竞争，本轮续跑对顶层感知工具加串行调度，工具实现和提示保持不变。</p><p>顶层异常：<span class="pass">无</span></p><div class="table"><table><tr><th>实际输入文件</th><th>本地文件元数据</th></tr><tr><td><span title="本地保留，不随报告提交">hurricane_florence_00000472_pre.png</span></td><td>1024×1024，4波段；CRS=无；像素尺度需按题面/元数据提供</td></tr><tr><td><span title="本地保留，不随报告提交">hurricane_florence_00000472_post.png</span></td><td>1024×1024，4波段；CRS=无；像素尺度需按题面/元数据提供</td></tr></table></div></section>
-<section id="method"><h2>02　参考流程与实际轨迹</h2><p>先给洪水几何作40米缓冲，再与部分或完全损毁建筑叠置。缓冲距离及平方尺度必须在一致坐标单位下使用。</p><p class="flow">seg.flood → ras.vectorize → vec.buffer → seg.building_damage → ras.vectorize → vec.intersect</p><p>以下为实际调用，包括错误尝试、重试和额外检查；完整观测可展开查看。</p><details><summary>01　seg_flood(pre_image_path, post_image_path)</summary><h4>实际参数</h4><pre>{
+<section id="method"><h2>02　参考流程与实际轨迹</h2><p>先给洪水几何作40米缓冲，再与部分或完全损毁建筑叠置。缓冲距离及平方尺度必须在一致坐标单位下使用。</p><p class="flow">seg.flood → ras.vectorize → vec.buffer → seg.building_damage → ras.vectorize → vec.intersect</p><div class="table"><table><thead><tr><th>工具</th><th>工具内容（输入→输出）</th><th>本题关键参数与返回</th></tr></thead><tbody><tr><th><code>seg.flood</code></th><td>输入灾前/灾后光学影像（3波段），输出二值洪水掩膜（255=洪水/积水）；标称分辨率0.5–1.0 m。</td><td>输入 hurricane_florence_00000472_pre.png 与 _post.png → flooding_map_d31c53.png，mask_value <code>255</code></td></tr><tr><th><code>seg.building_damage</code></th><td>输入灾前/灾后光学影像，基于变化检测输出建筑损毁掩膜：1=完好、2=部分损毁、3=完全损毁；标称分辨率0.8 m。</td><td>同一对影像 → seg_building_damage_mask_d31c53.png，类别 <code>1</code>完好/<code>2</code>部分损毁/<code>3</code>完全损毁</td></tr><tr><th><code>ras.vectorize</code></th><td>把栅格掩膜的指定类别转为矢量多边形GeoJSON；给pixel_size_m时按像素尺度计算每要素area_m2。</td><td>洪水掩膜 classes <code>[255]</code>、pixel_size_m <code>0.8</code> → <code>16</code> 面、<code>67665.92</code> m²；损毁掩膜 classes <code>[2,3]</code> → <code>12</code> 面、<code>14358.4</code> m²</td></tr><tr><th><code>vec.buffer</code></th><td>对矢量文件中所有几何按CRS单位（米制CRS即米）作单一距离缓冲；返回缓冲后GeoJSON。</td><td>meter <code>40</code> → distance_input_m <code>40.0</code>、distance_used_units <code>50.0</code>（像素单位，0.8 m/px），输出缓冲 GeoJSON</td></tr><tr><th><code>vec.intersect</code></th><td>两个矢量图层叠置求交；同层相互重叠的要素先合并避免重复计量；给pixel_size_m时计算交集面积。</td><td>损毁建筑矢量 × 洪水40 m缓冲，pixel_size_m <code>0.8</code> → 交集 <code>12</code> 个、面积 <code>11000.70</code> m²</td></tr></tbody></table></div><p>以下为实际调用，包括错误尝试、重试和额外检查；完整观测可展开查看。</p><details><summary>01　seg_flood(pre_image_path, post_image_path)</summary><p class="muted">工具内容：输入灾前/灾后光学影像（3波段），输出二值洪水掩膜（255=洪水/积水）；标称分辨率0.5–1.0 m。</p><h4>实际参数</h4><pre>{
   &quot;pre_image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/hurricane_florence_00000472_pre.png&quot;,
   &quot;post_image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_florence_00000472_post.png&quot;
 }</pre><h4>实际返回</h4><pre>{
@@ -19,7 +19,7 @@
     &quot;lock_wait_ms&quot;: 0.0,
     &quot;forward_ms&quot;: 1098.8
   }
-}</pre></details><details><summary>02　seg_building_damage(pre_image_path, post_image_path)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>02　seg_building_damage(pre_image_path, post_image_path)</summary><p class="muted">工具内容：输入灾前/灾后光学影像，基于变化检测输出建筑损毁掩膜：1=完好、2=部分损毁、3=完全损毁；标称分辨率0.8 m。</p><h4>实际参数</h4><pre>{
   &quot;pre_image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/pre/hurricane_florence_00000472_pre.png&quot;,
   &quot;post_image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_florence_00000472_post.png&quot;
 }</pre><h4>实际返回</h4><pre>{
@@ -38,7 +38,7 @@
     &quot;lock_wait_ms&quot;: 0.0,
     &quot;forward_ms&quot;: 2604.52
   }
-}</pre></details><details><summary>03　ras_vectorize(mask_path, classes, pixel_size_m)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>03　ras_vectorize(mask_path, classes, pixel_size_m)</summary><p class="muted">工具内容：把栅格掩膜的指定类别转为矢量多边形GeoJSON；给pixel_size_m时按像素尺度计算每要素area_m2。</p><h4>实际参数</h4><pre>{
   &quot;mask_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/hurricane_florence_00000472__xbd_agent_benchv1_xbd_agent_benchv2_executed__r021_task0/flooding_map_d31c53.png&quot;,
   &quot;classes&quot;: [
     255
@@ -50,7 +50,7 @@
   &quot;count&quot;: 16,
   &quot;total_pixels&quot;: 105728,
   &quot;total_area_m2&quot;: 67665.92
-}</pre></details><details><summary>04　ras_vectorize(mask_path, classes, pixel_size_m)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>04　ras_vectorize(mask_path, classes, pixel_size_m)</summary><p class="muted">工具内容：把栅格掩膜的指定类别转为矢量多边形GeoJSON；给pixel_size_m时按像素尺度计算每要素area_m2。</p><h4>实际参数</h4><pre>{
   &quot;mask_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/hurricane_florence_00000472__xbd_agent_benchv1_xbd_agent_benchv2_executed__r021_task0/seg_building_damage_mask_d31c53.png&quot;,
   &quot;classes&quot;: [
     2,
@@ -63,7 +63,7 @@
   &quot;count&quot;: 12,
   &quot;total_pixels&quot;: 22435,
   &quot;total_area_m2&quot;: 14358.4
-}</pre></details><details><summary>05　vec_buffer(vector_path, meter)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>05　vec_buffer(vector_path, meter)</summary><p class="muted">工具内容：对矢量文件中所有几何按CRS单位（米制CRS即米）作单一距离缓冲；返回缓冲后GeoJSON。</p><h4>实际参数</h4><pre>{
   &quot;vector_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/hurricane_florence_00000472__xbd_agent_benchv1_xbd_agent_benchv2_executed__r021_task0/flooding_map_d31c53_class_255_b8241f.geojson&quot;,
   &quot;meter&quot;: 40
 }</pre><h4>实际返回</h4><pre>{
@@ -72,7 +72,7 @@
   &quot;distance_input_m&quot;: 40.0,
   &quot;distance_used_units&quot;: 50.0,
   &quot;input_vector&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/hurricane_florence_00000472__xbd_agent_benchv1_xbd_agent_benchv2_executed__r021_task0/flooding_map_d31c53_class_255_b8241f.geojson&quot;
-}</pre></details><details><summary>06　vec_intersect(vector_a_path, vector_b_path, pixel_size_m)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>06　vec_intersect(vector_a_path, vector_b_path, pixel_size_m)</summary><p class="muted">工具内容：两个矢量图层叠置求交；同层相互重叠的要素先合并避免重复计量；给pixel_size_m时计算交集面积。</p><h4>实际参数</h4><pre>{
   &quot;vector_a_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/hurricane_florence_00000472__xbd_agent_benchv1_xbd_agent_benchv2_executed__r021_task0/seg_building_damage_mask_d31c53_class_2_3_ad3f8b.geojson&quot;,
   &quot;vector_b_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/hurricane_florence_00000472__xbd_agent_benchv1_xbd_agent_benchv2_executed__r021_task0/flooding_map_d31c53_class_255_b8241f_buffer_40.0m_c3992e.geojson&quot;,
   &quot;pixel_size_m&quot;: 0.8

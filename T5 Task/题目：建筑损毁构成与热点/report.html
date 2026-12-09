@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>建筑损毁构成与热点 · T5 实跑报告</title>
+<style>:root{--paper:#f7fafc;--ink:#172c40;--muted:#647789;--green:#087f67;--gold:#e4a527;--red:#bb455d;--line:rgba(23,44,64,.13)}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:26px}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;font-size:15px;line-height:1.8}a{color:var(--green);text-underline-offset:4px}img{max-width:100%;height:auto;display:block}pre,code,.mono{font-family:"Cascadia Code",Consolas,monospace}code{font-size:.9em;overflow-wrap:anywhere}pre{margin:12px 0;padding:16px;background:#edf2f6;overflow:auto;font-size:12px;line-height:1.7;border-radius:6px;max-height:480px;white-space:pre-wrap;overflow-wrap:anywhere}h1,h2,h3,p{margin-top:0}h1,h2{font-family:Georgia,"Noto Serif CJK SC","Songti SC",serif}h1{font-size:clamp(30px,3.2vw,44px);font-weight:650;line-height:1.3;letter-spacing:-.02em;margin-bottom:16px}h2{font-size:27px;line-height:1.45;margin-bottom:16px}h3{font-size:17px;margin-bottom:10px}p{margin-bottom:13px}.subtle,.muted{color:var(--muted)}.eyebrow{font:12px/1.5 Consolas,monospace;letter-spacing:.08em;color:var(--muted);margin-bottom:14px;overflow-wrap:anywhere}.shell{display:grid;grid-template-columns:210px minmax(0,1fr);max-width:1550px;margin:auto}.sidebar{padding:36px 24px;border-right:1px solid var(--line)}.side-inner{position:sticky;top:30px}.brand{font-family:Georgia,serif;font-size:32px;letter-spacing:.06em;line-height:1}.brand span{font:12px/1.5 system-ui;color:var(--muted);display:block;margin:10px 0 26px}.toc a{display:block;text-decoration:none;color:var(--muted);font-size:13px;padding:8px 0}.toc a:hover{color:var(--green)}.toc b{font:11px Consolas,monospace;margin-right:8px;color:var(--green)}.side-note{font-size:11px;color:var(--muted);margin-top:32px;line-height:1.8}.main{padding:44px clamp(22px,4vw,62px) 60px;min-width:0}.intro{max-width:920px;margin-bottom:24px}.status{display:inline-block;padding:6px 14px;border-radius:6px;font-size:13px;font-weight:600;margin-top:6px}.status.ok{background:#e2eeea;color:var(--green)}.status.warn{background:#faf3df;color:#9a6b0f}.status.bad{background:#f6e3e8;color:var(--red)}.result-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-block:1px solid var(--line);padding:20px 0;margin:24px 0}.metric small{color:var(--muted);font-size:12px}.metric strong{display:block;font:600 30px/1.4 Consolas,monospace}.metric strong em{font-size:15px;font-style:normal;color:var(--muted)}.metric em{display:block;font-size:12px;color:var(--muted);font-style:normal}.section{border-top:1px solid var(--line);padding-top:26px;margin-top:42px}.section-number{font:12px/1.5 Consolas,monospace;letter-spacing:.1em;color:var(--green);margin-bottom:10px}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:28px}.fact-list{display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px 14px;font-size:13px;margin:0}.fact-list dt{color:var(--muted)}.fact-list dd{margin:0;overflow-wrap:anywhere}.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));border:1px solid var(--line);border-radius:8px;background:white;margin:18px 0;overflow:hidden}.flow-item{padding:14px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.flow-item .order{font:11px Consolas,monospace;color:var(--green);letter-spacing:.06em}.flow-item strong{display:block;font-size:14px;margin:4px 0}.flow-item small{color:var(--muted);font-size:12px;display:block;overflow-wrap:anywhere}.table-scroll{overflow:auto;margin:16px 0}table{border-collapse:collapse;width:100%;background:white;font-size:13px}td,th{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:11px;overflow-wrap:anywhere}thead th{background:#edf3f6;white-space:nowrap}tbody th{background:#f6f9fa;font-weight:600;white-space:nowrap}.pass{color:var(--green);font-weight:600}.fail{color:var(--red);font-weight:600}.warn{color:#9a6b0f;font-weight:600}.finding{border-left:4px solid var(--gold);background:#faf3df;padding:14px 18px;border-radius:0 6px 6px 0;margin:16px 0}.note{border-left:3px solid var(--gold);padding:12px 16px;background:#faf3df;margin:16px 0;font-size:13px}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:16px;margin:18px 0}.gallery figure{margin:0}.gallery img{border:1px solid var(--line);border-radius:6px;background:white}.gallery figcaption{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.6}.gallery figure.wide{grid-column:1/-1}.pair-images{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}.pair-images figure{margin:0}.pair-images img{border:1px solid var(--line);border-radius:6px}.pair-images figcaption{font-size:12px;color:var(--muted);margin-top:6px}.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:10px;margin:16px 0}.files a{display:block;background:white;border:1px solid var(--line);border-radius:6px;padding:10px 12px;text-decoration:none}.files a strong{display:block;color:var(--green);font-size:13px}.files a span{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.download-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0;font-size:13px}.caption{font-size:12px;color:var(--muted)}details{padding:9px 0;border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:600;font-size:14px}details details{margin-left:14px}footer{font-size:13px;color:var(--muted);margin-top:44px;border-top:1px solid var(--line);padding-top:18px}@media(max-width:1150px){.shell{grid-template-columns:175px minmax(0,1fr)}}@media(max-width:850px){.shell{display:block}.sidebar{border-right:0;border-bottom:1px solid var(--line);padding:20px 22px}.side-inner{position:static}.toc{display:flex;flex-wrap:wrap;gap:2px 15px}.side-note{display:none}.two-col{grid-template-columns:1fr}.result-strip{gap:14px}.metric strong{font-size:23px}}@media(max-width:600px){.main{padding:26px 16px 40px}.result-strip{grid-template-columns:1fr 1fr}.pair-images{grid-template-columns:1fr}h2{font-size:23px}}</style></head>
+<body><div class="shell">
+<aside class="sidebar"><div class="side-inner"><div class="brand">DORA<span>T5 多模态报告 · 实跑报告</span></div>
+<nav class="toc" aria-label="报告目录"><a href="#result"><b>结果</b> 答案与交付</a><a href="#task"><b>01</b> 题目与输入</a><a href="#pipeline"><b>02</b> 工具执行过程</a><a href="#viz"><b>03</b> 可视化中间过程</a><a href="#audit"><b>04</b> 独立复核与交付</a><a href="#reading"><b>05</b> 结果解读</a><a href="#evaluation"><b>06</b> 评分怎样理解</a><a href="#files"><b>07</b> 文件与复现</a></nav>
+<p class="side-note">joplin_tornado_00000020_augbench01__xbd_agent_benchv1_xbd_agent_benchv2_executed__r133_task0<br><br>模型：DeepSeek V4.1 Flash Max · IF<br>摘要：同一DeepSeek · 结构化证据文本<br><br>本页在本地打开即可使用，图片均指向本轮附件。</p></div></aside>
+<main class="main">
+<header class="intro" id="result"><div class="eyebrow">joplin_tornado_00000020_augbench01__xbd_agent_benchv1_xbd_agent_benchv2_executed__r133_task0</div><h1>建筑损毁构成与热点</h1><p>排除小于40平方米的损毁足迹，再呈现前三大热点及证据。本次运行 10 次调用、10 种工具，用时 196.5 秒；已提交结构化答案，官方答案分 1.000。</p><div class="status ok">已提交结构化答案</div></header>
+<div class="result-strip"><div class="metric"><small>官方单题答案分</small><strong>1.000 <em>/ 1</em></strong><em>3 个计分字段取平均</em></div><div class="metric"><small>工具调用</small><strong>10 <em>次</em></strong><em>10 种工具</em></div><div class="metric"><small>运行用时</small><strong>196.5 <em>s</em></strong><em>已提交结构化答案</em></div></div>
+<section class="section" id="task"><div class="section-number">01 / 题目与输入</div><h2>这道题要求做什么</h2>
+<div class="two-col"><div><p lang="en">Create a hotspot briefing page for the largest destroyed-building footprints in this tornado-impact scene. Ignore destroyed polygons smaller than 40 square meters, chart the top three destroyed footprints, summarize the supporting evidence, and render a one-page field report.</p><p>排除小于40平方米的损毁足迹，再呈现前三大热点及证据。</p></div>
+<dl class="fact-list"><dt>题目ID</dt><dd><code>joplin_tornado_00000020_augbench01__xbd_agent_benchv1_xbd_agent_benchv2_executed__r133_task0</code></dd><dt>题型</dt><dd>建筑损毁构成与热点（T5 多模态报告综合）</dd><dt>运行模式</dt><dd>IF · DeepSeek V4.1 Flash Max · 单worker串行</dd><dt>像素尺度</dt><dd><code>0.8 m/px</code>（取自实际调用参数）</dd><dt>预期工具链</dt><dd>10 个工具（含可选可视化/摘要）</dd><dt>输入文件</dt><dd>joplin_tornado_00000020_post.png<br>joplin_tornado_00000020_pre.png</dd></dl></div>
+<div class="pair-images"><figure><a href="visualizations/joplin_tornado_00000020_post.png"><img loading="lazy" src="visualizations/joplin_tornado_00000020_post.png" alt="joplin_tornado_00000020_post.png"></a><figcaption>输入：joplin_tornado_00000020_post.png</figcaption></figure><figure><a href="visualizations/joplin_tornado_00000020_pre.png"><img loading="lazy" src="visualizations/joplin_tornado_00000020_pre.png" alt="joplin_tornado_00000020_pre.png"></a><figcaption>输入：joplin_tornado_00000020_pre.png</figcaption></figure></div>
+<details><summary>预期工具链与题目元数据</summary><pre>[
+  &quot;seg.building_damage&quot;,
+  &quot;vis.damage_map&quot;,
+  &quot;ras.vectorize&quot;,
+  &quot;vec.filter_by_area&quot;,
+  &quot;vec.max_polygon&quot;,
+  &quot;tool.chart_data&quot;,
+  &quot;vis.bar_chart&quot;,
+  &quot;report.extract_evidence&quot;,
+  &quot;model.summarize&quot;,
+  &quot;vis.report_page&quot;
+]</pre><p class="subtle">预期工具链来自题目构造器，实际调用以轨迹为准；ignore 字段不计分。</p></details></section>
+<section class="section" id="pipeline"><div class="section-number">02 / 工具执行过程</div><h2>模型实际调用了哪些工具，各做了什么</h2>
+<p class="method">IF 模式给出工具名称与顺序，模型自行绑定路径、类别与数值参数。本次运行用时 <strong>196.5 秒</strong>，共 <strong>10 次调用、10 种工具</strong>。下表先说明每种工具的内容（输入→输出），再给出本题关键参数与结果；逐调用完整参数与返回可展开。</p>
+<div class="flow"><div class="flow-item"><span class="order">1 / PERCEIVE</span><strong>建筑损毁分割</strong><small>1次 · seg_building_damage_mask_57a1d4.png</small></div><div class="flow-item"><span class="order">2 / VISUALIZE</span><strong>损毁评估地图</strong><small>1次 · damage_map_5a828508.png</small></div><div class="flow-item"><span class="order">3 / VECTORIZE</span><strong>掩膜矢量化</strong><small>1次 · count=8 · seg_building_damage_mask_57a1d4_class_3_c577db.geo</small></div><div class="flow-item"><span class="order">4 / SPATIAL</span><strong>面积筛选</strong><small>1次 · filtered_by_area_914527.geojson</small></div><div class="flow-item"><span class="order">5 / SPATIAL</span><strong>最大多边形提取</strong><small>1次 · max_area_m2=5777.28 · filtered_by_area_914527.geojson</small></div><div class="flow-item"><span class="order">6 / EVIDENCE</span><strong>图表数据整理</strong><small>1次 · source_count=3 · kept_count=3</small></div><div class="flow-item"><span class="order">7 / VISUALIZE</span><strong>柱状图</strong><small>1次 · bar_chart_ecf505eb.png</small></div><div class="flow-item"><span class="order">8 / EVIDENCE</span><strong>结构化证据抽取</strong><small>1次 · total_evidence_items=1</small></div><div class="flow-item"><span class="order">9 / SUMMARIZE</span><strong>LLM摘要</strong><small>1次 · summary=The structured tool outputs identify a Joplin torn ·</small></div><div class="flow-item"><span class="order">10 / REPORT</span><strong>一页式报告页</strong><small>1次 · report_page_593c3908.png</small></div></div>
+<div class="table-scroll"><table><thead><tr><th>工具</th><th>工具内容（输入→输出）</th><th>本题关键参数与结果</th></tr></thead><tbody><tr><th><code>seg.building_damage</code></th><td>输入灾前/灾后光学影像，基于变化检测输出建筑损毁掩膜：1=完好、2=部分损毁、3=完全损毁；标称分辨率0.8 m。</td><td>pre_image_path=joplin_tornado_00000020_pre.png, post_image_path=joplin_tornado_00000020_post.png → seg_building_damage_mask_57a1d4.png</td></tr><tr><th><code>vis.damage_map</code></th><td>生成标准损毁评估地图（底图+损毁掩膜叠加+图例）；返回output_path。</td><td>base_image_path=joplin_tornado_00000020_post.png, overlay_mask_path=seg_building_damage_mask_57a1d4.png, title=&quot;Joplin Tornado — Building Damage&quot;, pixel_size_m=0.8 → damage_map_5a828508.png</td></tr><tr><th><code>ras.vectorize</code></th><td>把栅格掩膜的指定类别转为矢量多边形GeoJSON；给pixel_size_m时按像素尺度计算每要素area_m2。</td><td>mask_path=seg_building_damage_mask_57a1d4.png, classes={…}, pixel_size_m=0.8 → count=8 · seg_building_damage_mask_57a1d4_class_3_c577db.geojson</td></tr><tr><th><code>vec.filter_by_area</code></th><td>删除面积小于min_area_m2的多边形（噪声清理）；返回筛选后矢量路径。</td><td>vector_path=seg_building_damage_mask_57a1d4_class_3_c577db.geojson, min_area_m2=40, pixel_size_m=0.8 → filtered_by_area_914527.geojson</td></tr><tr><th><code>vec.max_polygon</code></th><td>按面积返回前topk个最大多边形；返回max_area_m2、max_pixel_count与筛选后矢量。</td><td>vector_path=filtered_by_area_914527.geojson, pixel_size_m=0.8, topk=3 → max_area_m2=5777.28 · filtered_by_area_914527.geojson</td></tr><tr><th><code>tool.chart_data</code></th><td>把记录列表/dict整理为图表键值数据（value_field/label_field），供vis.bar_chart/vis.line_chart使用。</td><td>values={…}, value_field=&quot;area_m2&quot;, label_template=&quot;Destroyed footprint {item.row_idx}&quot;, sort_by=&quot;area_m2&quot; → source_count=3 · kept_count=3</td></tr><tr><th><code>vis.bar_chart</code></th><td>由类别统计生成柱状图PNG；返回output_path。</td><td>data={…}, title=&quot;Top Three Destroyed-Building Footprints (m²)&quot; → bar_chart_ecf505eb.png</td></tr><tr><th><code>report.extract_evidence</code></th><td>从轨迹中间掩膜输出抽取结构化证据（evidence_items、tool_rollup、timeline、trend等）；可按pixel_size_m计算面积。</td><td>trajectory=[7项], pixel_size_m=0.8, include_empty_masks=false, target_classes={…} → total_evidence_items=1</td></tr><tr><th><code>model.summarize</code></th><td>调用LLM基于任务问题与工具轨迹生成灾情摘要；本实验仅传入结构化证据文本，不直接读取图像像素。</td><td>task_question=&quot;Create a hotspot briefing page for the l…&quot;, trajectory={…}, image_paths={…}, final_answer_template={…} → summary=The structured tool outputs identify a Joplin torn · confidence=medium</td></tr><tr><th><code>vis.report_page</code></th><td>把地图、图表、摘要与统计合成一页式灾情报告图；返回output_path。</td><td>map_image_path=damage_map_5a828508.png, chart_image_path=bar_chart_ecf505eb.png, title=&quot;Joplin Tornado — Destroyed-Building Hotspot Brief&quot;, summary_text=&quot;Post-event building-damage segmentation …&quot; → report_page_593c3908.png</td></tr></tbody></table></div>
+
+<details><summary>01　seg_building_damage(pre_image_path, post_image_path)</summary><p class="muted">工具内容：输入灾前/灾后光学影像，基于变化检测输出建筑损毁掩膜：1=完好、2=部分损毁、3=完全损毁；标称分辨率0.8 m。</p><h4>实际参数</h4><pre>{
+  &quot;pre_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/pre/joplin_tornado_00000020_pre.png&quot;,
+  &quot;post_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/post/joplin_tornado_00000020_post.png&quot;
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;seg.building_damage&quot;,
+  &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/joplin_tornado_00000020_augbench01__xbd_agent_benchv1_xbd_agent_benchv2_executed__r133_task0/seg_building_damage_mask_57a1d4.png&quot;,
+  &quot;classes&quot;: {
+    &quot;1&quot;: &quot;intact&quot;,
+    &quot;2&quot;: &quot;partially damaged&quot;,
+    &quot;3&quot;: &quot;totally destroyed&quot;
+  },
+  &quot;_meta&quot;: {
+    &quot;question_id&quot;: &quot;joplin_tornado_00000020_augbench01__xbd_agent_benchv1_xbd_agent_benchv2_executed__r133_task0&quot;,
+    &quot;worker_id&quot;: 0,
+    &quot;pid&quot;: 15674,
+    &quot;gpu_slot&quot;: 0,
+    &quot;lock_wait_ms&quot;: 0,
+    &quot;forward_ms&quot;: 3069.85
+  }
+}</pre></details><details><summary>02　vis_damage_map(base_image_path, overlay_mask_path, title, pixel_size_m, class_labels, alpha)</summary><p class="muted">工具内容：生成标准损毁评估地图（底图+损毁掩膜叠加+图例）；返回output_path。</p><h4>实际参数</h4><pre>{
+  &quot;base_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/post/joplin_tornado_00000020_post.png&quot;,
+  &quot;overlay_mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/joplin_tornado_00000020_augbench01__xbd_agent_benchv1_xbd_agent_benchv2_executed__r133_task0/seg_building_damage_mask_57a1d4.png&quot;,
+  &quot;title&quot;: &quot;Joplin Tornado — Building Damage&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;class_labels&quot;: {
+    &quot;1&quot;: &quot;Intact&quot;,
+    &quot;2&quot;: &quot;Partially damaged&quot;,
+    &quot;3&quot;: &quot;Totally destroyed&quot;
+  },
+  &quot;alpha&quot;: 0.45
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vis.damage_map&quot;,
+  &quot;output_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/joplin_tornado_00000020_augbench01__xbd_agent_benchv1_xbd_agent_benchv2_executed__r133_task0/damage_map_5a828508.png&quot;,
+  &quot;title&quot;: &quot;Joplin Tornado — Building Damage&quot;,
+  &quot;has_legend&quot;: true,
+  &quot;legend_alpha&quot;: 0.45,
+  &quot;point_marker_count&quot;: 0,
+  &quot;point_marker_labels&quot;: [],
+  &quot;north_arrow&quot;: true,
+  &quot;scale_bar&quot;: true,
+  &quot;layers&quot;: [
+    &quot;base_image&quot;,
+    &quot;overlay_mask&quot;
+  ]
+}</pre></details><details><summary>03　ras_vectorize(mask_path, classes, pixel_size_m)</summary><p class="muted">工具内容：把栅格掩膜的指定类别转为矢量多边形GeoJSON；给pixel_size_m时按像素尺度计算每要素area_m2。</p><h4>实际参数</h4><pre>{
+  &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/joplin_tornado_00000020_augbench01__xbd_agent_benchv1_xbd_agent_benchv2_executed__r133_task0/seg_building_damage_mask_57a1d4.png&quot;,
+  &quot;classes&quot;: [
+    3
+  ],
+  &quot;pixel_size_m&quot;: 0.8
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.vectorize&quot;,
+  &quot;vector_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/joplin_tornado_00000020_augbench01__xbd_agent_benchv1_xbd_agent_benchv2_executed__r133_task0/seg_building_damage_mask_57a1d4_class_3_c577db.geojson&quot;,
+  &quot;count&quot;: 8,
+  &quot;total_pixels&quot;: 24778,
+  &quot;total_area_m2&quot;: 15857.920000000002
+}</pre></details><details><summary>04　vec_filter_by_area(vector_path, min_area_m2, pixel_size_m)</summary><p class="muted">工具内容：删除面积小于min_area_m2的多边形（噪声清理）；返回筛选后矢量路径。</p><h4>实际参数</h4><pre>{
+  &quot;vector_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/joplin_tornado_00000020_augbench01__xbd_agent_benchv1_xbd_agent_benchv2_executed__r133_task0/seg_building_damage_mask_57a1d4_class_3_c577db.geojson&quot;,
+  &quot;min_area_m2&quot;: 40,
+  &quot;pixel_size_m&quot;: 0.8
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.filter_by_area&quot;,
+  &quot;vector_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/joplin_tornado_00000020_augbench01__xbd_agent_benchv1_xbd_agent_benchv2_executed__r133_task0/filtered_by_area_914527.geojson&quot;,
+  &quot;min_area_m2&quot;: 40
+}</pre></details><details><summary>05　vec_max_polygon(vector_path, pixel_size_m, topk)</summary><p class="muted">工具内容：按面积返回前topk个最大多边形；返回max_area_m2、max_pixel_count与筛选后矢量。</p><h4>实际参数</h4><pre>{
+  &quot;vector_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/joplin_tornado_00000020_augbench01__xbd_agent_benchv1_xbd_agent_benchv2_executed__r133_task0/filtered_by_area_914527.geojson&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;topk&quot;: 3
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.max_polygon&quot;,
+  &quot;max_area_m2&quot;: 5777.280000000002,
+  &quot;max_pixel_count&quot;: 9027,
+  &quot;topk_polygons&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;class&quot;: 3,
+      &quot;pixel_count&quot;: 9027,
+      &quot;area_m2&quot;: 5777.280000000002
+    },
+    {
+      &quot;id&quot;: 6,
+      &quot;class&quot;: 3,
+      &quot;pixel_count&quot;: 5389,
+      &quot;area_m2&quot;: 3448.9600000000005
+    },
+    {
+      &quot;id&quot;: 8,
+      &quot;class&quot;: 3,
+      &quot;pixel_count&quot;: 4532,
+      &quot;area_m2&quot;: 2900.4800000000005
+    }
+  ],
+  &quot;total_polygons&quot;: 7,
+  &quot;vector_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/joplin_tornado_00000020_augbench01__xbd_agent_benchv1_xbd_agent_benchv2_executed__r133_task0/filtered_by_area_914527.geojson&quot;
+}</pre></details><details><summary>06　tool_chart_data(values, value_field, label_template, sort_by, descending, top_k, round_digits)</summary><p class="muted">工具内容：把记录列表/dict整理为图表键值数据（value_field/label_field），供vis.bar_chart/vis.line_chart使用。</p><h4>实际参数</h4><pre>{
+  &quot;values&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;class&quot;: 3,
+      &quot;pixel_count&quot;: 9027,
+      &quot;area_m2&quot;: 5777.280000000002
+    },
+    {
+      &quot;id&quot;: 6,
+      &quot;class&quot;: 3,
+      &quot;pixel_count&quot;: 5389,
+      &quot;area_m2&quot;: 3448.9600000000005
+    },
+    {
+      &quot;id&quot;: 8,
+      &quot;class&quot;: 3,
+      &quot;pixel_count&quot;: 4532,
+      &quot;area_m2&quot;: 2900.4800000000005
+    }
+  ],
+  &quot;value_field&quot;: &quot;area_m2&quot;,
+  &quot;label_template&quot;: &quot;Destroyed footprint {item.row_idx}&quot;,
+  &quot;sort_by&quot;: &quot;area_m2&quot;,
+  &quot;descending&quot;: true,
+  &quot;top_k&quot;: 3,
+  &quot;round_digits&quot;: 2
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;tool.chart_data&quot;,
+  &quot;data&quot;: {
+    &quot;Destroyed footprint&quot;: 5777.28,
+    &quot;Destroyed footprint (2)&quot;: 3448.96,
+    &quot;Destroyed footprint (3)&quot;: 2900.48
+  },
+  &quot;records&quot;: [
+    {
+      &quot;rank&quot;: 1,
+      &quot;label&quot;: &quot;Destroyed footprint&quot;,
+      &quot;value&quot;: 5777.28,
+      &quot;source_index&quot;: 0
+    },
+    {
+      &quot;rank&quot;: 2,
+      &quot;label&quot;: &quot;Destroyed footprint (2)&quot;,
+      &quot;value&quot;: 3448.96,
+      &quot;source_index&quot;: 1
+    },
+    {
+      &quot;rank&quot;: 3,
+      &quot;label&quot;: &quot;Destroyed footprint (3)&quot;,
+      &quot;value&quot;: 2900.48,
+      &quot;source_index&quot;: 2
+    }
+  ],
+  &quot;source_count&quot;: 3,
+  &quot;kept_count&quot;: 3,
+  &quot;value_field&quot;: &quot;area_m2&quot;,
+  &quot;sort_by&quot;: &quot;area_m2&quot;,
+  &quot;descending&quot;: true
+}</pre></details><details><summary>07　vis_bar_chart(data, title)</summary><p class="muted">工具内容：由类别统计生成柱状图PNG；返回output_path。</p><h4>实际参数</h4><pre>{
+  &quot;data&quot;: {
+    &quot;Destroyed footprint&quot;: 5777.28,
+    &quot;Destroyed footprint (2)&quot;: 3448.96,
+    &quot;Destroyed footprint (3)&quot;: 2900.48
+  },
+  &quot;title&quot;: &quot;Top Three Destroyed-Building Footprints (m²)&quot;
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vis.bar_chart&quot;,
+  &quot;output_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/joplin_tornado_00000020_augbench01__xbd_agent_benchv1_xbd_agent_benchv2_executed__r133_task0/bar_chart_ecf505eb.png&quot;,
+  &quot;chart_type&quot;: &quot;bar&quot;,
+  &quot;statistics&quot;: {
+    &quot;Destroyed footprint&quot;: 5777.28,
+    &quot;Destroyed footprint (2)&quot;: 3448.96,
+    &quot;Destroyed footprint (3)&quot;: 2900.48
+  },
+  &quot;title&quot;: &quot;Top Three Destroyed-Building Footprints (m²)&quot;
+}</pre></details><details><summary>08　report_extract_evidence(trajectory, pixel_size_m, include_empty_masks, target_classes)</summary><p class="muted">工具内容：从轨迹中间掩膜输出抽取结构化证据（evidence_items、tool_rollup、timeline、trend等）；可按pixel_size_m计算面积。</p><h4>实际参数</h4><pre>{
+  &quot;trajectory&quot;: [
+    {
+      &quot;tool&quot;: &quot;seg.building_damage&quot;,
+      &quot;obs&quot;: {
+        &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/…&quot;,
+        &quot;classes&quot;: &quot;{…}&quot;
+      }
+    },
+    {
+      &quot;tool&quot;: &quot;vis.damage_map&quot;,
+      &quot;obs&quot;: {
+        &quot;output_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/…&quot;,
+        &quot;title&quot;: &quot;Joplin Tornado — Building Damage&quot;
+      }
+    },
+    {
+      &quot;tool&quot;: &quot;ras.vectorize&quot;,
+      &quot;obs&quot;: {
+        &quot;vector_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/…&quot;,
+        &quot;count&quot;: 8,
+        &quot;total_pixels&quot;: 24778,
+        &quot;total_area_m2&quot;: 15857.920000000002
+      }
+    },
+    {
+      &quot;tool&quot;: &quot;vec.filter_by_area&quot;,
+      &quot;obs&quot;: {
+        &quot;vector_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/…&quot;,
+        &quot;min_area_m2&quot;: 40
+      }
+    },
+    {
+      &quot;tool&quot;: &quot;vec.max_polygon&quot;,
+      &quot;obs&quot;: {
+        &quot;max_area_m2&quot;: 5777.280000000002,
+        &quot;max_pixel_count&quot;: 9027,
+        &quot;topk_polygons&quot;: &quot;[…3项]&quot;,
+        &quot;total_polygons&quot;: 7,
+        &quot;vector_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/…&quot;
+      }
+    },
+    {
+      &quot;tool&quot;: &quot;tool.chart_data&quot;,
+      &quot;obs&quot;: {
+        &quot;data&quot;: &quot;{…}&quot;,
+        &quot;records&quot;: &quot;[…3项]&quot;,
+        &quot;source_count&quot;: 3,
+        &quot;kept_count&quot;: 3,
+        &quot;value_field&quot;: &quot;area_m2&quot;,
+        &quot;sort_by&quot;: &quot;area_m2&quot;,
+        &quot;descending&quot;: true
+      }
+    },
+    {
+      &quot;tool&quot;: &quot;vis.bar_chart&quot;,
+      &quot;obs&quot;: {
+        &quot;output_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/…&quot;,
+        &quot;chart_type&quot;: &quot;bar&quot;,
+        &quot;statistics&quot;: &quot;{…}&quot;,
+        &quot;title&quot;: &quot;Top Three Destroyed-Building Footprints (m²)&quot;
+      }
+    }
+  ],
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;include_empty_masks&quot;: false,
+  &quot;target_classes&quot;: [
+    3
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;report.extract_evidence&quot;,
+  &quot;total_evidence_items&quot;: 1,
+  &quot;evidence_items&quot;: [
+    {
+      &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/joplin_tornado_00000020_augbench01__xbd_agent_benchv1_xbd_agent_benchv2_executed__r133_task0/seg_building_damage_mask_57a1d4.png&quot;,
+      &quot;shape&quot;: [
+        1024,
+        1024
+      ],
+      &quot;nonzero_pixel_count&quot;: 24778,
+      &quot;nonzero_area_m2&quot;: 15857.920000000004,
+      &quot;connected_components&quot;: 8,
+      &quot;bbox&quot;: {
+        &quot;row_min&quot;: 0,
+        &quot;row_max&quot;: 720,
+        &quot;col_min&quot;: 0,
+        &quot;col_max&quot;: 532
+      },
+      &quot;centroid&quot;: {
+        &quot;row&quot;: 394.86621196222455,
+        &quot;col&quot;: 396.6168375171523
+      },
+      &quot;dominant_region&quot;: &quot;northwest&quot;,
+      &quot;classes&quot;: {
+        &quot;1&quot;: &quot;intact&quot;,
+        &quot;2&quot;: &quot;partially damaged&quot;,
+        &quot;3&quot;: &quot;totally destroyed&quot;
+      },
+      &quot;target_classes&quot;: [
+        3
+      ],
+      &quot;class_statistics&quot;: {
+        &quot;3&quot;: &quot;{…}&quot;
+      },
+      &quot;step_index&quot;: 0,
+      &quot;source_tool&quot;: &quot;seg.building_damage&quot;,
+      &quot;source_key&quot;: &quot;mask_path&quot;
+    }
+  ],
+  &quot;tool_rollup&quot;: {
+    &quot;seg.building_damage&quot;: {
+      &quot;mask_count&quot;: 1,
+      &quot;total_nonzero_pixels&quot;: 24778,
+      &quot;total_nonzero_area_m2&quot;: 15857.920000000004,
+      &quot;dominant_regions&quot;: [
+        &quot;northwest&quot;
+      ]
+    }
+  },
+  &quot;timeline&quot;: null,
+  &quot;peak_timestamp&quot;: null,
+  &quot;trend&quot;: null,
+  &quot;errors&quot;: []
+}</pre></details><details><summary>09　model_summarize(task_question, trajectory, image_paths, final_answer_template)</summary><p class="muted">工具内容：调用LLM基于任务问题与工具轨迹生成灾情摘要；本实验仅传入结构化证据文本，不直接读取图像像素。</p><h4>实际参数</h4><pre>{
+  &quot;task_question&quot;: &quot;Create a hotspot briefing page for the largest destroyed-building footprints in this tornado-impact scene. Ignore destroyed polygons smaller than 40 square meters, chart the top three destroyed footpr…（截断展示）&quot;,
+  &quot;trajectory&quot;: [
+    {
+      &quot;tool&quot;: &quot;seg.building_damage&quot;,
+      &quot;obs&quot;: {
+        &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/…&quot;,
+        &quot;classes&quot;: &quot;{…}&quot;
+      }
+    },
+    {
+      &quot;tool&quot;: &quot;vis.damage_map&quot;,
+      &quot;obs&quot;: {
+        &quot;output_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/…&quot;,
+        &quot;title&quot;: &quot;Joplin Tornado — Building Damage&quot;
+      }
+    },
+    {
+      &quot;tool&quot;: &quot;ras.vectorize&quot;,
+      &quot;obs&quot;: {
+        &quot;vector_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/…&quot;,
+        &quot;count&quot;: 8,
+        &quot;total_pixels&quot;: 24778,
+        &quot;total_area_m2&quot;: 15857.920000000002
+      }
+    },
+    {
+      &quot;tool&quot;: &quot;vec.filter_by_area&quot;,
+      &quot;obs&quot;: {
+        &quot;vector_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/…&quot;,
+        &quot;min_area_m2&quot;: 40
+      }
+    },
+    {
+      &quot;tool&quot;: &quot;vec.max_polygon&quot;,
+      &quot;obs&quot;: {
+        &quot;max_area_m2&quot;: 5777.280000000002,
+        &quot;max_pixel_count&quot;: 9027,
+        &quot;topk_polygons&quot;: &quot;[…3项]&quot;,
+        &quot;total_polygons&quot;: 7,
+        &quot;vector_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/…&quot;
+      }
+    },
+    {
+      &quot;tool&quot;: &quot;report.extract_evidence&quot;,
+      &quot;obs&quot;: {
+        &quot;total_evidence_items&quot;: 1,
+        &quot;evidence_items&quot;: &quot;[…1项]&quot;
+      }
+    }
+  ],
+  &quot;image_paths&quot;: [
+    &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/joplin_tornado_00000020_augbench01__xbd_agent_benchv1_xbd_agent_benchv2_executed__r133_task0/damage_map_5a828508.png&quot;,
+    &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/joplin_tornado_00000020_augbench01__xbd_agent_benchv1_xbd_agent_benchv2_executed__r133_task0/bar_chart_ecf505eb.png&quot;
+  ],
+  &quot;final_answer_template&quot;: {
+    &quot;largest_destroyed_area_m2&quot;: &quot;float&quot;,
+    &quot;screened_destroyed_polygons&quot;: &quot;integer&quot;,
+    &quot;total_evidence_items&quot;: &quot;integer&quot;
+  }
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;summary&quot;: &quot;The structured tool outputs identify a Joplin tornado building-damage scene with eight totally destroyed building polygons, totaling 24,778 pixels and 15,857.92 m² before screening. Applying the 40 m²…（截断展示）&quot;,
+  &quot;image_observations&quot;: [
+    &quot;Damage-map tool output is titled 'Joplin Tornado — Building Damage' and defines classes intact, partially damaged, and totally destroyed.&quot;,
+    &quot;The companion bar chart is designated as the top-three footprint visualization; exact plotted values beyond the largest footprint are not present in the structured observations.&quot;,
+    &quot;No pre/post raw scenes, vegetation layers, or pixel-level imagery were attached; filenames are references only and were not visually inspected.&quot;
+  ],
+  &quot;key_findings&quot;: [
+    &quot;Eight destroyed polygons were vectorized; after the 40 m² screen, seven remain, so one small destroyed polygon (&lt;40 m²) was excluded from hotspot ranking.&quot;,
+    &quot;Largest destroyed footprint: 5,777.28 m² from 9,027 pixels, the dominant hotspot and about 36.4% of total raw destroyed area (15,857.92 m²).&quot;,
+    &quot;Top-three screening retained three footprints for the chart; only the largest area is available in structured evidence.&quot;,
+    &quot;Evidence extraction returned one item, limiting independent traceability; natural-environment impact is not represented.&quot;
+  ],
+  &quot;statistics&quot;: {
+    &quot;largest_destroyed_area_m2&quot;: 5777.28,
+    &quot;screened_destroyed_polygons&quot;: 7,
+    &quot;total_evidence_items&quot;: 1,
+    &quot;raw_destroyed_polygons&quot;: 8,
+    &quot;total_vectorized_destroyed_area_m2&quot;: 15857.92,
+    &quot;total_destroyed_pixels&quot;: 24778,
+    &quot;largest_footprint_pixels&quot;: 9027,
+    &quot;min_area_threshold_m2&quot;: 40,
+    &quot;top3_polygons_count&quot;: 3,
+    &quot;largest_share_of_total_destroyed_area_pct&quot;: 36.43
+  },
+  &quot;recommendations&quot;: [
+    &quot;Send the first field damage-assessment team to the 5,777.28 m² footprint and the next two charted hotspots; prioritize structural collapse, debris, and utility hazards.&quot;,
+    &quot;Collect geotagged field photos or higher-resolution imagery for each top-three footprint and add evidence records; the current package has only one evidence item.&quot;,
+    &quot;Commission a separate vegetation, land-cover, and debris assessment before making natural-environment impact claims.&quot;,
+    &quot;Keep the 40 m² screen for mapping but list excluded small destroyed polygons in an annex to avoid under-reporting.&quot;
+  ],
+  &quot;confidence&quot;: &quot;medium&quot;,
+  &quot;tool&quot;: &quot;model.summarize&quot;,
+  &quot;model&quot;: &quot;deepseek-v4.1-flash&quot;,
+  &quot;image_input_count&quot;: 0,
+  &quot;image_source_count&quot;: 2,
+  &quot;summary_input_mode&quot;: &quot;structured_tool_evidence_text&quot;,
+  &quot;runtime_adapter&quot;: &quot;external_deepseek_t5_20261209&quot;
+}</pre></details><details><summary>10　vis_report_page(map_image_path, chart_image_path, title, summary_text, key_statistics)</summary><p class="muted">工具内容：把地图、图表、摘要与统计合成一页式灾情报告图；返回output_path。</p><h4>实际参数</h4><pre>{
+  &quot;map_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/joplin_tornado_00000020_augbench01__xbd_agent_benchv1_xbd_agent_benchv2_executed__r133_task0/damage_map_5a828508.png&quot;,
+  &quot;chart_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/joplin_tornado_00000020_augbench01__xbd_agent_benchv1_xbd_agent_benchv2_executed__r133_task0/bar_chart_ecf505eb.png&quot;,
+  &quot;title&quot;: &quot;Joplin Tornado — Destroyed-Building Hotspot Brief&quot;,
+  &quot;summary_text&quot;: &quot;Post-event building-damage segmentation identified eight totally destroyed connected footprints covering 15,857.92 m². A 40 m² minimum-area screen removed one small polygon, leaving seven destroyed fo…（截断展示）&quot;,
+  &quot;key_statistics&quot;: {
+    &quot;largest_destroyed_area_m2&quot;: 5777.28,
+    &quot;screened_destroyed_polygons&quot;: 7,
+    &quot;total_evidence_items&quot;: 1,
+    &quot;raw_destroyed_polygons&quot;: 8,
+    &quot;total_destroyed_area_m2&quot;: 15857.92,
+    &quot;total_destroyed_pixels&quot;: 24778,
+    &quot;area_screen_m2&quot;: 40,
+    &quot;top_three_area_m2&quot;: [
+      5777.28,
+      3448.96,
+      2900.48
+    ]
+  }
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vis.report_page&quot;,
+  &quot;output_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/joplin_tornado_00000020_augbench01__xbd_agent_benchv1_xbd_agent_benchv2_executed__r133_task0/report_page_593c3908.png&quot;,
+  &quot;title&quot;: &quot;Joplin Tornado — Destroyed-Building Hotspot Brief&quot;,
+  &quot;components&quot;: {
+    &quot;map&quot;: true,
+    &quot;chart&quot;: true,
+    &quot;summary_text&quot;: true,
+    &quot;key_statistics&quot;: true
+  }
+}</pre></details>
+<p class="caption">参数与返回为截断展示，完整记录见 report_data.json；每次调用均注明工具内容。</p>
+</section>
+<section class="section" id="viz"><div class="section-number">03 / 可视化中间过程</div><h2>从掩膜到报告页，每一步的图像证据</h2>
+<p>以下按实际调用顺序展示本轮生成的图像产物：感知掩膜 → 叠加/损毁图 → 图表 → 一页式报告页。每张图注明产生它的调用序号与工具；附件以 SHA256 核对复制自本轮 agent_run，不借用参考轨迹历史图像。逐调用快照。</p>
+<div class="gallery"><figure><a href="attachments/beffb8a0d1_seg_building_damage_mask_57a1d4.png"><img loading="lazy" src="attachments/beffb8a0d1_seg_building_damage_mask_57a1d4.png" alt="beffb8a0d1_seg_building_damage_mask_57a1d4.png"></a><figcaption>第1次调用 · <code>seg.building_damage</code> · 建筑损毁分割输出掩膜（1=intact、2=partially damaged、3=totally destroyed）<br><span class="mono">beffb8a0d1_seg_building_damage_mask_57a1d4.png</span></figcaption></figure><figure><a href="attachments/06951e9009_damage_map_5a828508.png"><img loading="lazy" src="attachments/06951e9009_damage_map_5a828508.png" alt="06951e9009_damage_map_5a828508.png"></a><figcaption>第2次调用 · <code>vis.damage_map</code> · 损毁评估地图： 叠加于 joplin_tornado_00000020_post.png<br><span class="mono">06951e9009_damage_map_5a828508.png</span></figcaption></figure><figure><a href="attachments/410dccf22b_bar_chart_ecf505eb.png"><img loading="lazy" src="attachments/410dccf22b_bar_chart_ecf505eb.png" alt="410dccf22b_bar_chart_ecf505eb.png"></a><figcaption>第7次调用 · <code>vis.bar_chart</code> · 柱状图：类别统计对比<br><span class="mono">410dccf22b_bar_chart_ecf505eb.png</span></figcaption></figure><figure class="wide"><a href="attachments/d7db5a5b01_report_page_593c3908.png"><img loading="lazy" src="attachments/d7db5a5b01_report_page_593c3908.png" alt="d7db5a5b01_report_page_593c3908.png"></a><figcaption>第10次调用 · <code>vis.report_page</code> · 一页式报告页：地图+图表+摘要+统计合成<br><span class="mono">d7db5a5b01_report_page_593c3908.png</span></figcaption></figure></div>
+<h3>矢量与表格中间产物</h3><div class="files"><a href="attachments/9c4242e516_seg_building_damage_mask_57a1d4_class_3_c577db.geojson"><strong>第3次 · ras.vectorize</strong><span>9c4242e516_seg_building_damage_mask_57a1d4_class_3_c577db.geojson</span></a><a href="attachments/4d3074d02b_filtered_by_area_914527.geojson"><strong>第4次 · vec.filter_by_area</strong><span>4d3074d02b_filtered_by_area_914527.geojson</span></a></div>
+<p class="caption">点击任意图片可打开原图；GeoJSON/GraphML/CSV 为对应步骤的矢量与表格证据。</p></section>
+<section class="section" id="audit"><div class="section-number">04 / 独立复核与交付检查</div><h2>答案之外，还核对过什么</h2>
+<div class="table-scroll"><table><thead><tr><th>检查项</th><th>期望</th><th>实际</th><th>结果</th></tr></thead><tbody><tr><td>vector_feature_count</td><td>8</td><td>8</td><td><span class="pass">通过</span></td></tr><tr><td>vector_geometry_area_m2</td><td>15857.920000000004</td><td>15857.920000000002</td><td><span class="pass">通过</span></td></tr></tbody></table></div><p class="subtle">独立复核直接读取本轮文件复算像素、面积与算术，检验本轮自洽性，不等于与参考答案一致或感知精度验证。</p>
+<h3>最终答案字段与文件交付</h3>
+<div class="table-scroll"><table><thead><tr><th>字段</th><th>最终答案提交值</th><th>原提示要求</th><th>文件存在</th><th>复制校验</th></tr></thead><tbody><tr><td><code>map_image_path</code></td><td>未提交</td><td>否（ignore）</td><td>无</td><td>—</td></tr><tr><td><code>chart_image_path</code></td><td>未提交</td><td>否（ignore）</td><td>无</td><td>—</td></tr><tr><td><code>report_image_path</code></td><td>未提交</td><td>否（ignore）</td><td>无</td><td>—</td></tr></tbody></table></div>
+<h3>工具异常与摘要来源</h3>
+<p>原始轨迹工具异常/降级记录：0 条；诊断日志异常：0 条。无顶层异常不代表全部子工具成功。</p>
+
+<div class="table-scroll"><table><thead><tr><th>摘要模型</th><th>输入模式</th><th>图像输入</th><th>状态</th></tr></thead><tbody><tr><td>deepseek-v4.1-flash</td><td>structured_tool_evidence_text</td><td>0（来源2）</td><td>正常返回</td></tr></tbody></table></div>
+<p class="subtle">文件来源口径：逐调用快照</p></section>
+<section class="section" id="reading"><div class="section-number">05 / 结果解读</div><h2>这个数字和这份交付意味着什么</h2>
+<div class="finding"><p>3个字段官方满分。本轮最大损毁斑块5777.28平方米，参考6360.96平方米；筛选后7块，参考5块。面积差约9.18%，数量差2刚好被1+20%×5=2的计数容差接受，因此满分不等于斑块集合或面积完全相同。</p></div>
+<p>本轮完全损毁类别3矢量化产生8块，按40平方米下限筛选后留下7块；前三大面积为5777.28、3448.96、2900.48平方米，真实进入柱状图。它们是语义掩膜的连通多边形，不应直接当作已经逐栋确认的独立建筑实例。</p><p>本轮完成了地图、面积筛选与排名、证据抽取、DeepSeek摘要及报告页，没有工具错误。图表标签使用通用名称并自动追加(2)/(3)消歧，图中排名编号不能当作原始矢量ID；原始前三大ID为1、6、8，已在工具轨迹中保留。</p></section>
+<section class="section" id="evaluation"><div class="section-number">06 / 评分怎样理解</div><h2>官方按字段计分，不验证报告内容</h2>
+<p>官方对每个计分字段按规则给 0/1 分后取平均。连续量默认规则：<code>|预测 − 参考| ≤ 1.0 + 0.2 × |参考|</code>；<code>ignore</code> 字段不计分。本题计分字段 3 个，ignore 字段：<code>narrative_summary</code>、<code>map_image_path</code>、<code>chart_image_path</code>、<code>report_image_path</code>。</p>
+<div class="table-scroll"><table><thead><tr><th>字段</th><th>计分类型</th><th>本次答案</th><th>参考答案</th><th>得分</th></tr></thead><tbody><tr><td><code>largest_destroyed_area_m2</code></td><td>scalar_continuous</td><td>5777.28</td><td>6360.96</td><td>1</td></tr><tr><td><code>screened_destroyed_polygons</code></td><td>scalar_count</td><td>7</td><td>5</td><td>1</td></tr><tr><td><code>total_evidence_items</code></td><td>scalar_count</td><td>1</td><td>1</td><td>1</td></tr></tbody></table></div>
+<p class="subtle">参考答案来自数据集；本次答案来自实际运行日志。官方字段评分不读取路线几何、报告页内容或叙述质量；工具产物存在与最终交付完成是两个独立检查项。</p>
+<details><summary>完整最终答案与评分规格</summary><h4>最终答案（原样）</h4><pre>{
+  &quot;largest_destroyed_area_m2&quot;: 5777.28,
+  &quot;screened_destroyed_polygons&quot;: 7,
+  &quot;total_evidence_items&quot;: 1
+}</pre><h4>eval_spec</h4><pre>{
+  &quot;largest_destroyed_area_m2&quot;: &quot;scalar_continuous&quot;,
+  &quot;screened_destroyed_polygons&quot;: &quot;scalar_count&quot;,
+  &quot;narrative_summary&quot;: &quot;ignore&quot;,
+  &quot;map_image_path&quot;: &quot;ignore&quot;,
+  &quot;chart_image_path&quot;: &quot;ignore&quot;,
+  &quot;report_image_path&quot;: &quot;ignore&quot;,
+  &quot;total_evidence_items&quot;: &quot;scalar_count&quot;
+}</pre><h4>trajectory_metrics</h4><pre>{
+  &quot;t_any&quot;: 1,
+  &quot;t_ord&quot;: 1,
+  &quot;t_em&quot;: 1,
+  &quot;par_acc&quot;: 0.6666666666666666,
+  &quot;eff&quot;: 1
+}</pre></details></section>
+<section class="section" id="files"><div class="section-number">07 / 文件与复现</div><h2>每一步都可以追到实际文件</h2>
+<div class="files"><a href="attachments/beffb8a0d1_seg_building_damage_mask_57a1d4.png"><strong>seg.building_damage</strong><span>beffb8a0d1_seg_building_damage_mask_57a1d4.png</span></a><a href="attachments/06951e9009_damage_map_5a828508.png"><strong>vis.damage_map</strong><span>06951e9009_damage_map_5a828508.png</span></a><a href="attachments/9c4242e516_seg_building_damage_mask_57a1d4_class_3_c577db.geojson"><strong>ras.vectorize</strong><span>9c4242e516_seg_building_damage_mask_57a1d4_class_3_c577db.geojson</span></a><a href="attachments/4d3074d02b_filtered_by_area_914527.geojson"><strong>vec.filter_by_area</strong><span>4d3074d02b_filtered_by_area_914527.geojson</span></a><a href="attachments/410dccf22b_bar_chart_ecf505eb.png"><strong>vis.bar_chart</strong><span>410dccf22b_bar_chart_ecf505eb.png</span></a><a href="attachments/d7db5a5b01_report_page_593c3908.png"><strong>vis.report_page</strong><span>d7db5a5b01_report_page_593c3908.png</span></a></div>
+<div class="download-links"><a href="report_data.json">完整结果与检查 JSON</a><a href="agent_trajectory.json">原始轨迹 JSON</a><a href="selected_question.json">运行前固定选题</a><span title="本地保留，不随报告提交">逐调用工具日志 JSONL（工作区留存）</span></div>
+<p class="subtle">本页由 report_data.json 等原始运行记录按 T3 报告格式重构，仅修改报告内容；典型样例_T5_20261209/make_reports.py 未改动，重新运行该脚本会覆盖本页。</p></section>
+<footer><a href="../典型样例总览/report.html">返回 T5 总报告</a> · <a href="../../index.html">Results 首页</a><br>DORA · T5 · joplin_tornado_00000020_augbench01__xbd_agent_benchv1_xbd_agent_benchv2_executed__r133_task0 · 本地实际推理 / IF · 附件以 SHA256 核对。</footer>
+</main></div></body></html>

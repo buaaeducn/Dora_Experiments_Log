@@ -1,0 +1,32 @@
+{
+  "sample_id": "ian_hurricane_box4__disasterm3_disasterm3_report_vis_executed__r002",
+  "task_index": 0,
+  "question_id": "ian_hurricane_box4__disasterm3_disasterm3_report_vis_executed__r002_task0",
+  "category": "综合灾情与证据报告",
+  "question": "Create a one-page infrastructure report for Ian hurricane box4 that summarizes building damage, road disruption, and structured evidence extraction.",
+  "input_files": [
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/disasterm3/ian_hurricane_agent9/ian_hurricane_osm_poi.geojson",
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/disasterm3/ian_hurricane_agent9/ian_hurricane_post_box4.tif",
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/disasterm3/ian_hurricane_agent9/ian_hurricane_pre_box4.tif"
+  ],
+  "expected_tools": [
+    "seg.building_damage",
+    "seg.road_damage",
+    "ras.area",
+    "ras.area",
+    "report.extract_evidence",
+    "vis.before_after_panel",
+    "vis.damage_map",
+    "vis.damage_map",
+    "vis.temporal_panel",
+    "tool.chart_data",
+    "vis.bar_chart",
+    "model.summarize",
+    "vis.report_page"
+  ],
+  "original_task_category": "t5_multi_modal_report_synthesis",
+  "task_category_code": "T5",
+  "order": 12,
+  "selection_reason": "建筑与道路灾损量测、证据抽取和一页式综合报告的标准流程。",
+  "case_dir": "/mnt/d/shanghai_pj_lab/毕设/Results/T5 Task/题目：综合灾情与证据报告"
+}

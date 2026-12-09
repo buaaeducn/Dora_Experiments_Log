@@ -1,0 +1,26 @@
+{
+  "sample_id": "joplin_tornado_00000027_augbench07__xbd_agent_benchv1_xbd_agent_benchv2_executed__r139",
+  "task_index": 0,
+  "question_id": "joplin_tornado_00000027_augbench07__xbd_agent_benchv1_xbd_agent_benchv2_executed__r139_task0",
+  "category": "道路状态与连通性",
+  "question": "Create a roadway continuity briefing page for this tornado-impact scene. Quantify the number of disconnected intact-road components, estimate the surviving intact-road length, summarize the evidence, and render a one-page report.",
+  "input_files": [
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/post/joplin_tornado_00000027_post.png",
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/pre/joplin_tornado_00000027_pre.png"
+  ],
+  "expected_tools": [
+    "seg.road_damage",
+    "vis.damage_map",
+    "vec.road_centerline_extraction",
+    "vec.connected_components",
+    "vec.length",
+    "report.extract_evidence",
+    "model.summarize",
+    "vis.report_page"
+  ],
+  "original_task_category": "t5_multi_modal_report_synthesis",
+  "task_category_code": "T5",
+  "order": 10,
+  "selection_reason": "完好道路连通分量和存续道路长度，区分通行状态与单条路线。",
+  "case_dir": "/mnt/d/shanghai_pj_lab/毕设/Results/T5 Task/题目：道路状态与连通性"
+}

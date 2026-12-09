@@ -4,7 +4,7 @@
 <p><a href="../典型样例总览/report.html">← 返回T3分类总报告</a> · <a href="../index.html">T3 目录</a> · <a href="../../index.html">首页</a></p><h1>最大连通区与中心选址：典型样例实跑</h1><p class="mono">libya_flood_4_8__disasterm3_disasterm3_executed__r010_task0</p>
 <div class="metrics"><div><small>本题答案分（0–1）</small><strong>0.0000</strong></div><div><small>实际工具调用 / 耗时</small><strong>4 / 35.8s</strong></div><div><small>独立检查未通过</small><strong>1 / 14</strong></div></div>
 <section id="question"><h2>01　题目与实验设置</h2><p><strong>寻找利比亚洪水后最大一片连续的完全损毁建筑区，报告其像素质心，用于安排优先搜救。</strong></p><details><summary>英文原题</summary><p>Locate the centroid of the largest contiguous cluster of destroyed buildings to prioritize search and rescue operations. Report the centroid in pixel coordinates (row, col).</p></details><p>选题依据：同时展示最大灾损连通区与像素中心定位。</p><p>使用 DeepSeek V4.1 Flash Max，OpenCode Go，IF模式，单worker，本机RTX 4060 GPU。IF提供参考工具顺序；具体参数与答案由agent产生。该题运行记录与今天旧报告独立保存。为避免8GB显存竞争，本轮续跑对顶层感知工具加串行调度，工具实现和提示保持不变。</p><p>顶层异常：<span class="pass">无</span></p><div class="table"><table><tr><th>实际输入文件</th><th>本地文件元数据</th></tr><tr><td><span title="本地保留，不随报告提交">libya_flood_pre_4_8.png</span></td><td>1024×1024，3波段；CRS=无；像素尺度需按题面/元数据提供</td></tr><tr><td><span title="本地保留，不随报告提交">libya_flood_post_4_8.png</span></td><td>1024×1024，3波段；CRS=无；像素尺度需按题面/元数据提供</td></tr></table></div></section>
-<section id="method"><h2>02　参考流程与实际轨迹</h2><p>最大区面积、质心和最终区域文件是三个不同输出；只有它们指向同一目标，才形成完整空间结果。</p><p class="flow">seg.building_damage → ras.vectorize → vec.max_polygon → vec.centroid</p><p>以下为实际调用，包括错误尝试、重试和额外检查；完整观测可展开查看。</p><details><summary>01　seg_building_damage(pre_image_path, post_image_path)</summary><h4>实际参数</h4><pre>{
+<section id="method"><h2>02　参考流程与实际轨迹</h2><p>最大区面积、质心和最终区域文件是三个不同输出；只有它们指向同一目标，才形成完整空间结果。</p><p class="flow">seg.building_damage → ras.vectorize → vec.max_polygon → vec.centroid</p><div class="table"><table><thead><tr><th>工具</th><th>工具内容（输入→输出）</th><th>本题关键参数与返回</th></tr></thead><tbody><tr><th><code>seg.building_damage</code></th><td>输入灾前/灾后光学影像，基于变化检测输出建筑损毁掩膜：1=完好、2=部分损毁、3=完全损毁；标称分辨率0.8 m。</td><td>灾前/灾后 <code>libya_flood_pre_4_8.png</code>/<code>…_post_4_8.png</code>→三类损毁掩膜 <code>seg_building_damage_mask_bb4b81.png</code>。</td></tr><tr><th><code>ras.vectorize</code></th><td>把栅格掩膜的指定类别转为矢量多边形GeoJSON；给pixel_size_m时按像素尺度计算每要素area_m2。</td><td>类别<code>3</code>、尺度<code>0.8</code>m→<code>25</code>个多边形、<code>273892</code>像素、面积<code>175290.88</code>m²。</td></tr><tr><th><code>vec.max_polygon</code></th><td>按面积返回前topk个最大多边形；返回max_area_m2、max_pixel_count与筛选后矢量。</td><td>topk<code>1</code>→最大多边形面积<code>47833.6</code>m²、<code>74740</code>像素（id<code>19</code>，共<code>25</code>个）。</td></tr><tr><th><code>vec.centroid</code></th><td>求指定要素质心（feature_idx=-1取最大要素）；给参考栅格时可转WGS84坐标。</td><td>取最大要素（idx<code>-1</code>→<code>18</code>）→质心 <code>row 600.04</code>、<code>col 661.56</code>。</td></tr></tbody></table></div><p>以下为实际调用，包括错误尝试、重试和额外检查；完整观测可展开查看。</p><details><summary>01　seg_building_damage(pre_image_path, post_image_path)</summary><p class="muted">工具内容：输入灾前/灾后光学影像，基于变化检测输出建筑损毁掩膜：1=完好、2=部分损毁、3=完全损毁；标称分辨率0.8 m。</p><h4>实际参数</h4><pre>{
   &quot;pre_image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/libya_flood_agent5/libya_flood_pre_4_8.png&quot;,
   &quot;post_image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/libya_flood_agent5/libya_flood_post_4_8.png&quot;
 }</pre><h4>实际返回</h4><pre>{
@@ -23,7 +23,7 @@
     &quot;lock_wait_ms&quot;: 0.0,
     &quot;forward_ms&quot;: 2491.38
   }
-}</pre></details><details><summary>02　ras_vectorize(mask_path, classes, pixel_size_m)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>02　ras_vectorize(mask_path, classes, pixel_size_m)</summary><p class="muted">工具内容：把栅格掩膜的指定类别转为矢量多边形GeoJSON；给pixel_size_m时按像素尺度计算每要素area_m2。</p><h4>实际参数</h4><pre>{
   &quot;mask_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/libya_flood_4_8__disasterm3_disasterm3_executed__r010_task0/seg_building_damage_mask_bb4b81.png&quot;,
   &quot;classes&quot;: [
     3
@@ -35,7 +35,7 @@
   &quot;count&quot;: 25,
   &quot;total_pixels&quot;: 273892,
   &quot;total_area_m2&quot;: 175290.88
-}</pre></details><details><summary>03　vec_max_polygon(vector_path, pixel_size_m, topk)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>03　vec_max_polygon(vector_path, pixel_size_m, topk)</summary><p class="muted">工具内容：按面积返回前topk个最大多边形；返回max_area_m2、max_pixel_count与筛选后矢量。</p><h4>实际参数</h4><pre>{
   &quot;vector_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/libya_flood_4_8__disasterm3_disasterm3_executed__r010_task0/seg_building_damage_mask_bb4b81_class_3_9e214e.geojson&quot;,
   &quot;pixel_size_m&quot;: 0.8,
   &quot;topk&quot;: 1
@@ -53,7 +53,7 @@
   ],
   &quot;total_polygons&quot;: 25,
   &quot;vector_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/libya_flood_4_8__disasterm3_disasterm3_executed__r010_task0/seg_building_damage_mask_bb4b81_class_3_9e214e.geojson&quot;
-}</pre></details><details><summary>04　vec_centroid(vector_path, feature_idx, raster_path)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>04　vec_centroid(vector_path, feature_idx, raster_path)</summary><p class="muted">工具内容：求指定要素质心（feature_idx=-1取最大要素）；给参考栅格时可转WGS84坐标。</p><h4>实际参数</h4><pre>{
   &quot;vector_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/libya_flood_4_8__disasterm3_disasterm3_executed__r010_task0/seg_building_damage_mask_bb4b81_class_3_9e214e.geojson&quot;,
   &quot;feature_idx&quot;: -1,
   &quot;raster_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/libya_flood_4_8__disasterm3_disasterm3_executed__r010_task0/seg_building_damage_mask_bb4b81.png&quot;

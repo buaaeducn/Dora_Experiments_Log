@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>无人机多目标态势 · T5 实跑报告</title>
+<style>:root{--paper:#f7fafc;--ink:#172c40;--muted:#647789;--green:#087f67;--gold:#e4a527;--red:#bb455d;--line:rgba(23,44,64,.13)}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:26px}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;font-size:15px;line-height:1.8}a{color:var(--green);text-underline-offset:4px}img{max-width:100%;height:auto;display:block}pre,code,.mono{font-family:"Cascadia Code",Consolas,monospace}code{font-size:.9em;overflow-wrap:anywhere}pre{margin:12px 0;padding:16px;background:#edf2f6;overflow:auto;font-size:12px;line-height:1.7;border-radius:6px;max-height:480px;white-space:pre-wrap;overflow-wrap:anywhere}h1,h2,h3,p{margin-top:0}h1,h2{font-family:Georgia,"Noto Serif CJK SC","Songti SC",serif}h1{font-size:clamp(30px,3.2vw,44px);font-weight:650;line-height:1.3;letter-spacing:-.02em;margin-bottom:16px}h2{font-size:27px;line-height:1.45;margin-bottom:16px}h3{font-size:17px;margin-bottom:10px}p{margin-bottom:13px}.subtle,.muted{color:var(--muted)}.eyebrow{font:12px/1.5 Consolas,monospace;letter-spacing:.08em;color:var(--muted);margin-bottom:14px;overflow-wrap:anywhere}.shell{display:grid;grid-template-columns:210px minmax(0,1fr);max-width:1550px;margin:auto}.sidebar{padding:36px 24px;border-right:1px solid var(--line)}.side-inner{position:sticky;top:30px}.brand{font-family:Georgia,serif;font-size:32px;letter-spacing:.06em;line-height:1}.brand span{font:12px/1.5 system-ui;color:var(--muted);display:block;margin:10px 0 26px}.toc a{display:block;text-decoration:none;color:var(--muted);font-size:13px;padding:8px 0}.toc a:hover{color:var(--green)}.toc b{font:11px Consolas,monospace;margin-right:8px;color:var(--green)}.side-note{font-size:11px;color:var(--muted);margin-top:32px;line-height:1.8}.main{padding:44px clamp(22px,4vw,62px) 60px;min-width:0}.intro{max-width:920px;margin-bottom:24px}.status{display:inline-block;padding:6px 14px;border-radius:6px;font-size:13px;font-weight:600;margin-top:6px}.status.ok{background:#e2eeea;color:var(--green)}.status.warn{background:#faf3df;color:#9a6b0f}.status.bad{background:#f6e3e8;color:var(--red)}.result-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-block:1px solid var(--line);padding:20px 0;margin:24px 0}.metric small{color:var(--muted);font-size:12px}.metric strong{display:block;font:600 30px/1.4 Consolas,monospace}.metric strong em{font-size:15px;font-style:normal;color:var(--muted)}.metric em{display:block;font-size:12px;color:var(--muted);font-style:normal}.section{border-top:1px solid var(--line);padding-top:26px;margin-top:42px}.section-number{font:12px/1.5 Consolas,monospace;letter-spacing:.1em;color:var(--green);margin-bottom:10px}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:28px}.fact-list{display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px 14px;font-size:13px;margin:0}.fact-list dt{color:var(--muted)}.fact-list dd{margin:0;overflow-wrap:anywhere}.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));border:1px solid var(--line);border-radius:8px;background:white;margin:18px 0;overflow:hidden}.flow-item{padding:14px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.flow-item .order{font:11px Consolas,monospace;color:var(--green);letter-spacing:.06em}.flow-item strong{display:block;font-size:14px;margin:4px 0}.flow-item small{color:var(--muted);font-size:12px;display:block;overflow-wrap:anywhere}.table-scroll{overflow:auto;margin:16px 0}table{border-collapse:collapse;width:100%;background:white;font-size:13px}td,th{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:11px;overflow-wrap:anywhere}thead th{background:#edf3f6;white-space:nowrap}tbody th{background:#f6f9fa;font-weight:600;white-space:nowrap}.pass{color:var(--green);font-weight:600}.fail{color:var(--red);font-weight:600}.warn{color:#9a6b0f;font-weight:600}.finding{border-left:4px solid var(--gold);background:#faf3df;padding:14px 18px;border-radius:0 6px 6px 0;margin:16px 0}.note{border-left:3px solid var(--gold);padding:12px 16px;background:#faf3df;margin:16px 0;font-size:13px}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:16px;margin:18px 0}.gallery figure{margin:0}.gallery img{border:1px solid var(--line);border-radius:6px;background:white}.gallery figcaption{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.6}.gallery figure.wide{grid-column:1/-1}.pair-images{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}.pair-images figure{margin:0}.pair-images img{border:1px solid var(--line);border-radius:6px}.pair-images figcaption{font-size:12px;color:var(--muted);margin-top:6px}.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:10px;margin:16px 0}.files a{display:block;background:white;border:1px solid var(--line);border-radius:6px;padding:10px 12px;text-decoration:none}.files a strong{display:block;color:var(--green);font-size:13px}.files a span{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.download-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0;font-size:13px}.caption{font-size:12px;color:var(--muted)}details{padding:9px 0;border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:600;font-size:14px}details details{margin-left:14px}footer{font-size:13px;color:var(--muted);margin-top:44px;border-top:1px solid var(--line);padding-top:18px}@media(max-width:1150px){.shell{grid-template-columns:175px minmax(0,1fr)}}@media(max-width:850px){.shell{display:block}.sidebar{border-right:0;border-bottom:1px solid var(--line);padding:20px 22px}.side-inner{position:static}.toc{display:flex;flex-wrap:wrap;gap:2px 15px}.side-note{display:none}.two-col{grid-template-columns:1fr}.result-strip{gap:14px}.metric strong{font-size:23px}}@media(max-width:600px){.main{padding:26px 16px 40px}.result-strip{grid-template-columns:1fr 1fr}.pair-images{grid-template-columns:1fr}h2{font-size:23px}}</style></head>
+<body><div class="shell">
+<aside class="sidebar"><div class="side-inner"><div class="brand">DORA<span>T5 多模态报告 · 实跑报告</span></div>
+<nav class="toc" aria-label="报告目录"><a href="#result"><b>结果</b> 答案与交付</a><a href="#task"><b>01</b> 题目与输入</a><a href="#pipeline"><b>02</b> 工具执行过程</a><a href="#viz"><b>03</b> 可视化中间过程</a><a href="#audit"><b>04</b> 独立复核与交付</a><a href="#reading"><b>05</b> 结果解读</a><a href="#evaluation"><b>06</b> 评分怎样理解</a><a href="#files"><b>07</b> 文件与复现</a></nav>
+<p class="side-note">rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0<br><br>模型：DeepSeek V4.1 Flash Max · IF<br>摘要：同一DeepSeek · 结构化证据文本<br><br>本页在本地打开即可使用，图片均指向本轮附件。</p></div></aside>
+<main class="main">
+<header class="intro" id="result"><div class="eyebrow">rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0</div><h1>无人机多目标态势</h1><p>损毁建筑、倒树、积水及可用车辆簇共同组成现场态势报告。本次运行 19 次调用、13 种工具，用时 135.4 秒；已提交结构化答案，官方答案分 0.800。</p><div class="status warn">已提交结构化答案</div></header>
+<div class="result-strip"><div class="metric"><small>官方单题答案分</small><strong>0.800 <em>/ 1</em></strong><em>5 个计分字段取平均</em></div><div class="metric"><small>工具调用</small><strong>19 <em>次</em></strong><em>13 种工具</em></div><div class="metric"><small>运行用时</small><strong>135.4 <em>s</em></strong><em>已提交结构化答案</em></div></div>
+<section class="section" id="task"><div class="section-number">01 / 题目与输入</div><h2>这道题要求做什么</h2>
+<div class="two-col"><div><p lang="en">Create a one-page operations brief for patch 10809 summarizing damaged buildings, destroyed buildings, fallen trees, standing water, and usable vehicle clusters for initial field coordination.</p><p>损毁建筑、倒树、积水及可用车辆簇共同组成现场态势报告。</p></div>
+<dl class="fact-list"><dt>题目ID</dt><dd><code>rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0</code></dd><dt>题型</dt><dd>无人机多目标态势（T5 多模态报告综合）</dd><dt>运行模式</dt><dd>IF · DeepSeek V4.1 Flash Max · 单worker串行</dd><dt>像素尺度</dt><dd><code>0.031104991268464503 m/px</code>（取自实际调用参数）</dd><dt>预期工具链</dt><dd>16 个工具（含可选可视化/摘要）</dd><dt>输入文件</dt><dd>10809.png</dd></dl></div>
+<div class="pair-images"><figure><a href="visualizations/10809.png"><img loading="lazy" src="visualizations/10809.png" alt="10809.png"></a><figcaption>输入：10809.png</figcaption></figure></div>
+<details><summary>预期工具链与题目元数据</summary><pre>[
+  &quot;seg.building_intact_aerial&quot;,
+  &quot;seg.building_damage_aerial&quot;,
+  &quot;seg.building_destroyed_aerial&quot;,
+  &quot;mask.compose_multiclass&quot;,
+  &quot;vis.damage_map&quot;,
+  &quot;seg.tree_fallen_aerial&quot;,
+  &quot;seg.water_aerial&quot;,
+  &quot;seg.vehicle_free_aerial&quot;,
+  &quot;ras.area&quot;,
+  &quot;ras.area&quot;,
+  &quot;ras.area&quot;,
+  &quot;ras.area&quot;,
+  &quot;ras.vectorize&quot;,
+  &quot;vec.connected_components&quot;,
+  &quot;vis.bar_chart&quot;,
+  &quot;vis.report_page&quot;
+]</pre><p class="subtle">预期工具链来自题目构造器，实际调用以轨迹为准；ignore 字段不计分。</p></details></section>
+<section class="section" id="pipeline"><div class="section-number">02 / 工具执行过程</div><h2>模型实际调用了哪些工具，各做了什么</h2>
+<p class="method">IF 模式给出工具名称与顺序，模型自行绑定路径、类别与数值参数。本次运行用时 <strong>135.4 秒</strong>，共 <strong>19 次调用、13 种工具</strong>。下表先说明每种工具的内容（输入→输出），再给出本题关键参数与结果；逐调用完整参数与返回可展开。</p>
+<div class="flow"><div class="flow-item"><span class="order">1 / PERCEIVE</span><strong>航空完好建筑分割</strong><small>1次 · seg_building_intact_aerial_mask_e6dcff.png</small></div><div class="flow-item"><span class="order">2 / PERCEIVE</span><strong>航空严重损毁建筑分割</strong><small>1次 · seg_building_damage_aerial_mask_64d336.png</small></div><div class="flow-item"><span class="order">3 / PERCEIVE</span><strong>航空完全损毁建筑分割</strong><small>1次 · seg_building_destroyed_aerial_mask_7c6afa.png</small></div><div class="flow-item"><span class="order">4 / PERCEIVE</span><strong>航空倒树分割</strong><small>1次 · seg_tree_fallen_aerial_mask_a94b70.png</small></div><div class="flow-item"><span class="order">5 / PERCEIVE</span><strong>航空水体分割</strong><small>1次 · seg_water_aerial_mask_c9a546.png</small></div><div class="flow-item"><span class="order">6 / PERCEIVE</span><strong>航空可用车辆分割</strong><small>1次 · seg_vehicle_free_aerial_mask_558a15.png</small></div><div class="flow-item"><span class="order">7 / PERCEIVE</span><strong>多类掩膜合成</strong><small>1次 · compose_multiclass_seg_building_intact_b6e847.tif</small></div><div class="flow-item"><span class="order">8 / MEASURE</span><strong>栅格面积统计</strong><small>6次 · area_m2=90.2416 · pixel_count=93271</small></div><div class="flow-item"><span class="order">9 / VECTORIZE</span><strong>掩膜矢量化</strong><small>2次 · count=0 · compose_multiclass_seg_building_intact_b6e847_clas</small></div><div class="flow-item"><span class="order">10 / VISUALIZE</span><strong>损毁评估地图</strong><small>1次 · damage_map_10b91f33.png</small></div><div class="flow-item"><span class="order">11 / VISUALIZE</span><strong>柱状图</strong><small>1次 · bar_chart_08b33a9f.png</small></div><div class="flow-item"><span class="order">12 / SPATIAL</span><strong>连通分量统计</strong><small>1次 · count=0 · compose_multiclass_seg_building_intact_b6e847_clas</small></div><div class="flow-item"><span class="order">…</span><strong>其余 1 种工具</strong><small>见下表与调用日志</small></div></div>
+<div class="table-scroll"><table><thead><tr><th>工具</th><th>工具内容（输入→输出）</th><th>本题关键参数与结果</th></tr></thead><tbody><tr><th><code>seg.building_intact_aerial</code></th><td>输入灾后航空影像（0.03 m），输出完好建筑掩膜（255=目标；类别1=building_no_damage）。</td><td>post_image_path=10809.png → seg_building_intact_aerial_mask_e6dcff.png</td></tr><tr><th><code>seg.building_damage_aerial</code></th><td>输入灾后航空影像（0.03 m），输出严重损毁建筑掩膜（255=目标；类别2=building_damage）。</td><td>post_image_path=10809.png → seg_building_damage_aerial_mask_64d336.png</td></tr><tr><th><code>seg.building_destroyed_aerial</code></th><td>输入灾后航空影像（0.03 m），输出完全损毁建筑掩膜（255=目标；类别3=building_total_damage）。</td><td>post_image_path=10809.png → seg_building_destroyed_aerial_mask_7c6afa.png</td></tr><tr><th><code>seg.tree_fallen_aerial</code></th><td>输入灾后航空影像（0.03 m），输出倒树掩膜（255=目标；类别7=tree_fallen）。</td><td>post_image_path=10809.png → seg_tree_fallen_aerial_mask_a94b70.png</td></tr><tr><th><code>seg.water_aerial</code></th><td>输入灾后航空影像（0.03 m），输出水体掩膜（255=目标；类别11=water）。</td><td>post_image_path=10809.png → seg_water_aerial_mask_c9a546.png</td></tr><tr><th><code>seg.vehicle_free_aerial</code></th><td>输入灾后航空影像（0.03 m），输出未受困（可用）车辆掩膜（255=目标；类别9=vehicle_not_trapped）。</td><td>post_image_path=10809.png → seg_vehicle_free_aerial_mask_558a15.png</td></tr><tr><th><code>mask.compose_multiclass</code></th><td>把多个二值掩膜按给定类别值合成一张多类掩膜；每个输入掩膜的正像素被赋为对应类别。</td><td>mask_paths={…}, class_values={…} → compose_multiclass_seg_building_intact_b6e847.tif</td></tr><tr><th><code>ras.area</code></th><td>统计掩膜中指定类别的像素数并按pixel_size_m换算面积；返回area_m2与pixel_count；仅支持像素掩膜。</td><td>mask_path=seg_building_damage_aerial_mask_64d336.png, pixel_size_m=0.031104991268464503 → area_m2=90.2416 · pixel_count=93271（共6次调用，参数多次变化，见调用日志）</td></tr><tr><th><code>ras.vectorize</code></th><td>把栅格掩膜的指定类别转为矢量多边形GeoJSON；给pixel_size_m时按像素尺度计算每要素area_m2。</td><td>mask_path=compose_multiclass_seg_building_intact_b6e847.tif, classes={…}, pixel_size_m=0.031104991268464503 → count=0 · compose_multiclass_seg_building_intact_b6e847_class_9_ae85a4.geojson</td></tr><tr><th><code>vis.damage_map</code></th><td>生成标准损毁评估地图（底图+损毁掩膜叠加+图例）；返回output_path。</td><td>base_image_path=10809.png, overlay_mask_path=compose_multiclass_seg_building_intact_b6e847.tif, title=&quot;Patch 10809 - Mayfield, KY Damage Assessment&quot;, pixel_size_m=0.031104991268464503 → damage_map_10b91f33.png</td></tr><tr><th><code>vis.bar_chart</code></th><td>由类别统计生成柱状图PNG；返回output_path。</td><td>data={…}, title= clusters) → bar_chart_08b33a9f.png</td></tr><tr><th><code>vec.connected_components</code></th><td>对矢量GeoJSON返回count=len(gdf)，即要素/多边形数量，并非图论连通分量；仅当输入为栅格掩膜时才按像素连通域计数。</td><td>vector_path=compose_multiclass_seg_building_intact_b6e847_class_9_ae85a4.geojson → count=0 · compose_multiclass_seg_building_intact_b6e847_class_9_ae85a4.geojson</td></tr><tr><th><code>vis.report_page</code></th><td>把地图、图表、摘要与统计合成一页式灾情报告图；返回output_path。</td><td>chart_image_path=bar_chart_08b33a9f.png, key_statistics={…}, map_image_path=damage_map_10b91f33.png, summary_text=totally damaged buildings account for a further 24.45 m2 (25,271 px), indicating localized but severe structural loss. Fallen trees cover 15.00 m2 (15,501 px) and standing water covers 35.24 m2 (36,419 px) - the water extent is larger than the destroyed footprint and may obscure ground access and conceal debris or subsurface hazards. Usable (non-trapped) vehicle clusters: 0 - no viable vehicle staging or extraction assets were identified within the patch from overhead imagery. FIELD COORDINATION PRIORITIES: (1) Treat the 24.45 m2 destroyed-building footprint as the primary search-and-rescue focus, with the 90.24 m2 damaged zone as the secondary structural assessment ring. (2) Route approach vehicles around the 35.24 m2 of standing water and the 15.00 m2 of fallen-tree blockage, as debris and water may mask road damage. (3) Because no usable vehicles exist in-patch, all transport and heavy equipment must be staged from outside the patch and dispatched in; plan an external staging area and confirm access routes before entry. (4) Re-fly and re-segment after water recedes to re-verify vehicle and survivor presence, since water and canopy occlusion limit detection confidence. → report_page_867435f6.png</td></tr></tbody></table></div>
+<div class="table-scroll"><table><thead><tr><th>#</th><th>工具</th><th>关键参数</th><th>关键返回/产物</th></tr></thead><tbody><tr><td>1</td><td><code>seg.building_intact_aerial</code></td><td>post_image_path=10809.png</td><td>seg_building_intact_aerial_mask_e6dcff.png</td></tr><tr><td>2</td><td><code>seg.building_damage_aerial</code></td><td>post_image_path=10809.png</td><td>seg_building_damage_aerial_mask_64d336.png</td></tr><tr><td>3</td><td><code>seg.building_destroyed_aerial</code></td><td>post_image_path=10809.png</td><td>seg_building_destroyed_aerial_mask_7c6afa.png</td></tr><tr><td>4</td><td><code>seg.tree_fallen_aerial</code></td><td>post_image_path=10809.png</td><td>seg_tree_fallen_aerial_mask_a94b70.png</td></tr><tr><td>5</td><td><code>seg.water_aerial</code></td><td>post_image_path=10809.png</td><td>seg_water_aerial_mask_c9a546.png</td></tr><tr><td>6</td><td><code>seg.vehicle_free_aerial</code></td><td>post_image_path=10809.png</td><td>seg_vehicle_free_aerial_mask_558a15.png</td></tr><tr><td>7</td><td><code>mask.compose_multiclass</code></td><td>mask_paths={…}, class_values={…}</td><td>compose_multiclass_seg_building_intact_b6e847.tif</td></tr><tr><td>8</td><td><code>ras.area</code></td><td>mask_path=seg_building_damage_aerial_mask_64d336.png, pixel_size_m=0.031104991268464503</td><td>area_m2=90.2416 · pixel_count=93271</td></tr><tr><td>9</td><td><code>ras.area</code></td><td>mask_path=seg_building_destroyed_aerial_mask_7c6afa.png, pixel_size_m=0.031104991268464503</td><td>area_m2=24.4502 · pixel_count=25271</td></tr><tr><td>10</td><td><code>ras.area</code></td><td>mask_path=seg_tree_fallen_aerial_mask_a94b70.png, pixel_size_m=0.031104991268464503</td><td>area_m2=14.9975 · pixel_count=15501</td></tr><tr><td>11</td><td><code>ras.area</code></td><td>mask_path=seg_water_aerial_mask_c9a546.png, pixel_size_m=0.031104991268464503</td><td>area_m2=35.2361 · pixel_count=36419</td></tr><tr><td>12</td><td><code>ras.vectorize</code></td><td>mask_path=compose_multiclass_seg_building_intact_b6e847.tif, classes={…}, pixel_size_m=0.031104991268464503</td><td>count=0 · compose_multiclass_seg_building_intact_b6e847_class_9_ae85a4.geojson</td></tr><tr><td>13</td><td><code>vis.damage_map</code></td><td>base_image_path=10809.png, overlay_mask_path=compose_multiclass_seg_building_intact_b6e847.tif, title=&quot;Patch 10809 - Mayfield, KY Damage Assessment&quot;, </td><td>damage_map_10b91f33.png</td></tr><tr><td>14</td><td><code>ras.area</code></td><td>mask_path=compose_multiclass_seg_building_intact_b6e847.tif, pixel_size_m=0.031104991268464503, classes={…}</td><td>area_m2=0 · pixel_count=0</td></tr><tr><td>15</td><td><code>ras.area</code></td><td>mask_path=seg_vehicle_free_aerial_mask_558a15.png, pixel_size_m=0.031104991268464503</td><td>area_m2=0 · pixel_count=0</td></tr><tr><td>16</td><td><code>ras.vectorize</code></td><td>classes={…}, mask_path=seg_vehicle_free_aerial_mask_558a15.png, pixel_size_m=0.031104991268464503</td><td>count=0 · seg_vehicle_free_aerial_mask_558a15_class_255_ae85a4.geojson</td></tr><tr><td>17</td><td><code>vis.bar_chart</code></td><td>data={…}, title= clusters)</td><td>bar_chart_08b33a9f.png</td></tr><tr><td>18</td><td><code>vec.connected_components</code></td><td>vector_path=compose_multiclass_seg_building_intact_b6e847_class_9_ae85a4.geojson</td><td>count=0 · compose_multiclass_seg_building_intact_b6e847_class_9_ae85a4.geojson</td></tr><tr><td>19</td><td><code>vis.report_page</code></td><td>chart_image_path=bar_chart_08b33a9f.png, key_statistics={…}, map_image_path=damage_map_10b91f33.png, summary_text=totally damaged buildings account fo</td><td>report_page_867435f6.png</td></tr></tbody></table></div>
+<details><summary>展开逐调用实际参数与返回摘要（19次，每次均注明工具内容）</summary><details><summary>01　seg_building_intact_aerial(post_image_path)</summary><p class="muted">工具内容：输入灾后航空影像（0.03 m），输出完好建筑掩膜（255=目标；类别1=building_no_damage）。</p><h4>实际参数</h4><pre>{
+  &quot;post_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/mayfield/images_png/10809.png&quot;
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_building_intact_aerial_mask_e6dcff.png&quot;,
+  &quot;classes&quot;: {
+    &quot;1&quot;: &quot;building_no_damage&quot;
+  },
+  &quot;mask_value&quot;: 255,
+  &quot;_meta&quot;: {
+    &quot;question_id&quot;: &quot;rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0&quot;,
+    &quot;worker_id&quot;: 0,
+    &quot;pid&quot;: 12001,
+    &quot;gpu_slot&quot;: 0,
+    &quot;lock_wait_ms&quot;: 0,
+    &quot;forward_ms&quot;: 2384.86
+  },
+  &quot;tool&quot;: &quot;seg.building_intact_aerial&quot;
+}</pre></details><details><summary>02　seg_building_damage_aerial(post_image_path)</summary><p class="muted">工具内容：输入灾后航空影像（0.03 m），输出严重损毁建筑掩膜（255=目标；类别2=building_damage）。</p><h4>实际参数</h4><pre>{
+  &quot;post_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/mayfield/images_png/10809.png&quot;
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_building_damage_aerial_mask_64d336.png&quot;,
+  &quot;classes&quot;: {
+    &quot;2&quot;: &quot;building_damage&quot;
+  },
+  &quot;mask_value&quot;: 255,
+  &quot;_meta&quot;: {
+    &quot;question_id&quot;: &quot;rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0&quot;,
+    &quot;worker_id&quot;: 0,
+    &quot;pid&quot;: 12068,
+    &quot;gpu_slot&quot;: 0,
+    &quot;lock_wait_ms&quot;: 0,
+    &quot;forward_ms&quot;: 2281.69
+  },
+  &quot;tool&quot;: &quot;seg.building_damage_aerial&quot;
+}</pre></details><details><summary>03　seg_building_destroyed_aerial(post_image_path)</summary><p class="muted">工具内容：输入灾后航空影像（0.03 m），输出完全损毁建筑掩膜（255=目标；类别3=building_total_damage）。</p><h4>实际参数</h4><pre>{
+  &quot;post_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/mayfield/images_png/10809.png&quot;
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_building_destroyed_aerial_mask_7c6afa.png&quot;,
+  &quot;classes&quot;: {
+    &quot;3&quot;: &quot;building_total_damage&quot;
+  },
+  &quot;mask_value&quot;: 255,
+  &quot;_meta&quot;: {
+    &quot;question_id&quot;: &quot;rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0&quot;,
+    &quot;worker_id&quot;: 0,
+    &quot;pid&quot;: 12121,
+    &quot;gpu_slot&quot;: 0,
+    &quot;lock_wait_ms&quot;: 0,
+    &quot;forward_ms&quot;: 2188.8
+  },
+  &quot;tool&quot;: &quot;seg.building_destroyed_aerial&quot;
+}</pre></details><details><summary>04　seg_tree_fallen_aerial(post_image_path)</summary><p class="muted">工具内容：输入灾后航空影像（0.03 m），输出倒树掩膜（255=目标；类别7=tree_fallen）。</p><h4>实际参数</h4><pre>{
+  &quot;post_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/mayfield/images_png/10809.png&quot;
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_tree_fallen_aerial_mask_a94b70.png&quot;,
+  &quot;classes&quot;: {
+    &quot;7&quot;: &quot;tree_fallen&quot;
+  },
+  &quot;mask_value&quot;: 255,
+  &quot;_meta&quot;: {
+    &quot;question_id&quot;: &quot;rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0&quot;,
+    &quot;worker_id&quot;: 0,
+    &quot;pid&quot;: 12181,
+    &quot;gpu_slot&quot;: 0,
+    &quot;lock_wait_ms&quot;: 0,
+    &quot;forward_ms&quot;: 2284.97
+  },
+  &quot;tool&quot;: &quot;seg.tree_fallen_aerial&quot;
+}</pre></details><details><summary>05　seg_water_aerial(post_image_path)</summary><p class="muted">工具内容：输入灾后航空影像（0.03 m），输出水体掩膜（255=目标；类别11=water）。</p><h4>实际参数</h4><pre>{
+  &quot;post_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/mayfield/images_png/10809.png&quot;
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_water_aerial_mask_c9a546.png&quot;,
+  &quot;classes&quot;: {
+    &quot;11&quot;: &quot;water&quot;
+  },
+  &quot;mask_value&quot;: 255,
+  &quot;_meta&quot;: {
+    &quot;question_id&quot;: &quot;rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0&quot;,
+    &quot;worker_id&quot;: 0,
+    &quot;pid&quot;: 12248,
+    &quot;gpu_slot&quot;: 0,
+    &quot;lock_wait_ms&quot;: 0,
+    &quot;forward_ms&quot;: 2319.2
+  },
+  &quot;tool&quot;: &quot;seg.water_aerial&quot;
+}</pre></details><details><summary>06　seg_vehicle_free_aerial(post_image_path)</summary><p class="muted">工具内容：输入灾后航空影像（0.03 m），输出未受困（可用）车辆掩膜（255=目标；类别9=vehicle_not_trapped）。</p><h4>实际参数</h4><pre>{
+  &quot;post_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/mayfield/images_png/10809.png&quot;
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_vehicle_free_aerial_mask_558a15.png&quot;,
+  &quot;classes&quot;: {
+    &quot;9&quot;: &quot;vehicle_not_trapped&quot;
+  },
+  &quot;mask_value&quot;: 255,
+  &quot;_meta&quot;: {
+    &quot;question_id&quot;: &quot;rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0&quot;,
+    &quot;worker_id&quot;: 0,
+    &quot;pid&quot;: 12301,
+    &quot;gpu_slot&quot;: 0,
+    &quot;lock_wait_ms&quot;: 0,
+    &quot;forward_ms&quot;: 2269.31
+  },
+  &quot;tool&quot;: &quot;seg.vehicle_free_aerial&quot;
+}</pre></details><details><summary>07　mask_compose_multiclass(mask_paths, class_values)</summary><p class="muted">工具内容：把多个二值掩膜按给定类别值合成一张多类掩膜；每个输入掩膜的正像素被赋为对应类别。</p><h4>实际参数</h4><pre>{
+  &quot;mask_paths&quot;: [
+    &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_building_intact_aerial_mask_e6dcff.png&quot;,
+    &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_building_damage_aerial_mask_64d336.png&quot;,
+    &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_building_destroyed_aerial_mask_7c6afa.png&quot;,
+    &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_tree_fallen_aerial_mask_a94b70.png&quot;,
+    &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_water_aerial_mask_c9a546.png&quot;,
+    &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_vehicle_free_aerial_mask_558a15.png&quot;
+  ],
+  &quot;class_values&quot;: [
+    1,
+    2,
+    3,
+    7,
+    11,
+    9
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;mask.compose_multiclass&quot;,
+  &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/compose_multiclass_seg_building_intact_b6e847.tif&quot;,
+  &quot;class_values&quot;: [
+    1,
+    2,
+    3,
+    7,
+    11,
+    9
+  ],
+  &quot;classes&quot;: {
+    &quot;0&quot;: &quot;background&quot;,
+    &quot;1&quot;: &quot;building_no_damage&quot;,
+    &quot;2&quot;: &quot;building_damage&quot;,
+    &quot;3&quot;: &quot;building_total_damage&quot;,
+    &quot;7&quot;: &quot;tree_fallen&quot;,
+    &quot;9&quot;: &quot;vehicle_not_trapped&quot;,
+    &quot;11&quot;: &quot;water&quot;
+  }
+}</pre></details><details><summary>08　ras_area(mask_path, pixel_size_m)</summary><p class="muted">工具内容：统计掩膜中指定类别的像素数并按pixel_size_m换算面积；返回area_m2与pixel_count；仅支持像素掩膜。</p><h4>实际参数</h4><pre>{
+  &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_building_damage_aerial_mask_64d336.png&quot;,
+  &quot;pixel_size_m&quot;: 0.031104991268464503
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.area&quot;,
+  &quot;area_m2&quot;: 90.24160285901738,
+  &quot;pixel_count&quot;: 93271,
+  &quot;pixel_size_m&quot;: 0.031104991268464503
+}</pre></details><details><summary>09　ras_area(mask_path, pixel_size_m)</summary><p class="muted">工具内容：统计掩膜中指定类别的像素数并按pixel_size_m换算面积；返回area_m2与pixel_count；仅支持像素掩膜。</p><h4>实际参数</h4><pre>{
+  &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_building_destroyed_aerial_mask_7c6afa.png&quot;,
+  &quot;pixel_size_m&quot;: 0.031104991268464503
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.area&quot;,
+  &quot;area_m2&quot;: 24.450210095852174,
+  &quot;pixel_count&quot;: 25271,
+  &quot;pixel_size_m&quot;: 0.031104991268464503
+}</pre></details><details><summary>10　ras_area(mask_path, pixel_size_m)</summary><p class="muted">工具内容：统计掩膜中指定类别的像素数并按pixel_size_m换算面积；返回area_m2与pixel_count；仅支持像素掩膜。</p><h4>实际参数</h4><pre>{
+  &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_tree_fallen_aerial_mask_a94b70.png&quot;,
+  &quot;pixel_size_m&quot;: 0.031104991268464503
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.area&quot;,
+  &quot;area_m2&quot;: 14.997534988556232,
+  &quot;pixel_count&quot;: 15501,
+  &quot;pixel_size_m&quot;: 0.031104991268464503
+}</pre></details><details><summary>11　ras_area(mask_path, pixel_size_m)</summary><p class="muted">工具内容：统计掩膜中指定类别的像素数并按pixel_size_m换算面积；返回area_m2与pixel_count；仅支持像素掩膜。</p><h4>实际参数</h4><pre>{
+  &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_water_aerial_mask_c9a546.png&quot;,
+  &quot;pixel_size_m&quot;: 0.031104991268464503
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.area&quot;,
+  &quot;area_m2&quot;: 35.23612842708402,
+  &quot;pixel_count&quot;: 36419,
+  &quot;pixel_size_m&quot;: 0.031104991268464503
+}</pre></details><details><summary>12　ras_vectorize(mask_path, classes, pixel_size_m)</summary><p class="muted">工具内容：把栅格掩膜的指定类别转为矢量多边形GeoJSON；给pixel_size_m时按像素尺度计算每要素area_m2。</p><h4>实际参数</h4><pre>{
+  &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/compose_multiclass_seg_building_intact_b6e847.tif&quot;,
+  &quot;classes&quot;: [
+    9
+  ],
+  &quot;pixel_size_m&quot;: 0.031104991268464503
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.vectorize&quot;,
+  &quot;vector_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/compose_multiclass_seg_building_intact_b6e847_class_9_ae85a4.geojson&quot;,
+  &quot;count&quot;: 0,
+  &quot;total_pixels&quot;: 0,
+  &quot;total_area_m2&quot;: null
+}</pre></details><details><summary>13　vis_damage_map(base_image_path, overlay_mask_path, title, pixel_size_m, class_labels, alpha)</summary><p class="muted">工具内容：生成标准损毁评估地图（底图+损毁掩膜叠加+图例）；返回output_path。</p><h4>实际参数</h4><pre>{
+  &quot;base_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/mayfield/images_png/10809.png&quot;,
+  &quot;overlay_mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/compose_multiclass_seg_building_intact_b6e847.tif&quot;,
+  &quot;title&quot;: &quot;Patch 10809 - Mayfield, KY Damage Assessment&quot;,
+  &quot;pixel_size_m&quot;: 0.031104991268464503,
+  &quot;class_labels&quot;: {
+    &quot;1&quot;: &quot;Building - No Damage&quot;,
+    &quot;2&quot;: &quot;Building - Damaged&quot;,
+    &quot;3&quot;: &quot;Building - Destroyed&quot;,
+    &quot;7&quot;: &quot;Fallen Trees&quot;,
+    &quot;9&quot;: &quot;Usable Vehicles&quot;,
+    &quot;11&quot;: &quot;Standing Water&quot;
+  },
+  &quot;alpha&quot;: 0.45
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vis.damage_map&quot;,
+  &quot;output_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/damage_map_10b91f33.png&quot;,
+  &quot;title&quot;: &quot;Patch 10809 - Mayfield, KY Damage Assessment&quot;,
+  &quot;has_legend&quot;: true,
+  &quot;legend_alpha&quot;: 0.45,
+  &quot;point_marker_count&quot;: 0,
+  &quot;point_marker_labels&quot;: [],
+  &quot;north_arrow&quot;: true,
+  &quot;scale_bar&quot;: true,
+  &quot;layers&quot;: [
+    &quot;base_image&quot;,
+    &quot;overlay_mask&quot;
+  ]
+}</pre></details><details><summary>14　ras_area(mask_path, pixel_size_m, classes)</summary><p class="muted">工具内容：统计掩膜中指定类别的像素数并按pixel_size_m换算面积；返回area_m2与pixel_count；仅支持像素掩膜。</p><h4>实际参数</h4><pre>{
+  &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/compose_multiclass_seg_building_intact_b6e847.tif&quot;,
+  &quot;pixel_size_m&quot;: 0.031104991268464503,
+  &quot;classes&quot;: [
+    9
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.area&quot;,
+  &quot;area_m2&quot;: 0,
+  &quot;pixel_count&quot;: 0,
+  &quot;pixel_size_m&quot;: 0.031104991268464503
+}</pre></details><details><summary>15　ras_area(mask_path, pixel_size_m)</summary><p class="muted">工具内容：统计掩膜中指定类别的像素数并按pixel_size_m换算面积；返回area_m2与pixel_count；仅支持像素掩膜。</p><h4>实际参数</h4><pre>{
+  &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_vehicle_free_aerial_mask_558a15.png&quot;,
+  &quot;pixel_size_m&quot;: 0.031104991268464503
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.area&quot;,
+  &quot;area_m2&quot;: 0,
+  &quot;pixel_count&quot;: 0,
+  &quot;pixel_size_m&quot;: 0.031104991268464503
+}</pre></details><details><summary>16　ras_vectorize(classes, mask_path, pixel_size_m)</summary><p class="muted">工具内容：把栅格掩膜的指定类别转为矢量多边形GeoJSON；给pixel_size_m时按像素尺度计算每要素area_m2。</p><h4>实际参数</h4><pre>{
+  &quot;classes&quot;: [
+    255
+  ],
+  &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_vehicle_free_aerial_mask_558a15.png&quot;,
+  &quot;pixel_size_m&quot;: 0.031104991268464503
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.vectorize&quot;,
+  &quot;vector_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_vehicle_free_aerial_mask_558a15_class_255_ae85a4.geojson&quot;,
+  &quot;count&quot;: 0,
+  &quot;total_pixels&quot;: 0,
+  &quot;total_area_m2&quot;: null
+}</pre></details><details><summary>17　vis_bar_chart(data, title)</summary><p class="muted">工具内容：由类别统计生成柱状图PNG；返回output_path。</p><h4>实际参数</h4><pre>{
+  &quot;data&quot;: {
+    &quot;Building - Damaged&quot;: 90.24,
+    &quot;Building - Destroyed&quot;: 24.45,
+    &quot;Fallen Trees&quot;: 15,
+    &quot;Standing Water&quot;: 35.24,
+    &quot;Usable Vehicle Clusters&quot;: 0
+  },
+  &quot;title&quot;: &quot;Patch 10809 - Impact Summary (area m2 / clusters)&quot;
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vis.bar_chart&quot;,
+  &quot;output_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/bar_chart_08b33a9f.png&quot;,
+  &quot;chart_type&quot;: &quot;bar&quot;,
+  &quot;statistics&quot;: {
+    &quot;Building - Damaged&quot;: 90.24,
+    &quot;Building - Destroyed&quot;: 24.45,
+    &quot;Fallen Trees&quot;: 15,
+    &quot;Standing Water&quot;: 35.24,
+    &quot;Usable Vehicle Clusters&quot;: 0
+  },
+  &quot;title&quot;: &quot;Patch 10809 - Impact Summary (area m2 / clusters)&quot;
+}</pre></details><details><summary>18　vec_connected_components(vector_path)</summary><p class="muted">工具内容：对矢量GeoJSON返回count=len(gdf)，即要素/多边形数量，并非图论连通分量；仅当输入为栅格掩膜时才按像素连通域计数。</p><h4>实际参数</h4><pre>{
+  &quot;vector_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/compose_multiclass_seg_building_intact_b6e847_class_9_ae85a4.geojson&quot;
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.connected_components&quot;,
+  &quot;count&quot;: 0,
+  &quot;vector_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/compose_multiclass_seg_building_intact_b6e847_class_9_ae85a4.geojson&quot;,
+  &quot;mode&quot;: &quot;vector&quot;
+}</pre></details><details><summary>19　vis_report_page(chart_image_path, key_statistics, map_image_path, summary_text, title)</summary><p class="muted">工具内容：把地图、图表、摘要与统计合成一页式灾情报告图；返回output_path。</p><h4>实际参数</h4><pre>{
+  &quot;chart_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/bar_chart_08b33a9f.png&quot;,
+  &quot;key_statistics&quot;: {
+    &quot;damaged_building_area_m2&quot;: 90.24,
+    &quot;destroyed_building_area_m2&quot;: 24.45,
+    &quot;fallen_tree_area_m2&quot;: 15,
+    &quot;standing_water_area_m2&quot;: 35.24,
+    &quot;usable_vehicle_clusters&quot;: 0,
+    &quot;patch_id&quot;: &quot;10809&quot;,
+    &quot;pixel_size_m&quot;: 0.031104991268464503
+  },
+  &quot;map_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/damage_map_10b91f33.png&quot;,
+  &quot;summary_text&quot;: &quot;OPERATIONS BRIEF - PATCH 10809 (Mayfield, Kentucky; 36.73N, -89.18W). Post-disaster airborne optical imagery (0.0311 m/px) was segmented across six target classes and composed into a single multiclass…（截断展示）&quot;,
+  &quot;title&quot;: &quot;Operations Brief - Patch 10809 | Mayfield, KY Tornado Damage&quot;
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vis.report_page&quot;,
+  &quot;output_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/report_page_867435f6.png&quot;,
+  &quot;title&quot;: &quot;Operations Brief - Patch 10809 | Mayfield, KY Tornado Damage&quot;,
+  &quot;components&quot;: {
+    &quot;map&quot;: true,
+    &quot;chart&quot;: true,
+    &quot;summary_text&quot;: true,
+    &quot;key_statistics&quot;: true
+  }
+}</pre></details></details>
+<p class="caption">参数与返回为截断展示，完整记录见 report_data.json；每次调用均注明工具内容。</p>
+</section>
+<section class="section" id="viz"><div class="section-number">03 / 可视化中间过程</div><h2>从掩膜到报告页，每一步的图像证据</h2>
+<p>以下按实际调用顺序展示本轮生成的图像产物：感知掩膜 → 叠加/损毁图 → 图表 → 一页式报告页。每张图注明产生它的调用序号与工具；附件以 SHA256 核对复制自本轮 agent_run，不借用参考轨迹历史图像。逐调用快照。</p>
+<div class="gallery"><figure><a href="attachments/e094853285_seg_building_intact_aerial_mask_e6dcff.png"><img loading="lazy" src="attachments/e094853285_seg_building_intact_aerial_mask_e6dcff.png" alt="e094853285_seg_building_intact_aerial_mask_e6dcff.png"></a><figcaption>第1次调用 · <code>seg.building_intact_aerial</code> · 航空完好建筑分割输出掩膜（1=building_no_damage）<br><span class="mono">e094853285_seg_building_intact_aerial_mask_e6dcff.png</span></figcaption></figure><figure><a href="attachments/486d74b712_seg_building_damage_aerial_mask_64d336.png"><img loading="lazy" src="attachments/486d74b712_seg_building_damage_aerial_mask_64d336.png" alt="486d74b712_seg_building_damage_aerial_mask_64d336.png"></a><figcaption>第2次调用 · <code>seg.building_damage_aerial</code> · 航空严重损毁建筑分割输出掩膜（2=building_damage）<br><span class="mono">486d74b712_seg_building_damage_aerial_mask_64d336.png</span></figcaption></figure><figure><a href="attachments/3fa9cb91f5_seg_building_destroyed_aerial_mask_7c6afa.png"><img loading="lazy" src="attachments/3fa9cb91f5_seg_building_destroyed_aerial_mask_7c6afa.png" alt="3fa9cb91f5_seg_building_destroyed_aerial_mask_7c6afa.png"></a><figcaption>第3次调用 · <code>seg.building_destroyed_aerial</code> · 航空完全损毁建筑分割输出掩膜（3=building_total_damage）<br><span class="mono">3fa9cb91f5_seg_building_destroyed_aerial_mask_7c6afa.png</span></figcaption></figure><figure><a href="attachments/7f0a57da64_seg_tree_fallen_aerial_mask_a94b70.png"><img loading="lazy" src="attachments/7f0a57da64_seg_tree_fallen_aerial_mask_a94b70.png" alt="7f0a57da64_seg_tree_fallen_aerial_mask_a94b70.png"></a><figcaption>第4次调用 · <code>seg.tree_fallen_aerial</code> · 航空倒树分割输出掩膜（7=tree_fallen）<br><span class="mono">7f0a57da64_seg_tree_fallen_aerial_mask_a94b70.png</span></figcaption></figure><figure><a href="attachments/9549931e73_seg_water_aerial_mask_c9a546.png"><img loading="lazy" src="attachments/9549931e73_seg_water_aerial_mask_c9a546.png" alt="9549931e73_seg_water_aerial_mask_c9a546.png"></a><figcaption>第5次调用 · <code>seg.water_aerial</code> · 航空水体分割输出掩膜（11=water）<br><span class="mono">9549931e73_seg_water_aerial_mask_c9a546.png</span></figcaption></figure><figure><a href="attachments/6f386a7d9d_seg_vehicle_free_aerial_mask_558a15.png"><img loading="lazy" src="attachments/6f386a7d9d_seg_vehicle_free_aerial_mask_558a15.png" alt="6f386a7d9d_seg_vehicle_free_aerial_mask_558a15.png"></a><figcaption>第6次调用 · <code>seg.vehicle_free_aerial</code> · 航空可用车辆分割输出掩膜（9=vehicle_not_trapped）<br><span class="mono">6f386a7d9d_seg_vehicle_free_aerial_mask_558a15.png</span></figcaption></figure><figure><a href="attachments/bdea8ece5f_damage_map_10b91f33.png"><img loading="lazy" src="attachments/bdea8ece5f_damage_map_10b91f33.png" alt="bdea8ece5f_damage_map_10b91f33.png"></a><figcaption>第13次调用 · <code>vis.damage_map</code> · 损毁评估地图： 叠加于 10809.png<br><span class="mono">bdea8ece5f_damage_map_10b91f33.png</span></figcaption></figure><figure><a href="attachments/b1759fa044_bar_chart_08b33a9f.png"><img loading="lazy" src="attachments/b1759fa044_bar_chart_08b33a9f.png" alt="b1759fa044_bar_chart_08b33a9f.png"></a><figcaption>第17次调用 · <code>vis.bar_chart</code> · 柱状图：类别统计对比<br><span class="mono">b1759fa044_bar_chart_08b33a9f.png</span></figcaption></figure><figure class="wide"><a href="attachments/5c9702c5ac_report_page_867435f6.png"><img loading="lazy" src="attachments/5c9702c5ac_report_page_867435f6.png" alt="5c9702c5ac_report_page_867435f6.png"></a><figcaption>第19次调用 · <code>vis.report_page</code> · 一页式报告页：地图+图表+摘要+统计合成<br><span class="mono">5c9702c5ac_report_page_867435f6.png</span></figcaption></figure></div>
+<h3>矢量与表格中间产物</h3><div class="files"><a href="attachments/72d2066769_compose_multiclass_seg_building_intact_b6e847.tif"><strong>第7次 · mask.compose_multiclass</strong><span>72d2066769_compose_multiclass_seg_building_intact_b6e847.tif</span></a><a href="attachments/7d09e532fc_compose_multiclass_seg_building_intact_b6e847_class_9_ae85a4.geojson"><strong>第12次 · ras.vectorize</strong><span>7d09e532fc_compose_multiclass_seg_building_intact_b6e847_class_9_ae85a4.geojson</span></a><a href="attachments/7d09e532fc_seg_vehicle_free_aerial_mask_558a15_class_255_ae85a4.geojson"><strong>第16次 · ras.vectorize</strong><span>7d09e532fc_seg_vehicle_free_aerial_mask_558a15_class_255_ae85a4.geojson</span></a></div>
+<p class="caption">点击任意图片可打开原图；GeoJSON/GraphML/CSV 为对应步骤的矢量与表格证据。</p></section>
+<section class="section" id="audit"><div class="section-number">04 / 独立复核与交付检查</div><h2>答案之外，还核对过什么</h2>
+<div class="table-scroll"><table><thead><tr><th>检查项</th><th>期望</th><th>实际</th><th>结果</th></tr></thead><tbody><tr><td>mask_pixel_count</td><td>93271</td><td>93271</td><td><span class="pass">通过</span></td></tr><tr><td>mask_area_m2</td><td>90.24160285901738</td><td>90.24160285901738</td><td><span class="pass">通过</span></td></tr><tr><td>mask_pixel_count</td><td>25271</td><td>25271</td><td><span class="pass">通过</span></td></tr><tr><td>mask_area_m2</td><td>24.450210095852174</td><td>24.450210095852174</td><td><span class="pass">通过</span></td></tr><tr><td>mask_pixel_count</td><td>15501</td><td>15501</td><td><span class="pass">通过</span></td></tr><tr><td>mask_area_m2</td><td>14.997534988556232</td><td>14.997534988556232</td><td><span class="pass">通过</span></td></tr><tr><td>mask_pixel_count</td><td>36419</td><td>36419</td><td><span class="pass">通过</span></td></tr><tr><td>mask_area_m2</td><td>35.23612842708402</td><td>35.23612842708402</td><td><span class="pass">通过</span></td></tr><tr><td>vector_feature_count</td><td>0</td><td>0</td><td><span class="pass">通过</span></td></tr><tr><td>vector_area_not_reported</td><td>—</td><td>—</td><td>—</td></tr><tr><td>mask_pixel_count</td><td>0</td><td>0</td><td><span class="pass">通过</span></td></tr><tr><td>mask_area_m2</td><td>0</td><td>0</td><td><span class="pass">通过</span></td></tr><tr><td>mask_pixel_count</td><td>0</td><td>0</td><td><span class="pass">通过</span></td></tr><tr><td>mask_area_m2</td><td>0</td><td>0</td><td><span class="pass">通过</span></td></tr><tr><td>vector_feature_count</td><td>0</td><td>0</td><td><span class="pass">通过</span></td></tr><tr><td>vector_area_not_reported</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div><p class="subtle">独立复核直接读取本轮文件复算像素、面积与算术，检验本轮自洽性，不等于与参考答案一致或感知精度验证。</p>
+<h3>最终答案字段与文件交付</h3>
+<div class="table-scroll"><table><thead><tr><th>字段</th><th>最终答案提交值</th><th>原提示要求</th><th>文件存在</th><th>复制校验</th></tr></thead><tbody><tr><td><code>map_image_path</code></td><td>未提交</td><td>否（ignore）</td><td>无</td><td>—</td></tr><tr><td><code>chart_image_path</code></td><td>未提交</td><td>否（ignore）</td><td>无</td><td>—</td></tr><tr><td><code>report_image_path</code></td><td>未提交</td><td>否（ignore）</td><td>无</td><td>—</td></tr></tbody></table></div>
+<h3>工具异常与摘要来源</h3>
+<p>原始轨迹工具异常/降级记录：0 条；诊断日志异常：0 条。无顶层异常不代表全部子工具成功。</p>
+
+
+<p class="subtle">文件来源口径：逐调用快照</p></section>
+<section class="section" id="reading"><div class="section-number">05 / 结果解读</div><h2>这个数字和这份交付意味着什么</h2>
+<div class="finding"><p>答案分为0.8，失分字段是倒树面积：本次14.9975平方米，参考9.7062平方米，超出1+20%×参考值的容差。建筑受损、建筑倒塌和积水面积虽然也有偏差，但均在官方容差内；独立像素与面积复算检验的是本轮文件自洽，不是分割精度。</p></div>
+<p>可用车辆预测为0簇，参考为1簇，官方仍给这一项1.0，因为计数同样使用带1个绝对误差的容差。应保留“本轮未检出可用车辆”这一事实；0辆与1辆对现场运力的含义不同，不能仅凭得分认为没有差异。</p><p>智能体分别检查了合成掩膜的车辆类别9，以及原始可用车辆二值掩膜，两者面积均为0；两次矢量化也均为0要素。没有把其他车辆类别替代为可用车辆。空矢量的total_area_m2为None是工具的缺失表示，报告不把它误判为算术错误。</p><p>本轮完成了六类感知、分类掩膜合成、面积统计、连通簇计数、损毁图、柱状图及报告页。最终JSON的5个数值字段由原提示要求，附件从本轮工具结果另行归档。</p></section>
+<section class="section" id="evaluation"><div class="section-number">06 / 评分怎样理解</div><h2>官方按字段计分，不验证报告内容</h2>
+<p>官方对每个计分字段按规则给 0/1 分后取平均。连续量默认规则：<code>|预测 − 参考| ≤ 1.0 + 0.2 × |参考|</code>；<code>ignore</code> 字段不计分。本题计分字段 5 个，ignore 字段：<code>narrative_summary</code>、<code>map_image_path</code>、<code>chart_image_path</code>、<code>report_image_path</code>。</p>
+<div class="table-scroll"><table><thead><tr><th>字段</th><th>计分类型</th><th>本次答案</th><th>参考答案</th><th>得分</th></tr></thead><tbody><tr><td><code>damaged_building_area_m2</code></td><td>scalar_continuous</td><td>90.24160285901738</td><td>85.3353</td><td>1</td></tr><tr><td><code>destroyed_building_area_m2</code></td><td>scalar_continuous</td><td>24.450210095852174</td><td>29.9854</td><td>1</td></tr><tr><td><code>fallen_tree_area_m2</code></td><td>scalar_continuous</td><td>14.997534988556232</td><td>9.7062</td><td>0</td></tr><tr><td><code>standing_water_area_m2</code></td><td>scalar_continuous</td><td>35.23612842708402</td><td>41.2396</td><td>1</td></tr><tr><td><code>usable_vehicle_clusters</code></td><td>scalar_count</td><td>0</td><td>1</td><td>1</td></tr></tbody></table></div>
+<p class="subtle">参考答案来自数据集；本次答案来自实际运行日志。官方字段评分不读取路线几何、报告页内容或叙述质量；工具产物存在与最终交付完成是两个独立检查项。</p>
+<details><summary>完整最终答案与评分规格</summary><h4>最终答案（原样）</h4><pre>{
+  &quot;damaged_building_area_m2&quot;: 90.24160285901738,
+  &quot;destroyed_building_area_m2&quot;: 24.450210095852174,
+  &quot;fallen_tree_area_m2&quot;: 14.997534988556232,
+  &quot;standing_water_area_m2&quot;: 35.23612842708402,
+  &quot;usable_vehicle_clusters&quot;: 0
+}</pre><h4>eval_spec</h4><pre>{
+  &quot;damaged_building_area_m2&quot;: &quot;scalar_continuous&quot;,
+  &quot;destroyed_building_area_m2&quot;: &quot;scalar_continuous&quot;,
+  &quot;fallen_tree_area_m2&quot;: &quot;scalar_continuous&quot;,
+  &quot;standing_water_area_m2&quot;: &quot;scalar_continuous&quot;,
+  &quot;usable_vehicle_clusters&quot;: &quot;scalar_count&quot;,
+  &quot;narrative_summary&quot;: &quot;ignore&quot;,
+  &quot;map_image_path&quot;: &quot;ignore&quot;,
+  &quot;chart_image_path&quot;: &quot;ignore&quot;,
+  &quot;report_image_path&quot;: &quot;ignore&quot;
+}</pre><h4>trajectory_metrics</h4><pre>{
+  &quot;t_any&quot;: 1,
+  &quot;t_ord&quot;: 0.8125,
+  &quot;t_em&quot;: 0.1875,
+  &quot;par_acc&quot;: 0.25,
+  &quot;eff&quot;: 0.8421052631578947
+}</pre></details></section>
+<section class="section" id="files"><div class="section-number">07 / 文件与复现</div><h2>每一步都可以追到实际文件</h2>
+<div class="files"><a href="attachments/e094853285_seg_building_intact_aerial_mask_e6dcff.png"><strong>seg.building_intact_aerial</strong><span>e094853285_seg_building_intact_aerial_mask_e6dcff.png</span></a><a href="attachments/486d74b712_seg_building_damage_aerial_mask_64d336.png"><strong>seg.building_damage_aerial</strong><span>486d74b712_seg_building_damage_aerial_mask_64d336.png</span></a><a href="attachments/3fa9cb91f5_seg_building_destroyed_aerial_mask_7c6afa.png"><strong>seg.building_destroyed_aerial</strong><span>3fa9cb91f5_seg_building_destroyed_aerial_mask_7c6afa.png</span></a><a href="attachments/7f0a57da64_seg_tree_fallen_aerial_mask_a94b70.png"><strong>seg.tree_fallen_aerial</strong><span>7f0a57da64_seg_tree_fallen_aerial_mask_a94b70.png</span></a><a href="attachments/9549931e73_seg_water_aerial_mask_c9a546.png"><strong>seg.water_aerial</strong><span>9549931e73_seg_water_aerial_mask_c9a546.png</span></a><a href="attachments/6f386a7d9d_seg_vehicle_free_aerial_mask_558a15.png"><strong>seg.vehicle_free_aerial</strong><span>6f386a7d9d_seg_vehicle_free_aerial_mask_558a15.png</span></a><a href="attachments/72d2066769_compose_multiclass_seg_building_intact_b6e847.tif"><strong>mask.compose_multiclass</strong><span>72d2066769_compose_multiclass_seg_building_intact_b6e847.tif</span></a><a href="attachments/7d09e532fc_compose_multiclass_seg_building_intact_b6e847_class_9_ae85a4.geojson"><strong>ras.vectorize</strong><span>7d09e532fc_compose_multiclass_seg_building_intact_b6e847_class_9_ae85a4.geojson</span></a><a href="attachments/bdea8ece5f_damage_map_10b91f33.png"><strong>vis.damage_map</strong><span>bdea8ece5f_damage_map_10b91f33.png</span></a><a href="attachments/7d09e532fc_seg_vehicle_free_aerial_mask_558a15_class_255_ae85a4.geojson"><strong>ras.vectorize</strong><span>7d09e532fc_seg_vehicle_free_aerial_mask_558a15_class_255_ae85a4.geojson</span></a><a href="attachments/b1759fa044_bar_chart_08b33a9f.png"><strong>vis.bar_chart</strong><span>b1759fa044_bar_chart_08b33a9f.png</span></a><a href="attachments/5c9702c5ac_report_page_867435f6.png"><strong>vis.report_page</strong><span>5c9702c5ac_report_page_867435f6.png</span></a></div>
+<div class="download-links"><a href="report_data.json">完整结果与检查 JSON</a><a href="agent_trajectory.json">原始轨迹 JSON</a><a href="selected_question.json">运行前固定选题</a><span title="本地保留，不随报告提交">逐调用工具日志 JSONL（工作区留存）</span></div>
+<p class="subtle">本页由 report_data.json 等原始运行记录按 T3 报告格式重构，仅修改报告内容；典型样例_T5_20261209/make_reports.py 未改动，重新运行该脚本会覆盖本页。</p></section>
+<footer><a href="../典型样例总览/report.html">返回 T5 总报告</a> · <a href="../../index.html">Results 首页</a><br>DORA · T5 · rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0 · 本地实际推理 / IF · 附件以 SHA256 核对。</footer>
+</main></div></body></html>

@@ -4,7 +4,7 @@
 <p><a href="../典型样例总览/report.html">← 返回T2分类总报告</a> · <a href="../index.html">T2 目录</a> · <a href="../../index.html">首页</a></p><h1>异源影像空间对齐与邻域统计：典型样例实跑</h1><p class="mono">beirut_sar_align_ext__extension__r002_task0</p>
 <div class="metrics"><div><small>本题答案分（0–1）</small><strong>0.7500</strong></div><div><small>实际工具调用 / 耗时</small><strong>6 / 80.0s</strong></div><div><small>独立检查未通过</small><strong>2 / 19</strong></div></div>
 <section id="question"><h2>01　题目与实验设置</h2><p><strong>将贝鲁特灾后SAR重投影至EPSG:32636并重采样至0.8米，进行5×5局部均值平滑；另从灾前后光学影像提取损毁建筑。</strong></p><details><summary>英文原题</summary><p>The Beirut post-disaster SAR image uses a different CRS from the pre-disaster optical. Reproject the SAR to EPSG:32636 and resample it to 0.8 m resolution to match the optical, then segment and vectorize building damage from the pre/post optical pair, and finally apply a 5x5 focal-mean filter to the aligned SAR backscatter to produce a locally smoothed map. Report the shape of the aligned raster, the number of damaged building polygons, and their total area in square metres.</p></details><p>选题依据：该类唯一题，SAR重投影/重采样与邻域统计。</p><p>使用 DeepSeek V4.1 Flash Max，OpenCode Go，IF模式，单worker，本机RTX 4060 GPU。IF提供参考工具顺序；具体参数与答案由agent产生。该题运行记录与今天旧报告独立保存。为避免8GB显存竞争，本轮续跑对顶层感知工具加串行调度，工具实现和提示保持不变。</p><p>顶层异常：<span class="pass">无</span></p><div class="table"><table><tr><th>实际输入文件</th><th>本地文件元数据</th></tr><tr><td><span title="本地保留，不随报告提交">beriut_explosion_pre.tif</span></td><td>3220×3220，3波段；CRS=EPSG:32636；仿射分辨率=0.5×0.5</td></tr><tr><td><span title="本地保留，不随报告提交">beriut_explosion_post.tif</span></td><td>3220×3220，4波段；CRS=EPSG:32636；仿射分辨率=0.5×0.5</td></tr><tr><td><span title="本地保留，不随报告提交">beriut_explosion_sar_post.tif</span></td><td>3220×3220，1波段；CRS=EPSG:32636；仿射分辨率=0.5×0.5</td></tr></table></div></section>
-<section id="method"><h2>02　参考流程与实际轨迹</h2><p>SAR用于对齐和平滑，建筑损毁模型使用光学输入。应分别检查输出CRS、分辨率、影像尺寸和建筑面积。</p><p class="flow">ras.reproject → ras.resample → seg.building_damage → ras.vectorize → ras.focal_stats</p><p>以下为实际调用，包括错误尝试、重试和额外检查；完整观测可展开查看。</p><details><summary>01　ras_reproject(raster_path, dst_crs, resampling)</summary><h4>实际参数</h4><pre>{
+<section id="method"><h2>02　参考流程与实际轨迹</h2><p>SAR用于对齐和平滑，建筑损毁模型使用光学输入。应分别检查输出CRS、分辨率、影像尺寸和建筑面积。</p><p class="flow">ras.reproject → ras.resample → seg.building_damage → ras.vectorize → ras.focal_stats</p><div class="table"><table><thead><tr><th>工具</th><th>工具内容（输入→输出）</th><th>本题关键参数与返回</th></tr></thead><tbody><tr><th><code>ras.reproject</code></th><td>把栅格从当前CRS重投影到目标EPSG CRS（可选重采样方法），用于多源数据空间对齐。</td><td>beriut_explosion_sar_post.tif，dst_crs <code>EPSG:32636</code>、bilinear → reprojected.tif（src_crs 已为 <code>EPSG:32636</code>，shape <code>3220×3220</code>）</td></tr><tr><th><code>ras.resample</code></th><td>把栅格重采样到目标像素尺寸（nearest/bilinear/cubic），用于统一多源分辨率。</td><td>target_pixel_size_m <code>0.8</code>、bilinear → <code>0.5→0.8</code> m、shape <code>2012×2012</code>；第2次对损毁掩膜用 nearest</td></tr><tr><th><code>seg.building_damage</code></th><td>输入灾前/灾后光学影像，基于变化检测输出建筑损毁掩膜：1=完好、2=部分损毁、3=完全损毁；标称分辨率0.8 m。</td><td>beriut_explosion_pre.tif 与 post.tif → seg_building_damage_mask_829de6.tif，类别 <code>1/2/3</code></td></tr><tr><th><code>ras.focal_stats</code></th><td>对栅格做边长window_size的方形移动窗口统计，用于平滑、局部热点或粗糙度提取。</td><td>statistic <code>mean</code>、window_size <code>5</code> → resampled_focal_mean_5.tif（<code>2012×2012</code>）</td></tr><tr><th><code>ras.vectorize</code></th><td>把栅格掩膜的指定类别转为矢量多边形GeoJSON；给pixel_size_m时按像素尺度计算每要素area_m2。</td><td>classes <code>[2,3]</code>、pixel_size_m <code>0.8</code> → <code>120</code> 面、<code>305441.75</code> m²</td></tr></tbody></table></div><p>以下为实际调用，包括错误尝试、重试和额外检查；完整观测可展开查看。</p><details><summary>01　ras_reproject(raster_path, dst_crs, resampling)</summary><p class="muted">工具内容：把栅格从当前CRS重投影到目标EPSG CRS（可选重采样方法），用于多源数据空间对齐。</p><h4>实际参数</h4><pre>{
   &quot;raster_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_sar_post.tif&quot;,
   &quot;dst_crs&quot;: &quot;EPSG:32636&quot;,
   &quot;resampling&quot;: &quot;bilinear&quot;
@@ -17,7 +17,7 @@
     3220,
     3220
   ]
-}</pre></details><details><summary>02　ras_resample(raster_path, target_pixel_size_m, resampling)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>02　ras_resample(raster_path, target_pixel_size_m, resampling)</summary><p class="muted">工具内容：把栅格重采样到目标像素尺寸（nearest/bilinear/cubic），用于统一多源分辨率。</p><h4>实际参数</h4><pre>{
   &quot;raster_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_sar_align_ext__extension__r002_task0/reprojected.tif&quot;,
   &quot;target_pixel_size_m&quot;: 0.8,
   &quot;resampling&quot;: &quot;bilinear&quot;
@@ -30,7 +30,7 @@
     2012,
     2012
   ]
-}</pre></details><details><summary>03　seg_building_damage(pre_image_path, post_image_path)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>03　seg_building_damage(pre_image_path, post_image_path)</summary><p class="muted">工具内容：输入灾前/灾后光学影像，基于变化检测输出建筑损毁掩膜：1=完好、2=部分损毁、3=完全损毁；标称分辨率0.8 m。</p><h4>实际参数</h4><pre>{
   &quot;pre_image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_pre.tif&quot;,
   &quot;post_image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_post.tif&quot;
 }</pre><h4>实际返回</h4><pre>{
@@ -49,7 +49,7 @@
     &quot;lock_wait_ms&quot;: 0.0,
     &quot;forward_ms&quot;: 14904.85
   }
-}</pre></details><details><summary>04　ras_focal_stats(raster_path, statistic, window_size)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>04　ras_focal_stats(raster_path, statistic, window_size)</summary><p class="muted">工具内容：对栅格做边长window_size的方形移动窗口统计，用于平滑、局部热点或粗糙度提取。</p><h4>实际参数</h4><pre>{
   &quot;raster_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_sar_align_ext__extension__r002_task0/resampled.tif&quot;,
   &quot;statistic&quot;: &quot;mean&quot;,
   &quot;window_size&quot;: 5
@@ -62,7 +62,7 @@
     2012,
     2012
   ]
-}</pre></details><details><summary>05　ras_vectorize(mask_path, classes, pixel_size_m)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>05　ras_vectorize(mask_path, classes, pixel_size_m)</summary><p class="muted">工具内容：把栅格掩膜的指定类别转为矢量多边形GeoJSON；给pixel_size_m时按像素尺度计算每要素area_m2。</p><h4>实际参数</h4><pre>{
   &quot;mask_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_sar_align_ext__extension__r002_task0/seg_building_damage_mask_829de6.tif&quot;,
   &quot;classes&quot;: [
     2,
@@ -75,7 +75,7 @@
   &quot;count&quot;: 120,
   &quot;total_pixels&quot;: 1221767,
   &quot;total_area_m2&quot;: 305441.75
-}</pre></details><details><summary>06　ras_resample(raster_path, resampling, target_pixel_size_m)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>06　ras_resample(raster_path, resampling, target_pixel_size_m)</summary><p class="muted">工具内容：把栅格重采样到目标像素尺寸（nearest/bilinear/cubic），用于统一多源分辨率。</p><h4>实际参数</h4><pre>{
   &quot;raster_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/beirut_sar_align_ext__extension__r002_task0/seg_building_damage_mask_829de6.tif&quot;,
   &quot;resampling&quot;: &quot;nearest&quot;,
   &quot;target_pixel_size_m&quot;: 0.8

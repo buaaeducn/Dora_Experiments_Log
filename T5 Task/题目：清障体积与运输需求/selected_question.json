@@ -1,0 +1,28 @@
+{
+  "sample_id": "lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149",
+  "task_index": 0,
+  "question_id": "lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0",
+  "category": "清障体积与运输需求",
+  "question": "Create a lava-clearing hotspot briefing for this volcanic-impact scene. Chart the three largest lava lobes (i.e., newly formed volcanic lava detected by comparing pre- and post-disaster imagery), estimate the clearance volume of the largest lobe assuming 1.5 meters average depth, convert that to 12-cubic-meter truck trips, summarize the evidence, and render a one-page report.",
+  "input_files": [
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/post/lower_puna_volcano_00000068_post.png",
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/pre/lower_puna_volcano_00000068_pre.png"
+  ],
+  "expected_tools": [
+    "seg.lava",
+    "vis.damage_map",
+    "ras.vectorize",
+    "vec.max_polygon",
+    "tool.chart_data",
+    "vis.bar_chart",
+    "calc.volume",
+    "logi.truck_trips",
+    "model.summarize",
+    "vis.report_page"
+  ],
+  "original_task_category": "t5_multi_modal_report_synthesis",
+  "task_category_code": "T5",
+  "order": 8,
+  "selection_reason": "新增熔岩前三大斑块、最大斑块体积及12立方米卡车趟次。",
+  "case_dir": "/mnt/d/shanghai_pj_lab/毕设/Results/T5 Task/题目：清障体积与运输需求"
+}

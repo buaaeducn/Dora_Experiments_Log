@@ -4,7 +4,7 @@
 <p><a href="../典型样例总览/report.html">← 返回T3分类总报告</a> · <a href="../index.html">T3 目录</a> · <a href="../../index.html">首页</a></p><h1>车队清理工时：典型样例实跑</h1><p class="mono">rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0</p>
 <div class="metrics"><div><small>本题答案分（0–1）</small><strong>0.8000</strong></div><div><small>实际工具调用 / 耗时</small><strong>13 / 128.3s</strong></div><div><small>独立检查未通过</small><strong>1 / 29</strong></div></div>
 <section id="question"><h2>01　题目与实验设置</h2><p><strong>Mayfield 10809图块中，废墟深1.4米，每辆可用车每趟12立方米、每小时2.5趟，估算现有车队清理所需小时数。</strong></p><details><summary>英文原题</summary><p>If totally destroyed building rubble in patch 10809 averages 1.40 m depth, and each available vehicle (counted as connected-component clusters from seg.vehicle_free_aerial) hauls 12 m^3 per trip at 2.5 trips/hour, how many hours would the currently available vehicles need to clear the rubble?</p></details><p>选题依据：废墟量、可用车辆簇与运输效率共同决定工时。</p><p>使用 DeepSeek V4.1 Flash Max，OpenCode Go，IF模式，单worker，本机RTX 4060 GPU。IF提供参考工具顺序；具体参数与答案由agent产生。该题运行记录与今天旧报告独立保存。为避免8GB显存竞争，本轮续跑对顶层感知工具加串行调度，工具实现和提示保持不变。</p><p>顶层异常：<span class="pass">无</span></p><div class="table"><table><tr><th>实际输入文件</th><th>本地文件元数据</th></tr><tr><td><span title="本地保留，不随报告提交">10809.png</span></td><td>896×672，3波段；CRS=无；像素尺度需按题面/元数据提供</td></tr></table></div></section>
-<section id="method"><h2>02　参考流程与实际轨迹</h2><p>先由预测建筑废墟面积算运输量，再按可用车辆连通簇数估算吞吐率。车辆为零而废墟非零时，没有有限清理工时。</p><p class="flow">seg.building_destroyed_aerial → ras.area → calc.volume → seg.vehicle_free_aerial → ras.vectorize → vec.connected_components → logi.truck_trips → calc.mul → calc.div</p><p>以下为实际调用，包括错误尝试、重试和额外检查；完整观测可展开查看。</p><details><summary>01　seg_building_destroyed_aerial(post_image_path)</summary><h4>实际参数</h4><pre>{
+<section id="method"><h2>02　参考流程与实际轨迹</h2><p>先由预测建筑废墟面积算运输量，再按可用车辆连通簇数估算吞吐率。车辆为零而废墟非零时，没有有限清理工时。</p><p class="flow">seg.building_destroyed_aerial → ras.area → calc.volume → seg.vehicle_free_aerial → ras.vectorize → vec.connected_components → logi.truck_trips → calc.mul → calc.div</p><div class="table"><table><thead><tr><th>工具</th><th>工具内容（输入→输出）</th><th>本题关键参数与返回</th></tr></thead><tbody><tr><th><code>seg.building_destroyed_aerial</code></th><td>输入灾后航空影像（0.03 m），输出完全损毁建筑掩膜（255=目标；类别3=building_total_damage）。</td><td>灾后航空 <code>10809.png</code>→完全损毁建筑掩膜 <code>seg_building_destroyed_aerial_mask_a31e5c.png</code>（类别<code>3</code>，值<code>255</code>）。</td></tr><tr><th><code>seg.vehicle_free_aerial</code></th><td>输入灾后航空影像（0.03 m），输出未受困（可用）车辆掩膜（255=目标；类别9=vehicle_not_trapped）。</td><td>同影像→可用车辆掩膜 <code>seg_vehicle_free_aerial_mask_c9cd05.png</code>（类别<code>9</code>，值<code>255</code>）；本图检出<code>0</code>车辆。</td></tr><tr><th><code>ras.area</code></th><td>统计掩膜中指定类别的像素数并按pixel_size_m换算面积；返回area_m2与pixel_count；仅支持像素掩膜。</td><td>首次对损毁建筑掩膜、尺度<code>0.0311</code>m→面积<code>24.45</code>m²、<code>25271</code>像素（车辆掩膜面积<code>0</code>）。</td></tr><tr><th><code>ras.vectorize</code></th><td>把栅格掩膜的指定类别转为矢量多边形GeoJSON；给pixel_size_m时按像素尺度计算每要素area_m2。</td><td>车辆掩膜类<code>255</code>→<code>0</code>个要素、<code>0</code>像素（无可用车辆）。</td></tr><tr><th><code>vec.connected_components</code></th><td>对矢量GeoJSON返回count=len(gdf)，即要素/多边形数量，并非图论连通分量；仅当输入为栅格掩膜时才按像素连通域计数。</td><td>输入车辆掩膜（栅格模式）→连通域<code>0</code>；矢量读取报错（PNG非矢量格式）。</td></tr><tr><th><code>calc.volume</code></th><td>体积=面积×深度（area_m2×depth_m→volume_m3）。</td><td>面积<code>24.45</code>m²×深<code>1.4</code>m→体积<code>34.23</code>m³。</td></tr><tr><th><code>logi.truck_trips</code></th><td>运输趟数=ceil(体积/每车容量)；返回trips_required；是趟次不是车辆数。</td><td>体积<code>34.23</code>m³、每车<code>12</code>m³→趟次<code>3</code>。</td></tr><tr><th><code>calc.mul</code></th><td>乘法a×b，返回product。</td><td><code>0</code>×<code>2.5</code>→<code>0</code>（车辆吞吐为0）。</td></tr><tr><th><code>calc.div</code></th><td>除法a/b，返回ratio。</td><td><code>3</code>÷<code>0</code>→ratio<code>0</code>（除零，无有限清理工时）。</td></tr></tbody></table></div><p>以下为实际调用，包括错误尝试、重试和额外检查；完整观测可展开查看。</p><details><summary>01　seg_building_destroyed_aerial(post_image_path)</summary><p class="muted">工具内容：输入灾后航空影像（0.03 m），输出完全损毁建筑掩膜（255=目标；类别3=building_total_damage）。</p><h4>实际参数</h4><pre>{
   &quot;post_image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/mayfield/images_png/10809.png&quot;
 }</pre><h4>实际返回</h4><pre>{
   &quot;mask_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_building_destroyed_aerial_mask_a31e5c.png&quot;,
@@ -21,7 +21,7 @@
     &quot;forward_ms&quot;: 2848.54
   },
   &quot;tool&quot;: &quot;seg.building_destroyed_aerial&quot;
-}</pre></details><details><summary>02　seg_vehicle_free_aerial(post_image_path)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>02　seg_vehicle_free_aerial(post_image_path)</summary><p class="muted">工具内容：输入灾后航空影像（0.03 m），输出未受困（可用）车辆掩膜（255=目标；类别9=vehicle_not_trapped）。</p><h4>实际参数</h4><pre>{
   &quot;post_image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/mayfield/images_png/10809.png&quot;
 }</pre><h4>实际返回</h4><pre>{
   &quot;mask_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_vehicle_free_aerial_mask_c9cd05.png&quot;,
@@ -38,7 +38,7 @@
     &quot;forward_ms&quot;: 2800.12
   },
   &quot;tool&quot;: &quot;seg.vehicle_free_aerial&quot;
-}</pre></details><details><summary>03　ras_area(mask_path, pixel_size_m)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>03　ras_area(mask_path, pixel_size_m)</summary><p class="muted">工具内容：统计掩膜中指定类别的像素数并按pixel_size_m换算面积；返回area_m2与pixel_count；仅支持像素掩膜。</p><h4>实际参数</h4><pre>{
   &quot;mask_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_building_destroyed_aerial_mask_a31e5c.png&quot;,
   &quot;pixel_size_m&quot;: 0.031104991268464503
 }</pre><h4>实际返回</h4><pre>{
@@ -46,7 +46,7 @@
   &quot;area_m2&quot;: 24.450210095852174,
   &quot;pixel_count&quot;: 25271,
   &quot;pixel_size_m&quot;: 0.031104991268464503
-}</pre></details><details><summary>04　ras_vectorize(mask_path, classes, pixel_size_m)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>04　ras_vectorize(mask_path, classes, pixel_size_m)</summary><p class="muted">工具内容：把栅格掩膜的指定类别转为矢量多边形GeoJSON；给pixel_size_m时按像素尺度计算每要素area_m2。</p><h4>实际参数</h4><pre>{
   &quot;mask_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_vehicle_free_aerial_mask_c9cd05.png&quot;,
   &quot;classes&quot;: [
     255
@@ -58,7 +58,7 @@
   &quot;count&quot;: 0,
   &quot;total_pixels&quot;: 0,
   &quot;total_area_m2&quot;: null
-}</pre></details><details><summary>05　ras_area(mask_path, pixel_size_m)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>05　ras_area(mask_path, pixel_size_m)</summary><p class="muted">工具内容：统计掩膜中指定类别的像素数并按pixel_size_m换算面积；返回area_m2与pixel_count；仅支持像素掩膜。</p><h4>实际参数</h4><pre>{
   &quot;mask_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_vehicle_free_aerial_mask_c9cd05.png&quot;,
   &quot;pixel_size_m&quot;: 0.031104991268464503
 }</pre><h4>实际返回</h4><pre>{
@@ -66,7 +66,7 @@
   &quot;area_m2&quot;: 0.0,
   &quot;pixel_count&quot;: 0,
   &quot;pixel_size_m&quot;: 0.031104991268464503
-}</pre></details><details><summary>06　ras_vectorize(classes, mask_path, pixel_size_m)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>06　ras_vectorize(classes, mask_path, pixel_size_m)</summary><p class="muted">工具内容：把栅格掩膜的指定类别转为矢量多边形GeoJSON；给pixel_size_m时按像素尺度计算每要素area_m2。</p><h4>实际参数</h4><pre>{
   &quot;classes&quot;: [
     1
   ],
@@ -78,7 +78,7 @@
   &quot;count&quot;: 0,
   &quot;total_pixels&quot;: 0,
   &quot;total_area_m2&quot;: null
-}</pre></details><details><summary>07　seg_vehicle_free_aerial(post_image_path)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>07　seg_vehicle_free_aerial(post_image_path)</summary><p class="muted">工具内容：输入灾后航空影像（0.03 m），输出未受困（可用）车辆掩膜（255=目标；类别9=vehicle_not_trapped）。</p><h4>实际参数</h4><pre>{
   &quot;post_image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/mayfield/images_png/10809.png&quot;
 }</pre><h4>实际返回</h4><pre>{
   &quot;mask_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_vehicle_free_aerial_mask_c9cd05.png&quot;,
@@ -95,7 +95,7 @@
     &quot;forward_ms&quot;: 3064.53
   },
   &quot;tool&quot;: &quot;seg.vehicle_free_aerial&quot;
-}</pre></details><details><summary>08　ras_area(mask_path, pixel_size_m)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>08　ras_area(mask_path, pixel_size_m)</summary><p class="muted">工具内容：统计掩膜中指定类别的像素数并按pixel_size_m换算面积；返回area_m2与pixel_count；仅支持像素掩膜。</p><h4>实际参数</h4><pre>{
   &quot;mask_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_vehicle_free_aerial_mask_c9cd05.png&quot;,
   &quot;pixel_size_m&quot;: 0.031104991268464503
 }</pre><h4>实际返回</h4><pre>{
@@ -103,7 +103,7 @@
   &quot;area_m2&quot;: 0.0,
   &quot;pixel_count&quot;: 0,
   &quot;pixel_size_m&quot;: 0.031104991268464503
-}</pre></details><details><summary>09　vec_connected_components(vector_path)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>09　vec_connected_components(vector_path)</summary><p class="muted">工具内容：对矢量GeoJSON返回count=len(gdf)，即要素/多边形数量，并非图论连通分量；仅当输入为栅格掩膜时才按像素连通域计数。</p><h4>实际参数</h4><pre>{
   &quot;vector_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_vehicle_free_aerial_mask_c9cd05.png&quot;
 }</pre><h4>实际返回</h4><pre>{
   &quot;tool&quot;: &quot;vec.connected_components&quot;,
@@ -111,7 +111,7 @@
   &quot;mask_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_vehicle_free_aerial_mask_c9cd05.png&quot;,
   &quot;mode&quot;: &quot;raster&quot;,
   &quot;vector_error&quot;: &quot;&#x27;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_vehicle_free_aerial_mask_c9cd05.png&#x27; not recognized as being in a supported file format.; It might help to specify the correct driver explicitly by prefixing the file path with &#x27;&lt;DRIVER&gt;:&#x27;, e.g. &#x27;CSV:path&#x27;.&quot;
-}</pre></details><details><summary>10　calc_volume(area_m2, depth_m)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>10　calc_volume(area_m2, depth_m)</summary><p class="muted">工具内容：体积=面积×深度（area_m2×depth_m→volume_m3）。</p><h4>实际参数</h4><pre>{
   &quot;area_m2&quot;: 24.450210095852174,
   &quot;depth_m&quot;: 1.4
 }</pre><h4>实际返回</h4><pre>{
@@ -119,7 +119,7 @@
   &quot;volume_m3&quot;: 34.230294134193045,
   &quot;area_m2&quot;: 24.450210095852174,
   &quot;depth_m&quot;: 1.4
-}</pre></details><details><summary>11　logi_truck_trips(volume_m3, capacity_m3)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>11　logi_truck_trips(volume_m3, capacity_m3)</summary><p class="muted">工具内容：运输趟数=ceil(体积/每车容量)；返回trips_required；是趟次不是车辆数。</p><h4>实际参数</h4><pre>{
   &quot;volume_m3&quot;: 34.230294134193045,
   &quot;capacity_m3&quot;: 12
 }</pre><h4>实际返回</h4><pre>{
@@ -127,7 +127,7 @@
   &quot;trips_required&quot;: 3,
   &quot;volume_m3&quot;: 34.230294134193045,
   &quot;capacity_m3&quot;: 12.0
-}</pre></details><details><summary>12　calc_mul(a, b)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>12　calc_mul(a, b)</summary><p class="muted">工具内容：乘法a×b，返回product。</p><h4>实际参数</h4><pre>{
   &quot;a&quot;: 0,
   &quot;b&quot;: 2.5
 }</pre><h4>实际返回</h4><pre>{
@@ -135,7 +135,7 @@
   &quot;product&quot;: 0.0,
   &quot;a&quot;: 0.0,
   &quot;b&quot;: 2.5
-}</pre></details><details><summary>13　calc_div(a, b)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>13　calc_div(a, b)</summary><p class="muted">工具内容：除法a/b，返回ratio。</p><h4>实际参数</h4><pre>{
   &quot;a&quot;: 3,
   &quot;b&quot;: 0
 }</pre><h4>实际返回</h4><pre>{

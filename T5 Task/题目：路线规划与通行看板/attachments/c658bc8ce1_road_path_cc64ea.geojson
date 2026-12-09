@@ -1,0 +1,1 @@
+{"type": "FeatureCollection", "features": [{"id": "0", "type": "Feature", "properties": {"distance_px": null, "distance_m": null, "snapped_on_damaged": false, "snap_failed": false}, "geometry": {"type": "LineString", "coordinates": [[523.5, 553.5], [773.5, 135.5]]}}]}

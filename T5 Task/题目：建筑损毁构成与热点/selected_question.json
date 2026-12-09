@@ -1,0 +1,28 @@
+{
+  "sample_id": "joplin_tornado_00000020_augbench01__xbd_agent_benchv1_xbd_agent_benchv2_executed__r133",
+  "task_index": 0,
+  "question_id": "joplin_tornado_00000020_augbench01__xbd_agent_benchv1_xbd_agent_benchv2_executed__r133_task0",
+  "category": "建筑损毁构成与热点",
+  "question": "Create a hotspot briefing page for the largest destroyed-building footprints in this tornado-impact scene. Ignore destroyed polygons smaller than 40 square meters, chart the top three destroyed footprints, summarize the supporting evidence, and render a one-page field report.",
+  "input_files": [
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/post/joplin_tornado_00000020_post.png",
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/pre/joplin_tornado_00000020_pre.png"
+  ],
+  "expected_tools": [
+    "seg.building_damage",
+    "vis.damage_map",
+    "ras.vectorize",
+    "vec.filter_by_area",
+    "vec.max_polygon",
+    "tool.chart_data",
+    "vis.bar_chart",
+    "report.extract_evidence",
+    "model.summarize",
+    "vis.report_page"
+  ],
+  "original_task_category": "t5_multi_modal_report_synthesis",
+  "task_category_code": "T5",
+  "order": 11,
+  "selection_reason": "排除小于40平方米的损毁足迹，再呈现前三大热点及证据。",
+  "case_dir": "/mnt/d/shanghai_pj_lab/毕设/Results/T5 Task/题目：建筑损毁构成与热点"
+}

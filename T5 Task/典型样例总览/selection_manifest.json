@@ -1,0 +1,446 @@
+{
+  "created_at": "2026-12-09T16:02:00.208421",
+  "mode": "IF",
+  "question_count": 114,
+  "sample_count": 109,
+  "selected": [
+    {
+      "sample_id": "hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004",
+      "task_index": 0,
+      "question_id": "hurricane_matthew_00000065__xbd_agent_benchv1_xbd_vis_executed__r004_task0",
+      "category": "路线规划与通行看板",
+      "question": "Given the diagonal road layout and clear conditions, determine the shortest intact road route for our hurricane response unit to travel from pixel location (row=132, col=770) to pixel location (row=835, col=592). Then create a report-ready route visualization board based on the rerun shortest-path result.",
+      "input_files": [
+        "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_matthew_00000065_post.png",
+        "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/pre/hurricane_matthew_00000065_pre.png"
+      ],
+      "expected_tools": [
+        "seg.road_damage",
+        "vec.road_centerline_extraction",
+        "vec.build_graph",
+        "vec.graph_shortest_path",
+        "calc.point_distance",
+        "calc.sub",
+        "calc.div",
+        "tool.chart_data",
+        "vis.route_map",
+        "vis.before_after_panel",
+        "vis.bar_chart",
+        "vis.temporal_panel",
+        "model.summarize",
+        "vis.report_page"
+      ],
+      "original_task_category": "t5_multi_modal_report_synthesis",
+      "task_category_code": "T5",
+      "order": 1,
+      "selection_reason": "Matthew飓风道路场景，检验路线、绕行指标和报告看板是否一致。",
+      "case_dir": "/mnt/d/shanghai_pj_lab/毕设/Results/T5 Task/题目：路线规划与通行看板"
+    },
+    {
+      "sample_id": "nepal_flooding_00000584__multi_temp_multi_temp_flood_executed__r009__new_t5",
+      "task_index": 0,
+      "question_id": "nepal_flooding_00000584__multi_temp_multi_temp_flood_executed__r009__new_t5_task0",
+      "category": "多时相演化报告",
+      "question": "Create a one-page building damage evolution report for nepal_flooding_00000584 across phases t1-t4: track the affected building area at each phase, produce a line chart of building damage trends, overlay the worst-phase building damage on the post-disaster image, and summarize the progression.",
+      "input_files": [
+        "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/multi_temp/nepal_flooding_00000584/nepal_flooding_00000584_post_disaster.png",
+        "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/multi_temp/nepal_flooding_00000584/nepal_flooding_00000584_pre_disaster.png",
+        "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/multi_temp/nepal_flooding_00000584/nepal_flooding_00000584_t1.png",
+        "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/multi_temp/nepal_flooding_00000584/nepal_flooding_00000584_t2.png",
+        "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/multi_temp/nepal_flooding_00000584/nepal_flooding_00000584_t3.png",
+        "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/multi_temp/nepal_flooding_00000584/nepal_flooding_00000584_t4.png"
+      ],
+      "expected_tools": [
+        "tool.loop",
+        "tool.chart_data",
+        "vis.line_chart",
+        "seg.building_damage",
+        "vis.damage_map",
+        "model.summarize",
+        "vis.report_page"
+      ],
+      "original_task_category": "t5_multi_modal_report_synthesis",
+      "task_category_code": "T5",
+      "order": 2,
+      "selection_reason": "四期建筑损毁面积演化，代表循环统计、趋势图、最严重阶段地图及叙述的组合。",
+      "case_dir": "/mnt/d/shanghai_pj_lab/毕设/Results/T5 Task/题目：多时相演化报告"
+    },
+    {
+      "sample_id": "tokyo_heat_island_09LD1823__heatisland_heatisland_vis_executed__r003__new_t5",
+      "task_index": 0,
+      "question_id": "tokyo_heat_island_09LD1823__heatisland_heatisland_vis_executed__r003__new_t5_task0",
+      "category": "热环境与高程专题",
+      "question": "Create a one-page urban heat briefing for tile 09LD1823: identify Tmrt hotspots at or above 23.0 degC, compute the hotspot area and overall Tmrt statistics, render a hotspot map on the optical image, and produce a bar chart comparing key thermal metrics.",
+      "input_files": [
+        "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/heatisland/09LD1823/dem.tif",
+        "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/heatisland/09LD1823/dsm.tif",
+        "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/heatisland/09LD1823/image_opt.tif",
+        "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/heatisland/09LD1823/osm/buildings.geojson",
+        "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/heatisland/09LD1823/osm/landuse.geojson",
+        "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/heatisland/09LD1823/osm/natural.geojson",
+        "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/heatisland/09LD1823/osm/points.geojson",
+        "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/heatisland/09LD1823/osm/roads.geojson",
+        "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/heatisland/09LD1823/tmrt.tif"
+      ],
+      "expected_tools": [
+        "ras.threshold",
+        "ras.area",
+        "ras.stats",
+        "vis.damage_map",
+        "tool.chart_data",
+        "vis.bar_chart",
+        "model.summarize",
+        "vis.report_page"
+      ],
+      "original_task_category": "t5_multi_modal_report_synthesis",
+      "task_category_code": "T5",
+      "order": 3,
+      "selection_reason": "23℃热点阈值、面积与全图统计，代表非灾损分割的数值栅格专题。",
+      "case_dir": "/mnt/d/shanghai_pj_lab/毕设/Results/T5 Task/题目：热环境与高程专题"
+    },
+    {
+      "sample_id": "rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001",
+      "task_index": 0,
+      "question_id": "rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0",
+      "category": "无人机多目标态势",
+      "question": "Create a one-page operations brief for patch 10809 summarizing damaged buildings, destroyed buildings, fallen trees, standing water, and usable vehicle clusters for initial field coordination.",
+      "input_files": [
+        "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/mayfield/images_png/10809.png"
+      ],
+      "expected_tools": [
+        "seg.building_intact_aerial",
+        "seg.building_damage_aerial",
+        "seg.building_destroyed_aerial",
+        "mask.compose_multiclass",
+        "vis.damage_map",
+        "seg.tree_fallen_aerial",
+        "seg.water_aerial",
+        "seg.vehicle_free_aerial",
+        "ras.area",
+        "ras.area",
+        "ras.area",
+        "ras.area",
+        "ras.vectorize",
+        "vec.connected_components",
+        "vis.bar_chart",
+        "vis.report_page"
+      ],
+      "original_task_category": "t5_multi_modal_report_synthesis",
+      "task_category_code": "T5",
+      "order": 4,
+      "selection_reason": "损毁建筑、倒树、积水及可用车辆簇共同组成现场态势报告。",
+      "case_dir": "/mnt/d/shanghai_pj_lab/毕设/Results/T5 Task/题目：无人机多目标态势"
+    },
+    {
+      "sample_id": "beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001",
+      "task_index": 0,
+      "question_id": "beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0",
+      "category": "POI设施影响报告",
+      "question": "Create a one-page Beirut Port disaster report that summarizes building damage, road disruption, and damaged commercial facilities. Use POI screening and evidence extraction to support the final map board and written report.",
+      "input_files": [
+        "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_osm_poi.geojson",
+        "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_post.tif",
+        "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_pre.tif"
+      ],
+      "expected_tools": [
+        "seg.building_damage",
+        "seg.road_damage",
+        "ras.area",
+        "ras.area",
+        "report.extract_evidence",
+        "poi.world_to_pixel",
+        "tool.loop",
+        "poi.filter_by_damage",
+        "poi.filter_by_attribute",
+        "poi.group_by",
+        "vis.before_after_panel",
+        "vis.damage_map",
+        "vis.damage_map",
+        "vis.temporal_panel",
+        "tool.chart_data",
+        "vis.bar_chart",
+        "model.summarize",
+        "vis.report_page"
+      ],
+      "original_task_category": "t5_multi_modal_report_synthesis",
+      "task_category_code": "T5",
+      "order": 5,
+      "selection_reason": "商业POI损毁筛选、证据抽取、地图和图表的完整设施报告。",
+      "case_dir": "/mnt/d/shanghai_pj_lab/毕设/Results/T5 Task/题目：POI设施影响报告"
+    },
+    {
+      "sample_id": "houston2_planet__planet_planet_executed__r002",
+      "task_index": 0,
+      "question_id": "houston2_planet__planet_planet_executed__r002_task0",
+      "category": "OSM分辨率与设施识别",
+      "question": "At Planet's 3.46 m resolution, each pixel covers about 12 m². How many OSM-registered buildings in this area have footprints smaller than 48 m² (4 pixels) and are thus likely undetectable? Report the percentage of undetectable buildings.",
+      "input_files": [
+        "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/planet/data/houston2/houston2.tif",
+        "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/planet/data/houston2/osm/buildings.shp",
+        "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/planet/data/houston2/osm/landuse.shp",
+        "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/planet/data/houston2/osm/natural.shp",
+        "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/planet/data/houston2/osm/places.shp",
+        "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/planet/data/houston2/osm/points.shp",
+        "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/planet/data/houston2/osm/railways.shp",
+        "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/planet/data/houston2/osm/roads.shp"
+      ],
+      "expected_tools": [
+        "poi.to_vector",
+        "vec.filter_by_area"
+      ],
+      "original_task_category": "t1_perception_and_assessment",
+      "task_category_code": "T5",
+      "order": 6,
+      "selection_reason": "少于48平方米的OSM建筑占比，代表T5中不要求一页报告的分辨率分析。",
+      "case_dir": "/mnt/d/shanghai_pj_lab/毕设/Results/T5 Task/题目：OSM分辨率与设施识别"
+    },
+    {
+      "sample_id": "portugal_wildfire_00000174_augbench13__xbd_agent_benchv1_xbd_agent_benchv2_executed__r145",
+      "task_index": 0,
+      "question_id": "portugal_wildfire_00000174_augbench13__xbd_agent_benchv1_xbd_agent_benchv2_executed__r145_task0",
+      "category": "水源储量与污染风险",
+      "question": "Prepare an emergency water-supply briefing for swimming pools visible in this wildfire scene. Rank the three largest pools by area, chart them, estimate the tanker-load equivalent of the largest pool assuming 1.5 meters average depth and 10 cubic meters per tanker, summarize the findings, and render a one-page report.",
+      "input_files": [
+        "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/post/portugal_wildfire_00000174_post.png"
+      ],
+      "expected_tools": [
+        "seg.swimming_pool",
+        "vis.damage_map",
+        "ras.vectorize",
+        "vec.max_polygon",
+        "tool.chart_data",
+        "vis.bar_chart",
+        "calc.volume",
+        "logi.truck_trips",
+        "model.summarize",
+        "vis.report_page"
+      ],
+      "original_task_category": "t5_multi_modal_report_synthesis",
+      "task_category_code": "T5",
+      "order": 7,
+      "selection_reason": "前三大泳池面积、最大水源体积和运水车当量，区分水源容量与清障运输。",
+      "case_dir": "/mnt/d/shanghai_pj_lab/毕设/Results/T5 Task/题目：水源储量与污染风险"
+    },
+    {
+      "sample_id": "lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149",
+      "task_index": 0,
+      "question_id": "lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0",
+      "category": "清障体积与运输需求",
+      "question": "Create a lava-clearing hotspot briefing for this volcanic-impact scene. Chart the three largest lava lobes (i.e., newly formed volcanic lava detected by comparing pre- and post-disaster imagery), estimate the clearance volume of the largest lobe assuming 1.5 meters average depth, convert that to 12-cubic-meter truck trips, summarize the evidence, and render a one-page report.",
+      "input_files": [
+        "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/post/lower_puna_volcano_00000068_post.png",
+        "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/pre/lower_puna_volcano_00000068_pre.png"
+      ],
+      "expected_tools": [
+        "seg.lava",
+        "vis.damage_map",
+        "ras.vectorize",
+        "vec.max_polygon",
+        "tool.chart_data",
+        "vis.bar_chart",
+        "calc.volume",
+        "logi.truck_trips",
+        "model.summarize",
+        "vis.report_page"
+      ],
+      "original_task_category": "t5_multi_modal_report_synthesis",
+      "task_category_code": "T5",
+      "order": 8,
+      "selection_reason": "新增熔岩前三大斑块、最大斑块体积及12立方米卡车趟次。",
+      "case_dir": "/mnt/d/shanghai_pj_lab/毕设/Results/T5 Task/题目：清障体积与运输需求"
+    },
+    {
+      "sample_id": "hurricane_florence_00000120__xbd_agent_benchv1_xbd_report_vis_executed__r003",
+      "task_index": 0,
+      "question_id": "hurricane_florence_00000120__xbd_agent_benchv1_xbd_report_vis_executed__r003_task0",
+      "category": "灾害暴露与缓冲叠置",
+      "question": "Create a one-page flood exposure report for hurricane_florence_00000120 that summarizes flooded area, building footprint inside a 30 m flood influence zone, and structured evidence extracted from the hazard masks.",
+      "input_files": [
+        "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_florence_00000120_post.png",
+        "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/pre/hurricane_florence_00000120_pre.png"
+      ],
+      "expected_tools": [
+        "seg.flood",
+        "ras.vectorize",
+        "seg.building_damage",
+        "ras.vectorize",
+        "vec.buffer",
+        "vec.intersect",
+        "report.extract_evidence",
+        "vis.before_after_panel",
+        "vis.overlay_mask",
+        "vis.add_map_elements",
+        "vis.temporal_panel",
+        "tool.chart_data",
+        "vis.pie_chart",
+        "model.summarize",
+        "vis.report_page"
+      ],
+      "original_task_category": "t5_multi_modal_report_synthesis",
+      "task_category_code": "T5",
+      "order": 9,
+      "selection_reason": "洪水及30米影响区建筑暴露，检验缓冲叠置与报告证据一致性。",
+      "case_dir": "/mnt/d/shanghai_pj_lab/毕设/Results/T5 Task/题目：灾害暴露与缓冲叠置"
+    },
+    {
+      "sample_id": "joplin_tornado_00000027_augbench07__xbd_agent_benchv1_xbd_agent_benchv2_executed__r139",
+      "task_index": 0,
+      "question_id": "joplin_tornado_00000027_augbench07__xbd_agent_benchv1_xbd_agent_benchv2_executed__r139_task0",
+      "category": "道路状态与连通性",
+      "question": "Create a roadway continuity briefing page for this tornado-impact scene. Quantify the number of disconnected intact-road components, estimate the surviving intact-road length, summarize the evidence, and render a one-page report.",
+      "input_files": [
+        "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/post/joplin_tornado_00000027_post.png",
+        "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/pre/joplin_tornado_00000027_pre.png"
+      ],
+      "expected_tools": [
+        "seg.road_damage",
+        "vis.damage_map",
+        "vec.road_centerline_extraction",
+        "vec.connected_components",
+        "vec.length",
+        "report.extract_evidence",
+        "model.summarize",
+        "vis.report_page"
+      ],
+      "original_task_category": "t5_multi_modal_report_synthesis",
+      "task_category_code": "T5",
+      "order": 10,
+      "selection_reason": "完好道路连通分量和存续道路长度，区分通行状态与单条路线。",
+      "case_dir": "/mnt/d/shanghai_pj_lab/毕设/Results/T5 Task/题目：道路状态与连通性"
+    },
+    {
+      "sample_id": "joplin_tornado_00000020_augbench01__xbd_agent_benchv1_xbd_agent_benchv2_executed__r133",
+      "task_index": 0,
+      "question_id": "joplin_tornado_00000020_augbench01__xbd_agent_benchv1_xbd_agent_benchv2_executed__r133_task0",
+      "category": "建筑损毁构成与热点",
+      "question": "Create a hotspot briefing page for the largest destroyed-building footprints in this tornado-impact scene. Ignore destroyed polygons smaller than 40 square meters, chart the top three destroyed footprints, summarize the supporting evidence, and render a one-page field report.",
+      "input_files": [
+        "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/post/joplin_tornado_00000020_post.png",
+        "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/pre/joplin_tornado_00000020_pre.png"
+      ],
+      "expected_tools": [
+        "seg.building_damage",
+        "vis.damage_map",
+        "ras.vectorize",
+        "vec.filter_by_area",
+        "vec.max_polygon",
+        "tool.chart_data",
+        "vis.bar_chart",
+        "report.extract_evidence",
+        "model.summarize",
+        "vis.report_page"
+      ],
+      "original_task_category": "t5_multi_modal_report_synthesis",
+      "task_category_code": "T5",
+      "order": 11,
+      "selection_reason": "排除小于40平方米的损毁足迹，再呈现前三大热点及证据。",
+      "case_dir": "/mnt/d/shanghai_pj_lab/毕设/Results/T5 Task/题目：建筑损毁构成与热点"
+    },
+    {
+      "sample_id": "ian_hurricane_box4__disasterm3_disasterm3_report_vis_executed__r002",
+      "task_index": 0,
+      "question_id": "ian_hurricane_box4__disasterm3_disasterm3_report_vis_executed__r002_task0",
+      "category": "综合灾情与证据报告",
+      "question": "Create a one-page infrastructure report for Ian hurricane box4 that summarizes building damage, road disruption, and structured evidence extraction.",
+      "input_files": [
+        "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/disasterm3/ian_hurricane_agent9/ian_hurricane_osm_poi.geojson",
+        "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/disasterm3/ian_hurricane_agent9/ian_hurricane_post_box4.tif",
+        "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/disasterm3/ian_hurricane_agent9/ian_hurricane_pre_box4.tif"
+      ],
+      "expected_tools": [
+        "seg.building_damage",
+        "seg.road_damage",
+        "ras.area",
+        "ras.area",
+        "report.extract_evidence",
+        "vis.before_after_panel",
+        "vis.damage_map",
+        "vis.damage_map",
+        "vis.temporal_panel",
+        "tool.chart_data",
+        "vis.bar_chart",
+        "model.summarize",
+        "vis.report_page"
+      ],
+      "original_task_category": "t5_multi_modal_report_synthesis",
+      "task_category_code": "T5",
+      "order": 12,
+      "selection_reason": "建筑与道路灾损量测、证据抽取和一页式综合报告的标准流程。",
+      "case_dir": "/mnt/d/shanghai_pj_lab/毕设/Results/T5 Task/题目：综合灾情与证据报告"
+    }
+  ],
+  "taxonomy_note": "实验自定义互斥分类，按代码中优先级判定；非官方细分类。分母为114道题，而不是109个样本。",
+  "selection_note": "运行前固定12类各一道，不按比例抽样，不因失败或低分换题。类别均分不能当作全量T5准确率。",
+  "model": "DeepSeek V4.1 Flash Max / OpenCode Go",
+  "summary_model": "deepseek-v4.1-flash",
+  "summary_input": "结构化工具轨迹、统计、证据和图像文件清单；DeepSeek不接收原始图像，不声称视觉复核。",
+  "execution": "问题逐个独立子进程、每题workers=1；顶层工具共享串行锁；循环内部由既有工具实现调度。",
+  "distribution": [
+    {
+      "category": "清障体积与运输需求",
+      "count": 27,
+      "percent": 23.68421052631579
+    },
+    {
+      "category": "灾害暴露与缓冲叠置",
+      "count": 14,
+      "percent": 12.280701754385966
+    },
+    {
+      "category": "路线规划与通行看板",
+      "count": 13,
+      "percent": 11.403508771929825
+    },
+    {
+      "category": "建筑损毁构成与热点",
+      "count": 13,
+      "percent": 11.403508771929825
+    },
+    {
+      "category": "综合灾情与证据报告",
+      "count": 12,
+      "percent": 10.526315789473685
+    },
+    {
+      "category": "POI设施影响报告",
+      "count": 9,
+      "percent": 7.894736842105263
+    },
+    {
+      "category": "无人机多目标态势",
+      "count": 6,
+      "percent": 5.2631578947368425
+    },
+    {
+      "category": "水源储量与污染风险",
+      "count": 5,
+      "percent": 4.385964912280702
+    },
+    {
+      "category": "道路状态与连通性",
+      "count": 5,
+      "percent": 4.385964912280702
+    },
+    {
+      "category": "热环境与高程专题",
+      "count": 4,
+      "percent": 3.508771929824561
+    },
+    {
+      "category": "多时相演化报告",
+      "count": 3,
+      "percent": 2.6315789473684212
+    },
+    {
+      "category": "OSM分辨率与设施识别",
+      "count": 3,
+      "percent": 2.6315789473684212
+    }
+  ],
+  "original_category_distribution": {
+    "t5_multi_modal_report_synthesis": 111,
+    "t1_perception_and_assessment": 3
+  },
+  "task_file_sha256": "4767f405ac45d2be01488b40a317b3f0c571a4682f94bd3a923c44e0565c81f5",
+  "description_correction": "时序选题理由改为实际题目的四期建筑损毁演化；question_id、类别、顺序及运行前选题均未改变。"
+}

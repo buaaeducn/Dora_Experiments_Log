@@ -4,7 +4,7 @@
 <p><a href="../典型样例总览/report.html">← 返回T2分类总报告</a> · <a href="../index.html">T2 目录</a> · <a href="../../index.html">首页</a></p><h1>OSM设施邻域覆盖：典型样例实跑</h1><p class="mono">houston1_planet__planet_planet_executed__r001_task0</p>
 <div class="metrics"><div><small>本题答案分（0–1）</small><strong>0.5000</strong></div><div><small>实际工具调用 / 耗时</small><strong>16 / 214.3s</strong></div><div><small>独立检查未通过</small><strong>5 / 29</strong></div></div>
 <section id="question"><h2>01　题目与实验设置</h2><p><strong>定位Houston的Discovery Green，计算500米周边内检测到的建筑簇数量及覆盖面积，辅助应急集结资源规划。</strong></p><details><summary>英文原题</summary><p>Discovery Green has been designated as a hurricane emergency staging area for helicopters. Locate it from OSM data, create a 500 m buffer, and calculate how many detected building clusters and what total built-up area falls within this zone to estimate nearby population for resource planning.</p></details><p>选题依据：Discovery Green 500米邻域的建筑簇数与面积。</p><p>使用 DeepSeek V4.1 Flash Max，OpenCode Go，IF模式，单worker，本机RTX 4060 GPU。IF提供参考工具顺序；具体参数与答案由agent产生。该题运行记录与今天旧报告独立保存。为避免8GB显存竞争，本轮续跑对顶层感知工具加串行调度，工具实现和提示保持不变。</p><p>顶层异常：<span class="pass">无</span></p><div class="table"><table><tr><th>实际输入文件</th><th>本地文件元数据</th></tr><tr><td><span title="本地保留，不随报告提交">houston1.tif</span></td><td>766×777，3波段；CRS=EPSG:3857；仿射分辨率=3.46386×3.46386</td></tr><tr><td><span title="本地保留，不随报告提交">buildings.shp</span></td><td>矢量/结构化输入</td></tr><tr><td><span title="本地保留，不随报告提交">roads.shp</span></td><td>矢量/结构化输入</td></tr><tr><td><span title="本地保留，不随报告提交">landuse.shp</span></td><td>矢量/结构化输入</td></tr><tr><td><span title="本地保留，不随报告提交">natural.shp</span></td><td>矢量/结构化输入</td></tr><tr><td><span title="本地保留，不随报告提交">railways.shp</span></td><td>矢量/结构化输入</td></tr><tr><td><span title="本地保留，不随报告提交">places.shp</span></td><td>矢量/结构化输入</td></tr><tr><td><span title="本地保留，不随报告提交">points.shp</span></td><td>矢量/结构化输入</td></tr></table></div></section>
-<section id="method"><h2>02　参考流程与实际轨迹</h2><p>OSM几何提供设施位置，Planet影像模型提供建筑区，两类数据必须在相同空间框架下叠置。建筑簇不等同于人口。</p><p class="flow">poi.to_vector → vec.kbuffer → seg.building_lowres → ras.vectorize → vec.intersect</p><p>以下为实际调用，包括错误尝试、重试和额外检查；完整观测可展开查看。</p><details><summary>01　poi_to_vector(geojson_path, name)</summary><h4>实际参数</h4><pre>{
+<section id="method"><h2>02　参考流程与实际轨迹</h2><p>OSM几何提供设施位置，Planet影像模型提供建筑区，两类数据必须在相同空间框架下叠置。建筑簇不等同于人口。</p><p class="flow">poi.to_vector → vec.kbuffer → seg.building_lowres → ras.vectorize → vec.intersect</p><div class="table"><table><thead><tr><th>工具</th><th>工具内容（输入→输出）</th><th>本题关键参数与返回</th></tr></thead><tbody><tr><th><code>poi.to_vector</code></th><td>把POI GeoJSON/Shapefile转为矢量GeoJSON；可按名称过滤；返回要素count。</td><td>name <code>Discovery Green</code>：points/places/landuse.shp → <code>0</code> 点，natural.shp → <code>1</code> 点；不过滤：points.shp <code>2567</code>、buildings.shp <code>1923</code></td></tr><tr><th><code>seg.building_lowres</code></th><td>输入单时相低分辨率光学影像（3.46 m），输出二值建筑掩膜（255=建筑）。</td><td>houston1.tif → building_planet_f17ea7.png，mask_value <code>255</code>（建筑）</td></tr><tr><th><code>ras.vectorize</code></th><td>把栅格掩膜的指定类别转为矢量多边形GeoJSON；给pixel_size_m时按像素尺度计算每要素area_m2。</td><td>classes <code>[255]</code>、pixel_size_m <code>3.0073</code> → <code>2433</code> 面、<code>1740181.47</code> m²</td></tr><tr><th><code>vec.kbuffer</code></th><td>按多个距离分别生成缓冲；返回{distance, buffer_path}列表。</td><td>meters <code>[500]</code>，后续 <code>[500,20000]</code>、<code>[100000]</code> → 各距离缓冲 GeoJSON（distance_used_units 同输入值）</td></tr><tr><th><code>vec.intersect</code></th><td>两个矢量图层叠置求交；同层相互重叠的要素先合并避免重复计量；给pixel_size_m时计算交集面积。</td><td>首次 500 m缓冲 × 建筑掩膜矢量 → 交集 <code>0</code>（面积 null）；500 m缓冲 × OSM buildings → <code>155</code> 个、<code>419439.67</code> m²</td></tr></tbody></table></div><p>以下为实际调用，包括错误尝试、重试和额外检查；完整观测可展开查看。</p><details><summary>01　poi_to_vector(geojson_path, name)</summary><p class="muted">工具内容：把POI GeoJSON/Shapefile转为矢量GeoJSON；可按名称过滤；返回要素count。</p><h4>实际参数</h4><pre>{
   &quot;geojson_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/planet/data/houston1/osm/points.shp&quot;,
   &quot;name&quot;: &quot;Discovery Green&quot;
 }</pre><h4>实际返回</h4><pre>{
@@ -13,7 +13,7 @@
   &quot;count&quot;: 0,
   &quot;name_filter&quot;: &quot;Discovery Green&quot;,
   &quot;exact_match&quot;: false
-}</pre></details><details><summary>02　seg_building_lowres(image_path)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>02　seg_building_lowres(image_path)</summary><p class="muted">工具内容：输入单时相低分辨率光学影像（3.46 m），输出二值建筑掩膜（255=建筑）。</p><h4>实际参数</h4><pre>{
   &quot;image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/planet/data/houston1/houston1.tif&quot;
 }</pre><h4>实际返回</h4><pre>{
   &quot;tool&quot;: &quot;seg.building_lowres&quot;,
@@ -31,7 +31,7 @@
     &quot;lock_wait_ms&quot;: 0.0,
     &quot;forward_ms&quot;: 3366.29
   }
-}</pre></details><details><summary>03　poi_to_vector(geojson_path, name)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>03　poi_to_vector(geojson_path, name)</summary><p class="muted">工具内容：把POI GeoJSON/Shapefile转为矢量GeoJSON；可按名称过滤；返回要素count。</p><h4>实际参数</h4><pre>{
   &quot;geojson_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/planet/data/houston1/osm/places.shp&quot;,
   &quot;name&quot;: &quot;Discovery Green&quot;
 }</pre><h4>实际返回</h4><pre>{
@@ -40,7 +40,7 @@
   &quot;count&quot;: 0,
   &quot;name_filter&quot;: &quot;Discovery Green&quot;,
   &quot;exact_match&quot;: false
-}</pre></details><details><summary>04　ras_vectorize(mask_path, classes, pixel_size_m)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>04　ras_vectorize(mask_path, classes, pixel_size_m)</summary><p class="muted">工具内容：把栅格掩膜的指定类别转为矢量多边形GeoJSON；给pixel_size_m时按像素尺度计算每要素area_m2。</p><h4>实际参数</h4><pre>{
   &quot;mask_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/houston1_planet__planet_planet_executed__r001_task0/building_planet_f17ea7.png&quot;,
   &quot;classes&quot;: [
     255
@@ -52,7 +52,7 @@
   &quot;count&quot;: 2433,
   &quot;total_pixels&quot;: 192416,
   &quot;total_area_m2&quot;: 1740181.47
-}</pre></details><details><summary>05　poi_to_vector(geojson_path)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>05　poi_to_vector(geojson_path)</summary><p class="muted">工具内容：把POI GeoJSON/Shapefile转为矢量GeoJSON；可按名称过滤；返回要素count。</p><h4>实际参数</h4><pre>{
   &quot;geojson_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/planet/data/houston1/osm/points.shp&quot;
 }</pre><h4>实际返回</h4><pre>{
   &quot;tool&quot;: &quot;poi.to_vector&quot;,
@@ -60,7 +60,7 @@
   &quot;count&quot;: 2567,
   &quot;name_filter&quot;: null,
   &quot;exact_match&quot;: false
-}</pre></details><details><summary>06　poi_to_vector(geojson_path, name)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>06　poi_to_vector(geojson_path, name)</summary><p class="muted">工具内容：把POI GeoJSON/Shapefile转为矢量GeoJSON；可按名称过滤；返回要素count。</p><h4>实际参数</h4><pre>{
   &quot;geojson_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/planet/data/houston1/osm/landuse.shp&quot;,
   &quot;name&quot;: &quot;Discovery Green&quot;
 }</pre><h4>实际返回</h4><pre>{
@@ -69,7 +69,7 @@
   &quot;count&quot;: 0,
   &quot;name_filter&quot;: &quot;Discovery Green&quot;,
   &quot;exact_match&quot;: false
-}</pre></details><details><summary>07　poi_to_vector(geojson_path, name)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>07　poi_to_vector(geojson_path, name)</summary><p class="muted">工具内容：把POI GeoJSON/Shapefile转为矢量GeoJSON；可按名称过滤；返回要素count。</p><h4>实际参数</h4><pre>{
   &quot;geojson_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/planet/data/houston1/osm/natural.shp&quot;,
   &quot;name&quot;: &quot;Discovery Green&quot;
 }</pre><h4>实际返回</h4><pre>{
@@ -78,7 +78,7 @@
   &quot;count&quot;: 1,
   &quot;name_filter&quot;: &quot;Discovery Green&quot;,
   &quot;exact_match&quot;: false
-}</pre></details><details><summary>08　vec_kbuffer(vector_path, meters)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>08　vec_kbuffer(vector_path, meters)</summary><p class="muted">工具内容：按多个距离分别生成缓冲；返回{distance, buffer_path}列表。</p><h4>实际参数</h4><pre>{
   &quot;vector_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/houston1_planet__planet_planet_executed__r001_task0/poi_vector_natural.geojson_cc6b7f.geojson&quot;,
   &quot;meters&quot;: [
     500
@@ -93,7 +93,7 @@
     }
   ],
   &quot;input_vector&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/houston1_planet__planet_planet_executed__r001_task0/poi_vector_natural.geojson_cc6b7f.geojson&quot;
-}</pre></details><details><summary>09　vec_intersect(vector_a_path, vector_b_path)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>09　vec_intersect(vector_a_path, vector_b_path)</summary><p class="muted">工具内容：两个矢量图层叠置求交；同层相互重叠的要素先合并避免重复计量；给pixel_size_m时计算交集面积。</p><h4>实际参数</h4><pre>{
   &quot;vector_a_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/houston1_planet__planet_planet_executed__r001_task0/buffer_500.0_de2383.geojson&quot;,
   &quot;vector_b_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/houston1_planet__planet_planet_executed__r001_task0/building_planet_f17ea7_class_255_6524cc.geojson&quot;
 }</pre><h4>实际返回</h4><pre>{
@@ -105,7 +105,7 @@
   &quot;intersection_area_m2&quot;: null,
   &quot;pixel_size_m&quot;: null,
   &quot;intersection_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/houston1_planet__planet_planet_executed__r001_task0/buffer_500.0_de2383_building_planet_c424b3_e86ea8.geojson&quot;
-}</pre></details><details><summary>10　poi_to_vector(geojson_path)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>10　poi_to_vector(geojson_path)</summary><p class="muted">工具内容：把POI GeoJSON/Shapefile转为矢量GeoJSON；可按名称过滤；返回要素count。</p><h4>实际参数</h4><pre>{
   &quot;geojson_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/planet/data/houston1/osm/buildings.shp&quot;
 }</pre><h4>实际返回</h4><pre>{
   &quot;tool&quot;: &quot;poi.to_vector&quot;,
@@ -113,7 +113,7 @@
   &quot;count&quot;: 1923,
   &quot;name_filter&quot;: null,
   &quot;exact_match&quot;: false
-}</pre></details><details><summary>11　vec_kbuffer(meters, vector_path)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>11　vec_kbuffer(meters, vector_path)</summary><p class="muted">工具内容：按多个距离分别生成缓冲；返回{distance, buffer_path}列表。</p><h4>实际参数</h4><pre>{
   &quot;meters&quot;: [
     500,
     20000
@@ -134,7 +134,7 @@
     }
   ],
   &quot;input_vector&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/houston1_planet__planet_planet_executed__r001_task0/poi_vector_natural.geojson_cc6b7f.geojson&quot;
-}</pre></details><details><summary>12　vec_intersect(vector_a_path, vector_b_path)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>12　vec_intersect(vector_a_path, vector_b_path)</summary><p class="muted">工具内容：两个矢量图层叠置求交；同层相互重叠的要素先合并避免重复计量；给pixel_size_m时计算交集面积。</p><h4>实际参数</h4><pre>{
   &quot;vector_a_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/houston1_planet__planet_planet_executed__r001_task0/buffer_20000.0_de2383.geojson&quot;,
   &quot;vector_b_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/houston1_planet__planet_planet_executed__r001_task0/building_planet_f17ea7_class_255_6524cc.geojson&quot;
 }</pre><h4>实际返回</h4><pre>{
@@ -146,7 +146,7 @@
   &quot;intersection_area_m2&quot;: null,
   &quot;pixel_size_m&quot;: null,
   &quot;intersection_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/houston1_planet__planet_planet_executed__r001_task0/buffer_20000.0_de2383_building_plan_766d8d_e86ea8.geojson&quot;
-}</pre></details><details><summary>13　vec_intersect(vector_a_path, vector_b_path)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>13　vec_intersect(vector_a_path, vector_b_path)</summary><p class="muted">工具内容：两个矢量图层叠置求交；同层相互重叠的要素先合并避免重复计量；给pixel_size_m时计算交集面积。</p><h4>实际参数</h4><pre>{
   &quot;vector_a_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/houston1_planet__planet_planet_executed__r001_task0/buffer_500.0_de2383.geojson&quot;,
   &quot;vector_b_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/houston1_planet__planet_planet_executed__r001_task0/poi_vector_buildings.geojson_7e6adf.geojson&quot;
 }</pre><h4>实际返回</h4><pre>{
@@ -158,7 +158,7 @@
   &quot;intersection_area_m2&quot;: 419439.6722668857,
   &quot;pixel_size_m&quot;: null,
   &quot;intersection_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/houston1_planet__planet_planet_executed__r001_task0/buffer_500.0_de2383_poi_vector_buil_58d8b9_7498d5.geojson&quot;
-}</pre></details><details><summary>14　vec_kbuffer(meters, vector_path)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>14　vec_kbuffer(meters, vector_path)</summary><p class="muted">工具内容：按多个距离分别生成缓冲；返回{distance, buffer_path}列表。</p><h4>实际参数</h4><pre>{
   &quot;meters&quot;: [
     100000
   ],
@@ -173,7 +173,7 @@
     }
   ],
   &quot;input_vector&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/houston1_planet__planet_planet_executed__r001_task0/poi_vector_natural.geojson_cc6b7f.geojson&quot;
-}</pre></details><details><summary>15　vec_intersect(vector_a_path, vector_b_path)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>15　vec_intersect(vector_a_path, vector_b_path)</summary><p class="muted">工具内容：两个矢量图层叠置求交；同层相互重叠的要素先合并避免重复计量；给pixel_size_m时计算交集面积。</p><h4>实际参数</h4><pre>{
   &quot;vector_a_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/houston1_planet__planet_planet_executed__r001_task0/buffer_20000.0_de2383.geojson&quot;,
   &quot;vector_b_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/houston1_planet__planet_planet_executed__r001_task0/poi_vector_buildings.geojson_7e6adf.geojson&quot;
 }</pre><h4>实际返回</h4><pre>{
@@ -185,7 +185,7 @@
   &quot;intersection_area_m2&quot;: 1324682.9405291257,
   &quot;pixel_size_m&quot;: null,
   &quot;intersection_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/houston1_planet__planet_planet_executed__r001_task0/buffer_20000.0_de2383_poi_vector_bu_214ab4_fbdbc1.geojson&quot;
-}</pre></details><details><summary>16　vec_intersect(vector_a_path, vector_b_path)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>16　vec_intersect(vector_a_path, vector_b_path)</summary><p class="muted">工具内容：两个矢量图层叠置求交；同层相互重叠的要素先合并避免重复计量；给pixel_size_m时计算交集面积。</p><h4>实际参数</h4><pre>{
   &quot;vector_a_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/houston1_planet__planet_planet_executed__r001_task0/buffer_100000.0_de2383.geojson&quot;,
   &quot;vector_b_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t2_spatial_relation_analysis/workers/w0/tmp/houston1_planet__planet_planet_executed__r001_task0/building_planet_f17ea7_class_255_6524cc.geojson&quot;
 }</pre><h4>实际返回</h4><pre>{

@@ -1,0 +1,33 @@
+{
+  "sample_id": "tokyo_heat_island_09LD1823__heatisland_heatisland_vis_executed__r003__new_t5",
+  "task_index": 0,
+  "question_id": "tokyo_heat_island_09LD1823__heatisland_heatisland_vis_executed__r003__new_t5_task0",
+  "category": "热环境与高程专题",
+  "question": "Create a one-page urban heat briefing for tile 09LD1823: identify Tmrt hotspots at or above 23.0 degC, compute the hotspot area and overall Tmrt statistics, render a hotspot map on the optical image, and produce a bar chart comparing key thermal metrics.",
+  "input_files": [
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/heatisland/09LD1823/dem.tif",
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/heatisland/09LD1823/dsm.tif",
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/heatisland/09LD1823/image_opt.tif",
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/heatisland/09LD1823/osm/buildings.geojson",
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/heatisland/09LD1823/osm/landuse.geojson",
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/heatisland/09LD1823/osm/natural.geojson",
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/heatisland/09LD1823/osm/points.geojson",
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/heatisland/09LD1823/osm/roads.geojson",
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/heatisland/09LD1823/tmrt.tif"
+  ],
+  "expected_tools": [
+    "ras.threshold",
+    "ras.area",
+    "ras.stats",
+    "vis.damage_map",
+    "tool.chart_data",
+    "vis.bar_chart",
+    "model.summarize",
+    "vis.report_page"
+  ],
+  "original_task_category": "t5_multi_modal_report_synthesis",
+  "task_category_code": "T5",
+  "order": 3,
+  "selection_reason": "23℃热点阈值、面积与全图统计，代表非灾损分割的数值栅格专题。",
+  "case_dir": "/mnt/d/shanghai_pj_lab/毕设/Results/T5 Task/题目：热环境与高程专题"
+}

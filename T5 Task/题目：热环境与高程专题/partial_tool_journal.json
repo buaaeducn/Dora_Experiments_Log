@@ -1,0 +1,17 @@
+[
+  {
+    "call": "ras_threshold",
+    "args": {
+      "image_path": "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/heatisland/09LD1823/tmrt.tif",
+      "threshold": 23.0,
+      "op": ">=",
+      "band": 1,
+      "true_true_value": "255",
+      "false_value": 0
+    },
+    "obs": {
+      "error": "1 validation error for call[ras_threshold]\ntrue_true_value\n  Unexpected keyword argument [type=unexpected_keyword_argument, input_value='255', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/unexpected_keyword_argument"
+    },
+    "timestamp": "2026-12-09T16:22:44.395838"
+  }
+]

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>热环境与高程专题 · T5 实跑报告</title>
+<style>:root{--paper:#f7fafc;--ink:#172c40;--muted:#647789;--green:#087f67;--gold:#e4a527;--red:#bb455d;--line:rgba(23,44,64,.13)}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:26px}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;font-size:15px;line-height:1.8}a{color:var(--green);text-underline-offset:4px}img{max-width:100%;height:auto;display:block}pre,code,.mono{font-family:"Cascadia Code",Consolas,monospace}code{font-size:.9em;overflow-wrap:anywhere}pre{margin:12px 0;padding:16px;background:#edf2f6;overflow:auto;font-size:12px;line-height:1.7;border-radius:6px;max-height:480px;white-space:pre-wrap;overflow-wrap:anywhere}h1,h2,h3,p{margin-top:0}h1,h2{font-family:Georgia,"Noto Serif CJK SC","Songti SC",serif}h1{font-size:clamp(30px,3.2vw,44px);font-weight:650;line-height:1.3;letter-spacing:-.02em;margin-bottom:16px}h2{font-size:27px;line-height:1.45;margin-bottom:16px}h3{font-size:17px;margin-bottom:10px}p{margin-bottom:13px}.subtle,.muted{color:var(--muted)}.eyebrow{font:12px/1.5 Consolas,monospace;letter-spacing:.08em;color:var(--muted);margin-bottom:14px;overflow-wrap:anywhere}.shell{display:grid;grid-template-columns:210px minmax(0,1fr);max-width:1550px;margin:auto}.sidebar{padding:36px 24px;border-right:1px solid var(--line)}.side-inner{position:sticky;top:30px}.brand{font-family:Georgia,serif;font-size:32px;letter-spacing:.06em;line-height:1}.brand span{font:12px/1.5 system-ui;color:var(--muted);display:block;margin:10px 0 26px}.toc a{display:block;text-decoration:none;color:var(--muted);font-size:13px;padding:8px 0}.toc a:hover{color:var(--green)}.toc b{font:11px Consolas,monospace;margin-right:8px;color:var(--green)}.side-note{font-size:11px;color:var(--muted);margin-top:32px;line-height:1.8}.main{padding:44px clamp(22px,4vw,62px) 60px;min-width:0}.intro{max-width:920px;margin-bottom:24px}.status{display:inline-block;padding:6px 14px;border-radius:6px;font-size:13px;font-weight:600;margin-top:6px}.status.ok{background:#e2eeea;color:var(--green)}.status.warn{background:#faf3df;color:#9a6b0f}.status.bad{background:#f6e3e8;color:var(--red)}.result-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-block:1px solid var(--line);padding:20px 0;margin:24px 0}.metric small{color:var(--muted);font-size:12px}.metric strong{display:block;font:600 30px/1.4 Consolas,monospace}.metric strong em{font-size:15px;font-style:normal;color:var(--muted)}.metric em{display:block;font-size:12px;color:var(--muted);font-style:normal}.section{border-top:1px solid var(--line);padding-top:26px;margin-top:42px}.section-number{font:12px/1.5 Consolas,monospace;letter-spacing:.1em;color:var(--green);margin-bottom:10px}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:28px}.fact-list{display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px 14px;font-size:13px;margin:0}.fact-list dt{color:var(--muted)}.fact-list dd{margin:0;overflow-wrap:anywhere}.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));border:1px solid var(--line);border-radius:8px;background:white;margin:18px 0;overflow:hidden}.flow-item{padding:14px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.flow-item .order{font:11px Consolas,monospace;color:var(--green);letter-spacing:.06em}.flow-item strong{display:block;font-size:14px;margin:4px 0}.flow-item small{color:var(--muted);font-size:12px;display:block;overflow-wrap:anywhere}.table-scroll{overflow:auto;margin:16px 0}table{border-collapse:collapse;width:100%;background:white;font-size:13px}td,th{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:11px;overflow-wrap:anywhere}thead th{background:#edf3f6;white-space:nowrap}tbody th{background:#f6f9fa;font-weight:600;white-space:nowrap}.pass{color:var(--green);font-weight:600}.fail{color:var(--red);font-weight:600}.warn{color:#9a6b0f;font-weight:600}.finding{border-left:4px solid var(--gold);background:#faf3df;padding:14px 18px;border-radius:0 6px 6px 0;margin:16px 0}.note{border-left:3px solid var(--gold);padding:12px 16px;background:#faf3df;margin:16px 0;font-size:13px}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:16px;margin:18px 0}.gallery figure{margin:0}.gallery img{border:1px solid var(--line);border-radius:6px;background:white}.gallery figcaption{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.6}.gallery figure.wide{grid-column:1/-1}.pair-images{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}.pair-images figure{margin:0}.pair-images img{border:1px solid var(--line);border-radius:6px}.pair-images figcaption{font-size:12px;color:var(--muted);margin-top:6px}.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:10px;margin:16px 0}.files a{display:block;background:white;border:1px solid var(--line);border-radius:6px;padding:10px 12px;text-decoration:none}.files a strong{display:block;color:var(--green);font-size:13px}.files a span{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.download-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0;font-size:13px}.caption{font-size:12px;color:var(--muted)}details{padding:9px 0;border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:600;font-size:14px}details details{margin-left:14px}footer{font-size:13px;color:var(--muted);margin-top:44px;border-top:1px solid var(--line);padding-top:18px}@media(max-width:1150px){.shell{grid-template-columns:175px minmax(0,1fr)}}@media(max-width:850px){.shell{display:block}.sidebar{border-right:0;border-bottom:1px solid var(--line);padding:20px 22px}.side-inner{position:static}.toc{display:flex;flex-wrap:wrap;gap:2px 15px}.side-note{display:none}.two-col{grid-template-columns:1fr}.result-strip{gap:14px}.metric strong{font-size:23px}}@media(max-width:600px){.main{padding:26px 16px 40px}.result-strip{grid-template-columns:1fr 1fr}.pair-images{grid-template-columns:1fr}h2{font-size:23px}}</style></head>
+<body><div class="shell">
+<aside class="sidebar"><div class="side-inner"><div class="brand">DORA<span>T5 多模态报告 · 实跑报告</span></div>
+<nav class="toc" aria-label="报告目录"><a href="#result"><b>结果</b> 答案与交付</a><a href="#task"><b>01</b> 题目与输入</a><a href="#pipeline"><b>02</b> 工具执行过程</a><a href="#viz"><b>03</b> 可视化中间过程</a><a href="#audit"><b>04</b> 独立复核与交付</a><a href="#reading"><b>05</b> 结果解读</a><a href="#evaluation"><b>06</b> 评分怎样理解</a><a href="#files"><b>07</b> 文件与复现</a></nav>
+<p class="side-note">tokyo_heat_island_09LD1823__heatisland_heatisland_vis_executed__r003__new_t5_task0<br><br>模型：DeepSeek V4.1 Flash Max · IF<br>摘要：同一DeepSeek · 结构化证据文本<br><br>本页在本地打开即可使用，图片均指向本轮附件。</p></div></aside>
+<main class="main">
+<header class="intro" id="result"><div class="eyebrow">tokyo_heat_island_09LD1823__heatisland_heatisland_vis_executed__r003__new_t5_task0</div><h1>热环境与高程专题</h1><p>23℃热点阈值、面积与全图统计，代表非灾损分割的数值栅格专题。本次运行 0 次调用、1 种工具，用时 6.8 秒；运行异常 · 官方答案为空，官方答案分 0.000。独立诊断日志保留异常前 1 次工具尝试。</p><div class="status bad">运行异常 · 官方答案为空</div></header>
+<div class="result-strip"><div class="metric"><small>官方单题答案分</small><strong>0.000 <em>/ 1</em></strong><em>5 个计分字段取平均</em></div><div class="metric"><small>工具调用</small><strong>0 <em>次</em></strong><em>1 种工具 · 另有诊断记录1次</em></div><div class="metric"><small>运行用时</small><strong>6.8 <em>s</em></strong><em>运行异常 · 官方答案为空</em></div></div>
+<section class="section" id="task"><div class="section-number">01 / 题目与输入</div><h2>这道题要求做什么</h2>
+<div class="two-col"><div><p lang="en">Create a one-page urban heat briefing for tile 09LD1823: identify Tmrt hotspots at or above 23.0 degC, compute the hotspot area and overall Tmrt statistics, render a hotspot map on the optical image, and produce a bar chart comparing key thermal metrics.</p><p>23℃热点阈值、面积与全图统计，代表非灾损分割的数值栅格专题。</p></div>
+<dl class="fact-list"><dt>题目ID</dt><dd><code>tokyo_heat_island_09LD1823__heatisland_heatisland_vis_executed__r003__new_t5_task0</code></dd><dt>题型</dt><dd>热环境与高程专题（T5 多模态报告综合）</dd><dt>运行模式</dt><dd>IF · DeepSeek V4.1 Flash Max · 单worker串行</dd><dt>像素尺度</dt><dd>见各调用参数</dd><dt>预期工具链</dt><dd>8 个工具（含可选可视化/摘要）</dd><dt>输入文件</dt><dd>dem.tif<br>dsm.tif<br>image_opt.tif<br>buildings.geojson<br>landuse.geojson<br>natural.geojson<br>points.geojson<br>roads.geojson<br>tmrt.tif</dd></dl></div>
+
+<details><summary>预期工具链与题目元数据</summary><pre>[
+  &quot;ras.threshold&quot;,
+  &quot;ras.area&quot;,
+  &quot;ras.stats&quot;,
+  &quot;vis.damage_map&quot;,
+  &quot;tool.chart_data&quot;,
+  &quot;vis.bar_chart&quot;,
+  &quot;model.summarize&quot;,
+  &quot;vis.report_page&quot;
+]</pre><p class="subtle">预期工具链来自题目构造器，实际调用以轨迹为准；ignore 字段不计分。</p></details></section>
+<section class="section" id="pipeline"><div class="section-number">02 / 工具执行过程</div><h2>模型实际调用了哪些工具，各做了什么</h2>
+<p class="method">官方轨迹记录 0 次调用：顶层异常在工具完成前中断整题。独立诊断日志保留了异常前 <strong>1 次工具尝试</strong>，以下按诊断记录展示；这些尝试不替换官方最终答案与分数。</p>
+<div class="flow"><div class="flow-item"><span class="order">1 / SPATIAL</span><strong>栅格阈值化</strong><small>1次 · error=1 validation error for call[ras_threshold]
+true_true_v</small></div></div>
+<div class="table-scroll"><table><thead><tr><th>工具</th><th>工具内容（输入→输出）</th><th>本题关键参数与结果</th></tr></thead><tbody><tr><th><code>ras.threshold</code></th><td>对栅格单波段按阈值生成二值掩膜：threshold为阈值，op为比较方向（&gt;=、&gt;、&lt;=、&lt;、==，默认&gt;=），满足条件的像素置true_value（默认255），其余置false_value；band指定波段（默认1）。</td><td>image_path=tmrt.tif, threshold=23, op=&quot;&gt;=&quot;, band=1 → error=1 validation error for call[ras_threshold]
+true_true_value
+  Unexpected keyword argument [ · error=&quot;1 validation error for call[ras_threshold]\ntrue_true_value</td></tr></tbody></table></div>
+
+<details><summary>01　ras_threshold</summary><p class="muted">工具内容：对栅格单波段按阈值生成二值掩膜：threshold为阈值，op为比较方向（&gt;=、&gt;、&lt;=、&lt;、==，默认&gt;=），满足条件的像素置true_value（默认255），其余置false_value；band指定波段（默认1）。</p><h4>实际参数</h4><pre>{
+  &quot;image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/heatisland/09LD1823/tmrt.tif&quot;,
+  &quot;threshold&quot;: 23,
+  &quot;op&quot;: &quot;&gt;=&quot;,
+  &quot;band&quot;: 1,
+  &quot;true_true_value&quot;: &quot;255&quot;,
+  &quot;false_value&quot;: 0
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;error&quot;: &quot;1 validation error for call[ras_threshold]\ntrue_true_value\n  Unexpected keyword argument [type=unexpected_keyword_argument, input_value='255', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/unexpected_keyword_argument&quot;
+}</pre></details>
+<p class="caption">参数与返回为截断展示，完整记录见 report_data.json；每次调用均注明工具内容。</p>
+<div class="finding"><p><strong>顶层异常：</strong></p><pre>1 validation error for call[ras_threshold]
+true_true_value
+  Unexpected keyword argument [type=unexpected_keyword_argument, input_value='255', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/unexpected_keyword_argument</pre></div></section>
+<section class="section" id="viz"><div class="section-number">03 / 可视化中间过程</div><h2>从掩膜到报告页，每一步的图像证据</h2>
+<p>本题官方轨迹为空（顶层异常中断）；以下产物来自异常前的独立诊断日志，是诊断证据，不代表已完成交付。逐调用快照。</p>
+
+
+<p class="subtle">本题未留下可展示的图像或矢量产物（异常发生在产物生成之前）。</p></section>
+<section class="section" id="audit"><div class="section-number">04 / 独立复核与交付检查</div><h2>答案之外，还核对过什么</h2>
+<p class="subtle">本题 report_data.json 未记录独立数值复核项；下方仅展示文件来源与交付检查。独立复核不等于与参考答案一致。</p>
+<h3>最终答案字段与文件交付</h3>
+<div class="table-scroll"><table><thead><tr><th>字段</th><th>最终答案提交值</th><th>原提示要求</th><th>文件存在</th><th>复制校验</th></tr></thead><tbody><tr><td><code>map_image_path</code></td><td>未提交</td><td>否（ignore）</td><td>无</td><td>—</td></tr><tr><td><code>chart_image_path</code></td><td>未提交</td><td>否（ignore）</td><td>无</td><td>—</td></tr><tr><td><code>report_image_path</code></td><td>未提交</td><td>否（ignore）</td><td>无</td><td>—</td></tr></tbody></table></div>
+<h3>工具异常与摘要来源</h3>
+<p>原始轨迹工具异常/降级记录：0 条；诊断日志异常：1 条。无顶层异常不代表全部子工具成功。</p>
+
+
+<p class="subtle">文件来源口径：逐调用快照</p></section>
+<section class="section" id="reading"><div class="section-number">05 / 结果解读</div><h2>这个数字和这份交付意味着什么</h2>
+<div class="finding"><p>首次ras.threshold调用传入true_true_value='255'，正确参数名是true_value。Pydantic在进入阈值函数之前拒绝未知参数，原runner将该异常直接终止为整题失败，智能体没有获得修正参数后再试的机会。</p></div>
+<p>这次失败发生在阈值掩膜生成前，没有产生可用的热点面积、温度统计、地图、图表或报告页。5个计分数值字段均为0；不能将未执行的统计解释为温度或热点面积实测为0。保留了异常前的独立工具日志，未修改工具签名、题目或仓库代码，也未替换样例。</p></section>
+<section class="section" id="evaluation"><div class="section-number">06 / 评分怎样理解</div><h2>官方按字段计分，不验证报告内容</h2>
+<p>官方对每个计分字段按规则给 0/1 分后取平均。连续量默认规则：<code>|预测 − 参考| ≤ 1.0 + 0.2 × |参考|</code>；<code>ignore</code> 字段不计分。本题计分字段 5 个，ignore 字段：<code>narrative_summary</code>、<code>map_image_path</code>、<code>chart_image_path</code>、<code>report_image_path</code>。</p>
+<div class="table-scroll"><table><thead><tr><th>字段</th><th>计分类型</th><th>本次答案</th><th>参考答案</th><th>得分</th></tr></thead><tbody><tr><td><code>mean_tmrt_celsius</code></td><td>scalar_continuous</td><td>未交付</td><td>22.499</td><td>0</td></tr><tr><td><code>max_tmrt_celsius</code></td><td>scalar_continuous</td><td>未交付</td><td>24.143</td><td>0</td></tr><tr><td><code>hotspot_area_m2</code></td><td>scalar_continuous</td><td>未交付</td><td>126484</td><td>0</td></tr><tr><td><code>total_valid_pixels</code></td><td>scalar_count</td><td>未交付</td><td>2875153</td><td>0</td></tr><tr><td><code>std_deviation_celsius</code></td><td>scalar_continuous</td><td>未交付</td><td>0.213</td><td>0</td></tr></tbody></table></div>
+<p class="subtle">参考答案来自数据集；本次答案来自实际运行日志。官方字段评分不读取路线几何、报告页内容或叙述质量；工具产物存在与最终交付完成是两个独立检查项。</p>
+<details><summary>完整最终答案与评分规格</summary><h4>最终答案（原样）</h4><pre>&quot;Error: 1 validation error for call[ras_threshold]\ntrue_true_value\n  Unexpected keyword argument [type=unexpected_keyword_argument, input_value='255', input_type=str]\n    For further information visit …（截断展示）&quot;</pre><h4>eval_spec</h4><pre>{
+  &quot;mean_tmrt_celsius&quot;: &quot;scalar_continuous&quot;,
+  &quot;max_tmrt_celsius&quot;: &quot;scalar_continuous&quot;,
+  &quot;hotspot_area_m2&quot;: &quot;scalar_continuous&quot;,
+  &quot;total_valid_pixels&quot;: &quot;scalar_count&quot;,
+  &quot;std_deviation_celsius&quot;: &quot;scalar_continuous&quot;,
+  &quot;narrative_summary&quot;: &quot;ignore&quot;,
+  &quot;map_image_path&quot;: &quot;ignore&quot;,
+  &quot;chart_image_path&quot;: &quot;ignore&quot;,
+  &quot;report_image_path&quot;: &quot;ignore&quot;
+}</pre><h4>trajectory_metrics</h4><pre>{
+  &quot;t_any&quot;: 0,
+  &quot;t_ord&quot;: 0,
+  &quot;t_em&quot;: 0,
+  &quot;par_acc&quot;: 0,
+  &quot;eff&quot;: 1
+}</pre></details></section>
+<section class="section" id="files"><div class="section-number">07 / 文件与复现</div><h2>每一步都可以追到实际文件</h2>
+<div class="files"></div>
+<div class="download-links"><a href="report_data.json">完整结果与检查 JSON</a><a href="agent_trajectory.json">原始轨迹 JSON</a><a href="partial_tool_journal.json">异常前独立工具日志</a><a href="selected_question.json">运行前固定选题</a><span title="本地保留，不随报告提交">逐调用工具日志 JSONL（工作区留存）</span></div>
+<p class="subtle">本页由 report_data.json 等原始运行记录按 T3 报告格式重构，仅修改报告内容；典型样例_T5_20261209/make_reports.py 未改动，重新运行该脚本会覆盖本页。</p></section>
+<footer><a href="../典型样例总览/report.html">返回 T5 总报告</a> · <a href="../../index.html">Results 首页</a><br>DORA · T5 · tokyo_heat_island_09LD1823__heatisland_heatisland_vis_executed__r003__new_t5_task0 · 本地实际推理 / IF · 附件以 SHA256 核对。</footer>
+</main></div></body></html>

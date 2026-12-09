@@ -1,0 +1,201 @@
+{
+  "sample_id": "houston2_planet__planet_planet_executed__r002",
+  "task_index": 0,
+  "question_id": "houston2_planet__planet_planet_executed__r002_task0",
+  "category": "OSM分辨率与设施识别",
+  "question": "At Planet's 3.46 m resolution, each pixel covers about 12 m². How many OSM-registered buildings in this area have footprints smaller than 48 m² (4 pixels) and are thus likely undetectable? Report the percentage of undetectable buildings.",
+  "input_files": [
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/planet/data/houston2/houston2.tif",
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/planet/data/houston2/osm/buildings.shp",
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/planet/data/houston2/osm/landuse.shp",
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/planet/data/houston2/osm/natural.shp",
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/planet/data/houston2/osm/places.shp",
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/planet/data/houston2/osm/points.shp",
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/planet/data/houston2/osm/railways.shp",
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/planet/data/houston2/osm/roads.shp"
+  ],
+  "expected_tools": [
+    "poi.to_vector",
+    "vec.filter_by_area"
+  ],
+  "original_task_category": "t1_perception_and_assessment",
+  "task_category_code": "T5",
+  "order": 6,
+  "selection_reason": "少于48平方米的OSM建筑占比，代表T5中不要求一页报告的分辨率分析。",
+  "case_dir": "/mnt/d/shanghai_pj_lab/毕设/Results/T5 Task/题目：OSM分辨率与设施识别",
+  "status": "completed",
+  "predicted_answer": {
+    "poi_count": 1396,
+    "total_osm_buildings": 1396,
+    "undetectable_buildings": 50,
+    "detectable_buildings": 1346,
+    "undetectable_pct": 3.58,
+    "pixel_area_m2": 11.97,
+    "detection_threshold_m2": 48.0,
+    "detection_threshold_pixels": 4
+  },
+  "answer_score": 0.75,
+  "field_scores": {
+    "poi_count": 1.0,
+    "total_osm_buildings": 1.0,
+    "undetectable_buildings": 0.0,
+    "detectable_buildings": 1.0,
+    "undetectable_pct": 0.0,
+    "pixel_area_m2": 1.0,
+    "detection_threshold_m2": 1.0,
+    "detection_threshold_pixels": 1.0
+  },
+  "trajectory_metrics": {
+    "t_any": 1.0,
+    "t_ord": 1.0,
+    "t_em": 1.0,
+    "par_acc": 1.0,
+    "eff": 0.6666666666666666
+  },
+  "agent_error": null,
+  "elapsed_time_s": 39.560485871999845,
+  "trajectory": [
+    {
+      "call": "poi_to_vector(geojson_path)",
+      "args": {
+        "geojson_path": "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/planet/data/houston2/osm/buildings.shp"
+      },
+      "obs": {
+        "tool": "poi.to_vector",
+        "vector_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/houston2_planet__planet_planet_executed__r002_task0/poi_vector_buildings.geojson_7e6adf.geojson",
+        "count": 1396,
+        "name_filter": null,
+        "exact_match": false
+      }
+    },
+    {
+      "call": "vec_filter_by_area(vector_path, min_area_m2, pixel_size_m)",
+      "args": {
+        "vector_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/houston2_planet__planet_planet_executed__r002_task0/poi_vector_buildings.geojson_7e6adf.geojson",
+        "min_area_m2": 48,
+        "pixel_size_m": 3.46
+      },
+      "obs": {
+        "tool": "vec.filter_by_area",
+        "vector_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/houston2_planet__planet_planet_executed__r002_task0/filtered_by_area_1bfd2d.geojson",
+        "min_area_m2": 48.0
+      }
+    },
+    {
+      "call": "poi_to_vector(geojson_path)",
+      "args": {
+        "geojson_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/houston2_planet__planet_planet_executed__r002_task0/filtered_by_area_1bfd2d.geojson"
+      },
+      "obs": {
+        "tool": "poi.to_vector",
+        "vector_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/houston2_planet__planet_planet_executed__r002_task0/poi_vector_filtered_by_area_1bfd2d._ac40b3.geojson",
+        "count": 1346,
+        "name_filter": null,
+        "exact_match": false
+      }
+    }
+  ],
+  "tool_issues": [],
+  "reference_answer": {
+    "poi_count": 1365.0,
+    "total_osm_buildings": 1396,
+    "undetectable_buildings": 31,
+    "detectable_buildings": 1365,
+    "undetectable_pct": 2.22,
+    "pixel_area_m2": 11.97,
+    "detection_threshold_m2": 48,
+    "detection_threshold_pixels": 4
+  },
+  "eval_spec": {
+    "poi_count": "scalar_count",
+    "total_osm_buildings": "scalar_count",
+    "undetectable_buildings": "scalar_count",
+    "detectable_buildings": "scalar_count",
+    "undetectable_pct": "ratio_pct",
+    "pixel_area_m2": "scalar_continuous",
+    "detection_threshold_m2": "scalar_continuous",
+    "detection_threshold_pixels": "scalar_count"
+  },
+  "review_notes": [
+    "答案分0.75。智能体报告1396栋OSM建筑，其中50栋低于48平方米、1346栋达到阈值，不可检出占比3.58%；参考为31栋、1365栋和2.22%。失分来自不可检出数量与占比，其他6个字段在官方容差内。",
+    "独立投影复算发现：EPSG:3857的多边形面积可复现参考的31栋与2.22%，当地UTM EPSG:32615可复现当前工具的50栋与3.58%。当前vec.filter_by_area通过_metric_frame按米制量测，与UTM复算一致。这里存在参考答案与当前量测口径的不一致，不能仅按失分判定为智能体算术错误。原分数和答案保持不变。",
+    "本题明确以48平方米为阈值；原题3.46米标称分辨率给出约11.97平方米/像素，元数据分辨率又为3.0072米。带地理参考的OSM几何面积应按CRS量测，不能直接再乘像素分辨率平方；本次投影诊断并未改变题面48平方米阈值。",
+    "这是T5文件中少量不要求一页式地图报告的分析题，原参考工具链只有OSM加载和面积筛选。本轮未强行补造地图或报告页，统一外部实验报告仍记录了完整答案、轨迹和投影复核。"
+  ],
+  "supplementary_checks": {
+    "independent_crs_check.json": {
+      "source": "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/planet/data/houston2/osm/buildings.shp",
+      "source_sha256": "c1e3d29f58e01ce36326bb8cad2182b40ba7b7630ceeec793d54130919d7287b",
+      "source_crs": "EPSG:4326",
+      "total_osm_buildings": 1396,
+      "threshold_m2": 48,
+      "results": {
+        "Web_Mercator": {
+          "crs": "EPSG:3857",
+          "undetectable_buildings": 31,
+          "detectable_buildings": 1365,
+          "undetectable_pct": 2.2206303724928365
+        },
+        "local_UTM": {
+          "crs": "EPSG:32615",
+          "undetectable_buildings": 50,
+          "detectable_buildings": 1346,
+          "undetectable_pct": 3.5816618911174785
+        }
+      },
+      "note": "独立诊断，不改智能体答案或官方分数。参考31与Web Mercator复算一致，当前工具50与UTM复算一致。"
+    }
+  },
+  "diagnostic_trajectory": [],
+  "diagnostic_tool_issues": [],
+  "independent_checks": [],
+  "audit_file_provenance": "逐调用快照",
+  "artifacts": [
+    {
+      "field": "vector_path",
+      "original_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/houston2_planet__planet_planet_executed__r002_task0/poi_vector_buildings.geojson_7e6adf.geojson",
+      "exists": true,
+      "from_this_run": true,
+      "sha256": "50fa5c04a2e3b86e62a538f59a9d77c1c082143311d6fb5f52b43875ba65187c",
+      "relative_path": "attachments/50fa5c04a2_poi_vector_buildings.geojson_7e6adf.geojson",
+      "copy_verified": true
+    },
+    {
+      "field": "vector_path",
+      "original_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/houston2_planet__planet_planet_executed__r002_task0/filtered_by_area_1bfd2d.geojson",
+      "exists": true,
+      "from_this_run": true,
+      "sha256": "2982f7a30163bcbfc3a93ea6072a573a1873d43b5cba499fd7df8c70365fa854",
+      "relative_path": "attachments/2982f7a301_filtered_by_area_1bfd2d.geojson",
+      "copy_verified": true
+    },
+    {
+      "field": "vector_path",
+      "original_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/houston2_planet__planet_planet_executed__r002_task0/poi_vector_filtered_by_area_1bfd2d._ac40b3.geojson",
+      "exists": true,
+      "from_this_run": true,
+      "sha256": "491046e14a078820c9c56af2dde820683f017e518ccad089b99af88975e09209",
+      "relative_path": "attachments/491046e14a_poi_vector_filtered_by_area_1bfd2d._ac40b3.geojson",
+      "copy_verified": true
+    }
+  ],
+  "file_versions": [
+    {
+      "original_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/houston2_planet__planet_planet_executed__r002_task0/poi_vector_buildings.geojson_7e6adf.geojson",
+      "snapshot_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/file_versions/houston2_planet__planet_planet_executed__r002_task0/50fa5c04a2e3b86e62a538f59a9d77c1c082143311d6fb5f52b43875ba65187c.geojson",
+      "sha256": "50fa5c04a2e3b86e62a538f59a9d77c1c082143311d6fb5f52b43875ba65187c"
+    },
+    {
+      "original_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/houston2_planet__planet_planet_executed__r002_task0/filtered_by_area_1bfd2d.geojson",
+      "snapshot_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/file_versions/houston2_planet__planet_planet_executed__r002_task0/2982f7a30163bcbfc3a93ea6072a573a1873d43b5cba499fd7df8c70365fa854.geojson",
+      "sha256": "2982f7a30163bcbfc3a93ea6072a573a1873d43b5cba499fd7df8c70365fa854"
+    },
+    {
+      "original_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/houston2_planet__planet_planet_executed__r002_task0/poi_vector_filtered_by_area_1bfd2d._ac40b3.geojson",
+      "snapshot_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/file_versions/houston2_planet__planet_planet_executed__r002_task0/491046e14a078820c9c56af2dde820683f017e518ccad089b99af88975e09209.geojson",
+      "sha256": "491046e14a078820c9c56af2dde820683f017e518ccad089b99af88975e09209"
+    }
+  ],
+  "delivery_checks": [],
+  "summary_calls": []
+}

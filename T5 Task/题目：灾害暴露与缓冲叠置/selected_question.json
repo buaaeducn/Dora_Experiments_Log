@@ -1,0 +1,33 @@
+{
+  "sample_id": "hurricane_florence_00000120__xbd_agent_benchv1_xbd_report_vis_executed__r003",
+  "task_index": 0,
+  "question_id": "hurricane_florence_00000120__xbd_agent_benchv1_xbd_report_vis_executed__r003_task0",
+  "category": "灾害暴露与缓冲叠置",
+  "question": "Create a one-page flood exposure report for hurricane_florence_00000120 that summarizes flooded area, building footprint inside a 30 m flood influence zone, and structured evidence extracted from the hazard masks.",
+  "input_files": [
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_florence_00000120_post.png",
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/pre/hurricane_florence_00000120_pre.png"
+  ],
+  "expected_tools": [
+    "seg.flood",
+    "ras.vectorize",
+    "seg.building_damage",
+    "ras.vectorize",
+    "vec.buffer",
+    "vec.intersect",
+    "report.extract_evidence",
+    "vis.before_after_panel",
+    "vis.overlay_mask",
+    "vis.add_map_elements",
+    "vis.temporal_panel",
+    "tool.chart_data",
+    "vis.pie_chart",
+    "model.summarize",
+    "vis.report_page"
+  ],
+  "original_task_category": "t5_multi_modal_report_synthesis",
+  "task_category_code": "T5",
+  "order": 9,
+  "selection_reason": "洪水及30米影响区建筑暴露，检验缓冲叠置与报告证据一致性。",
+  "case_dir": "/mnt/d/shanghai_pj_lab/毕设/Results/T5 Task/题目：灾害暴露与缓冲叠置"
+}

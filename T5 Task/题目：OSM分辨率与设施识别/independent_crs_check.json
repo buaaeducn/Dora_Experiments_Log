@@ -1,0 +1,22 @@
+{
+  "source": "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/planet/data/houston2/osm/buildings.shp",
+  "source_sha256": "c1e3d29f58e01ce36326bb8cad2182b40ba7b7630ceeec793d54130919d7287b",
+  "source_crs": "EPSG:4326",
+  "total_osm_buildings": 1396,
+  "threshold_m2": 48,
+  "results": {
+    "Web_Mercator": {
+      "crs": "EPSG:3857",
+      "undetectable_buildings": 31,
+      "detectable_buildings": 1365,
+      "undetectable_pct": 2.2206303724928365
+    },
+    "local_UTM": {
+      "crs": "EPSG:32615",
+      "undetectable_buildings": 50,
+      "detectable_buildings": 1346,
+      "undetectable_pct": 3.5816618911174785
+    }
+  },
+  "note": "独立诊断，不改智能体答案或官方分数。参考31与Web Mercator复算一致，当前工具50与UTM复算一致。"
+}

@@ -1,0 +1,391 @@
+[
+  {
+    "call": "seg_building_intact_aerial(post_image_path)",
+    "args": {
+      "post_image_path": "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/mayfield/images_png/10809.png"
+    },
+    "obs": {
+      "mask_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_building_intact_aerial_mask_e6dcff.png",
+      "classes": {
+        "1": "building_no_damage"
+      },
+      "mask_value": 255,
+      "_meta": {
+        "question_id": "rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0",
+        "worker_id": 0,
+        "pid": 12001,
+        "gpu_slot": 0,
+        "lock_wait_ms": 0.0,
+        "forward_ms": 2384.86
+      },
+      "tool": "seg.building_intact_aerial"
+    }
+  },
+  {
+    "call": "seg_building_damage_aerial(post_image_path)",
+    "args": {
+      "post_image_path": "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/mayfield/images_png/10809.png"
+    },
+    "obs": {
+      "mask_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_building_damage_aerial_mask_64d336.png",
+      "classes": {
+        "2": "building_damage"
+      },
+      "mask_value": 255,
+      "_meta": {
+        "question_id": "rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0",
+        "worker_id": 0,
+        "pid": 12068,
+        "gpu_slot": 0,
+        "lock_wait_ms": 0.0,
+        "forward_ms": 2281.69
+      },
+      "tool": "seg.building_damage_aerial"
+    }
+  },
+  {
+    "call": "seg_building_destroyed_aerial(post_image_path)",
+    "args": {
+      "post_image_path": "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/mayfield/images_png/10809.png"
+    },
+    "obs": {
+      "mask_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_building_destroyed_aerial_mask_7c6afa.png",
+      "classes": {
+        "3": "building_total_damage"
+      },
+      "mask_value": 255,
+      "_meta": {
+        "question_id": "rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0",
+        "worker_id": 0,
+        "pid": 12121,
+        "gpu_slot": 0,
+        "lock_wait_ms": 0.0,
+        "forward_ms": 2188.8
+      },
+      "tool": "seg.building_destroyed_aerial"
+    }
+  },
+  {
+    "call": "seg_tree_fallen_aerial(post_image_path)",
+    "args": {
+      "post_image_path": "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/mayfield/images_png/10809.png"
+    },
+    "obs": {
+      "mask_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_tree_fallen_aerial_mask_a94b70.png",
+      "classes": {
+        "7": "tree_fallen"
+      },
+      "mask_value": 255,
+      "_meta": {
+        "question_id": "rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0",
+        "worker_id": 0,
+        "pid": 12181,
+        "gpu_slot": 0,
+        "lock_wait_ms": 0.0,
+        "forward_ms": 2284.97
+      },
+      "tool": "seg.tree_fallen_aerial"
+    }
+  },
+  {
+    "call": "seg_water_aerial(post_image_path)",
+    "args": {
+      "post_image_path": "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/mayfield/images_png/10809.png"
+    },
+    "obs": {
+      "mask_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_water_aerial_mask_c9a546.png",
+      "classes": {
+        "11": "water"
+      },
+      "mask_value": 255,
+      "_meta": {
+        "question_id": "rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0",
+        "worker_id": 0,
+        "pid": 12248,
+        "gpu_slot": 0,
+        "lock_wait_ms": 0.0,
+        "forward_ms": 2319.2
+      },
+      "tool": "seg.water_aerial"
+    }
+  },
+  {
+    "call": "seg_vehicle_free_aerial(post_image_path)",
+    "args": {
+      "post_image_path": "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/mayfield/images_png/10809.png"
+    },
+    "obs": {
+      "mask_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_vehicle_free_aerial_mask_558a15.png",
+      "classes": {
+        "9": "vehicle_not_trapped"
+      },
+      "mask_value": 255,
+      "_meta": {
+        "question_id": "rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0",
+        "worker_id": 0,
+        "pid": 12301,
+        "gpu_slot": 0,
+        "lock_wait_ms": 0.0,
+        "forward_ms": 2269.31
+      },
+      "tool": "seg.vehicle_free_aerial"
+    }
+  },
+  {
+    "call": "mask_compose_multiclass(mask_paths, class_values)",
+    "args": {
+      "mask_paths": [
+        "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_building_intact_aerial_mask_e6dcff.png",
+        "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_building_damage_aerial_mask_64d336.png",
+        "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_building_destroyed_aerial_mask_7c6afa.png",
+        "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_tree_fallen_aerial_mask_a94b70.png",
+        "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_water_aerial_mask_c9a546.png",
+        "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_vehicle_free_aerial_mask_558a15.png"
+      ],
+      "class_values": [
+        1,
+        2,
+        3,
+        7,
+        11,
+        9
+      ]
+    },
+    "obs": {
+      "tool": "mask.compose_multiclass",
+      "mask_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/compose_multiclass_seg_building_intact_b6e847.tif",
+      "class_values": [
+        1,
+        2,
+        3,
+        7,
+        11,
+        9
+      ],
+      "classes": {
+        "0": "background",
+        "1": "building_no_damage",
+        "2": "building_damage",
+        "3": "building_total_damage",
+        "7": "tree_fallen",
+        "11": "water",
+        "9": "vehicle_not_trapped"
+      }
+    }
+  },
+  {
+    "call": "ras_area(mask_path, pixel_size_m)",
+    "args": {
+      "mask_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_building_damage_aerial_mask_64d336.png",
+      "pixel_size_m": 0.031104991268464503
+    },
+    "obs": {
+      "tool": "ras.area",
+      "area_m2": 90.24160285901738,
+      "pixel_count": 93271,
+      "pixel_size_m": 0.031104991268464503
+    }
+  },
+  {
+    "call": "ras_area(mask_path, pixel_size_m)",
+    "args": {
+      "mask_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_building_destroyed_aerial_mask_7c6afa.png",
+      "pixel_size_m": 0.031104991268464503
+    },
+    "obs": {
+      "tool": "ras.area",
+      "area_m2": 24.450210095852174,
+      "pixel_count": 25271,
+      "pixel_size_m": 0.031104991268464503
+    }
+  },
+  {
+    "call": "ras_area(mask_path, pixel_size_m)",
+    "args": {
+      "mask_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_tree_fallen_aerial_mask_a94b70.png",
+      "pixel_size_m": 0.031104991268464503
+    },
+    "obs": {
+      "tool": "ras.area",
+      "area_m2": 14.997534988556232,
+      "pixel_count": 15501,
+      "pixel_size_m": 0.031104991268464503
+    }
+  },
+  {
+    "call": "ras_area(mask_path, pixel_size_m)",
+    "args": {
+      "mask_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_water_aerial_mask_c9a546.png",
+      "pixel_size_m": 0.031104991268464503
+    },
+    "obs": {
+      "tool": "ras.area",
+      "area_m2": 35.23612842708402,
+      "pixel_count": 36419,
+      "pixel_size_m": 0.031104991268464503
+    }
+  },
+  {
+    "call": "ras_vectorize(mask_path, classes, pixel_size_m)",
+    "args": {
+      "mask_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/compose_multiclass_seg_building_intact_b6e847.tif",
+      "classes": [
+        9
+      ],
+      "pixel_size_m": 0.031104991268464503
+    },
+    "obs": {
+      "tool": "ras.vectorize",
+      "vector_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/compose_multiclass_seg_building_intact_b6e847_class_9_ae85a4.geojson",
+      "count": 0,
+      "total_pixels": 0,
+      "total_area_m2": null
+    }
+  },
+  {
+    "call": "vis_damage_map(base_image_path, overlay_mask_path, title, pixel_size_m, class_labels, alpha)",
+    "args": {
+      "base_image_path": "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/mayfield/images_png/10809.png",
+      "overlay_mask_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/compose_multiclass_seg_building_intact_b6e847.tif",
+      "title": "Patch 10809 - Mayfield, KY Damage Assessment",
+      "pixel_size_m": 0.031104991268464503,
+      "class_labels": {
+        "1": "Building - No Damage",
+        "2": "Building - Damaged",
+        "3": "Building - Destroyed",
+        "7": "Fallen Trees",
+        "9": "Usable Vehicles",
+        "11": "Standing Water"
+      },
+      "alpha": 0.45
+    },
+    "obs": {
+      "tool": "vis.damage_map",
+      "output_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/damage_map_10b91f33.png",
+      "title": "Patch 10809 - Mayfield, KY Damage Assessment",
+      "has_legend": true,
+      "legend_alpha": 0.45,
+      "point_marker_count": 0,
+      "point_marker_labels": [],
+      "north_arrow": true,
+      "scale_bar": true,
+      "layers": [
+        "base_image",
+        "overlay_mask"
+      ]
+    }
+  },
+  {
+    "call": "ras_area(mask_path, pixel_size_m, classes)",
+    "args": {
+      "mask_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/compose_multiclass_seg_building_intact_b6e847.tif",
+      "pixel_size_m": 0.031104991268464503,
+      "classes": [
+        9
+      ]
+    },
+    "obs": {
+      "tool": "ras.area",
+      "area_m2": 0.0,
+      "pixel_count": 0,
+      "pixel_size_m": 0.031104991268464503
+    }
+  },
+  {
+    "call": "ras_area(mask_path, pixel_size_m)",
+    "args": {
+      "mask_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_vehicle_free_aerial_mask_558a15.png",
+      "pixel_size_m": 0.031104991268464503
+    },
+    "obs": {
+      "tool": "ras.area",
+      "area_m2": 0.0,
+      "pixel_count": 0,
+      "pixel_size_m": 0.031104991268464503
+    }
+  },
+  {
+    "call": "ras_vectorize(classes, mask_path, pixel_size_m)",
+    "args": {
+      "classes": [
+        255
+      ],
+      "mask_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_vehicle_free_aerial_mask_558a15.png",
+      "pixel_size_m": 0.031104991268464503
+    },
+    "obs": {
+      "tool": "ras.vectorize",
+      "vector_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/seg_vehicle_free_aerial_mask_558a15_class_255_ae85a4.geojson",
+      "count": 0,
+      "total_pixels": 0,
+      "total_area_m2": null
+    }
+  },
+  {
+    "call": "vis_bar_chart(data, title)",
+    "args": {
+      "data": {
+        "Building - Damaged": 90.24,
+        "Building - Destroyed": 24.45,
+        "Fallen Trees": 15.0,
+        "Standing Water": 35.24,
+        "Usable Vehicle Clusters": 0
+      },
+      "title": "Patch 10809 - Impact Summary (area m2 / clusters)"
+    },
+    "obs": {
+      "tool": "vis.bar_chart",
+      "output_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/bar_chart_08b33a9f.png",
+      "chart_type": "bar",
+      "statistics": {
+        "Building - Damaged": 90.24,
+        "Building - Destroyed": 24.45,
+        "Fallen Trees": 15.0,
+        "Standing Water": 35.24,
+        "Usable Vehicle Clusters": 0.0
+      },
+      "title": "Patch 10809 - Impact Summary (area m2 / clusters)"
+    }
+  },
+  {
+    "call": "vec_connected_components(vector_path)",
+    "args": {
+      "vector_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/compose_multiclass_seg_building_intact_b6e847_class_9_ae85a4.geojson"
+    },
+    "obs": {
+      "tool": "vec.connected_components",
+      "count": 0,
+      "vector_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/compose_multiclass_seg_building_intact_b6e847_class_9_ae85a4.geojson",
+      "mode": "vector"
+    }
+  },
+  {
+    "call": "vis_report_page(chart_image_path, key_statistics, map_image_path, summary_text, title)",
+    "args": {
+      "chart_image_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/bar_chart_08b33a9f.png",
+      "key_statistics": {
+        "damaged_building_area_m2": 90.24,
+        "destroyed_building_area_m2": 24.45,
+        "fallen_tree_area_m2": 15.0,
+        "standing_water_area_m2": 35.24,
+        "usable_vehicle_clusters": 0,
+        "patch_id": "10809",
+        "pixel_size_m": 0.031104991268464503
+      },
+      "map_image_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/damage_map_10b91f33.png",
+      "summary_text": "OPERATIONS BRIEF - PATCH 10809 (Mayfield, Kentucky; 36.73N, -89.18W). Post-disaster airborne optical imagery (0.0311 m/px) was segmented across six target classes and composed into a single multiclass damage layer. FINDINGS: Damaged buildings total 90.24 m2 (93,271 px) and are the dominant structural impact in this patch; destroyed/totally damaged buildings account for a further 24.45 m2 (25,271 px), indicating localized but severe structural loss. Fallen trees cover 15.00 m2 (15,501 px) and standing water covers 35.24 m2 (36,419 px) - the water extent is larger than the destroyed footprint and may obscure ground access and conceal debris or subsurface hazards. Usable (non-trapped) vehicle clusters: 0 - no viable vehicle staging or extraction assets were identified within the patch from overhead imagery. FIELD COORDINATION PRIORITIES: (1) Treat the 24.45 m2 destroyed-building footprint as the primary search-and-rescue focus, with the 90.24 m2 damaged zone as the secondary structural assessment ring. (2) Route approach vehicles around the 35.24 m2 of standing water and the 15.00 m2 of fallen-tree blockage, as debris and water may mask road damage. (3) Because no usable vehicles exist in-patch, all transport and heavy equipment must be staged from outside the patch and dispatched in; plan an external staging area and confirm access routes before entry. (4) Re-fly and re-segment after water recedes to re-verify vehicle and survivor presence, since water and canopy occlusion limit detection confidence.",
+      "title": "Operations Brief - Patch 10809 | Mayfield, KY Tornado Damage"
+    },
+    "obs": {
+      "tool": "vis.report_page",
+      "output_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0/report_page_867435f6.png",
+      "title": "Operations Brief - Patch 10809 | Mayfield, KY Tornado Damage",
+      "components": {
+        "map": true,
+        "chart": true,
+        "summary_text": true,
+        "key_statistics": true
+      }
+    }
+  }
+]

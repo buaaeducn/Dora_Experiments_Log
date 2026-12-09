@@ -1,0 +1,33 @@
+{
+  "sample_id": "rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001",
+  "task_index": 0,
+  "question_id": "rescuenet_small_patch_10809__mayfield_small_patch_samples_executed__r001_task0",
+  "category": "无人机多目标态势",
+  "question": "Create a one-page operations brief for patch 10809 summarizing damaged buildings, destroyed buildings, fallen trees, standing water, and usable vehicle clusters for initial field coordination.",
+  "input_files": [
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/mayfield/images_png/10809.png"
+  ],
+  "expected_tools": [
+    "seg.building_intact_aerial",
+    "seg.building_damage_aerial",
+    "seg.building_destroyed_aerial",
+    "mask.compose_multiclass",
+    "vis.damage_map",
+    "seg.tree_fallen_aerial",
+    "seg.water_aerial",
+    "seg.vehicle_free_aerial",
+    "ras.area",
+    "ras.area",
+    "ras.area",
+    "ras.area",
+    "ras.vectorize",
+    "vec.connected_components",
+    "vis.bar_chart",
+    "vis.report_page"
+  ],
+  "original_task_category": "t5_multi_modal_report_synthesis",
+  "task_category_code": "T5",
+  "order": 4,
+  "selection_reason": "损毁建筑、倒树、积水及可用车辆簇共同组成现场态势报告。",
+  "case_dir": "/mnt/d/shanghai_pj_lab/毕设/Results/T5 Task/题目：无人机多目标态势"
+}

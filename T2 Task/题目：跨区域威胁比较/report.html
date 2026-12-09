@@ -4,7 +4,7 @@
 <p><a href="../典型样例总览/report.html">← 返回T2分类总报告</a> · <a href="../index.html">T2 目录</a> · <a href="../../index.html">首页</a></p><h1>跨区域威胁比较：典型样例实跑</h1><p class="mono">japan_reservoir_threat_compare_00000001__landslide4sense_landslide_benchv1_executed__r010_task0</p>
 <div class="metrics"><div><small>本题答案分（0–1）</small><strong>0.5000</strong></div><div><small>实际工具调用 / 耗时</small><strong>16 / 81.1s</strong></div><div><small>独立检查未通过</small><strong>1 / 4</strong></div></div>
 <section id="question"><h2>01　题目与实验设置</h2><p><strong>比较日本两个区域水库100米邻域内的滑坡面积，指出威胁更高的水库及其面积。</strong></p><details><summary>英文原题</summary><p>Compare landslide area within 100m of reservoirs in Japan_Region1 and Japan_Region2, and return which reservoir faces higher landslide threat and the area in m2.</p></details><p>选题依据：该类唯一题，两个水库周边滑坡威胁比较。</p><p>使用 DeepSeek V4.1 Flash Max，OpenCode Go，IF模式，单worker，本机RTX 4060 GPU。IF提供参考工具顺序；具体参数与答案由agent产生。该题运行记录与今天旧报告独立保存。为避免8GB显存竞争，本轮续跑对顶层感知工具加串行调度，工具实现和提示保持不变。</p><p>顶层异常：<span class="pass">无</span></p><div class="table"><table><tr><th>实际输入文件</th><th>本地文件元数据</th></tr><tr><td><span title="本地保留，不随报告提交">Japan_Region1_dem.tif</span></td><td>201×201，1波段；CRS=EPSG:4326；仿射分辨率=0.000129449×0.000129449</td></tr><tr><td><span title="本地保留，不随报告提交">Japan_Region1_sentinel.tif</span></td><td>201×201，12波段；CRS=EPSG:4326；仿射分辨率=0.000129449×0.000129449</td></tr><tr><td><span title="本地保留，不随报告提交">Japan_Region1_slope.tif</span></td><td>201×201，1波段；CRS=EPSG:4326；仿射分辨率=0.000129449×0.000129449</td></tr><tr><td><span title="本地保留，不随报告提交">Japan_Region2_dem.tif</span></td><td>433×434，1波段；CRS=EPSG:4326；仿射分辨率=0.000129449×0.000129449</td></tr><tr><td><span title="本地保留，不随报告提交">Japan_Region2_sentinel.tif</span></td><td>433×434，12波段；CRS=EPSG:4326；仿射分辨率=0.000129449×0.000129449</td></tr><tr><td><span title="本地保留，不随报告提交">Japan_Region2_slope.tif</span></td><td>433×434，1波段；CRS=EPSG:4326；仿射分辨率=0.000129449×0.000129449</td></tr></table></div></section>
-<section id="method"><h2>02　参考流程与实际轨迹</h2><p>两个区域分别执行多光谱拼接、滑坡/水库感知与缓冲叠置，再比较面积。每个区域链条的错误都应单独保留。</p><p class="flow">tool.loop → tool.reduce</p><p>以下为实际调用，包括错误尝试、重试和额外检查；完整观测可展开查看。</p><details><summary>01　tool_loop(calls, loop_over)</summary><h4>实际参数</h4><pre>{
+<section id="method"><h2>02　参考流程与实际轨迹</h2><p>两个区域分别执行多光谱拼接、滑坡/水库感知与缓冲叠置，再比较面积。每个区域链条的错误都应单独保留。</p><p class="flow">tool.loop → tool.reduce</p><div class="table"><table><thead><tr><th>工具</th><th>工具内容（输入→输出）</th><th>本题关键参数与返回</th></tr></thead><tbody><tr><th><code>tool.loop</code></th><td>对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</td><td>loop_over <code>[{region:"probe"}]</code>；首次子工具 <code>list_tools</code> → 错误 <code>tool not found: list_tools</code>；15 次循环均因工具名不存在返回 stub 错误</td></tr><tr><th><code>tool.reduce</code></th><td>对dict列表按数值字段取max/min/mean；返回best_value/best_index/best_item或mean_value。</td><td>values 两区域 v=<code>1</code>/<code>2</code>，field <code>v</code>、mode <code>max</code> → best_value <code>2.0</code>、best_item Japan_Region2</td></tr></tbody></table></div><p>以下为实际调用，包括错误尝试、重试和额外检查；完整观测可展开查看。</p><details><summary>01　tool_loop(calls, loop_over)</summary><p class="muted">工具内容：对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</p><h4>实际参数</h4><pre>{
   &quot;calls&quot;: [
     {
       &quot;tool&quot;: &quot;list_tools&quot;,
@@ -37,7 +37,7 @@
     &quot;grid_n&quot;: null
   },
   &quot;error&quot;: &quot;&#x27;tool.loop: tool not found: list_tools&#x27;&quot;
-}</pre></details><details><summary>02　tool_loop(calls, loop_over)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>02　tool_loop(calls, loop_over)</summary><p class="muted">工具内容：对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</p><h4>实际参数</h4><pre>{
   &quot;calls&quot;: [
     {
       &quot;tool&quot;: &quot;segment_landslide&quot;,
@@ -70,7 +70,7 @@
     &quot;grid_n&quot;: null
   },
   &quot;error&quot;: &quot;&#x27;tool.loop: tool not found: segment_landslide&#x27;&quot;
-}</pre></details><details><summary>03　tool_loop(calls, loop_over)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>03　tool_loop(calls, loop_over)</summary><p class="muted">工具内容：对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</p><h4>实际参数</h4><pre>{
   &quot;calls&quot;: [
     {
       &quot;args&quot;: {},
@@ -103,7 +103,7 @@
     &quot;grid_n&quot;: null
   },
   &quot;error&quot;: &quot;&#x27;tool.loop: tool not found: landslide_segmentation&#x27;&quot;
-}</pre></details><details><summary>04　tool_loop(calls, loop_over)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>04　tool_loop(calls, loop_over)</summary><p class="muted">工具内容：对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</p><h4>实际参数</h4><pre>{
   &quot;calls&quot;: [
     {
       &quot;args&quot;: {},
@@ -136,7 +136,7 @@
     &quot;grid_n&quot;: null
   },
   &quot;error&quot;: &quot;&#x27;tool.loop: tool not found: buffer&#x27;&quot;
-}</pre></details><details><summary>05　tool_loop(calls, loop_over)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>05　tool_loop(calls, loop_over)</summary><p class="muted">工具内容：对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</p><h4>实际参数</h4><pre>{
   &quot;calls&quot;: [
     {
       &quot;args&quot;: {},
@@ -169,7 +169,7 @@
     &quot;grid_n&quot;: null
   },
   &quot;error&quot;: &quot;&#x27;tool.loop: tool not found: compute_area&#x27;&quot;
-}</pre></details><details><summary>06　tool_loop(calls, loop_over)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>06　tool_loop(calls, loop_over)</summary><p class="muted">工具内容：对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</p><h4>实际参数</h4><pre>{
   &quot;calls&quot;: [
     {
       &quot;args&quot;: {},
@@ -202,7 +202,7 @@
     &quot;grid_n&quot;: null
   },
   &quot;error&quot;: &quot;&#x27;tool.loop: tool not found: segment_reservoir&#x27;&quot;
-}</pre></details><details><summary>07　tool_loop(calls, loop_over)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>07　tool_loop(calls, loop_over)</summary><p class="muted">工具内容：对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</p><h4>实际参数</h4><pre>{
   &quot;calls&quot;: [
     {
       &quot;args&quot;: {},
@@ -235,7 +235,7 @@
     &quot;grid_n&quot;: null
   },
   &quot;error&quot;: &quot;&#x27;tool.loop: tool not found: create_buffer&#x27;&quot;
-}</pre></details><details><summary>08　tool_loop(calls, loop_over)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>08　tool_loop(calls, loop_over)</summary><p class="muted">工具内容：对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</p><h4>实际参数</h4><pre>{
   &quot;calls&quot;: [
     {
       &quot;args&quot;: {},
@@ -268,7 +268,7 @@
     &quot;grid_n&quot;: null
   },
   &quot;error&quot;: &quot;&#x27;tool.loop: tool not found: zonal_statistics&#x27;&quot;
-}</pre></details><details><summary>09　tool_loop(calls, loop_over)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>09　tool_loop(calls, loop_over)</summary><p class="muted">工具内容：对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</p><h4>实际参数</h4><pre>{
   &quot;calls&quot;: [
     {
       &quot;args&quot;: {},
@@ -301,7 +301,7 @@
     &quot;grid_n&quot;: null
   },
   &quot;error&quot;: &quot;&#x27;tool.loop: tool not found: area&#x27;&quot;
-}</pre></details><details><summary>10　tool_loop(calls, loop_over)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>10　tool_loop(calls, loop_over)</summary><p class="muted">工具内容：对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</p><h4>实际参数</h4><pre>{
   &quot;calls&quot;: [
     {
       &quot;args&quot;: {},
@@ -334,7 +334,7 @@
     &quot;grid_n&quot;: null
   },
   &quot;error&quot;: &quot;&#x27;tool.loop: tool not found: segment&#x27;&quot;
-}</pre></details><details><summary>11　tool_loop(calls, loop_over)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>11　tool_loop(calls, loop_over)</summary><p class="muted">工具内容：对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</p><h4>实际参数</h4><pre>{
   &quot;calls&quot;: [
     {
       &quot;args&quot;: {},
@@ -367,7 +367,7 @@
     &quot;grid_n&quot;: null
   },
   &quot;error&quot;: &quot;&#x27;tool.loop: tool not found: help&#x27;&quot;
-}</pre></details><details><summary>12　tool_reduce(values, field, mode)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>12　tool_reduce(values, field, mode)</summary><p class="muted">工具内容：对dict列表按数值字段取max/min/mean；返回best_value/best_index/best_item或mean_value。</p><h4>实际参数</h4><pre>{
   &quot;values&quot;: [
     {
       &quot;region&quot;: &quot;Japan_Region1&quot;,
@@ -390,7 +390,7 @@
     &quot;v&quot;: 2
   },
   &quot;region&quot;: &quot;Japan_Region2&quot;
-}</pre></details><details><summary>13　tool_loop(calls, loop_over)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>13　tool_loop(calls, loop_over)</summary><p class="muted">工具内容：对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</p><h4>实际参数</h4><pre>{
   &quot;calls&quot;: [
     {
       &quot;args&quot;: {},
@@ -423,7 +423,7 @@
     &quot;grid_n&quot;: null
   },
   &quot;error&quot;: &quot;&#x27;tool.loop: tool not found: landslide.segment&#x27;&quot;
-}</pre></details><details><summary>14　tool_loop(calls, loop_over)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>14　tool_loop(calls, loop_over)</summary><p class="muted">工具内容：对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</p><h4>实际参数</h4><pre>{
   &quot;calls&quot;: [
     {
       &quot;args&quot;: {},
@@ -456,7 +456,7 @@
     &quot;grid_n&quot;: null
   },
   &quot;error&quot;: &quot;&#x27;tool.loop: tool not found: geo.buffer&#x27;&quot;
-}</pre></details><details><summary>15　tool_loop(calls, loop_over)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>15　tool_loop(calls, loop_over)</summary><p class="muted">工具内容：对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</p><h4>实际参数</h4><pre>{
   &quot;calls&quot;: [
     {
       &quot;args&quot;: {},
@@ -489,7 +489,7 @@
     &quot;grid_n&quot;: null
   },
   &quot;error&quot;: &quot;&#x27;tool.loop: tool not found: detect_landslide&#x27;&quot;
-}</pre></details><details><summary>16　tool_loop(calls, loop_over)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>16　tool_loop(calls, loop_over)</summary><p class="muted">工具内容：对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</p><h4>实际参数</h4><pre>{
   &quot;calls&quot;: [
     {
       &quot;args&quot;: {},

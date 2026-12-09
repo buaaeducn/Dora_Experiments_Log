@@ -4,7 +4,7 @@
 <p><a href="../典型样例总览/report.html">← 返回T3分类总报告</a> · <a href="../index.html">T3 目录</a> · <a href="../../index.html">首页</a></p><h1>路网最小修复：典型样例实跑</h1><p class="mono">beirut_road_repair_ext__extension__r006_task0</p>
 <div class="metrics"><div><small>本题答案分（0–1）</small><strong>0.4000</strong></div><div><small>实际工具调用 / 耗时</small><strong>4 / 62.0s</strong></div><div><small>独立检查未通过</small><strong>1 / 10</strong></div></div>
 <section id="question"><h2>01　题目与实验设置</h2><p><strong>从贝鲁特灾前后影像构建道路图，估算恢复全路网连通需要修复的最少道路边，并报告图规模和恢复路线长度。</strong></p><details><summary>英文原题</summary><p>Using the Beirut pre/post optical imagery, segment road damage, extract road centerlines, build a road graph, and determine the minimum set of edges to repair in order to restore full connectivity of the road network. Report the road-graph node and edge counts, the number of edges that need to be repaired, and the length of the restored route in metres.</p></details><p>选题依据：该类唯一题，图连通性与最小修复边集。</p><p>使用 DeepSeek V4.1 Flash Max，OpenCode Go，IF模式，单worker，本机RTX 4060 GPU。IF提供参考工具顺序；具体参数与答案由agent产生。该题运行记录与今天旧报告独立保存。为避免8GB显存竞争，本轮续跑对顶层感知工具加串行调度，工具实现和提示保持不变。</p><p>顶层异常：<span class="pass">无</span></p><div class="table"><table><tr><th>实际输入文件</th><th>本地文件元数据</th></tr><tr><td><span title="本地保留，不随报告提交">beriut_explosion_pre.tif</span></td><td>3220×3220，3波段；CRS=EPSG:32636；仿射分辨率=0.5×0.5</td></tr><tr><td><span title="本地保留，不随报告提交">beriut_explosion_post.tif</span></td><td>3220×3220，4波段；CRS=EPSG:32636；仿射分辨率=0.5×0.5</td></tr></table></div></section>
-<section id="method"><h2>02　参考流程与实际轨迹</h2><p>题面全图连通与现有工具的单对节点通路目标不同。报告独立统计修复后的连通分量，不用单条路线存在代替全网连通。</p><p class="flow">seg.road_damage → vec.road_centerline_extraction → vec.build_graph → vec.repair_min_edges</p><p>以下为实际调用，包括错误尝试、重试和额外检查；完整观测可展开查看。</p><details><summary>01　seg_road_damage(pre_image_path, post_image_path)</summary><h4>实际参数</h4><pre>{
+<section id="method"><h2>02　参考流程与实际轨迹</h2><p>题面全图连通与现有工具的单对节点通路目标不同。报告独立统计修复后的连通分量，不用单条路线存在代替全网连通。</p><p class="flow">seg.road_damage → vec.road_centerline_extraction → vec.build_graph → vec.repair_min_edges</p><div class="table"><table><thead><tr><th>工具</th><th>工具内容（输入→输出）</th><th>本题关键参数与返回</th></tr></thead><tbody><tr><th><code>seg.road_damage</code></th><td>输入灾前/灾后光学影像，输出道路损伤掩膜：1=完好、2=淹没、3=碎屑阻断；标称分辨率0.5–1.0 m。</td><td>灾前/灾后 <code>beriut_explosion_pre.tif</code>/<code>…_post.tif</code>→道路损伤掩膜 <code>seg_road_damage_mask_829de6.tif</code>。</td></tr><tr><th><code>vec.road_centerline_extraction</code></th><td>对道路掩膜骨架化提取中心线GeoJSON LineString；须给intact/damaged类别列表；边保留损伤属性。</td><td>完好<code>[1]</code>/受损<code>[2,3]</code>→中心线 <code>road_centerline_6dac1d.geojson</code>，<code>9918</code>条边。</td></tr><tr><th><code>vec.build_graph</code></th><td>中心线端点转节点、线段转边，构建路网GraphML；边携带像素序列与长度。</td><td>中心线→路网图 <code>road_graph_37fb01.graphml</code>，<code>9510</code>节点/<code>9918</code>边。</td></tr><tr><th><code>vec.repair_min_edges</code></th><td>在含受损边的路网图上求使源-目标最短路可行所需的最小修复边集（先最小化修复数、再按路径长度打破平局）；未给源/目标时自动在最大连通分量中选点。</td><td>blocked_attr<code>damaged</code>、自动选源<code>284</code>/目标<code>2396</code>→最小修复<code>77</code>条边、路径<code>5867.02</code>m（<code>875</code>节点）。</td></tr></tbody></table></div><p>以下为实际调用，包括错误尝试、重试和额外检查；完整观测可展开查看。</p><details><summary>01　seg_road_damage(pre_image_path, post_image_path)</summary><p class="muted">工具内容：输入灾前/灾后光学影像，输出道路损伤掩膜：1=完好、2=淹没、3=碎屑阻断；标称分辨率0.5–1.0 m。</p><h4>实际参数</h4><pre>{
   &quot;pre_image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_pre.tif&quot;,
   &quot;post_image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_post.tif&quot;
 }</pre><h4>实际返回</h4><pre>{
@@ -23,7 +23,7 @@
     &quot;lock_wait_ms&quot;: 0.0,
     &quot;forward_ms&quot;: 14823.47
   }
-}</pre></details><details><summary>02　vec_road_centerline_extraction(mask_path, intact_classes, damaged_classes)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>02　vec_road_centerline_extraction(mask_path, intact_classes, damaged_classes)</summary><p class="muted">工具内容：对道路掩膜骨架化提取中心线GeoJSON LineString；须给intact/damaged类别列表；边保留损伤属性。</p><h4>实际参数</h4><pre>{
   &quot;mask_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/beirut_road_repair_ext__extension__r006_task0/seg_road_damage_mask_829de6.tif&quot;,
   &quot;intact_classes&quot;: [
     1
@@ -37,7 +37,7 @@
   &quot;centerline_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/beirut_road_repair_ext__extension__r006_task0/road_centerline_6dac1d.geojson&quot;,
   &quot;input_mask&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/beirut_road_repair_ext__extension__r006_task0/seg_road_damage_mask_829de6.tif&quot;,
   &quot;edge_count&quot;: 9918
-}</pre></details><details><summary>03　vec_build_graph(centerline_path)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>03　vec_build_graph(centerline_path)</summary><p class="muted">工具内容：中心线端点转节点、线段转边，构建路网GraphML；边携带像素序列与长度。</p><h4>实际参数</h4><pre>{
   &quot;centerline_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/beirut_road_repair_ext__extension__r006_task0/road_centerline_6dac1d.geojson&quot;
 }</pre><h4>实际返回</h4><pre>{
   &quot;tool&quot;: &quot;vec.build_graph&quot;,
@@ -45,7 +45,7 @@
   &quot;node_count&quot;: 9510,
   &quot;edge_count&quot;: 9918,
   &quot;input_centerline&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/beirut_road_repair_ext__extension__r006_task0/road_centerline_6dac1d.geojson&quot;
-}</pre></details><details><summary>04　vec_repair_min_edges(graph_path, blocked_attr)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>04　vec_repair_min_edges(graph_path, blocked_attr)</summary><p class="muted">工具内容：在含受损边的路网图上求使源-目标最短路可行所需的最小修复边集（先最小化修复数、再按路径长度打破平局）；未给源/目标时自动在最大连通分量中选点。</p><h4>实际参数</h4><pre>{
   &quot;graph_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/beirut_road_repair_ext__extension__r006_task0/road_graph_37fb01.graphml&quot;,
   &quot;blocked_attr&quot;: &quot;damaged&quot;
 }</pre><h4>实际返回</h4><pre>{

@@ -1,0 +1,26 @@
+{
+  "sample_id": "houston2_planet__planet_planet_executed__r002",
+  "task_index": 0,
+  "question_id": "houston2_planet__planet_planet_executed__r002_task0",
+  "category": "OSM分辨率与设施识别",
+  "question": "At Planet's 3.46 m resolution, each pixel covers about 12 m². How many OSM-registered buildings in this area have footprints smaller than 48 m² (4 pixels) and are thus likely undetectable? Report the percentage of undetectable buildings.",
+  "input_files": [
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/planet/data/houston2/houston2.tif",
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/planet/data/houston2/osm/buildings.shp",
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/planet/data/houston2/osm/landuse.shp",
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/planet/data/houston2/osm/natural.shp",
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/planet/data/houston2/osm/places.shp",
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/planet/data/houston2/osm/points.shp",
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/planet/data/houston2/osm/railways.shp",
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/planet/data/houston2/osm/roads.shp"
+  ],
+  "expected_tools": [
+    "poi.to_vector",
+    "vec.filter_by_area"
+  ],
+  "original_task_category": "t1_perception_and_assessment",
+  "task_category_code": "T5",
+  "order": 6,
+  "selection_reason": "少于48平方米的OSM建筑占比，代表T5中不要求一页报告的分辨率分析。",
+  "case_dir": "/mnt/d/shanghai_pj_lab/毕设/Results/T5 Task/题目：OSM分辨率与设施识别"
+}

@@ -1,0 +1,38 @@
+{
+  "question_id": "ian_hurricane_box4__disasterm3_disasterm3_report_vis_executed__r002_task0",
+  "checks": [
+    {
+      "target": "building",
+      "mask_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/ian_hurricane_box4__disasterm3_disasterm3_report_vis_executed__r002_task0/seg_building_damage_mask_8844d2.tif",
+      "raster_crs": "EPSG:32617",
+      "raster_resolution_m": [
+        0.5,
+        0.5
+      ],
+      "area_per_pixel_m2": 0.25,
+      "pixel_count": 92157,
+      "supplied_pixel_size_m": 0.8,
+      "reported_area_m2": 58980.48000000001,
+      "independent_area_from_supplied_scale_m2": 58980.48000000001,
+      "independent_area_from_geotransform_m2": 23039.25,
+      "scale_inflation_factor": 2.5600000000000005
+    },
+    {
+      "target": "road",
+      "mask_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/ian_hurricane_box4__disasterm3_disasterm3_report_vis_executed__r002_task0/seg_road_damage_mask_8844d2.tif",
+      "raster_crs": "EPSG:32617",
+      "raster_resolution_m": [
+        0.5,
+        0.5
+      ],
+      "area_per_pixel_m2": 0.25,
+      "pixel_count": 22770,
+      "supplied_pixel_size_m": 0.5,
+      "reported_area_m2": 5692.5,
+      "independent_area_from_supplied_scale_m2": 5692.5,
+      "independent_area_from_geotransform_m2": 5692.5,
+      "scale_inflation_factor": 1.0
+    }
+  ],
+  "note": "仅为独立尺度诊断；原始预测与官方得分不变。"
+}

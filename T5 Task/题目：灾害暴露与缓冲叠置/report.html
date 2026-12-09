@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>灾害暴露与缓冲叠置 · T5 实跑报告</title>
+<style>:root{--paper:#f7fafc;--ink:#172c40;--muted:#647789;--green:#087f67;--gold:#e4a527;--red:#bb455d;--line:rgba(23,44,64,.13)}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:26px}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;font-size:15px;line-height:1.8}a{color:var(--green);text-underline-offset:4px}img{max-width:100%;height:auto;display:block}pre,code,.mono{font-family:"Cascadia Code",Consolas,monospace}code{font-size:.9em;overflow-wrap:anywhere}pre{margin:12px 0;padding:16px;background:#edf2f6;overflow:auto;font-size:12px;line-height:1.7;border-radius:6px;max-height:480px;white-space:pre-wrap;overflow-wrap:anywhere}h1,h2,h3,p{margin-top:0}h1,h2{font-family:Georgia,"Noto Serif CJK SC","Songti SC",serif}h1{font-size:clamp(30px,3.2vw,44px);font-weight:650;line-height:1.3;letter-spacing:-.02em;margin-bottom:16px}h2{font-size:27px;line-height:1.45;margin-bottom:16px}h3{font-size:17px;margin-bottom:10px}p{margin-bottom:13px}.subtle,.muted{color:var(--muted)}.eyebrow{font:12px/1.5 Consolas,monospace;letter-spacing:.08em;color:var(--muted);margin-bottom:14px;overflow-wrap:anywhere}.shell{display:grid;grid-template-columns:210px minmax(0,1fr);max-width:1550px;margin:auto}.sidebar{padding:36px 24px;border-right:1px solid var(--line)}.side-inner{position:sticky;top:30px}.brand{font-family:Georgia,serif;font-size:32px;letter-spacing:.06em;line-height:1}.brand span{font:12px/1.5 system-ui;color:var(--muted);display:block;margin:10px 0 26px}.toc a{display:block;text-decoration:none;color:var(--muted);font-size:13px;padding:8px 0}.toc a:hover{color:var(--green)}.toc b{font:11px Consolas,monospace;margin-right:8px;color:var(--green)}.side-note{font-size:11px;color:var(--muted);margin-top:32px;line-height:1.8}.main{padding:44px clamp(22px,4vw,62px) 60px;min-width:0}.intro{max-width:920px;margin-bottom:24px}.status{display:inline-block;padding:6px 14px;border-radius:6px;font-size:13px;font-weight:600;margin-top:6px}.status.ok{background:#e2eeea;color:var(--green)}.status.warn{background:#faf3df;color:#9a6b0f}.status.bad{background:#f6e3e8;color:var(--red)}.result-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-block:1px solid var(--line);padding:20px 0;margin:24px 0}.metric small{color:var(--muted);font-size:12px}.metric strong{display:block;font:600 30px/1.4 Consolas,monospace}.metric strong em{font-size:15px;font-style:normal;color:var(--muted)}.metric em{display:block;font-size:12px;color:var(--muted);font-style:normal}.section{border-top:1px solid var(--line);padding-top:26px;margin-top:42px}.section-number{font:12px/1.5 Consolas,monospace;letter-spacing:.1em;color:var(--green);margin-bottom:10px}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:28px}.fact-list{display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px 14px;font-size:13px;margin:0}.fact-list dt{color:var(--muted)}.fact-list dd{margin:0;overflow-wrap:anywhere}.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));border:1px solid var(--line);border-radius:8px;background:white;margin:18px 0;overflow:hidden}.flow-item{padding:14px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.flow-item .order{font:11px Consolas,monospace;color:var(--green);letter-spacing:.06em}.flow-item strong{display:block;font-size:14px;margin:4px 0}.flow-item small{color:var(--muted);font-size:12px;display:block;overflow-wrap:anywhere}.table-scroll{overflow:auto;margin:16px 0}table{border-collapse:collapse;width:100%;background:white;font-size:13px}td,th{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:11px;overflow-wrap:anywhere}thead th{background:#edf3f6;white-space:nowrap}tbody th{background:#f6f9fa;font-weight:600;white-space:nowrap}.pass{color:var(--green);font-weight:600}.fail{color:var(--red);font-weight:600}.warn{color:#9a6b0f;font-weight:600}.finding{border-left:4px solid var(--gold);background:#faf3df;padding:14px 18px;border-radius:0 6px 6px 0;margin:16px 0}.note{border-left:3px solid var(--gold);padding:12px 16px;background:#faf3df;margin:16px 0;font-size:13px}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:16px;margin:18px 0}.gallery figure{margin:0}.gallery img{border:1px solid var(--line);border-radius:6px;background:white}.gallery figcaption{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.6}.gallery figure.wide{grid-column:1/-1}.pair-images{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}.pair-images figure{margin:0}.pair-images img{border:1px solid var(--line);border-radius:6px}.pair-images figcaption{font-size:12px;color:var(--muted);margin-top:6px}.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:10px;margin:16px 0}.files a{display:block;background:white;border:1px solid var(--line);border-radius:6px;padding:10px 12px;text-decoration:none}.files a strong{display:block;color:var(--green);font-size:13px}.files a span{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.download-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0;font-size:13px}.caption{font-size:12px;color:var(--muted)}details{padding:9px 0;border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:600;font-size:14px}details details{margin-left:14px}footer{font-size:13px;color:var(--muted);margin-top:44px;border-top:1px solid var(--line);padding-top:18px}@media(max-width:1150px){.shell{grid-template-columns:175px minmax(0,1fr)}}@media(max-width:850px){.shell{display:block}.sidebar{border-right:0;border-bottom:1px solid var(--line);padding:20px 22px}.side-inner{position:static}.toc{display:flex;flex-wrap:wrap;gap:2px 15px}.side-note{display:none}.two-col{grid-template-columns:1fr}.result-strip{gap:14px}.metric strong{font-size:23px}}@media(max-width:600px){.main{padding:26px 16px 40px}.result-strip{grid-template-columns:1fr 1fr}.pair-images{grid-template-columns:1fr}h2{font-size:23px}}</style></head>
+<body><div class="shell">
+<aside class="sidebar"><div class="side-inner"><div class="brand">DORA<span>T5 多模态报告 · 实跑报告</span></div>
+<nav class="toc" aria-label="报告目录"><a href="#result"><b>结果</b> 答案与交付</a><a href="#task"><b>01</b> 题目与输入</a><a href="#pipeline"><b>02</b> 工具执行过程</a><a href="#viz"><b>03</b> 可视化中间过程</a><a href="#audit"><b>04</b> 独立复核与交付</a><a href="#reading"><b>05</b> 结果解读</a><a href="#evaluation"><b>06</b> 评分怎样理解</a><a href="#files"><b>07</b> 文件与复现</a></nav>
+<p class="side-note">hurricane_florence_00000120__xbd_agent_benchv1_xbd_report_vis_executed__r003_task0<br><br>模型：DeepSeek V4.1 Flash Max · IF<br>摘要：同一DeepSeek · 结构化证据文本<br><br>本页在本地打开即可使用，图片均指向本轮附件。</p></div></aside>
+<main class="main">
+<header class="intro" id="result"><div class="eyebrow">hurricane_florence_00000120__xbd_agent_benchv1_xbd_report_vis_executed__r003_task0</div><h1>灾害暴露与缓冲叠置</h1><p>洪水及30米影响区建筑暴露，检验缓冲叠置与报告证据一致性。本次运行 0 次调用、9 种工具，用时 93.6 秒；运行异常 · 官方答案为空，官方答案分 0.000。独立诊断日志保留异常前 11 次工具尝试。</p><div class="status bad">运行异常 · 官方答案为空</div></header>
+<div class="result-strip"><div class="metric"><small>官方单题答案分</small><strong>0.000 <em>/ 1</em></strong><em>5 个计分字段取平均</em></div><div class="metric"><small>工具调用</small><strong>0 <em>次</em></strong><em>9 种工具 · 另有诊断记录11次</em></div><div class="metric"><small>运行用时</small><strong>93.6 <em>s</em></strong><em>运行异常 · 官方答案为空</em></div></div>
+<section class="section" id="task"><div class="section-number">01 / 题目与输入</div><h2>这道题要求做什么</h2>
+<div class="two-col"><div><p lang="en">Create a one-page flood exposure report for hurricane_florence_00000120 that summarizes flooded area, building footprint inside a 30 m flood influence zone, and structured evidence extracted from the hazard masks.</p><p>洪水及30米影响区建筑暴露，检验缓冲叠置与报告证据一致性。</p></div>
+<dl class="fact-list"><dt>题目ID</dt><dd><code>hurricane_florence_00000120__xbd_agent_benchv1_xbd_report_vis_executed__r003_task0</code></dd><dt>题型</dt><dd>灾害暴露与缓冲叠置（T5 多模态报告综合）</dd><dt>运行模式</dt><dd>IF · DeepSeek V4.1 Flash Max · 单worker串行</dd><dt>像素尺度</dt><dd><code>0.8 m/px</code>（取自实际调用参数）</dd><dt>预期工具链</dt><dd>15 个工具（含可选可视化/摘要）</dd><dt>输入文件</dt><dd>hurricane_florence_00000120_post.png<br>hurricane_florence_00000120_pre.png</dd></dl></div>
+<div class="pair-images"><figure><a href="visualizations/hurricane_florence_00000120_post.png"><img loading="lazy" src="visualizations/hurricane_florence_00000120_post.png" alt="hurricane_florence_00000120_post.png"></a><figcaption>输入：hurricane_florence_00000120_post.png</figcaption></figure><figure><a href="visualizations/hurricane_florence_00000120_pre.png"><img loading="lazy" src="visualizations/hurricane_florence_00000120_pre.png" alt="hurricane_florence_00000120_pre.png"></a><figcaption>输入：hurricane_florence_00000120_pre.png</figcaption></figure></div>
+<details><summary>预期工具链与题目元数据</summary><pre>[
+  &quot;seg.flood&quot;,
+  &quot;ras.vectorize&quot;,
+  &quot;seg.building_damage&quot;,
+  &quot;ras.vectorize&quot;,
+  &quot;vec.buffer&quot;,
+  &quot;vec.intersect&quot;,
+  &quot;report.extract_evidence&quot;,
+  &quot;vis.before_after_panel&quot;,
+  &quot;vis.overlay_mask&quot;,
+  &quot;vis.add_map_elements&quot;,
+  &quot;vis.temporal_panel&quot;,
+  &quot;tool.chart_data&quot;,
+  &quot;vis.pie_chart&quot;,
+  &quot;model.summarize&quot;,
+  &quot;vis.report_page&quot;
+]</pre><p class="subtle">预期工具链来自题目构造器，实际调用以轨迹为准；ignore 字段不计分。</p></details></section>
+<section class="section" id="pipeline"><div class="section-number">02 / 工具执行过程</div><h2>模型实际调用了哪些工具，各做了什么</h2>
+<p class="method">官方轨迹记录 0 次调用：顶层异常在工具完成前中断整题。独立诊断日志保留了异常前 <strong>11 次工具尝试</strong>，以下按诊断记录展示；这些尝试不替换官方最终答案与分数。</p>
+<div class="flow"><div class="flow-item"><span class="order">1 / PERCEIVE</span><strong>洪水分割</strong><small>1次 · flooding_map_f969ff.png</small></div><div class="flow-item"><span class="order">2 / PERCEIVE</span><strong>建筑损毁分割</strong><small>1次 · seg_building_damage_mask_f969ff.png</small></div><div class="flow-item"><span class="order">3 / VECTORIZE</span><strong>掩膜矢量化</strong><small>2次 · count=41 · flooding_map_f969ff_class_255_f5f5d6.geojson</small></div><div class="flow-item"><span class="order">4 / SPATIAL</span><strong>缓冲分析</strong><small>1次 · buffer_path=/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent</small></div><div class="flow-item"><span class="order">5 / SPATIAL</span><strong>矢量叠置求交</strong><small>1次 · intersection_count=22 · intersecting_a_count=22</small></div><div class="flow-item"><span class="order">6 / EVIDENCE</span><strong>结构化证据抽取</strong><small>1次 · total_evidence_items=2</small></div><div class="flow-item"><span class="order">7 / VISUALIZE</span><strong>灾前后对比面板</strong><small>1次 · before_after_panel_2ac3e2cf.png</small></div><div class="flow-item"><span class="order">8 / VISUALIZE</span><strong>掩膜叠加图</strong><small>2次 · overlay_mask_4670d187.png</small></div><div class="flow-item"><span class="order">9 / VISUALIZE</span><strong>地图整饰</strong><small>1次 · error=Error calling tool 'vis.add_map_elements': invalid lit</small></div></div>
+<div class="table-scroll"><table><thead><tr><th>工具</th><th>工具内容（输入→输出）</th><th>本题关键参数与结果</th></tr></thead><tbody><tr><th><code>seg.flood</code></th><td>输入灾前/灾后光学影像（3波段），输出二值洪水掩膜（255=洪水/积水）；标称分辨率0.5–1.0 m。</td><td>pre_image_path=hurricane_florence_00000120_pre.png, post_image_path=hurricane_florence_00000120_post.png → flooding_map_f969ff.png</td></tr><tr><th><code>seg.building_damage</code></th><td>输入灾前/灾后光学影像，基于变化检测输出建筑损毁掩膜：1=完好、2=部分损毁、3=完全损毁；标称分辨率0.8 m。</td><td>pre_image_path=hurricane_florence_00000120_pre.png, post_image_path=hurricane_florence_00000120_post.png → seg_building_damage_mask_f969ff.png</td></tr><tr><th><code>ras.vectorize</code></th><td>把栅格掩膜的指定类别转为矢量多边形GeoJSON；给pixel_size_m时按像素尺度计算每要素area_m2。</td><td>mask_path=flooding_map_f969ff.png, classes={…}, pixel_size_m=0.8 → count=41 · flooding_map_f969ff_class_255_f5f5d6.geojson</td></tr><tr><th><code>vec.buffer</code></th><td>对矢量文件中所有几何按CRS单位（米制CRS即米）作单一距离缓冲；返回缓冲后GeoJSON。</td><td>vector_path=flooding_map_f969ff_class_255_f5f5d6.geojson, meter=30 → buffer_path=/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_r · distance_input_m=30</td></tr><tr><th><code>vec.intersect</code></th><td>两个矢量图层叠置求交；同层相互重叠的要素先合并避免重复计量；给pixel_size_m时计算交集面积。</td><td>vector_a_path=seg_building_damage_mask_f969ff_class_1_2_3_d0d2f7.geojson, vector_b_path=flooding_map_f969ff_class_255_f5f5d6_buffer_30.0m_5fbd91.geojson, pixel_size_m=0.8 → intersection_count=22 · intersecting_a_count=22</td></tr><tr><th><code>report.extract_evidence</code></th><td>从轨迹中间掩膜输出抽取结构化证据（evidence_items、tool_rollup、timeline、trend等）；可按pixel_size_m计算面积。</td><td>trajectory={…}, pixel_size_m=0.8, target_classes={…} → total_evidence_items=2</td></tr><tr><th><code>vis.before_after_panel</code></th><td>生成灾前/灾后对比面板图；返回output_path。</td><td>pre_image_path=hurricane_florence_00000120_pre.png, post_image_path=hurricane_florence_00000120_post.png, title=&quot;Hurricane Florence - Pre vs Post Disaste…&quot; → before_after_panel_2ac3e2cf.png</td></tr><tr><th><code>vis.overlay_mask</code></th><td>把分割掩膜按alpha透明度叠加到底图；返回output_path。</td><td>image_path=hurricane_florence_00000120_post.png, mask_path=flooding_map_f969ff.png, alpha=0.45, class_labels={…} → overlay_mask_4670d187.png</td></tr><tr><th><code>vis.add_map_elements</code></th><td>在影像上添加标题、图例、指北针与比例尺等地图整饰要素；返回output_path。</td><td>image_path=overlay_mask_4670d187.png, title=&quot;Hurricane Florence: Flood Extent &amp; 30 m …&quot;, legend_items={…}, north_arrow=true → error=Error calling tool 'vis.add_map_elements': invalid literal for int() with base 10: '#' · error=&quot;Error calling tool 'vis.add_map_elements': invalid literal </td></tr></tbody></table></div>
+
+<details><summary>01　seg_flood</summary><p class="muted">工具内容：输入灾前/灾后光学影像（3波段），输出二值洪水掩膜（255=洪水/积水）；标称分辨率0.5–1.0 m。</p><h4>实际参数</h4><pre>{
+  &quot;pre_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/pre/hurricane_florence_00000120_pre.png&quot;,
+  &quot;post_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_florence_00000120_post.png&quot;
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;seg.flood&quot;,
+  &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_florence_00000120__xbd_agent_benchv1_xbd_report_vis_executed__r003_task0/flooding_map_f969ff.png&quot;,
+  &quot;mask_value&quot;: 255,
+  &quot;_meta&quot;: {
+    &quot;question_id&quot;: &quot;hurricane_florence_00000120__xbd_agent_benchv1_xbd_report_vis_executed__r003_task0&quot;,
+    &quot;worker_id&quot;: 0,
+    &quot;pid&quot;: 14792,
+    &quot;gpu_slot&quot;: 0,
+    &quot;lock_wait_ms&quot;: 0,
+    &quot;forward_ms&quot;: 1436.32
+  }
+}</pre></details><details><summary>02　seg_building_damage</summary><p class="muted">工具内容：输入灾前/灾后光学影像，基于变化检测输出建筑损毁掩膜：1=完好、2=部分损毁、3=完全损毁；标称分辨率0.8 m。</p><h4>实际参数</h4><pre>{
+  &quot;pre_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/pre/hurricane_florence_00000120_pre.png&quot;,
+  &quot;post_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_florence_00000120_post.png&quot;
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;seg.building_damage&quot;,
+  &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_florence_00000120__xbd_agent_benchv1_xbd_report_vis_executed__r003_task0/seg_building_damage_mask_f969ff.png&quot;,
+  &quot;classes&quot;: {
+    &quot;1&quot;: &quot;intact&quot;,
+    &quot;2&quot;: &quot;partially damaged&quot;,
+    &quot;3&quot;: &quot;totally destroyed&quot;
+  },
+  &quot;_meta&quot;: {
+    &quot;question_id&quot;: &quot;hurricane_florence_00000120__xbd_agent_benchv1_xbd_report_vis_executed__r003_task0&quot;,
+    &quot;worker_id&quot;: 0,
+    &quot;pid&quot;: 14847,
+    &quot;gpu_slot&quot;: 0,
+    &quot;lock_wait_ms&quot;: 0,
+    &quot;forward_ms&quot;: 3370.11
+  }
+}</pre></details><details><summary>03　ras_vectorize</summary><p class="muted">工具内容：把栅格掩膜的指定类别转为矢量多边形GeoJSON；给pixel_size_m时按像素尺度计算每要素area_m2。</p><h4>实际参数</h4><pre>{
+  &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_florence_00000120__xbd_agent_benchv1_xbd_report_vis_executed__r003_task0/flooding_map_f969ff.png&quot;,
+  &quot;classes&quot;: [
+    255
+  ],
+  &quot;pixel_size_m&quot;: 0.8
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.vectorize&quot;,
+  &quot;vector_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_florence_00000120__xbd_agent_benchv1_xbd_report_vis_executed__r003_task0/flooding_map_f969ff_class_255_f5f5d6.geojson&quot;,
+  &quot;count&quot;: 41,
+  &quot;total_pixels&quot;: 134807,
+  &quot;total_area_m2&quot;: 86276.48
+}</pre></details><details><summary>04　ras_vectorize</summary><p class="muted">工具内容：把栅格掩膜的指定类别转为矢量多边形GeoJSON；给pixel_size_m时按像素尺度计算每要素area_m2。</p><h4>实际参数</h4><pre>{
+  &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_florence_00000120__xbd_agent_benchv1_xbd_report_vis_executed__r003_task0/seg_building_damage_mask_f969ff.png&quot;,
+  &quot;classes&quot;: [
+    1,
+    2,
+    3
+  ],
+  &quot;pixel_size_m&quot;: 0.8
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.vectorize&quot;,
+  &quot;vector_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_florence_00000120__xbd_agent_benchv1_xbd_report_vis_executed__r003_task0/seg_building_damage_mask_f969ff_class_1_2_3_d0d2f7.geojson&quot;,
+  &quot;count&quot;: 22,
+  &quot;total_pixels&quot;: 15935,
+  &quot;total_area_m2&quot;: 10198.399999999998
+}</pre></details><details><summary>05　vec_buffer</summary><p class="muted">工具内容：对矢量文件中所有几何按CRS单位（米制CRS即米）作单一距离缓冲；返回缓冲后GeoJSON。</p><h4>实际参数</h4><pre>{
+  &quot;vector_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_florence_00000120__xbd_agent_benchv1_xbd_report_vis_executed__r003_task0/flooding_map_f969ff_class_255_f5f5d6.geojson&quot;,
+  &quot;meter&quot;: 30
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.buffer&quot;,
+  &quot;buffer_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_florence_00000120__xbd_agent_benchv1_xbd_report_vis_executed__r003_task0/flooding_map_f969ff_class_255_f5f5d6_buffer_30.0m_5fbd91.geojson&quot;,
+  &quot;distance_input_m&quot;: 30,
+  &quot;distance_used_units&quot;: 37.5,
+  &quot;input_vector&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_florence_00000120__xbd_agent_benchv1_xbd_report_vis_executed__r003_task0/flooding_map_f969ff_class_255_f5f5d6.geojson&quot;
+}</pre></details><details><summary>06　vec_intersect</summary><p class="muted">工具内容：两个矢量图层叠置求交；同层相互重叠的要素先合并避免重复计量；给pixel_size_m时计算交集面积。</p><h4>实际参数</h4><pre>{
+  &quot;vector_a_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_florence_00000120__xbd_agent_benchv1_xbd_report_vis_executed__r003_task0/seg_building_damage_mask_f969ff_class_1_2_3_d0d2f7.geojson&quot;,
+  &quot;vector_b_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_florence_00000120__xbd_agent_benchv1_xbd_report_vis_executed__r003_task0/flooding_map_f969ff_class_255_f5f5d6_buffer_30.0m_5fbd91.geojson&quot;,
+  &quot;pixel_size_m&quot;: 0.8
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.intersect&quot;,
+  &quot;intersection_count&quot;: 22,
+  &quot;intersecting_a_count&quot;: 22,
+  &quot;intersecting_b_count&quot;: 4,
+  &quot;intersection_area_px2&quot;: 15212.364799860099,
+  &quot;intersection_area_m2&quot;: 9735.913471910466,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;intersection_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_florence_00000120__xbd_agent_benchv1_xbd_report_vis_executed__r003_task0/seg_building_damage_mask_f969ff_cla_d28206_a6cf1f.geojson&quot;
+}</pre></details><details><summary>07　report_extract_evidence</summary><p class="muted">工具内容：从轨迹中间掩膜输出抽取结构化证据（evidence_items、tool_rollup、timeline、trend等）；可按pixel_size_m计算面积。</p><h4>实际参数</h4><pre>{
+  &quot;trajectory&quot;: [
+    {
+      &quot;step&quot;: 1,
+      &quot;tool&quot;: &quot;seg_flood&quot;,
+      &quot;inputs&quot;: {
+        &quot;pre_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/pre/hurricane_florence_00000120_pre.png&quot;,
+        &quot;post_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_florence_00000120_post.png&quot;
+      },
+      &quot;obs&quot;: {
+        &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/…&quot;,
+        &quot;mask_value&quot;: 255
+      }
+    },
+    {
+      &quot;step&quot;: 2,
+      &quot;tool&quot;: &quot;ras_vectorize&quot;,
+      &quot;inputs&quot;: {
+        &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/…&quot;,
+        &quot;classes&quot;: &quot;[…1项]&quot;,
+        &quot;pixel_size_m&quot;: 0.8
+      },
+      &quot;obs&quot;: {
+        &quot;vector_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/…&quot;,
+        &quot;count&quot;: 41,
+        &quot;total_pixels&quot;: 134807,
+        &quot;total_area_m2&quot;: 86276.48
+      }
+    },
+    {
+      &quot;step&quot;: 3,
+      &quot;tool&quot;: &quot;seg_building_damage&quot;,
+      &quot;inputs&quot;: {
+        &quot;pre_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/pre/hurricane_florence_00000120_pre.png&quot;,
+        &quot;post_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_florence_00000120_post.png&quot;
+      },
+      &quot;obs&quot;: {
+        &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/…&quot;,
+        &quot;classes&quot;: &quot;{…}&quot;
+      }
+    },
+    {
+      &quot;step&quot;: 4,
+      &quot;tool&quot;: &quot;ras_vectorize&quot;,
+      &quot;inputs&quot;: {
+        &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/…&quot;,
+        &quot;classes&quot;: &quot;[…3项]&quot;,
+        &quot;pixel_size_m&quot;: 0.8
+      },
+      &quot;obs&quot;: {
+        &quot;vector_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/…&quot;,
+        &quot;count&quot;: 22,
+        &quot;total_pixels&quot;: 15935,
+        &quot;total_area_m2&quot;: 10198.4
+      }
+    },
+    {
+      &quot;step&quot;: 5,
+      &quot;tool&quot;: &quot;vec_buffer&quot;,
+      &quot;inputs&quot;: {
+        &quot;vector_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/…&quot;,
+        &quot;meter&quot;: 30
+      },
+      &quot;obs&quot;: {
+        &quot;buffer_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/…&quot;,
+        &quot;distance_input_m&quot;: 30,
+        &quot;distance_used_units&quot;: 37.5
+      }
+    },
+    {
+      &quot;step&quot;: 6,
+      &quot;tool&quot;: &quot;vec_intersect&quot;,
+      &quot;inputs&quot;: {
+        &quot;vector_a_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/…&quot;,
+        &quot;vector_b_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/…&quot;,
+        &quot;pixel_size_m&quot;: 0.8
+      },
+      &quot;obs&quot;: {
+        &quot;intersection_count&quot;: 22,
+        &quot;intersecting_a_count&quot;: 22,
+        &quot;intersecting_b_count&quot;: 4,
+        &quot;intersection_area_m2&quot;: 9735.913471910466,
+        &quot;intersection_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/…&quot;
+      }
+    }
+  ],
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;target_classes&quot;: [
+    255,
+    1,
+    2,
+    3
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;report.extract_evidence&quot;,
+  &quot;total_evidence_items&quot;: 2,
+  &quot;evidence_items&quot;: [
+    {
+      &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_florence_00000120__xbd_agent_benchv1_xbd_report_vis_executed__r003_task0/flooding_map_f969ff.png&quot;,
+      &quot;shape&quot;: [
+        1024,
+        1024
+      ],
+      &quot;nonzero_pixel_count&quot;: 134807,
+      &quot;nonzero_area_m2&quot;: 86276.48000000001,
+      &quot;connected_components&quot;: 41,
+      &quot;bbox&quot;: {
+        &quot;row_min&quot;: 0,
+        &quot;row_max&quot;: 1023,
+        &quot;col_min&quot;: 0,
+        &quot;col_max&quot;: 1023
+      },
+      &quot;centroid&quot;: {
+        &quot;row&quot;: 434.76260876660706,
+        &quot;col&quot;: 588.8579895702745
+      },
+      &quot;dominant_region&quot;: &quot;northeast&quot;,
+      &quot;classes&quot;: {},
+      &quot;target_classes&quot;: [
+        1,
+        2,
+        3,
+        255
+      ],
+      &quot;class_statistics&quot;: {
+        &quot;255&quot;: &quot;{…}&quot;
+      },
+      &quot;step_index&quot;: 0,
+      &quot;source_tool&quot;: &quot;seg_flood&quot;,
+      &quot;source_key&quot;: &quot;mask_path&quot;
+    },
+    {
+      &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_florence_00000120__xbd_agent_benchv1_xbd_report_vis_executed__r003_task0/seg_building_damage_mask_f969ff.png&quot;,
+      &quot;shape&quot;: [
+        1024,
+        1024
+      ],
+      &quot;nonzero_pixel_count&quot;: 15935,
+      &quot;nonzero_area_m2&quot;: 10198.400000000001,
+      &quot;connected_components&quot;: 22,
+      &quot;bbox&quot;: {
+        &quot;row_min&quot;: 18,
+        &quot;row_max&quot;: 940,
+        &quot;col_min&quot;: 24,
+        &quot;col_max&quot;: 1023
+      },
+      &quot;centroid&quot;: {
+        &quot;row&quot;: 404.483087543144,
+        &quot;col&quot;: 628.2800753059304
+      },
+      &quot;dominant_region&quot;: &quot;northeast&quot;,
+      &quot;classes&quot;: {
+        &quot;1&quot;: &quot;intact&quot;,
+        &quot;2&quot;: &quot;partially damaged&quot;,
+        &quot;3&quot;: &quot;totally destroyed&quot;
+      },
+      &quot;target_classes&quot;: [
+        1,
+        2,
+        3,
+        255
+      ],
+      &quot;class_statistics&quot;: {
+        &quot;2&quot;: &quot;{…}&quot;
+      },
+      &quot;step_index&quot;: 2,
+      &quot;source_tool&quot;: &quot;seg_building_damage&quot;,
+      &quot;source_key&quot;: &quot;mask_path&quot;
+    }
+  ],
+  &quot;tool_rollup&quot;: {
+    &quot;seg_flood&quot;: {
+      &quot;mask_count&quot;: 1,
+      &quot;total_nonzero_pixels&quot;: 134807,
+      &quot;total_nonzero_area_m2&quot;: 86276.48000000001,
+      &quot;dominant_regions&quot;: [
+        &quot;northeast&quot;
+      ]
+    },
+    &quot;seg_building_damage&quot;: {
+      &quot;mask_count&quot;: 1,
+      &quot;total_nonzero_pixels&quot;: 15935,
+      &quot;total_nonzero_area_m2&quot;: 10198.400000000001,
+      &quot;dominant_regions&quot;: [
+        &quot;northeast&quot;
+      ]
+    }
+  },
+  &quot;timeline&quot;: null,
+  &quot;peak_timestamp&quot;: null,
+  &quot;trend&quot;: null,
+  &quot;errors&quot;: []
+}</pre></details><details><summary>08　vis_before_after_panel</summary><p class="muted">工具内容：生成灾前/灾后对比面板图；返回output_path。</p><h4>实际参数</h4><pre>{
+  &quot;pre_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/pre/hurricane_florence_00000120_pre.png&quot;,
+  &quot;post_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_florence_00000120_post.png&quot;,
+  &quot;title&quot;: &quot;Hurricane Florence - Pre vs Post Disaster (North Carolina Coast, USA)&quot;
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vis.before_after_panel&quot;,
+  &quot;output_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_florence_00000120__xbd_agent_benchv1_xbd_report_vis_executed__r003_task0/before_after_panel_2ac3e2cf.png&quot;,
+  &quot;title&quot;: &quot;Hurricane Florence - Pre vs Post Disaster (North Carolina Coast, USA)&quot;
+}</pre></details><details><summary>09　vis_overlay_mask</summary><p class="muted">工具内容：把分割掩膜按alpha透明度叠加到底图；返回output_path。</p><h4>实际参数</h4><pre>{
+  &quot;image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_florence_00000120_post.png&quot;,
+  &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_florence_00000120__xbd_agent_benchv1_xbd_report_vis_executed__r003_task0/flooding_map_f969ff.png&quot;,
+  &quot;alpha&quot;: 0.45,
+  &quot;class_labels&quot;: {
+    &quot;255&quot;: &quot;Flooded area&quot;
+  }
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vis.overlay_mask&quot;,
+  &quot;output_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_florence_00000120__xbd_agent_benchv1_xbd_report_vis_executed__r003_task0/overlay_mask_4670d187.png&quot;,
+  &quot;classes_present&quot;: [
+    255
+  ],
+  &quot;class_labels&quot;: {
+    &quot;255&quot;: &quot;Flooded area&quot;
+  }
+}</pre></details><details><summary>10　vis_overlay_mask</summary><p class="muted">工具内容：把分割掩膜按alpha透明度叠加到底图；返回output_path。</p><h4>实际参数</h4><pre>{
+  &quot;image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/post/hurricane_florence_00000120_post.png&quot;,
+  &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_florence_00000120__xbd_agent_benchv1_xbd_report_vis_executed__r003_task0/seg_building_damage_mask_f969ff.png&quot;,
+  &quot;alpha&quot;: 0.55,
+  &quot;class_labels&quot;: {
+    &quot;1&quot;: &quot;Intact&quot;,
+    &quot;2&quot;: &quot;Partially damaged&quot;,
+    &quot;3&quot;: &quot;Totally destroyed&quot;
+  }
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vis.overlay_mask&quot;,
+  &quot;output_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_florence_00000120__xbd_agent_benchv1_xbd_report_vis_executed__r003_task0/overlay_mask_9448d9ae.png&quot;,
+  &quot;classes_present&quot;: [
+    2
+  ],
+  &quot;class_labels&quot;: {
+    &quot;1&quot;: &quot;Intact&quot;,
+    &quot;2&quot;: &quot;Partially damaged&quot;,
+    &quot;3&quot;: &quot;Totally destroyed&quot;
+  }
+}</pre></details><details><summary>11　vis_add_map_elements</summary><p class="muted">工具内容：在影像上添加标题、图例、指北针与比例尺等地图整饰要素；返回output_path。</p><h4>实际参数</h4><pre>{
+  &quot;image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/hurricane_florence_00000120__xbd_agent_benchv1_xbd_report_vis_executed__r003_task0/overlay_mask_4670d187.png&quot;,
+  &quot;title&quot;: &quot;Hurricane Florence: Flood Extent &amp; 30 m Flood Influence Zone Exposure&quot;,
+  &quot;legend_items&quot;: [
+    {
+      &quot;color&quot;: &quot;#1f77b4&quot;,
+      &quot;label&quot;: &quot;Flooded area (86,276 m2)&quot;
+    },
+    {
+      &quot;color&quot;: &quot;#ff7f0e&quot;,
+      &quot;label&quot;: &quot;Building footprint in 30 m zone (9,736 m2)&quot;
+    }
+  ],
+  &quot;north_arrow&quot;: true,
+  &quot;scale_bar&quot;: true,
+  &quot;pixel_size_m&quot;: 0.8
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;error&quot;: &quot;Error calling tool 'vis.add_map_elements': invalid literal for int() with base 10: '#'&quot;
+}</pre></details>
+<p class="caption">参数与返回为截断展示，完整记录见 report_data.json；每次调用均注明工具内容。</p>
+<div class="finding"><p><strong>顶层异常：</strong></p><pre>Error calling tool 'vis.add_map_elements': invalid literal for int() with base 10: '#'</pre></div></section>
+<section class="section" id="viz"><div class="section-number">03 / 可视化中间过程</div><h2>从掩膜到报告页，每一步的图像证据</h2>
+<p>本题官方轨迹为空（顶层异常中断）；以下产物来自异常前的独立诊断日志，是诊断证据，不代表已完成交付。逐调用快照。</p>
+<div class="gallery"><figure><a href="attachments/48136f6ec9_flooding_map_f969ff.png"><img loading="lazy" src="attachments/48136f6ec9_flooding_map_f969ff.png" alt="48136f6ec9_flooding_map_f969ff.png"></a><figcaption>第1次调用 · <code>seg.flood</code> · 洪水分割输出掩膜<br><span class="mono">48136f6ec9_flooding_map_f969ff.png</span></figcaption></figure><figure><a href="attachments/e0da0ea092_seg_building_damage_mask_f969ff.png"><img loading="lazy" src="attachments/e0da0ea092_seg_building_damage_mask_f969ff.png" alt="e0da0ea092_seg_building_damage_mask_f969ff.png"></a><figcaption>第2次调用 · <code>seg.building_damage</code> · 建筑损毁分割输出掩膜（1=intact、2=partially damaged、3=totally destroyed）<br><span class="mono">e0da0ea092_seg_building_damage_mask_f969ff.png</span></figcaption></figure><figure><a href="attachments/24140b5a60_before_after_panel_2ac3e2cf.png"><img loading="lazy" src="attachments/24140b5a60_before_after_panel_2ac3e2cf.png" alt="24140b5a60_before_after_panel_2ac3e2cf.png"></a><figcaption>第8次调用 · <code>vis.before_after_panel</code> · 灾前/灾后对比面板<br><span class="mono">24140b5a60_before_after_panel_2ac3e2cf.png</span></figcaption></figure><figure><a href="attachments/203bb497f8_overlay_mask_4670d187.png"><img loading="lazy" src="attachments/203bb497f8_overlay_mask_4670d187.png" alt="203bb497f8_overlay_mask_4670d187.png"></a><figcaption>第9次调用 · <code>vis.overlay_mask</code> · 掩膜叠加底图（alpha=0.45）：flooding_map_f969ff.png → hurricane_florence_00000120_post.png<br><span class="mono">203bb497f8_overlay_mask_4670d187.png</span></figcaption></figure><figure><a href="attachments/97f475c162_overlay_mask_9448d9ae.png"><img loading="lazy" src="attachments/97f475c162_overlay_mask_9448d9ae.png" alt="97f475c162_overlay_mask_9448d9ae.png"></a><figcaption>第10次调用 · <code>vis.overlay_mask</code> · 掩膜叠加底图（alpha=0.55）：seg_building_damage_mask_f969ff.png → hurricane_florence_00000120_post.png<br><span class="mono">97f475c162_overlay_mask_9448d9ae.png</span></figcaption></figure></div>
+<h3>矢量与表格中间产物</h3><div class="files"><a href="attachments/2bd60304fa_flooding_map_f969ff_class_255_f5f5d6.geojson"><strong>第3次 · ras.vectorize</strong><span>2bd60304fa_flooding_map_f969ff_class_255_f5f5d6.geojson</span></a><a href="attachments/079f570066_seg_building_damage_mask_f969ff_class_1_2_3_d0d2f7.geojson"><strong>第4次 · ras.vectorize</strong><span>079f570066_seg_building_damage_mask_f969ff_class_1_2_3_d0d2f7.geojson</span></a><a href="attachments/bae5b7fd82_flooding_map_f969ff_class_255_f5f5d6_buffer_30.0m_5fbd91.geojson"><strong>第5次 · vec.buffer</strong><span>bae5b7fd82_flooding_map_f969ff_class_255_f5f5d6_buffer_30.0m_5fbd91.geojson</span></a><a href="attachments/97e99bcc8d_seg_building_damage_mask_f969ff_cla_d28206_a6cf1f.geojson"><strong>第6次 · vec.intersect</strong><span>97e99bcc8d_seg_building_damage_mask_f969ff_cla_d28206_a6cf1f.geojson</span></a></div>
+<p class="caption">点击任意图片可打开原图；GeoJSON/GraphML/CSV 为对应步骤的矢量与表格证据。</p></section>
+<section class="section" id="audit"><div class="section-number">04 / 独立复核与交付检查</div><h2>答案之外，还核对过什么</h2>
+<div class="table-scroll"><table><thead><tr><th>检查项</th><th>期望</th><th>实际</th><th>结果</th></tr></thead><tbody><tr><td>vector_feature_count</td><td>41</td><td>41</td><td><span class="pass">通过</span></td></tr><tr><td>vector_geometry_area_m2</td><td>86276.48000000001</td><td>86276.48</td><td><span class="pass">通过</span></td></tr><tr><td>vector_feature_count</td><td>22</td><td>22</td><td><span class="pass">通过</span></td></tr><tr><td>vector_geometry_area_m2</td><td>10198.400000000001</td><td>10198.399999999998</td><td><span class="pass">通过</span></td></tr></tbody></table></div><p class="subtle">独立复核直接读取本轮文件复算像素、面积与算术，检验本轮自洽性，不等于与参考答案一致或感知精度验证。</p>
+<h3>最终答案字段与文件交付</h3>
+<div class="table-scroll"><table><thead><tr><th>字段</th><th>最终答案提交值</th><th>原提示要求</th><th>文件存在</th><th>复制校验</th></tr></thead><tbody><tr><td><code>map_image_path</code></td><td>未提交</td><td>否（ignore）</td><td>无</td><td>—</td></tr><tr><td><code>chart_image_path</code></td><td>未提交</td><td>否（ignore）</td><td>无</td><td>—</td></tr><tr><td><code>report_image_path</code></td><td>未提交</td><td>否（ignore）</td><td>无</td><td>—</td></tr></tbody></table></div>
+<h3>工具异常与摘要来源</h3>
+<p>原始轨迹工具异常/降级记录：0 条；诊断日志异常：1 条。无顶层异常不代表全部子工具成功。</p>
+
+
+<p class="subtle">文件来源口径：逐调用快照</p></section>
+<section class="section" id="reading"><div class="section-number">05 / 结果解读</div><h2>这个数字和这份交付意味着什么</h2>
+<div class="finding"><p>题目因vis.add_map_elements异常结束，官方答案为空并计0分，原runner也没有返回部分轨迹。独立日志保留了11次工具尝试和异常前产物；这些是诊断证据，不替换官方最终答案或轨迹分数。</p></div>
+<p>异常前已完成洪水与建筑分割、矢量化、30米缓冲及叠置。缓冲工具将30米换算为37.5像素；相交工具返回22个建筑要素参与相交、交集面积9735.9135平方米。这些前置输出不等于已完成一页式报告，也不能将整题0分解释为场景没有洪水或建筑暴露。</p><p>触发失败的legend_items颜色是'#1f77b4'和'#ff7f0e'，而内部绘图代码逐项int转换，预期RGB数值序列，故在'#'处抛ValueError。嵌套图例项使用开放字典，未通过字段类型提前约束颜色格式；该运行时错误又直接中断整题，体现参数契约与异常恢复边界的缺陷。未修改工具实现、题目或参数后重新跑。</p><p>保留了对比图、叠加图、缓冲和交集GeoJSON等原始产物，但本轮没有完成饼图、DeepSeek摘要和最终报告页。外部实验报告明确呈现这一失败位置，不把中间图片当作已完成交付。</p></section>
+<section class="section" id="evaluation"><div class="section-number">06 / 评分怎样理解</div><h2>官方按字段计分，不验证报告内容</h2>
+<p>官方对每个计分字段按规则给 0/1 分后取平均。连续量默认规则：<code>|预测 − 参考| ≤ 1.0 + 0.2 × |参考|</code>；<code>ignore</code> 字段不计分。本题计分字段 5 个，ignore 字段：<code>narrative_summary</code>、<code>map_image_path</code>、<code>chart_image_path</code>、<code>report_image_path</code>。</p>
+<div class="table-scroll"><table><thead><tr><th>字段</th><th>计分类型</th><th>本次答案</th><th>参考答案</th><th>得分</th></tr></thead><tbody><tr><td><code>flooded_area_m2</code></td><td>scalar_continuous</td><td>未交付</td><td>96209.92</td><td>0</td></tr><tr><td><code>buildings_in_30m_zone</code></td><td>scalar_count</td><td>未交付</td><td>13</td><td>0</td></tr><tr><td><code>building_footprint_in_30m_zone_m2</code></td><td>scalar_continuous</td><td>未交付</td><td>2349.371</td><td>0</td></tr><tr><td><code>total_evidence_items</code></td><td>scalar_count</td><td>未交付</td><td>2</td><td>0</td></tr><tr><td><code>statistics</code></td><td>scalar_dict</td><td>未交付</td><td>{&quot;flooded_area_m2&quot;:96209.92,&quot;buildings_in_30m_zone&quot;:13,&quot;building_footprint_in_30m_zone_m2&quot;:2349.37}</td><td>0</td></tr></tbody></table></div>
+<p class="subtle">参考答案来自数据集；本次答案来自实际运行日志。官方字段评分不读取路线几何、报告页内容或叙述质量；工具产物存在与最终交付完成是两个独立检查项。</p>
+<details><summary>完整最终答案与评分规格</summary><h4>最终答案（原样）</h4><pre>&quot;Error: Error calling tool 'vis.add_map_elements': invalid literal for int() with base 10: '#'&quot;</pre><h4>eval_spec</h4><pre>{
+  &quot;flooded_area_m2&quot;: &quot;scalar_continuous&quot;,
+  &quot;buildings_in_30m_zone&quot;: &quot;scalar_count&quot;,
+  &quot;building_footprint_in_30m_zone_m2&quot;: &quot;scalar_continuous&quot;,
+  &quot;total_evidence_items&quot;: &quot;scalar_count&quot;,
+  &quot;narrative_summary&quot;: &quot;ignore&quot;,
+  &quot;map_image_path&quot;: &quot;ignore&quot;,
+  &quot;chart_image_path&quot;: &quot;ignore&quot;,
+  &quot;report_image_path&quot;: &quot;ignore&quot;,
+  &quot;statistics&quot;: &quot;scalar_dict&quot;
+}</pre><h4>trajectory_metrics</h4><pre>{
+  &quot;t_any&quot;: 0,
+  &quot;t_ord&quot;: 0,
+  &quot;t_em&quot;: 0,
+  &quot;par_acc&quot;: 0,
+  &quot;eff&quot;: 1
+}</pre></details></section>
+<section class="section" id="files"><div class="section-number">07 / 文件与复现</div><h2>每一步都可以追到实际文件</h2>
+<div class="files"><a href="attachments/48136f6ec9_flooding_map_f969ff.png"><strong>seg.flood</strong><span>48136f6ec9_flooding_map_f969ff.png</span></a><a href="attachments/e0da0ea092_seg_building_damage_mask_f969ff.png"><strong>seg.building_damage</strong><span>e0da0ea092_seg_building_damage_mask_f969ff.png</span></a><a href="attachments/2bd60304fa_flooding_map_f969ff_class_255_f5f5d6.geojson"><strong>ras.vectorize</strong><span>2bd60304fa_flooding_map_f969ff_class_255_f5f5d6.geojson</span></a><a href="attachments/079f570066_seg_building_damage_mask_f969ff_class_1_2_3_d0d2f7.geojson"><strong>ras.vectorize</strong><span>079f570066_seg_building_damage_mask_f969ff_class_1_2_3_d0d2f7.geojson</span></a><a href="attachments/bae5b7fd82_flooding_map_f969ff_class_255_f5f5d6_buffer_30.0m_5fbd91.geojson"><strong>vec.buffer</strong><span>bae5b7fd82_flooding_map_f969ff_class_255_f5f5d6_buffer_30.0m_5fbd91.geojson</span></a><a href="attachments/97e99bcc8d_seg_building_damage_mask_f969ff_cla_d28206_a6cf1f.geojson"><strong>vec.intersect</strong><span>97e99bcc8d_seg_building_damage_mask_f969ff_cla_d28206_a6cf1f.geojson</span></a><a href="attachments/24140b5a60_before_after_panel_2ac3e2cf.png"><strong>vis.before_after_panel</strong><span>24140b5a60_before_after_panel_2ac3e2cf.png</span></a><a href="attachments/203bb497f8_overlay_mask_4670d187.png"><strong>vis.overlay_mask</strong><span>203bb497f8_overlay_mask_4670d187.png</span></a><a href="attachments/97f475c162_overlay_mask_9448d9ae.png"><strong>vis.overlay_mask</strong><span>97f475c162_overlay_mask_9448d9ae.png</span></a></div>
+<div class="download-links"><a href="report_data.json">完整结果与检查 JSON</a><a href="agent_trajectory.json">原始轨迹 JSON</a><a href="partial_tool_journal.json">异常前独立工具日志</a><a href="selected_question.json">运行前固定选题</a><span title="本地保留，不随报告提交">逐调用工具日志 JSONL（工作区留存）</span></div>
+<p class="subtle">本页由 report_data.json 等原始运行记录按 T3 报告格式重构，仅修改报告内容；典型样例_T5_20261209/make_reports.py 未改动，重新运行该脚本会覆盖本页。</p></section>
+<footer><a href="../典型样例总览/report.html">返回 T5 总报告</a> · <a href="../../index.html">Results 首页</a><br>DORA · T5 · hurricane_florence_00000120__xbd_agent_benchv1_xbd_report_vis_executed__r003_task0 · 本地实际推理 / IF · 附件以 SHA256 核对。</footer>
+</main></div></body></html>

@@ -4,7 +4,7 @@
 <p><a href="../典型样例总览/report.html">← 返回T3分类总报告</a> · <a href="../index.html">T3 目录</a> · <a href="../../index.html">首页</a></p><h1>网格清理优先级：典型样例实跑</h1><p class="mono">rescuenet_small_patch_10912__mayfield_small_patch_samples_executed__r005_task0</p>
 <div class="metrics"><div><small>本题答案分（0–1）</small><strong>0.3333</strong></div><div><small>实际工具调用 / 耗时</small><strong>19 / 228.7s</strong></div><div><small>独立检查未通过</small><strong>2 / 21</strong></div></div>
 <section id="question"><h2>01　题目与实验设置</h2><p><strong>将Mayfield 10912划为4×4格，按倒塌建筑0.4、受损建筑0.3、倒树0.2和积水0.1的面积权重决定先清理哪格。</strong></p><details><summary>英文原题</summary><p>Which 4x4 grid tile in patch 10912 should be cleared first if priority score = 0.40*destroyed-building area + 0.30*damaged-building area + 0.20*fallen-tree area + 0.10*standing-water area?</p></details><p>选题依据：4×4网格的多灾损面积加权排序。</p><p>使用 DeepSeek V4.1 Flash Max，OpenCode Go，IF模式，单worker，本机RTX 4060 GPU。IF提供参考工具顺序；具体参数与答案由agent产生。该题运行记录与今天旧报告独立保存。为避免8GB显存竞争，本轮续跑对顶层感知工具加串行调度，工具实现和提示保持不变。</p><p>顶层异常：<span class="pass">无</span></p><div class="table"><table><tr><th>实际输入文件</th><th>本地文件元数据</th></tr><tr><td><span title="本地保留，不随报告提交">10912.png</span></td><td>896×672，3波段；CRS=无；像素尺度需按题面/元数据提供</td></tr></table></div></section>
-<section id="method"><h2>02　参考流程与实际轨迹</h2><p>分割类别、窗口范围和权重必须一致。最大加权得分表明该预设规则下的优先格，不是经过现场核实的最优调度。</p><p class="flow">seg.building_damage_aerial → seg.building_destroyed_aerial → seg.tree_fallen_aerial → seg.water_aerial → ras.grid_windows → tool.loop → tool.reduce → tool.chart_data → vis.bar_chart</p><p>以下为实际调用，包括错误尝试、重试和额外检查；完整观测可展开查看。</p><details><summary>01　seg_building_damage_aerial(post_image_path)</summary><h4>实际参数</h4><pre>{
+<section id="method"><h2>02　参考流程与实际轨迹</h2><p>分割类别、窗口范围和权重必须一致。最大加权得分表明该预设规则下的优先格，不是经过现场核实的最优调度。</p><p class="flow">seg.building_damage_aerial → seg.building_destroyed_aerial → seg.tree_fallen_aerial → seg.water_aerial → ras.grid_windows → tool.loop → tool.reduce → tool.chart_data → vis.bar_chart</p><div class="table"><table><thead><tr><th>工具</th><th>工具内容（输入→输出）</th><th>本题关键参数与返回</th></tr></thead><tbody><tr><th><code>seg.building_damage_aerial</code></th><td>输入灾后航空影像（0.03 m），输出严重损毁建筑掩膜（255=目标；类别2=building_damage）。</td><td>灾后航空 <code>10912.png</code>→严重损毁建筑掩膜 <code>seg_building_damage_aerial_mask_ccd749.png</code>（类别<code>2</code>，值<code>255</code>）。</td></tr><tr><th><code>seg.building_destroyed_aerial</code></th><td>输入灾后航空影像（0.03 m），输出完全损毁建筑掩膜（255=目标；类别3=building_total_damage）。</td><td>同影像→完全损毁建筑掩膜 <code>seg_building_destroyed_aerial_mask_9c46b2.png</code>（类别<code>3</code>）。</td></tr><tr><th><code>seg.tree_fallen_aerial</code></th><td>输入灾后航空影像（0.03 m），输出倒树掩膜（255=目标；类别7=tree_fallen）。</td><td>同影像→倒树掩膜 <code>seg_tree_fallen_aerial_mask_38f925.png</code>（类别<code>7</code>）。</td></tr><tr><th><code>seg.water_aerial</code></th><td>输入灾后航空影像（0.03 m），输出水体掩膜（255=目标；类别11=water）。</td><td>同影像→水体掩膜 <code>seg_water_aerial_mask_3a39d2.png</code>（类别<code>11</code>）。</td></tr><tr><th><code>ras.grid_windows</code></th><td>把栅格切成n×n均匀网格并返回各格像素窗口；行列不整除时末行/末列扩展到影像边界。</td><td>n<code>4</code>→4×4=<code>16</code>格，影像<code>672×896</code>（基础格<code>168×224</code>px）。</td></tr><tr><th><code>tool.loop</code></th><td>对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</td><td>逐格(16)循环 ras.clip 裁窗、ras.area 计面积；曾报<code>missing x1/x2/y1/y2</code>与<code>$0.output_path</code>路径错误，修正后裁窗<code>168×224</code>px。</td></tr><tr><th><code>tool.chart_data</code></th><td>把记录列表/dict整理为图表键值数据（value_field/label_field），供vis.bar_chart/vis.line_chart使用。</td><td>16格按<code>score</code>降序整理，label<code>r{row}c{col}</code>、保留<code>4</code>位小数→首位<code>r2c3</code>=<code>7.8178</code>。</td></tr><tr><th><code>tool.reduce</code></th><td>对dict列表按数值字段取max/min/mean；返回best_value/best_index/best_item或mean_value。</td><td>对16格按<code>score</code>取max→best_value<code>7.8178</code>、best_index<code>11</code>（row<code>2</code>/col<code>3</code>）。</td></tr><tr><th><code>vis.bar_chart</code></th><td>由类别统计生成柱状图PNG；返回output_path。</td><td>16格得分柱状图（权重<code>0.4</code>完全损毁+<code>0.3</code>严重损毁+<code>0.2</code>倒树+<code>0.1</code>水）→<code>bar_chart_f8f63db4.png</code>。</td></tr></tbody></table></div><p>以下为实际调用，包括错误尝试、重试和额外检查；完整观测可展开查看。</p><details><summary>01　seg_building_damage_aerial(post_image_path)</summary><p class="muted">工具内容：输入灾后航空影像（0.03 m），输出严重损毁建筑掩膜（255=目标；类别2=building_damage）。</p><h4>实际参数</h4><pre>{
   &quot;post_image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/mayfield/images_png/10912.png&quot;
 }</pre><h4>实际返回</h4><pre>{
   &quot;mask_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10912__mayfield_small_patch_samples_executed__r005_task0/seg_building_damage_aerial_mask_ccd749.png&quot;,
@@ -21,7 +21,7 @@
     &quot;forward_ms&quot;: 1772.54
   },
   &quot;tool&quot;: &quot;seg.building_damage_aerial&quot;
-}</pre></details><details><summary>02　seg_building_destroyed_aerial(post_image_path)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>02　seg_building_destroyed_aerial(post_image_path)</summary><p class="muted">工具内容：输入灾后航空影像（0.03 m），输出完全损毁建筑掩膜（255=目标；类别3=building_total_damage）。</p><h4>实际参数</h4><pre>{
   &quot;post_image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/mayfield/images_png/10912.png&quot;
 }</pre><h4>实际返回</h4><pre>{
   &quot;mask_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10912__mayfield_small_patch_samples_executed__r005_task0/seg_building_destroyed_aerial_mask_9c46b2.png&quot;,
@@ -38,7 +38,7 @@
     &quot;forward_ms&quot;: 1828.2
   },
   &quot;tool&quot;: &quot;seg.building_destroyed_aerial&quot;
-}</pre></details><details><summary>03　seg_tree_fallen_aerial(post_image_path)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>03　seg_tree_fallen_aerial(post_image_path)</summary><p class="muted">工具内容：输入灾后航空影像（0.03 m），输出倒树掩膜（255=目标；类别7=tree_fallen）。</p><h4>实际参数</h4><pre>{
   &quot;post_image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/mayfield/images_png/10912.png&quot;
 }</pre><h4>实际返回</h4><pre>{
   &quot;mask_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10912__mayfield_small_patch_samples_executed__r005_task0/seg_tree_fallen_aerial_mask_38f925.png&quot;,
@@ -55,7 +55,7 @@
     &quot;forward_ms&quot;: 1819.5
   },
   &quot;tool&quot;: &quot;seg.tree_fallen_aerial&quot;
-}</pre></details><details><summary>04　seg_water_aerial(post_image_path)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>04　seg_water_aerial(post_image_path)</summary><p class="muted">工具内容：输入灾后航空影像（0.03 m），输出水体掩膜（255=目标；类别11=water）。</p><h4>实际参数</h4><pre>{
   &quot;post_image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/mayfield/images_png/10912.png&quot;
 }</pre><h4>实际返回</h4><pre>{
   &quot;mask_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/rescuenet_small_patch_10912__mayfield_small_patch_samples_executed__r005_task0/seg_water_aerial_mask_3a39d2.png&quot;,
@@ -72,7 +72,7 @@
     &quot;forward_ms&quot;: 1768.55
   },
   &quot;tool&quot;: &quot;seg.water_aerial&quot;
-}</pre></details><details><summary>05　ras_grid_windows(image_path, n)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>05　ras_grid_windows(image_path, n)</summary><p class="muted">工具内容：把栅格切成n×n均匀网格并返回各格像素窗口；行列不整除时末行/末列扩展到影像边界。</p><h4>实际参数</h4><pre>{
   &quot;image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/mayfield/images_png/10912.png&quot;,
   &quot;n&quot;: 4
 }</pre><h4>实际返回</h4><pre>{
@@ -185,7 +185,7 @@
   ],
   &quot;count&quot;: 16,
   &quot;note&quot;: &quot;Row-major; last row/col expanded to image boundary.&quot;
-}</pre></details><details><summary>06　tool_loop(calls, loop_over, bind, grid_n, return_all)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>06　tool_loop(calls, loop_over, bind, grid_n, return_all)</summary><p class="muted">工具内容：对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</p><h4>实际参数</h4><pre>{
   &quot;calls&quot;: [
     {
       &quot;tool&quot;: &quot;ras_clip&quot;,
@@ -457,7 +457,7 @@
     &quot;grid_n&quot;: 4
   },
   &quot;error&quot;: &quot;ras_clip() missing 4 required positional arguments: &#x27;x1&#x27;, &#x27;x2&#x27;, &#x27;y1&#x27;, and &#x27;y2&#x27;&quot;
-}</pre></details><details><summary>07　tool_loop(calls, bind, grid_n, loop_over, return_all)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>07　tool_loop(calls, bind, grid_n, loop_over, return_all)</summary><p class="muted">工具内容：对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</p><h4>实际参数</h4><pre>{
   &quot;calls&quot;: [
     {
       &quot;args&quot;: {
@@ -574,7 +574,7 @@
       }
     }
   ]
-}</pre></details><details><summary>08　tool_loop(calls, bind, grid_n, loop_over, return_all)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>08　tool_loop(calls, bind, grid_n, loop_over, return_all)</summary><p class="muted">工具内容：对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</p><h4>实际参数</h4><pre>{
   &quot;calls&quot;: [
     {
       &quot;args&quot;: {
@@ -665,7 +665,7 @@
       }
     }
   ]
-}</pre></details><details><summary>09　tool_loop(calls, bind, grid_n, loop_over, return_all)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>09　tool_loop(calls, bind, grid_n, loop_over, return_all)</summary><p class="muted">工具内容：对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</p><h4>实际参数</h4><pre>{
   &quot;calls&quot;: [
     {
       &quot;args&quot;: {
@@ -1412,7 +1412,7 @@
       }
     }
   ]
-}</pre></details><details><summary>10　tool_loop(calls, bind, grid_n, loop_over, return_all)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>10　tool_loop(calls, bind, grid_n, loop_over, return_all)</summary><p class="muted">工具内容：对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</p><h4>实际参数</h4><pre>{
   &quot;calls&quot;: [
     {
       &quot;args&quot;: {
@@ -2159,7 +2159,7 @@
       }
     }
   ]
-}</pre></details><details><summary>11　tool_loop(calls, bind, grid_n, loop_over, return_all)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>11　tool_loop(calls, bind, grid_n, loop_over, return_all)</summary><p class="muted">工具内容：对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</p><h4>实际参数</h4><pre>{
   &quot;calls&quot;: [
     {
       &quot;args&quot;: {
@@ -2906,7 +2906,7 @@
       }
     }
   ]
-}</pre></details><details><summary>12　tool_loop(calls, bind, grid_n, loop_over, return_all)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>12　tool_loop(calls, bind, grid_n, loop_over, return_all)</summary><p class="muted">工具内容：对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</p><h4>实际参数</h4><pre>{
   &quot;calls&quot;: [
     {
       &quot;args&quot;: {
@@ -3653,7 +3653,7 @@
       }
     }
   ]
-}</pre></details><details><summary>13　tool_loop(calls, bind, loop_over, return_all)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>13　tool_loop(calls, bind, loop_over, return_all)</summary><p class="muted">工具内容：对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</p><h4>实际参数</h4><pre>{
   &quot;calls&quot;: [
     {
       &quot;args&quot;: {
@@ -3964,7 +3964,7 @@
       }
     }
   ]
-}</pre></details><details><summary>14　tool_loop(calls, bind, loop_over, return_all)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>14　tool_loop(calls, bind, loop_over, return_all)</summary><p class="muted">工具内容：对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</p><h4>实际参数</h4><pre>{
   &quot;calls&quot;: [
     {
       &quot;args&quot;: {
@@ -4275,7 +4275,7 @@
       }
     }
   ]
-}</pre></details><details><summary>15　tool_loop(calls, bind, loop_over, return_all)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>15　tool_loop(calls, bind, loop_over, return_all)</summary><p class="muted">工具内容：对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</p><h4>实际参数</h4><pre>{
   &quot;calls&quot;: [
     {
       &quot;args&quot;: {
@@ -4586,7 +4586,7 @@
       }
     }
   ]
-}</pre></details><details><summary>16　tool_loop(calls, bind, loop_over, return_all)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>16　tool_loop(calls, bind, loop_over, return_all)</summary><p class="muted">工具内容：对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</p><h4>实际参数</h4><pre>{
   &quot;calls&quot;: [
     {
       &quot;args&quot;: {
@@ -4897,7 +4897,7 @@
       }
     }
   ]
-}</pre></details><details><summary>17　tool_chart_data(label_template, round_digits, sort_by, value_field, values)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>17　tool_chart_data(label_template, round_digits, sort_by, value_field, values)</summary><p class="muted">工具内容：把记录列表/dict整理为图表键值数据（value_field/label_field），供vis.bar_chart/vis.line_chart使用。</p><h4>实际参数</h4><pre>{
   &quot;label_template&quot;: &quot;r{row_idx}c{col_idx}&quot;,
   &quot;round_digits&quot;: 4,
   &quot;sort_by&quot;: &quot;score&quot;,
@@ -5107,7 +5107,7 @@
   &quot;value_field&quot;: &quot;score&quot;,
   &quot;sort_by&quot;: &quot;score&quot;,
   &quot;descending&quot;: true
-}</pre></details><details><summary>18　tool_reduce(field, mode, values)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>18　tool_reduce(field, mode, values)</summary><p class="muted">工具内容：对dict列表按数值字段取max/min/mean；返回best_value/best_index/best_item或mean_value。</p><h4>实际参数</h4><pre>{
   &quot;field&quot;: &quot;score&quot;,
   &quot;mode&quot;: &quot;max&quot;,
   &quot;values&quot;: [
@@ -5204,7 +5204,7 @@
   },
   &quot;row_idx&quot;: 2,
   &quot;col_idx&quot;: 3
-}</pre></details><details><summary>19　vis_bar_chart(data, title)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>19　vis_bar_chart(data, title)</summary><p class="muted">工具内容：由类别统计生成柱状图PNG；返回output_path。</p><h4>实际参数</h4><pre>{
   &quot;data&quot;: {
     &quot;r2c3&quot;: 7.8178,
     &quot;r3c1&quot;: 7.815,

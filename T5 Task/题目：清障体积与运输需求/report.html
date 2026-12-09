@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>清障体积与运输需求 · T5 实跑报告</title>
+<style>:root{--paper:#f7fafc;--ink:#172c40;--muted:#647789;--green:#087f67;--gold:#e4a527;--red:#bb455d;--line:rgba(23,44,64,.13)}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:26px}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;font-size:15px;line-height:1.8}a{color:var(--green);text-underline-offset:4px}img{max-width:100%;height:auto;display:block}pre,code,.mono{font-family:"Cascadia Code",Consolas,monospace}code{font-size:.9em;overflow-wrap:anywhere}pre{margin:12px 0;padding:16px;background:#edf2f6;overflow:auto;font-size:12px;line-height:1.7;border-radius:6px;max-height:480px;white-space:pre-wrap;overflow-wrap:anywhere}h1,h2,h3,p{margin-top:0}h1,h2{font-family:Georgia,"Noto Serif CJK SC","Songti SC",serif}h1{font-size:clamp(30px,3.2vw,44px);font-weight:650;line-height:1.3;letter-spacing:-.02em;margin-bottom:16px}h2{font-size:27px;line-height:1.45;margin-bottom:16px}h3{font-size:17px;margin-bottom:10px}p{margin-bottom:13px}.subtle,.muted{color:var(--muted)}.eyebrow{font:12px/1.5 Consolas,monospace;letter-spacing:.08em;color:var(--muted);margin-bottom:14px;overflow-wrap:anywhere}.shell{display:grid;grid-template-columns:210px minmax(0,1fr);max-width:1550px;margin:auto}.sidebar{padding:36px 24px;border-right:1px solid var(--line)}.side-inner{position:sticky;top:30px}.brand{font-family:Georgia,serif;font-size:32px;letter-spacing:.06em;line-height:1}.brand span{font:12px/1.5 system-ui;color:var(--muted);display:block;margin:10px 0 26px}.toc a{display:block;text-decoration:none;color:var(--muted);font-size:13px;padding:8px 0}.toc a:hover{color:var(--green)}.toc b{font:11px Consolas,monospace;margin-right:8px;color:var(--green)}.side-note{font-size:11px;color:var(--muted);margin-top:32px;line-height:1.8}.main{padding:44px clamp(22px,4vw,62px) 60px;min-width:0}.intro{max-width:920px;margin-bottom:24px}.status{display:inline-block;padding:6px 14px;border-radius:6px;font-size:13px;font-weight:600;margin-top:6px}.status.ok{background:#e2eeea;color:var(--green)}.status.warn{background:#faf3df;color:#9a6b0f}.status.bad{background:#f6e3e8;color:var(--red)}.result-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-block:1px solid var(--line);padding:20px 0;margin:24px 0}.metric small{color:var(--muted);font-size:12px}.metric strong{display:block;font:600 30px/1.4 Consolas,monospace}.metric strong em{font-size:15px;font-style:normal;color:var(--muted)}.metric em{display:block;font-size:12px;color:var(--muted);font-style:normal}.section{border-top:1px solid var(--line);padding-top:26px;margin-top:42px}.section-number{font:12px/1.5 Consolas,monospace;letter-spacing:.1em;color:var(--green);margin-bottom:10px}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:28px}.fact-list{display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px 14px;font-size:13px;margin:0}.fact-list dt{color:var(--muted)}.fact-list dd{margin:0;overflow-wrap:anywhere}.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));border:1px solid var(--line);border-radius:8px;background:white;margin:18px 0;overflow:hidden}.flow-item{padding:14px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.flow-item .order{font:11px Consolas,monospace;color:var(--green);letter-spacing:.06em}.flow-item strong{display:block;font-size:14px;margin:4px 0}.flow-item small{color:var(--muted);font-size:12px;display:block;overflow-wrap:anywhere}.table-scroll{overflow:auto;margin:16px 0}table{border-collapse:collapse;width:100%;background:white;font-size:13px}td,th{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:11px;overflow-wrap:anywhere}thead th{background:#edf3f6;white-space:nowrap}tbody th{background:#f6f9fa;font-weight:600;white-space:nowrap}.pass{color:var(--green);font-weight:600}.fail{color:var(--red);font-weight:600}.warn{color:#9a6b0f;font-weight:600}.finding{border-left:4px solid var(--gold);background:#faf3df;padding:14px 18px;border-radius:0 6px 6px 0;margin:16px 0}.note{border-left:3px solid var(--gold);padding:12px 16px;background:#faf3df;margin:16px 0;font-size:13px}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:16px;margin:18px 0}.gallery figure{margin:0}.gallery img{border:1px solid var(--line);border-radius:6px;background:white}.gallery figcaption{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.6}.gallery figure.wide{grid-column:1/-1}.pair-images{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}.pair-images figure{margin:0}.pair-images img{border:1px solid var(--line);border-radius:6px}.pair-images figcaption{font-size:12px;color:var(--muted);margin-top:6px}.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:10px;margin:16px 0}.files a{display:block;background:white;border:1px solid var(--line);border-radius:6px;padding:10px 12px;text-decoration:none}.files a strong{display:block;color:var(--green);font-size:13px}.files a span{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.download-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0;font-size:13px}.caption{font-size:12px;color:var(--muted)}details{padding:9px 0;border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:600;font-size:14px}details details{margin-left:14px}footer{font-size:13px;color:var(--muted);margin-top:44px;border-top:1px solid var(--line);padding-top:18px}@media(max-width:1150px){.shell{grid-template-columns:175px minmax(0,1fr)}}@media(max-width:850px){.shell{display:block}.sidebar{border-right:0;border-bottom:1px solid var(--line);padding:20px 22px}.side-inner{position:static}.toc{display:flex;flex-wrap:wrap;gap:2px 15px}.side-note{display:none}.two-col{grid-template-columns:1fr}.result-strip{gap:14px}.metric strong{font-size:23px}}@media(max-width:600px){.main{padding:26px 16px 40px}.result-strip{grid-template-columns:1fr 1fr}.pair-images{grid-template-columns:1fr}h2{font-size:23px}}</style></head>
+<body><div class="shell">
+<aside class="sidebar"><div class="side-inner"><div class="brand">DORA<span>T5 多模态报告 · 实跑报告</span></div>
+<nav class="toc" aria-label="报告目录"><a href="#result"><b>结果</b> 答案与交付</a><a href="#task"><b>01</b> 题目与输入</a><a href="#pipeline"><b>02</b> 工具执行过程</a><a href="#viz"><b>03</b> 可视化中间过程</a><a href="#audit"><b>04</b> 独立复核与交付</a><a href="#reading"><b>05</b> 结果解读</a><a href="#evaluation"><b>06</b> 评分怎样理解</a><a href="#files"><b>07</b> 文件与复现</a></nav>
+<p class="side-note">lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0<br><br>模型：DeepSeek V4.1 Flash Max · IF<br>摘要：同一DeepSeek · 结构化证据文本<br><br>本页在本地打开即可使用，图片均指向本轮附件。</p></div></aside>
+<main class="main">
+<header class="intro" id="result"><div class="eyebrow">lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0</div><h1>清障体积与运输需求</h1><p>新增熔岩前三大斑块、最大斑块体积及12立方米卡车趟次。本次运行 10 次调用、10 种工具，用时 127.8 秒；已提交结构化答案，官方答案分 1.000。</p><div class="status ok">已提交结构化答案</div></header>
+<div class="result-strip"><div class="metric"><small>官方单题答案分</small><strong>1.000 <em>/ 1</em></strong><em>4 个计分字段取平均</em></div><div class="metric"><small>工具调用</small><strong>10 <em>次</em></strong><em>10 种工具</em></div><div class="metric"><small>运行用时</small><strong>127.8 <em>s</em></strong><em>已提交结构化答案</em></div></div>
+<section class="section" id="task"><div class="section-number">01 / 题目与输入</div><h2>这道题要求做什么</h2>
+<div class="two-col"><div><p lang="en">Create a lava-clearing hotspot briefing for this volcanic-impact scene. Chart the three largest lava lobes (i.e., newly formed volcanic lava detected by comparing pre- and post-disaster imagery), estimate the clearance volume of the largest lobe assuming 1.5 meters average depth, convert that to 12-cubic-meter truck trips, summarize the evidence, and render a one-page report.</p><p>新增熔岩前三大斑块、最大斑块体积及12立方米卡车趟次。</p></div>
+<dl class="fact-list"><dt>题目ID</dt><dd><code>lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0</code></dd><dt>题型</dt><dd>清障体积与运输需求（T5 多模态报告综合）</dd><dt>运行模式</dt><dd>IF · DeepSeek V4.1 Flash Max · 单worker串行</dd><dt>像素尺度</dt><dd><code>0.8 m/px</code>（取自实际调用参数）</dd><dt>预期工具链</dt><dd>10 个工具（含可选可视化/摘要）</dd><dt>输入文件</dt><dd>lower_puna_volcano_00000068_post.png<br>lower_puna_volcano_00000068_pre.png</dd></dl></div>
+<div class="pair-images"><figure><a href="visualizations/lower_puna_volcano_00000068_post.png"><img loading="lazy" src="visualizations/lower_puna_volcano_00000068_post.png" alt="lower_puna_volcano_00000068_post.png"></a><figcaption>输入：lower_puna_volcano_00000068_post.png</figcaption></figure><figure><a href="visualizations/lower_puna_volcano_00000068_pre.png"><img loading="lazy" src="visualizations/lower_puna_volcano_00000068_pre.png" alt="lower_puna_volcano_00000068_pre.png"></a><figcaption>输入：lower_puna_volcano_00000068_pre.png</figcaption></figure></div>
+<details><summary>预期工具链与题目元数据</summary><pre>[
+  &quot;seg.lava&quot;,
+  &quot;vis.damage_map&quot;,
+  &quot;ras.vectorize&quot;,
+  &quot;vec.max_polygon&quot;,
+  &quot;tool.chart_data&quot;,
+  &quot;vis.bar_chart&quot;,
+  &quot;calc.volume&quot;,
+  &quot;logi.truck_trips&quot;,
+  &quot;model.summarize&quot;,
+  &quot;vis.report_page&quot;
+]</pre><p class="subtle">预期工具链来自题目构造器，实际调用以轨迹为准；ignore 字段不计分。</p></details></section>
+<section class="section" id="pipeline"><div class="section-number">02 / 工具执行过程</div><h2>模型实际调用了哪些工具，各做了什么</h2>
+<p class="method">IF 模式给出工具名称与顺序，模型自行绑定路径、类别与数值参数。本次运行用时 <strong>127.8 秒</strong>，共 <strong>10 次调用、10 种工具</strong>。下表先说明每种工具的内容（输入→输出），再给出本题关键参数与结果；逐调用完整参数与返回可展开。</p>
+<div class="flow"><div class="flow-item"><span class="order">1 / PERCEIVE</span><strong>熔岩分割</strong><small>1次 · seg_lava_mask_57f335.png</small></div><div class="flow-item"><span class="order">2 / VISUALIZE</span><strong>损毁评估地图</strong><small>1次 · damage_map_bc48dd29.png</small></div><div class="flow-item"><span class="order">3 / VECTORIZE</span><strong>掩膜矢量化</strong><small>1次 · count=3 · seg_lava_mask_57f335_class_255_e309b9.geojson</small></div><div class="flow-item"><span class="order">4 / SPATIAL</span><strong>最大多边形提取</strong><small>1次 · max_area_m2=34128.64 · seg_lava_mask_57f335_class_255_e309b9</small></div><div class="flow-item"><span class="order">5 / EVIDENCE</span><strong>图表数据整理</strong><small>1次 · source_count=3 · kept_count=3</small></div><div class="flow-item"><span class="order">6 / MEASURE</span><strong>体积计算</strong><small>1次 · area_m2=34128.64 · volume_m3=51192.96</small></div><div class="flow-item"><span class="order">7 / MEASURE</span><strong>运输趟次</strong><small>1次 · volume_m3=51192.96 · trips_required=4267</small></div><div class="flow-item"><span class="order">8 / VISUALIZE</span><strong>柱状图</strong><small>1次 · bar_chart_3b990a53.png</small></div><div class="flow-item"><span class="order">9 / SUMMARIZE</span><strong>LLM摘要</strong><small>1次 · summary=The supplied artifacts identify a damage/hazard ma ·</small></div><div class="flow-item"><span class="order">10 / REPORT</span><strong>一页式报告页</strong><small>1次 · report_page_a9a1ff8d.png</small></div></div>
+<div class="table-scroll"><table><thead><tr><th>工具</th><th>工具内容（输入→输出）</th><th>本题关键参数与结果</th></tr></thead><tbody><tr><th><code>seg.lava</code></th><td>输入灾前/灾后光学影像，输出二值熔岩掩膜（0=非熔岩、255=灾后再新增熔岩）；标称分辨率0.8 m。</td><td>pre_image_path=lower_puna_volcano_00000068_pre.png, post_image_path=lower_puna_volcano_00000068_post.png → seg_lava_mask_57f335.png</td></tr><tr><th><code>vis.damage_map</code></th><td>生成标准损毁评估地图（底图+损毁掩膜叠加+图例）；返回output_path。</td><td>base_image_path=lower_puna_volcano_00000068_post.png, overlay_mask_path=seg_lava_mask_57f335.png, title=&quot;Lava Inundation Map - Lower Puna, Hawaii&quot;, pixel_size_m=0.8 → damage_map_bc48dd29.png</td></tr><tr><th><code>ras.vectorize</code></th><td>把栅格掩膜的指定类别转为矢量多边形GeoJSON；给pixel_size_m时按像素尺度计算每要素area_m2。</td><td>mask_path=seg_lava_mask_57f335.png, classes={…}, pixel_size_m=0.8 → count=3 · seg_lava_mask_57f335_class_255_e309b9.geojson</td></tr><tr><th><code>vec.max_polygon</code></th><td>按面积返回前topk个最大多边形；返回max_area_m2、max_pixel_count与筛选后矢量。</td><td>vector_path=seg_lava_mask_57f335_class_255_e309b9.geojson, pixel_size_m=0.8, topk=3 → max_area_m2=34128.64 · seg_lava_mask_57f335_class_255_e309b9.geojson</td></tr><tr><th><code>tool.chart_data</code></th><td>把记录列表/dict整理为图表键值数据（value_field/label_field），供vis.bar_chart/vis.line_chart使用。</td><td>values={…}, value_field=&quot;area_m2&quot;, label_template=&quot;Lobe {id}&quot;, sort_by=&quot;area_m2&quot; → source_count=3 · kept_count=3</td></tr><tr><th><code>calc.volume</code></th><td>体积=面积×深度（area_m2×depth_m→volume_m3）。</td><td>area_m2=34128.64, depth_m=1.5 → area_m2=34128.64 · volume_m3=51192.96</td></tr><tr><th><code>logi.truck_trips</code></th><td>运输趟数=ceil(体积/每车容量)；返回trips_required；是趟次不是车辆数。</td><td>volume_m3=51192.96, capacity_m3=12 → volume_m3=51192.96 · trips_required=4267</td></tr><tr><th><code>vis.bar_chart</code></th><td>由类别统计生成柱状图PNG；返回output_path。</td><td>data={…}, title=&quot;Top 3 Lava Lobes by Area (m²) - Lower Puna, Hawaii&quot; → bar_chart_3b990a53.png</td></tr><tr><th><code>model.summarize</code></th><td>调用LLM基于任务问题与工具轨迹生成灾情摘要；本实验仅传入结构化证据文本，不直接读取图像像素。</td><td>task_question=&quot;Create a lava-clearing hotspot briefing …&quot;, trajectory={…}, image_paths={…}, final_answer_template={…} → summary=The supplied artifacts identify a damage/hazard ma · confidence=low</td></tr><tr><th><code>vis.report_page</code></th><td>把地图、图表、摘要与统计合成一页式灾情报告图；返回output_path。</td><td>chart_image_path=bar_chart_3b990a53.png, key_statistics={…}, map_image_path=damage_map_bc48dd29.png, summary_text=&quot;LAVA-CLEARING HOTSPOT BRIEFING — Lower P…&quot; → report_page_a9a1ff8d.png</td></tr></tbody></table></div>
+
+<details><summary>01　seg_lava(pre_image_path, post_image_path)</summary><p class="muted">工具内容：输入灾前/灾后光学影像，输出二值熔岩掩膜（0=非熔岩、255=灾后再新增熔岩）；标称分辨率0.8 m。</p><h4>实际参数</h4><pre>{
+  &quot;pre_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/pre/lower_puna_volcano_00000068_pre.png&quot;,
+  &quot;post_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/post/lower_puna_volcano_00000068_post.png&quot;
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;seg.lava&quot;,
+  &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0/seg_lava_mask_57f335.png&quot;,
+  &quot;classes&quot;: {
+    &quot;0&quot;: &quot;non-lava&quot;,
+    &quot;255&quot;: &quot;lava&quot;
+  },
+  &quot;_meta&quot;: {
+    &quot;question_id&quot;: &quot;lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0&quot;,
+    &quot;worker_id&quot;: 0,
+    &quot;pid&quot;: 14508,
+    &quot;gpu_slot&quot;: 0,
+    &quot;lock_wait_ms&quot;: 0,
+    &quot;forward_ms&quot;: 3195.26
+  }
+}</pre></details><details><summary>02　vis_damage_map(base_image_path, overlay_mask_path, title, pixel_size_m, class_labels, alpha)</summary><p class="muted">工具内容：生成标准损毁评估地图（底图+损毁掩膜叠加+图例）；返回output_path。</p><h4>实际参数</h4><pre>{
+  &quot;base_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/xbd_agent_benchv1/post/lower_puna_volcano_00000068_post.png&quot;,
+  &quot;overlay_mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0/seg_lava_mask_57f335.png&quot;,
+  &quot;title&quot;: &quot;Lava Inundation Map - Lower Puna, Hawaii&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;class_labels&quot;: {
+    &quot;0&quot;: &quot;non-lava&quot;,
+    &quot;255&quot;: &quot;lava&quot;
+  },
+  &quot;alpha&quot;: 0.45
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vis.damage_map&quot;,
+  &quot;output_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0/damage_map_bc48dd29.png&quot;,
+  &quot;title&quot;: &quot;Lava Inundation Map - Lower Puna, Hawaii&quot;,
+  &quot;has_legend&quot;: true,
+  &quot;legend_alpha&quot;: 0.45,
+  &quot;point_marker_count&quot;: 0,
+  &quot;point_marker_labels&quot;: [],
+  &quot;north_arrow&quot;: true,
+  &quot;scale_bar&quot;: true,
+  &quot;layers&quot;: [
+    &quot;base_image&quot;,
+    &quot;overlay_mask&quot;
+  ]
+}</pre></details><details><summary>03　ras_vectorize(mask_path, classes, pixel_size_m)</summary><p class="muted">工具内容：把栅格掩膜的指定类别转为矢量多边形GeoJSON；给pixel_size_m时按像素尺度计算每要素area_m2。</p><h4>实际参数</h4><pre>{
+  &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0/seg_lava_mask_57f335.png&quot;,
+  &quot;classes&quot;: [
+    255
+  ],
+  &quot;pixel_size_m&quot;: 0.8
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.vectorize&quot;,
+  &quot;vector_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0/seg_lava_mask_57f335_class_255_e309b9.geojson&quot;,
+  &quot;count&quot;: 3,
+  &quot;total_pixels&quot;: 55248,
+  &quot;total_area_m2&quot;: 35358.72
+}</pre></details><details><summary>04　vec_max_polygon(vector_path, pixel_size_m, topk)</summary><p class="muted">工具内容：按面积返回前topk个最大多边形；返回max_area_m2、max_pixel_count与筛选后矢量。</p><h4>实际参数</h4><pre>{
+  &quot;vector_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0/seg_lava_mask_57f335_class_255_e309b9.geojson&quot;,
+  &quot;pixel_size_m&quot;: 0.8,
+  &quot;topk&quot;: 3
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.max_polygon&quot;,
+  &quot;max_area_m2&quot;: 34128.64,
+  &quot;max_pixel_count&quot;: 53326,
+  &quot;topk_polygons&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;class&quot;: 255,
+      &quot;pixel_count&quot;: 53326,
+      &quot;area_m2&quot;: 34128.64
+    },
+    {
+      &quot;id&quot;: 3,
+      &quot;class&quot;: 255,
+      &quot;pixel_count&quot;: 1578,
+      &quot;area_m2&quot;: 1009.92
+    },
+    {
+      &quot;id&quot;: 2,
+      &quot;class&quot;: 255,
+      &quot;pixel_count&quot;: 344,
+      &quot;area_m2&quot;: 220.16
+    }
+  ],
+  &quot;total_polygons&quot;: 3,
+  &quot;vector_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0/seg_lava_mask_57f335_class_255_e309b9.geojson&quot;
+}</pre></details><details><summary>05　tool_chart_data(values, value_field, label_template, sort_by, descending, round_digits)</summary><p class="muted">工具内容：把记录列表/dict整理为图表键值数据（value_field/label_field），供vis.bar_chart/vis.line_chart使用。</p><h4>实际参数</h4><pre>{
+  &quot;values&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;class&quot;: 255,
+      &quot;pixel_count&quot;: 53326,
+      &quot;area_m2&quot;: 34128.64
+    },
+    {
+      &quot;id&quot;: 3,
+      &quot;class&quot;: 255,
+      &quot;pixel_count&quot;: 1578,
+      &quot;area_m2&quot;: 1009.92
+    },
+    {
+      &quot;id&quot;: 2,
+      &quot;class&quot;: 255,
+      &quot;pixel_count&quot;: 344,
+      &quot;area_m2&quot;: 220.16
+    }
+  ],
+  &quot;value_field&quot;: &quot;area_m2&quot;,
+  &quot;label_template&quot;: &quot;Lobe {id}&quot;,
+  &quot;sort_by&quot;: &quot;area_m2&quot;,
+  &quot;descending&quot;: true,
+  &quot;round_digits&quot;: 2
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;tool.chart_data&quot;,
+  &quot;data&quot;: {
+    &quot;Lobe 1&quot;: 34128.64,
+    &quot;Lobe 3&quot;: 1009.92,
+    &quot;Lobe 2&quot;: 220.16
+  },
+  &quot;records&quot;: [
+    {
+      &quot;rank&quot;: 1,
+      &quot;label&quot;: &quot;Lobe 1&quot;,
+      &quot;value&quot;: 34128.64,
+      &quot;source_index&quot;: 0
+    },
+    {
+      &quot;rank&quot;: 2,
+      &quot;label&quot;: &quot;Lobe 3&quot;,
+      &quot;value&quot;: 1009.92,
+      &quot;source_index&quot;: 1
+    },
+    {
+      &quot;rank&quot;: 3,
+      &quot;label&quot;: &quot;Lobe 2&quot;,
+      &quot;value&quot;: 220.16,
+      &quot;source_index&quot;: 2
+    }
+  ],
+  &quot;source_count&quot;: 3,
+  &quot;kept_count&quot;: 3,
+  &quot;value_field&quot;: &quot;area_m2&quot;,
+  &quot;sort_by&quot;: &quot;area_m2&quot;,
+  &quot;descending&quot;: true
+}</pre></details><details><summary>06　calc_volume(area_m2, depth_m)</summary><p class="muted">工具内容：体积=面积×深度（area_m2×depth_m→volume_m3）。</p><h4>实际参数</h4><pre>{
+  &quot;area_m2&quot;: 34128.64,
+  &quot;depth_m&quot;: 1.5
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;calc.volume&quot;,
+  &quot;volume_m3&quot;: 51192.96,
+  &quot;area_m2&quot;: 34128.64,
+  &quot;depth_m&quot;: 1.5
+}</pre></details><details><summary>07　logi_truck_trips(volume_m3, capacity_m3)</summary><p class="muted">工具内容：运输趟数=ceil(体积/每车容量)；返回trips_required；是趟次不是车辆数。</p><h4>实际参数</h4><pre>{
+  &quot;volume_m3&quot;: 51192.96,
+  &quot;capacity_m3&quot;: 12
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;logi.truck_trips&quot;,
+  &quot;trips_required&quot;: 4267,
+  &quot;volume_m3&quot;: 51192.96,
+  &quot;capacity_m3&quot;: 12
+}</pre></details><details><summary>08　vis_bar_chart(data, title)</summary><p class="muted">工具内容：由类别统计生成柱状图PNG；返回output_path。</p><h4>实际参数</h4><pre>{
+  &quot;data&quot;: {
+    &quot;Lobe 1&quot;: 34128.64,
+    &quot;Lobe 3&quot;: 1009.92,
+    &quot;Lobe 2&quot;: 220.16
+  },
+  &quot;title&quot;: &quot;Top 3 Lava Lobes by Area (m²) - Lower Puna, Hawaii&quot;
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vis.bar_chart&quot;,
+  &quot;output_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0/bar_chart_3b990a53.png&quot;,
+  &quot;chart_type&quot;: &quot;bar&quot;,
+  &quot;statistics&quot;: {
+    &quot;Lobe 1&quot;: 34128.64,
+    &quot;Lobe 3&quot;: 1009.92,
+    &quot;Lobe 2&quot;: 220.16
+  },
+  &quot;title&quot;: &quot;Top 3 Lava Lobes by Area (m²) - Lower Puna, Hawaii&quot;
+}</pre></details><details><summary>09　model_summarize(task_question, trajectory, image_paths, final_answer_template)</summary><p class="muted">工具内容：调用LLM基于任务问题与工具轨迹生成灾情摘要；本实验仅传入结构化证据文本，不直接读取图像像素。</p><h4>实际参数</h4><pre>{
+  &quot;task_question&quot;: &quot;Create a lava-clearing hotspot briefing for the Lower Puna, Hawaii volcanic-impact scene: chart the three largest lava lobes, estimate clearance volume of the largest lobe at 1.5 m average depth, convert to 12 m³ truck trips, and summarize the evidence.&quot;,
+  &quot;trajectory&quot;: [
+    {
+      &quot;step&quot;: &quot;seg_lava&quot;,
+      &quot;tool&quot;: &quot;seg_lava&quot;,
+      &quot;observation&quot;: &quot;Lava segmented from pre/post optical imagery (0.8 m resolution); classes: 0=non-lava, 255=lava; mask saved to seg_lava_mask_57f335.png&quot;
+    },
+    {
+      &quot;step&quot;: &quot;vis_damage_map&quot;,
+      &quot;tool&quot;: &quot;vis_damage_map&quot;,
+      &quot;observation&quot;: &quot;Lava inundation overlay map rendered on post-disaster image with legend, north arrow, and scale bar&quot;
+    },
+    {
+      &quot;step&quot;: &quot;ras_vectorize&quot;,
+      &quot;tool&quot;: &quot;ras_vectorize&quot;,
+      &quot;observation&quot;: &quot;Vectorized class 255: 3 polygons, total_pixels=55248, total_area_m2=35358.72&quot;
+    },
+    {
+      &quot;step&quot;: &quot;vec_max_polygon&quot;,
+      &quot;tool&quot;: &quot;vec_max_polygon&quot;,
+      &quot;observation&quot;: &quot;Top-3 lobes by area: Lobe 1 = 34128.64 m² (53326 px), Lobe 3 = 1009.92 m² (1578 px), Lobe 2 = 220.16 m² (344 px); max_area_m2 = 34128.64&quot;
+    },
+    {
+      &quot;step&quot;: &quot;calc_volume&quot;,
+      &quot;tool&quot;: &quot;calc_volume&quot;,
+      &quot;observation&quot;: &quot;Largest lobe 34128.64 m² × 1.5 m depth = 51192.96 m³ clearance volume&quot;
+    },
+    {
+      &quot;step&quot;: &quot;logi_truck_trips&quot;,
+      &quot;tool&quot;: &quot;logi_truck_trips&quot;,
+      &quot;observation&quot;: &quot;51192.96 m³ ÷ 12 m³ per truck = 4267 trips (ceil)&quot;
+    }
+  ],
+  &quot;image_paths&quot;: [
+    &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0/damage_map_bc48dd29.png&quot;,
+    &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0/bar_chart_3b990a53.png&quot;
+  ],
+  &quot;final_answer_template&quot;: {
+    &quot;largest_lava_lobe_m2&quot;: &quot;float&quot;,
+    &quot;estimated_clearance_volume_m3&quot;: &quot;float&quot;,
+    &quot;truck_trips_required&quot;: &quot;integer&quot;,
+    &quot;lava_hotspot_count&quot;: &quot;integer&quot;
+  }
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;summary&quot;: &quot;The supplied artifacts identify a damage/hazard map and a bar chart, but no pixel content, legends, axes, vector polygons, or computed statistics were provided; only the six-step processing trajectory…（截断展示）&quot;,
+  &quot;image_observations&quot;: [
+    &quot;Damage/hazard map reference is provided, but no legend, scale, pixel values, or hotspot classes were supplied.&quot;,
+    &quot;Bar-chart reference is provided, but no axes, labels, lobe areas, or hotspot counts were supplied.&quot;,
+    &quot;No raw pre/post scenes or derived vector polygons are attached, so visible built- and natural-environment impact patterns cannot be independently described.&quot;
+  ],
+  &quot;key_findings&quot;: [
+    &quot;Lava-hotspot count is unavailable, and the three largest lobes cannot be charted from the supplied evidence.&quot;,
+    &quot;Largest-lobe clearance volume and the 12 m³ truck-trip requirement are not computable without the largest polygon area.&quot;,
+    &quot;The tool trajectory confirms the intended workflow: lava segmentation, damage-map visualization, vectorization, largest-polygon extraction, volume estimation, then truck-trip logistics.&quot;,
+    &quot;Assumed planning parameters for the missing calculation are 1.5 m average lava depth and 12 m³ per truck trip.&quot;
+  ],
+  &quot;statistics&quot;: {
+    &quot;largest_lava_lobe_m2&quot;: null,
+    &quot;estimated_clearance_volume_m3&quot;: null,
+    &quot;truck_trips_required&quot;: null,
+    &quot;lava_hotspot_count&quot;: null,
+    &quot;assumed_average_lava_depth_m&quot;: 1.5,
+    &quot;truck_capacity_m3&quot;: 12
+  },
+  &quot;recommendations&quot;: [
+    &quot;Rerun the lava segmentation and vectorization, then export polygon areas ranked in descending order, including the largest lobe area in square metres.&quot;,
+    &quot;Compute clearance volume as largest_lobe_area_m2 × 1.5 and truck trips as ceil(volume / 12), then validate against the damage map and bar-chart legends before tasking trucks.&quot;,
+    &quot;Supply pixel data or georeferenced layers if hotspot mapping and built/natural-environment impact assessment are required.&quot;
+  ],
+  &quot;confidence&quot;: &quot;low&quot;,
+  &quot;tool&quot;: &quot;model.summarize&quot;,
+  &quot;model&quot;: &quot;deepseek-v4.1-flash&quot;,
+  &quot;image_input_count&quot;: 0,
+  &quot;image_source_count&quot;: 2,
+  &quot;summary_input_mode&quot;: &quot;structured_tool_evidence_text&quot;,
+  &quot;runtime_adapter&quot;: &quot;external_deepseek_t5_20261209&quot;
+}</pre></details><details><summary>10　vis_report_page(chart_image_path, key_statistics, map_image_path, summary_text, title)</summary><p class="muted">工具内容：把地图、图表、摘要与统计合成一页式灾情报告图；返回output_path。</p><h4>实际参数</h4><pre>{
+  &quot;chart_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0/bar_chart_3b990a53.png&quot;,
+  &quot;key_statistics&quot;: {
+    &quot;total_lava_area_m2&quot;: 35358.72,
+    &quot;lava_hotspot_count&quot;: 3,
+    &quot;largest_lava_lobe_m2&quot;: 34128.64,
+    &quot;second_lobe_m2&quot;: 1009.92,
+    &quot;third_lobe_m2&quot;: 220.16,
+    &quot;assumed_average_depth_m&quot;: 1.5,
+    &quot;estimated_clearance_volume_m3&quot;: 51192.96,
+    &quot;truck_capacity_m3&quot;: 12,
+    &quot;truck_trips_required&quot;: 4267
+  },
+  &quot;map_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0/damage_map_bc48dd29.png&quot;,
+  &quot;summary_text&quot;: &quot;LAVA-CLEARING HOTSPOT BRIEFING — Lower Puna, Hawaii (19.47°N, 154.89°W). Comparison of pre- and post-eruption optical imagery (0.8 m resolution) detected 3 newly formed lava lobes covering 35,358.72 m…（截断展示）&quot;,
+  &quot;title&quot;: &quot;Lava-Clearing Hotspot Briefing - Lower Puna, Hawaii&quot;
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vis.report_page&quot;,
+  &quot;output_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0/report_page_a9a1ff8d.png&quot;,
+  &quot;title&quot;: &quot;Lava-Clearing Hotspot Briefing - Lower Puna, Hawaii&quot;,
+  &quot;components&quot;: {
+    &quot;map&quot;: true,
+    &quot;chart&quot;: true,
+    &quot;summary_text&quot;: true,
+    &quot;key_statistics&quot;: true
+  }
+}</pre></details>
+<p class="caption">参数与返回为截断展示，完整记录见 report_data.json；每次调用均注明工具内容。</p>
+</section>
+<section class="section" id="viz"><div class="section-number">03 / 可视化中间过程</div><h2>从掩膜到报告页，每一步的图像证据</h2>
+<p>以下按实际调用顺序展示本轮生成的图像产物：感知掩膜 → 叠加/损毁图 → 图表 → 一页式报告页。每张图注明产生它的调用序号与工具；附件以 SHA256 核对复制自本轮 agent_run，不借用参考轨迹历史图像。逐调用快照。</p>
+<div class="gallery"><figure><a href="attachments/c741769eff_seg_lava_mask_57f335.png"><img loading="lazy" src="attachments/c741769eff_seg_lava_mask_57f335.png" alt="c741769eff_seg_lava_mask_57f335.png"></a><figcaption>第1次调用 · <code>seg.lava</code> · 熔岩分割输出掩膜（0=non-lava、255=lava）<br><span class="mono">c741769eff_seg_lava_mask_57f335.png</span></figcaption></figure><figure><a href="attachments/711abae769_damage_map_bc48dd29.png"><img loading="lazy" src="attachments/711abae769_damage_map_bc48dd29.png" alt="711abae769_damage_map_bc48dd29.png"></a><figcaption>第2次调用 · <code>vis.damage_map</code> · 损毁评估地图： 叠加于 lower_puna_volcano_00000068_post.png<br><span class="mono">711abae769_damage_map_bc48dd29.png</span></figcaption></figure><figure><a href="attachments/2fee51ce09_bar_chart_3b990a53.png"><img loading="lazy" src="attachments/2fee51ce09_bar_chart_3b990a53.png" alt="2fee51ce09_bar_chart_3b990a53.png"></a><figcaption>第8次调用 · <code>vis.bar_chart</code> · 柱状图：类别统计对比<br><span class="mono">2fee51ce09_bar_chart_3b990a53.png</span></figcaption></figure><figure class="wide"><a href="attachments/0836c2d818_report_page_a9a1ff8d.png"><img loading="lazy" src="attachments/0836c2d818_report_page_a9a1ff8d.png" alt="0836c2d818_report_page_a9a1ff8d.png"></a><figcaption>第10次调用 · <code>vis.report_page</code> · 一页式报告页：地图+图表+摘要+统计合成<br><span class="mono">0836c2d818_report_page_a9a1ff8d.png</span></figcaption></figure></div>
+<h3>矢量与表格中间产物</h3><div class="files"><a href="attachments/6a30182329_seg_lava_mask_57f335_class_255_e309b9.geojson"><strong>第3次 · ras.vectorize</strong><span>6a30182329_seg_lava_mask_57f335_class_255_e309b9.geojson</span></a></div>
+<p class="caption">点击任意图片可打开原图；GeoJSON/GraphML/CSV 为对应步骤的矢量与表格证据。</p></section>
+<section class="section" id="audit"><div class="section-number">04 / 独立复核与交付检查</div><h2>答案之外，还核对过什么</h2>
+<div class="table-scroll"><table><thead><tr><th>检查项</th><th>期望</th><th>实际</th><th>结果</th></tr></thead><tbody><tr><td>vector_feature_count</td><td>3</td><td>3</td><td><span class="pass">通过</span></td></tr><tr><td>vector_geometry_area_m2</td><td>35358.72000000001</td><td>35358.72</td><td><span class="pass">通过</span></td></tr><tr><td>volume_from_area_depth</td><td>51192.96</td><td>51192.96</td><td><span class="pass">通过</span></td></tr><tr><td>trips_ceiling</td><td>4267</td><td>4267</td><td><span class="pass">通过</span></td></tr></tbody></table></div><p class="subtle">独立复核直接读取本轮文件复算像素、面积与算术，检验本轮自洽性，不等于与参考答案一致或感知精度验证。</p>
+<h3>最终答案字段与文件交付</h3>
+<div class="table-scroll"><table><thead><tr><th>字段</th><th>最终答案提交值</th><th>原提示要求</th><th>文件存在</th><th>复制校验</th></tr></thead><tbody><tr><td><code>map_image_path</code></td><td>未提交</td><td>否（ignore）</td><td>无</td><td>—</td></tr><tr><td><code>chart_image_path</code></td><td>未提交</td><td>否（ignore）</td><td>无</td><td>—</td></tr><tr><td><code>report_image_path</code></td><td>未提交</td><td>否（ignore）</td><td>无</td><td>—</td></tr></tbody></table></div>
+<h3>工具异常与摘要来源</h3>
+<p>原始轨迹工具异常/降级记录：0 条；诊断日志异常：0 条。无顶层异常不代表全部子工具成功。</p>
+
+<div class="table-scroll"><table><thead><tr><th>摘要模型</th><th>输入模式</th><th>图像输入</th><th>状态</th></tr></thead><tbody><tr><td>deepseek-v4.1-flash</td><td>structured_tool_evidence_text</td><td>0（来源2）</td><td>正常返回</td></tr></tbody></table></div>
+<p class="subtle">文件来源口径：逐调用快照</p></section>
+<section class="section" id="reading"><div class="section-number">05 / 结果解读</div><h2>这个数字和这份交付意味着什么</h2>
+<div class="finding"><p>4个计分字段均获得1.0。本轮最大熔岩斑块34128.64平方米，参考34135.68平方米；按假定1.5米厚度得51192.96立方米，参考51203.52立方米；两者按12立方米容量向上取整均为4267趟。独立像素/几何面积、体积和趟次检查通过。</p></div>
+<p>实际检出3个斑块，面积依次为34128.64、1009.92、220.16平方米，均真实进入前三大图表。参考斑块总数为4，官方计数容差接受3与4的差异；满分不意味着检出斑块集合完全一致。</p><p>本轮完整生成熔岩地图、面积柱状图、DeepSeek摘要与报告页。运输数值只覆盖最大斑块及题面给定厚度/容量假设，没有计入其他斑块、道路接入、装卸时间或车队工时。</p></section>
+<section class="section" id="evaluation"><div class="section-number">06 / 评分怎样理解</div><h2>官方按字段计分，不验证报告内容</h2>
+<p>官方对每个计分字段按规则给 0/1 分后取平均。连续量默认规则：<code>|预测 − 参考| ≤ 1.0 + 0.2 × |参考|</code>；<code>ignore</code> 字段不计分。本题计分字段 4 个，ignore 字段：<code>narrative_summary</code>、<code>map_image_path</code>、<code>chart_image_path</code>、<code>report_image_path</code>。</p>
+<div class="table-scroll"><table><thead><tr><th>字段</th><th>计分类型</th><th>本次答案</th><th>参考答案</th><th>得分</th></tr></thead><tbody><tr><td><code>largest_lava_lobe_m2</code></td><td>scalar_continuous</td><td>34128.64</td><td>34135.68</td><td>1</td></tr><tr><td><code>estimated_clearance_volume_m3</code></td><td>scalar_continuous</td><td>51192.96</td><td>51203.52</td><td>1</td></tr><tr><td><code>truck_trips_required</code></td><td>scalar_count</td><td>4267</td><td>4267</td><td>1</td></tr><tr><td><code>lava_hotspot_count</code></td><td>scalar_count</td><td>3</td><td>4</td><td>1</td></tr></tbody></table></div>
+<p class="subtle">参考答案来自数据集；本次答案来自实际运行日志。官方字段评分不读取路线几何、报告页内容或叙述质量；工具产物存在与最终交付完成是两个独立检查项。</p>
+<details><summary>完整最终答案与评分规格</summary><h4>最终答案（原样）</h4><pre>{
+  &quot;largest_lava_lobe_m2&quot;: 34128.64,
+  &quot;estimated_clearance_volume_m3&quot;: 51192.96,
+  &quot;truck_trips_required&quot;: 4267,
+  &quot;lava_hotspot_count&quot;: 3
+}</pre><h4>eval_spec</h4><pre>{
+  &quot;largest_lava_lobe_m2&quot;: &quot;scalar_continuous&quot;,
+  &quot;estimated_clearance_volume_m3&quot;: &quot;scalar_continuous&quot;,
+  &quot;truck_trips_required&quot;: &quot;scalar_count&quot;,
+  &quot;lava_hotspot_count&quot;: &quot;scalar_count&quot;,
+  &quot;narrative_summary&quot;: &quot;ignore&quot;,
+  &quot;map_image_path&quot;: &quot;ignore&quot;,
+  &quot;chart_image_path&quot;: &quot;ignore&quot;,
+  &quot;report_image_path&quot;: &quot;ignore&quot;
+}</pre><h4>trajectory_metrics</h4><pre>{
+  &quot;t_any&quot;: 1,
+  &quot;t_ord&quot;: 0.9,
+  &quot;t_em&quot;: 0.5,
+  &quot;par_acc&quot;: 0.45,
+  &quot;eff&quot;: 1
+}</pre></details></section>
+<section class="section" id="files"><div class="section-number">07 / 文件与复现</div><h2>每一步都可以追到实际文件</h2>
+<div class="files"><a href="attachments/c741769eff_seg_lava_mask_57f335.png"><strong>seg.lava</strong><span>c741769eff_seg_lava_mask_57f335.png</span></a><a href="attachments/711abae769_damage_map_bc48dd29.png"><strong>vis.damage_map</strong><span>711abae769_damage_map_bc48dd29.png</span></a><a href="attachments/6a30182329_seg_lava_mask_57f335_class_255_e309b9.geojson"><strong>ras.vectorize</strong><span>6a30182329_seg_lava_mask_57f335_class_255_e309b9.geojson</span></a><a href="attachments/2fee51ce09_bar_chart_3b990a53.png"><strong>vis.bar_chart</strong><span>2fee51ce09_bar_chart_3b990a53.png</span></a><a href="attachments/0836c2d818_report_page_a9a1ff8d.png"><strong>vis.report_page</strong><span>0836c2d818_report_page_a9a1ff8d.png</span></a></div>
+<div class="download-links"><a href="report_data.json">完整结果与检查 JSON</a><a href="agent_trajectory.json">原始轨迹 JSON</a><a href="selected_question.json">运行前固定选题</a><span title="本地保留，不随报告提交">逐调用工具日志 JSONL（工作区留存）</span></div>
+<p class="subtle">本页由 report_data.json 等原始运行记录按 T3 报告格式重构，仅修改报告内容；典型样例_T5_20261209/make_reports.py 未改动，重新运行该脚本会覆盖本页。</p></section>
+<footer><a href="../典型样例总览/report.html">返回 T5 总报告</a> · <a href="../../index.html">Results 首页</a><br>DORA · T5 · lower_puna_volcano_00000068_augbench17__xbd_agent_benchv1_xbd_agent_benchv2_executed__r149_task0 · 本地实际推理 / IF · 附件以 SHA256 核对。</footer>
+</main></div></body></html>

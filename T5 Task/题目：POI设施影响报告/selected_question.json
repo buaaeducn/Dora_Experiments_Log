@@ -1,0 +1,37 @@
+{
+  "sample_id": "beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001",
+  "task_index": 0,
+  "question_id": "beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0",
+  "category": "POI设施影响报告",
+  "question": "Create a one-page Beirut Port disaster report that summarizes building damage, road disruption, and damaged commercial facilities. Use POI screening and evidence extraction to support the final map board and written report.",
+  "input_files": [
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_osm_poi.geojson",
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_post.tif",
+    "/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_pre.tif"
+  ],
+  "expected_tools": [
+    "seg.building_damage",
+    "seg.road_damage",
+    "ras.area",
+    "ras.area",
+    "report.extract_evidence",
+    "poi.world_to_pixel",
+    "tool.loop",
+    "poi.filter_by_damage",
+    "poi.filter_by_attribute",
+    "poi.group_by",
+    "vis.before_after_panel",
+    "vis.damage_map",
+    "vis.damage_map",
+    "vis.temporal_panel",
+    "tool.chart_data",
+    "vis.bar_chart",
+    "model.summarize",
+    "vis.report_page"
+  ],
+  "original_task_category": "t5_multi_modal_report_synthesis",
+  "task_category_code": "T5",
+  "order": 5,
+  "selection_reason": "商业POI损毁筛选、证据抽取、地图和图表的完整设施报告。",
+  "case_dir": "/mnt/d/shanghai_pj_lab/毕设/Results/T5 Task/题目：POI设施影响报告"
+}

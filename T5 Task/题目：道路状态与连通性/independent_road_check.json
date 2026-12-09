@@ -1,0 +1,26 @@
+{
+  "question_id": "joplin_tornado_00000027_augbench07__xbd_agent_benchv1_xbd_agent_benchv2_executed__r139_task0",
+  "vector_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/joplin_tornado_00000027_augbench07__xbd_agent_benchv1_xbd_agent_benchv2_executed__r139_task0/road_centerline_a8bcd5.geojson",
+  "mask_path": "/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/joplin_tornado_00000027_augbench07__xbd_agent_benchv1_xbd_agent_benchv2_executed__r139_task0/seg_road_damage_mask_91188b.png",
+  "vector_sha256": "b7f0f4bc5b3a3148df3837083d337bd5e2f282ec93fd8364bafbf8c9a29ec337",
+  "centerline_feature_count": 972,
+  "reported_components": 972,
+  "uv_graph_nodes": 860,
+  "uv_graph_edges": 972,
+  "uv_graph_components": 5,
+  "uv_component_node_counts": [
+    838,
+    8,
+    5,
+    5,
+    4
+  ],
+  "coordinate_graph_components": 5,
+  "class1_mask_8_connected_components": 5,
+  "mask_class_pixels": {
+    "0": 831259,
+    "1": 217317
+  },
+  "independent_length_m": 9285.203981036453,
+  "note": "独立诊断，不改智能体答案与官方得分。矢量工具返回要素数，不能作为路网拓扑连通分量数。"
+}

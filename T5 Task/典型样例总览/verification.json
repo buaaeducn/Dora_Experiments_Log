@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "questions": 12,
+  "distribution_denominator": 114,
+  "statuses": {
+    "incomplete": 1,
+    "completed": 9,
+    "failed": 2
+  },
+  "selected_mean_score": 0.6013888888888889,
+  "verified_attachment_files": 78,
+  "broken_links": [],
+  "image_errors": [],
+  "summary_calls": 9,
+  "summary_backend_issues": [],
+  "unchanged_source_files": 78,
+  "source_changes": [],
+  "official_full_t5_score": 0.063864,
+  "official_full_t5_scored_tasks": 113,
+  "official_selected_scores_match": true
+}

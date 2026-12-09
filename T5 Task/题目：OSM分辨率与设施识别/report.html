@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OSM分辨率与设施识别 · T5 实跑报告</title>
+<style>:root{--paper:#f7fafc;--ink:#172c40;--muted:#647789;--green:#087f67;--gold:#e4a527;--red:#bb455d;--line:rgba(23,44,64,.13)}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:26px}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;font-size:15px;line-height:1.8}a{color:var(--green);text-underline-offset:4px}img{max-width:100%;height:auto;display:block}pre,code,.mono{font-family:"Cascadia Code",Consolas,monospace}code{font-size:.9em;overflow-wrap:anywhere}pre{margin:12px 0;padding:16px;background:#edf2f6;overflow:auto;font-size:12px;line-height:1.7;border-radius:6px;max-height:480px;white-space:pre-wrap;overflow-wrap:anywhere}h1,h2,h3,p{margin-top:0}h1,h2{font-family:Georgia,"Noto Serif CJK SC","Songti SC",serif}h1{font-size:clamp(30px,3.2vw,44px);font-weight:650;line-height:1.3;letter-spacing:-.02em;margin-bottom:16px}h2{font-size:27px;line-height:1.45;margin-bottom:16px}h3{font-size:17px;margin-bottom:10px}p{margin-bottom:13px}.subtle,.muted{color:var(--muted)}.eyebrow{font:12px/1.5 Consolas,monospace;letter-spacing:.08em;color:var(--muted);margin-bottom:14px;overflow-wrap:anywhere}.shell{display:grid;grid-template-columns:210px minmax(0,1fr);max-width:1550px;margin:auto}.sidebar{padding:36px 24px;border-right:1px solid var(--line)}.side-inner{position:sticky;top:30px}.brand{font-family:Georgia,serif;font-size:32px;letter-spacing:.06em;line-height:1}.brand span{font:12px/1.5 system-ui;color:var(--muted);display:block;margin:10px 0 26px}.toc a{display:block;text-decoration:none;color:var(--muted);font-size:13px;padding:8px 0}.toc a:hover{color:var(--green)}.toc b{font:11px Consolas,monospace;margin-right:8px;color:var(--green)}.side-note{font-size:11px;color:var(--muted);margin-top:32px;line-height:1.8}.main{padding:44px clamp(22px,4vw,62px) 60px;min-width:0}.intro{max-width:920px;margin-bottom:24px}.status{display:inline-block;padding:6px 14px;border-radius:6px;font-size:13px;font-weight:600;margin-top:6px}.status.ok{background:#e2eeea;color:var(--green)}.status.warn{background:#faf3df;color:#9a6b0f}.status.bad{background:#f6e3e8;color:var(--red)}.result-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-block:1px solid var(--line);padding:20px 0;margin:24px 0}.metric small{color:var(--muted);font-size:12px}.metric strong{display:block;font:600 30px/1.4 Consolas,monospace}.metric strong em{font-size:15px;font-style:normal;color:var(--muted)}.metric em{display:block;font-size:12px;color:var(--muted);font-style:normal}.section{border-top:1px solid var(--line);padding-top:26px;margin-top:42px}.section-number{font:12px/1.5 Consolas,monospace;letter-spacing:.1em;color:var(--green);margin-bottom:10px}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:28px}.fact-list{display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px 14px;font-size:13px;margin:0}.fact-list dt{color:var(--muted)}.fact-list dd{margin:0;overflow-wrap:anywhere}.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));border:1px solid var(--line);border-radius:8px;background:white;margin:18px 0;overflow:hidden}.flow-item{padding:14px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.flow-item .order{font:11px Consolas,monospace;color:var(--green);letter-spacing:.06em}.flow-item strong{display:block;font-size:14px;margin:4px 0}.flow-item small{color:var(--muted);font-size:12px;display:block;overflow-wrap:anywhere}.table-scroll{overflow:auto;margin:16px 0}table{border-collapse:collapse;width:100%;background:white;font-size:13px}td,th{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:11px;overflow-wrap:anywhere}thead th{background:#edf3f6;white-space:nowrap}tbody th{background:#f6f9fa;font-weight:600;white-space:nowrap}.pass{color:var(--green);font-weight:600}.fail{color:var(--red);font-weight:600}.warn{color:#9a6b0f;font-weight:600}.finding{border-left:4px solid var(--gold);background:#faf3df;padding:14px 18px;border-radius:0 6px 6px 0;margin:16px 0}.note{border-left:3px solid var(--gold);padding:12px 16px;background:#faf3df;margin:16px 0;font-size:13px}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:16px;margin:18px 0}.gallery figure{margin:0}.gallery img{border:1px solid var(--line);border-radius:6px;background:white}.gallery figcaption{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.6}.gallery figure.wide{grid-column:1/-1}.pair-images{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}.pair-images figure{margin:0}.pair-images img{border:1px solid var(--line);border-radius:6px}.pair-images figcaption{font-size:12px;color:var(--muted);margin-top:6px}.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:10px;margin:16px 0}.files a{display:block;background:white;border:1px solid var(--line);border-radius:6px;padding:10px 12px;text-decoration:none}.files a strong{display:block;color:var(--green);font-size:13px}.files a span{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.download-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0;font-size:13px}.caption{font-size:12px;color:var(--muted)}details{padding:9px 0;border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:600;font-size:14px}details details{margin-left:14px}footer{font-size:13px;color:var(--muted);margin-top:44px;border-top:1px solid var(--line);padding-top:18px}@media(max-width:1150px){.shell{grid-template-columns:175px minmax(0,1fr)}}@media(max-width:850px){.shell{display:block}.sidebar{border-right:0;border-bottom:1px solid var(--line);padding:20px 22px}.side-inner{position:static}.toc{display:flex;flex-wrap:wrap;gap:2px 15px}.side-note{display:none}.two-col{grid-template-columns:1fr}.result-strip{gap:14px}.metric strong{font-size:23px}}@media(max-width:600px){.main{padding:26px 16px 40px}.result-strip{grid-template-columns:1fr 1fr}.pair-images{grid-template-columns:1fr}h2{font-size:23px}}</style></head>
+<body><div class="shell">
+<aside class="sidebar"><div class="side-inner"><div class="brand">DORA<span>T5 多模态报告 · 实跑报告</span></div>
+<nav class="toc" aria-label="报告目录"><a href="#result"><b>结果</b> 答案与交付</a><a href="#task"><b>01</b> 题目与输入</a><a href="#pipeline"><b>02</b> 工具执行过程</a><a href="#viz"><b>03</b> 可视化中间过程</a><a href="#audit"><b>04</b> 独立复核与交付</a><a href="#reading"><b>05</b> 结果解读</a><a href="#evaluation"><b>06</b> 评分怎样理解</a><a href="#files"><b>07</b> 文件与复现</a></nav>
+<p class="side-note">houston2_planet__planet_planet_executed__r002_task0<br><br>模型：DeepSeek V4.1 Flash Max · IF<br>摘要：同一DeepSeek · 结构化证据文本<br><br>本页在本地打开即可使用，图片均指向本轮附件。</p></div></aside>
+<main class="main">
+<header class="intro" id="result"><div class="eyebrow">houston2_planet__planet_planet_executed__r002_task0</div><h1>OSM分辨率与设施识别</h1><p>少于48平方米的OSM建筑占比，代表T5中不要求一页报告的分辨率分析。本次运行 3 次调用、2 种工具，用时 39.6 秒；已提交结构化答案，官方答案分 0.750。</p><div class="status warn">已提交结构化答案</div></header>
+<div class="result-strip"><div class="metric"><small>官方单题答案分</small><strong>0.750 <em>/ 1</em></strong><em>8 个计分字段取平均</em></div><div class="metric"><small>工具调用</small><strong>3 <em>次</em></strong><em>2 种工具</em></div><div class="metric"><small>运行用时</small><strong>39.6 <em>s</em></strong><em>已提交结构化答案</em></div></div>
+<section class="section" id="task"><div class="section-number">01 / 题目与输入</div><h2>这道题要求做什么</h2>
+<div class="two-col"><div><p lang="en">At Planet's 3.46 m resolution, each pixel covers about 12 m². How many OSM-registered buildings in this area have footprints smaller than 48 m² (4 pixels) and are thus likely undetectable? Report the percentage of undetectable buildings.</p><p>少于48平方米的OSM建筑占比，代表T5中不要求一页报告的分辨率分析。</p></div>
+<dl class="fact-list"><dt>题目ID</dt><dd><code>houston2_planet__planet_planet_executed__r002_task0</code></dd><dt>题型</dt><dd>OSM分辨率与设施识别（T5 多模态报告综合）</dd><dt>运行模式</dt><dd>IF · DeepSeek V4.1 Flash Max · 单worker串行</dd><dt>像素尺度</dt><dd><code>3.46 m/px</code>（取自实际调用参数）</dd><dt>预期工具链</dt><dd>2 个工具（含可选可视化/摘要）</dd><dt>输入文件</dt><dd>houston2.tif<br>buildings.shp<br>landuse.shp<br>natural.shp<br>places.shp<br>points.shp<br>railways.shp<br>roads.shp</dd></dl></div>
+
+<details><summary>预期工具链与题目元数据</summary><pre>[
+  &quot;poi.to_vector&quot;,
+  &quot;vec.filter_by_area&quot;
+]</pre><p class="subtle">预期工具链来自题目构造器，实际调用以轨迹为准；ignore 字段不计分。</p></details></section>
+<section class="section" id="pipeline"><div class="section-number">02 / 工具执行过程</div><h2>模型实际调用了哪些工具，各做了什么</h2>
+<p class="method">IF 模式给出工具名称与顺序，模型自行绑定路径、类别与数值参数。本次运行用时 <strong>39.6 秒</strong>，共 <strong>3 次调用、2 种工具</strong>。下表先说明每种工具的内容（输入→输出），再给出本题关键参数与结果；逐调用完整参数与返回可展开。</p>
+<div class="flow"><div class="flow-item"><span class="order">1 / VECTORIZE</span><strong>POI转矢量</strong><small>2次 · count=1396 · poi_vector_buildings.geojson_7e6adf.geojson</small></div><div class="flow-item"><span class="order">2 / SPATIAL</span><strong>面积筛选</strong><small>1次 · filtered_by_area_1bfd2d.geojson</small></div></div>
+<div class="table-scroll"><table><thead><tr><th>工具</th><th>工具内容（输入→输出）</th><th>本题关键参数与结果</th></tr></thead><tbody><tr><th><code>poi.to_vector</code></th><td>把POI GeoJSON/Shapefile转为矢量GeoJSON；可按名称过滤；返回要素count。</td><td>geojson_path=buildings.shp → count=1396 · poi_vector_buildings.geojson_7e6adf.geojson</td></tr><tr><th><code>vec.filter_by_area</code></th><td>删除面积小于min_area_m2的多边形（噪声清理）；返回筛选后矢量路径。</td><td>vector_path=poi_vector_buildings.geojson_7e6adf.geojson, min_area_m2=48, pixel_size_m=3.46 → filtered_by_area_1bfd2d.geojson</td></tr></tbody></table></div>
+
+<details><summary>01　poi_to_vector(geojson_path)</summary><p class="muted">工具内容：把POI GeoJSON/Shapefile转为矢量GeoJSON；可按名称过滤；返回要素count。</p><h4>实际参数</h4><pre>{
+  &quot;geojson_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/planet/data/houston2/osm/buildings.shp&quot;
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;poi.to_vector&quot;,
+  &quot;vector_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/houston2_planet__planet_planet_executed__r002_task0/poi_vector_buildings.geojson_7e6adf.geojson&quot;,
+  &quot;count&quot;: 1396,
+  &quot;name_filter&quot;: null,
+  &quot;exact_match&quot;: false
+}</pre></details><details><summary>02　vec_filter_by_area(vector_path, min_area_m2, pixel_size_m)</summary><p class="muted">工具内容：删除面积小于min_area_m2的多边形（噪声清理）；返回筛选后矢量路径。</p><h4>实际参数</h4><pre>{
+  &quot;vector_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/houston2_planet__planet_planet_executed__r002_task0/poi_vector_buildings.geojson_7e6adf.geojson&quot;,
+  &quot;min_area_m2&quot;: 48,
+  &quot;pixel_size_m&quot;: 3.46
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vec.filter_by_area&quot;,
+  &quot;vector_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/houston2_planet__planet_planet_executed__r002_task0/filtered_by_area_1bfd2d.geojson&quot;,
+  &quot;min_area_m2&quot;: 48
+}</pre></details><details><summary>03　poi_to_vector(geojson_path)</summary><p class="muted">工具内容：把POI GeoJSON/Shapefile转为矢量GeoJSON；可按名称过滤；返回要素count。</p><h4>实际参数</h4><pre>{
+  &quot;geojson_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/houston2_planet__planet_planet_executed__r002_task0/filtered_by_area_1bfd2d.geojson&quot;
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;poi.to_vector&quot;,
+  &quot;vector_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/houston2_planet__planet_planet_executed__r002_task0/poi_vector_filtered_by_area_1bfd2d._ac40b3.geojson&quot;,
+  &quot;count&quot;: 1346,
+  &quot;name_filter&quot;: null,
+  &quot;exact_match&quot;: false
+}</pre></details>
+<p class="caption">参数与返回为截断展示，完整记录见 report_data.json；每次调用均注明工具内容。</p>
+</section>
+<section class="section" id="viz"><div class="section-number">03 / 可视化中间过程</div><h2>从掩膜到报告页，每一步的图像证据</h2>
+<p>本题不要求一页式地图报告，本轮未生成图像产物；矢量与表格中间产物如下。逐调用快照。</p>
+
+<h3>矢量与表格中间产物</h3><div class="files"><a href="attachments/50fa5c04a2_poi_vector_buildings.geojson_7e6adf.geojson"><strong>第1次 · poi.to_vector</strong><span>50fa5c04a2_poi_vector_buildings.geojson_7e6adf.geojson</span></a><a href="attachments/2982f7a301_filtered_by_area_1bfd2d.geojson"><strong>第2次 · vec.filter_by_area</strong><span>2982f7a301_filtered_by_area_1bfd2d.geojson</span></a><a href="attachments/491046e14a_poi_vector_filtered_by_area_1bfd2d._ac40b3.geojson"><strong>第3次 · poi.to_vector</strong><span>491046e14a_poi_vector_filtered_by_area_1bfd2d._ac40b3.geojson</span></a></div>
+<p class="caption">点击任意图片可打开原图；GeoJSON/GraphML/CSV 为对应步骤的矢量与表格证据。</p></section>
+<section class="section" id="audit"><div class="section-number">04 / 独立复核与交付检查</div><h2>答案之外，还核对过什么</h2>
+<p class="subtle">本题 report_data.json 未记录独立数值复核项；下方仅展示文件来源与交付检查。独立复核不等于与参考答案一致。</p><details><summary>Results\T5 Task\题目：OSM分辨率与设施识别\independent_crs_check.json（独立复核记录）</summary><pre>{
+  &quot;source&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/planet/data/houston2/osm/buildings.shp&quot;,
+  &quot;source_sha256&quot;: &quot;c1e3d29f58e01ce36326bb8cad2182b40ba7b7630ceeec793d54130919d7287b&quot;,
+  &quot;source_crs&quot;: &quot;EPSG:4326&quot;,
+  &quot;total_osm_buildings&quot;: 1396,
+  &quot;threshold_m2&quot;: 48,
+  &quot;results&quot;: {
+    &quot;Web_Mercator&quot;: {
+      &quot;crs&quot;: &quot;EPSG:3857&quot;,
+      &quot;undetectable_buildings&quot;: 31,
+      &quot;detectable_buildings&quot;: 1365,
+      &quot;undetectable_pct&quot;: 2.2206303724928365
+    },
+    &quot;local_UTM&quot;: {
+      &quot;crs&quot;: &quot;EPSG:32615&quot;,
+      &quot;undetectable_buildings&quot;: 50,
+      &quot;detectable_buildings&quot;: 1346,
+      &quot;undetectable_pct&quot;: 3.5816618911174785
+    }
+  },
+  &quot;note&quot;: &quot;独立诊断，不改智能体答案或官方分数。参考31与Web Mercator复算一致，当前工具50与UTM复算一致。&quot;
+}</pre></details><details><summary>补充检查记录</summary><pre>{
+  &quot;independent_crs_check.json&quot;: {
+    &quot;source&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/planet/data/houston2/osm/buildings.shp&quot;,
+    &quot;source_sha256&quot;: &quot;c1e3d29f58e01ce36326bb8cad2182b40ba7b7630ceeec793d54130919d7287b&quot;,
+    &quot;source_crs&quot;: &quot;EPSG:4326&quot;,
+    &quot;total_osm_buildings&quot;: 1396,
+    &quot;threshold_m2&quot;: 48,
+    &quot;results&quot;: {
+      &quot;Web_Mercator&quot;: {
+        &quot;crs&quot;: &quot;EPSG:3857&quot;,
+        &quot;undetectable_buildings&quot;: 31,
+        &quot;detectable_buildings&quot;: 1365,
+        &quot;undetectable_pct&quot;: 2.2206303724928365
+      },
+      &quot;local_UTM&quot;: {
+        &quot;crs&quot;: &quot;EPSG:32615&quot;,
+        &quot;undetectable_buildings&quot;: 50,
+        &quot;detectable_buildings&quot;: 1346,
+        &quot;undetectable_pct&quot;: 3.5816618911174785
+      }
+    },
+    &quot;note&quot;: &quot;独立诊断，不改智能体答案或官方分数。参考31与Web Mercator复算一致，当前工具50与UTM复算一致。&quot;
+  }
+}</pre></details>
+<h3>最终答案字段与文件交付</h3>
+<div class="table-scroll"><table><thead><tr><th>字段</th><th>最终答案提交值</th><th>原提示要求</th><th>文件存在</th><th>复制校验</th></tr></thead><tbody><tr><td colspan=5>无记录</td></tr></tbody></table></div>
+<h3>工具异常与摘要来源</h3>
+<p>原始轨迹工具异常/降级记录：0 条；诊断日志异常：0 条。无顶层异常不代表全部子工具成功。</p>
+
+
+<p class="subtle">文件来源口径：逐调用快照</p></section>
+<section class="section" id="reading"><div class="section-number">05 / 结果解读</div><h2>这个数字和这份交付意味着什么</h2>
+<div class="finding"><p>答案分0.75。智能体报告1396栋OSM建筑，其中50栋低于48平方米、1346栋达到阈值，不可检出占比3.58%；参考为31栋、1365栋和2.22%。失分来自不可检出数量与占比，其他6个字段在官方容差内。</p></div>
+<p>独立投影复算发现：EPSG:3857的多边形面积可复现参考的31栋与2.22%，当地UTM EPSG:32615可复现当前工具的50栋与3.58%。当前vec.filter_by_area通过_metric_frame按米制量测，与UTM复算一致。这里存在参考答案与当前量测口径的不一致，不能仅按失分判定为智能体算术错误。原分数和答案保持不变。</p><p>本题明确以48平方米为阈值；原题3.46米标称分辨率给出约11.97平方米/像素，元数据分辨率又为3.0072米。带地理参考的OSM几何面积应按CRS量测，不能直接再乘像素分辨率平方；本次投影诊断并未改变题面48平方米阈值。</p><p>这是T5文件中少量不要求一页式地图报告的分析题，原参考工具链只有OSM加载和面积筛选。本轮未强行补造地图或报告页，统一外部实验报告仍记录了完整答案、轨迹和投影复核。</p></section>
+<section class="section" id="evaluation"><div class="section-number">06 / 评分怎样理解</div><h2>官方按字段计分，不验证报告内容</h2>
+<p>官方对每个计分字段按规则给 0/1 分后取平均。连续量默认规则：<code>|预测 − 参考| ≤ 1.0 + 0.2 × |参考|</code>；<code>ignore</code> 字段不计分。本题计分字段 8 个，ignore 字段：无。</p>
+<div class="table-scroll"><table><thead><tr><th>字段</th><th>计分类型</th><th>本次答案</th><th>参考答案</th><th>得分</th></tr></thead><tbody><tr><td><code>poi_count</code></td><td>scalar_count</td><td>1396</td><td>1365</td><td>1</td></tr><tr><td><code>total_osm_buildings</code></td><td>scalar_count</td><td>1396</td><td>1396</td><td>1</td></tr><tr><td><code>undetectable_buildings</code></td><td>scalar_count</td><td>50</td><td>31</td><td>0</td></tr><tr><td><code>detectable_buildings</code></td><td>scalar_count</td><td>1346</td><td>1365</td><td>1</td></tr><tr><td><code>undetectable_pct</code></td><td>ratio_pct</td><td>3.58</td><td>2.22</td><td>0</td></tr><tr><td><code>pixel_area_m2</code></td><td>scalar_continuous</td><td>11.97</td><td>11.97</td><td>1</td></tr><tr><td><code>detection_threshold_m2</code></td><td>scalar_continuous</td><td>48</td><td>48</td><td>1</td></tr><tr><td><code>detection_threshold_pixels</code></td><td>scalar_count</td><td>4</td><td>4</td><td>1</td></tr></tbody></table></div>
+<p class="subtle">参考答案来自数据集；本次答案来自实际运行日志。官方字段评分不读取路线几何、报告页内容或叙述质量；工具产物存在与最终交付完成是两个独立检查项。</p>
+<details><summary>完整最终答案与评分规格</summary><h4>最终答案（原样）</h4><pre>{
+  &quot;poi_count&quot;: 1396,
+  &quot;total_osm_buildings&quot;: 1396,
+  &quot;undetectable_buildings&quot;: 50,
+  &quot;detectable_buildings&quot;: 1346,
+  &quot;undetectable_pct&quot;: 3.58,
+  &quot;pixel_area_m2&quot;: 11.97,
+  &quot;detection_threshold_m2&quot;: 48,
+  &quot;detection_threshold_pixels&quot;: 4
+}</pre><h4>eval_spec</h4><pre>{
+  &quot;poi_count&quot;: &quot;scalar_count&quot;,
+  &quot;total_osm_buildings&quot;: &quot;scalar_count&quot;,
+  &quot;undetectable_buildings&quot;: &quot;scalar_count&quot;,
+  &quot;detectable_buildings&quot;: &quot;scalar_count&quot;,
+  &quot;undetectable_pct&quot;: &quot;ratio_pct&quot;,
+  &quot;pixel_area_m2&quot;: &quot;scalar_continuous&quot;,
+  &quot;detection_threshold_m2&quot;: &quot;scalar_continuous&quot;,
+  &quot;detection_threshold_pixels&quot;: &quot;scalar_count&quot;
+}</pre><h4>trajectory_metrics</h4><pre>{
+  &quot;t_any&quot;: 1,
+  &quot;t_ord&quot;: 1,
+  &quot;t_em&quot;: 1,
+  &quot;par_acc&quot;: 1,
+  &quot;eff&quot;: 0.6666666666666666
+}</pre></details></section>
+<section class="section" id="files"><div class="section-number">07 / 文件与复现</div><h2>每一步都可以追到实际文件</h2>
+<div class="files"><a href="attachments/50fa5c04a2_poi_vector_buildings.geojson_7e6adf.geojson"><strong>poi.to_vector</strong><span>50fa5c04a2_poi_vector_buildings.geojson_7e6adf.geojson</span></a><a href="attachments/2982f7a301_filtered_by_area_1bfd2d.geojson"><strong>vec.filter_by_area</strong><span>2982f7a301_filtered_by_area_1bfd2d.geojson</span></a><a href="attachments/491046e14a_poi_vector_filtered_by_area_1bfd2d._ac40b3.geojson"><strong>poi.to_vector</strong><span>491046e14a_poi_vector_filtered_by_area_1bfd2d._ac40b3.geojson</span></a></div>
+<div class="download-links"><a href="report_data.json">完整结果与检查 JSON</a><a href="agent_trajectory.json">原始轨迹 JSON</a><a href="selected_question.json">运行前固定选题</a><span title="本地保留，不随报告提交">逐调用工具日志 JSONL（工作区留存）</span></div>
+<p class="subtle">本页由 report_data.json 等原始运行记录按 T3 报告格式重构，仅修改报告内容；典型样例_T5_20261209/make_reports.py 未改动，重新运行该脚本会覆盖本页。</p></section>
+<footer><a href="../典型样例总览/report.html">返回 T5 总报告</a> · <a href="../../index.html">Results 首页</a><br>DORA · T5 · houston2_planet__planet_planet_executed__r002_task0 · 本地实际推理 / IF · 附件以 SHA256 核对。</footer>
+</main></div></body></html>

@@ -4,7 +4,7 @@
 <p><a href="../典型样例总览/report.html">← 返回T3分类总报告</a> · <a href="../index.html">T3 目录</a> · <a href="../../index.html">首页</a></p><h1>网格建筑密度选址：典型样例实跑</h1><p class="mono">houston4_planet__planet_planet_executed__r004_task0</p>
 <div class="metrics"><div><small>本题答案分（0–1）</small><strong>0.2500</strong></div><div><small>实际工具调用 / 耗时</small><strong>17 / 277.8s</strong></div><div><small>独立检查未通过</small><strong>4 / 13</strong></div></div>
 <section id="question"><h2>01　题目与实验设置</h2><p><strong>将Houston区域划为4×4格，按低分辨率建筑掩膜的建筑像素数选最密集一格，并报告其地理中心。</strong></p><details><summary>英文原题</summary><p>Divide this area into a 4x4 grid, compute building density (total building pixel count from seg.building_lowres, class 255) for each cell, and report the geographic center of the densest cell to prioritize post-flood damage assessment.</p></details><p>选题依据：该类唯一题，4×4建筑密度与地理中心。</p><p>使用 DeepSeek V4.1 Flash Max，OpenCode Go，IF模式，单worker，本机RTX 4060 GPU。IF提供参考工具顺序；具体参数与答案由agent产生。该题运行记录与今天旧报告独立保存。为避免8GB显存竞争，本轮续跑对顶层感知工具加串行调度，工具实现和提示保持不变。</p><p>顶层异常：<span class="pass">无</span></p><div class="table"><table><tr><th>实际输入文件</th><th>本地文件元数据</th></tr><tr><td><span title="本地保留，不随报告提交">houston4.tif</span></td><td>1167×1022，3波段；CRS=EPSG:3857；仿射分辨率=3.46386×3.46386</td></tr><tr><td><span title="本地保留，不随报告提交">buildings.shp</span></td><td>矢量/结构化输入</td></tr><tr><td><span title="本地保留，不随报告提交">roads.shp</span></td><td>矢量/结构化输入</td></tr><tr><td><span title="本地保留，不随报告提交">landuse.shp</span></td><td>矢量/结构化输入</td></tr><tr><td><span title="本地保留，不随报告提交">natural.shp</span></td><td>矢量/结构化输入</td></tr><tr><td><span title="本地保留，不随报告提交">railways.shp</span></td><td>矢量/结构化输入</td></tr><tr><td><span title="本地保留，不随报告提交">places.shp</span></td><td>矢量/结构化输入</td></tr><tr><td><span title="本地保留，不随报告提交">points.shp</span></td><td>矢量/结构化输入</td></tr></table></div></section>
-<section id="method"><h2>02　参考流程与实际轨迹</h2><p>该题各格大小接近，指标明确为像素总数。需检查最后一行/列的边界、最大值位置与像素到经纬度的转换。</p><p class="flow">seg.building_lowres → ras.grid_windows → tool.loop → tool.reduce → vec.pixel_to_world</p><p>以下为实际调用，包括错误尝试、重试和额外检查；完整观测可展开查看。</p><details><summary>01　seg_building_lowres(image_path)</summary><h4>实际参数</h4><pre>{
+<section id="method"><h2>02　参考流程与实际轨迹</h2><p>该题各格大小接近，指标明确为像素总数。需检查最后一行/列的边界、最大值位置与像素到经纬度的转换。</p><p class="flow">seg.building_lowres → ras.grid_windows → tool.loop → tool.reduce → vec.pixel_to_world</p><div class="table"><table><thead><tr><th>工具</th><th>工具内容（输入→输出）</th><th>本题关键参数与返回</th></tr></thead><tbody><tr><th><code>seg.building_lowres</code></th><td>输入单时相低分辨率光学影像（3.46 m），输出二值建筑掩膜（255=建筑）。</td><td>单时相低分辨率 <code>houston4.tif</code>→二值建筑掩膜 <code>building_planet_07e879.png</code>（255=建筑）。</td></tr><tr><th><code>ras.grid_windows</code></th><td>把栅格切成n×n均匀网格并返回各格像素窗口；行列不整除时末行/末列扩展到影像边界。</td><td>n<code>4</code>→4×4=<code>16</code>格，影像<code>1022×1167</code>，末列扩展到边界（基础格<code>255×291</code>px）。</td></tr><tr><th><code>ras.count_pixels</code></th><td>统计掩膜指定类别的像素数；返回每类counts与total。</td><td>类<code>255</code>→全图建筑像素<code>370016</code>。</td></tr><tr><th><code>tool.loop</code></th><td>对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</td><td>逐格循环子工具计数；ras.crop/window_stats/zonal_stats/histogram 等报<code>tool not found</code>，count_pixels 传 window 报<code>unexpected keyword</code>；有效循环16格各返回全图<code>370016</code>（窗口未生效）。</td></tr><tr><th><code>tool.reduce</code></th><td>对dict列表按数值字段取max/min/mean；返回best_value/best_index/best_item或mean_value。</td><td>对16格按<code>last_obs.counts.255</code>取max→best_value<code>370016</code>、best_index<code>0</code>（row<code>0</code>/col<code>0</code>；各格同值致误选首格）。</td></tr><tr><th><code>vec.pixel_to_world</code></th><td>用参考GeoTIFF把像素坐标(row,col)转为WGS84经纬度。</td><td>参考 <code>houston4.tif</code>、像素<code>(127,145)</code>→纬度<code>29.6983</code>、经度<code>-95.4132</code>（EPSG:3857）。</td></tr></tbody></table></div><p>以下为实际调用，包括错误尝试、重试和额外检查；完整观测可展开查看。</p><details><summary>01　seg_building_lowres(image_path)</summary><p class="muted">工具内容：输入单时相低分辨率光学影像（3.46 m），输出二值建筑掩膜（255=建筑）。</p><h4>实际参数</h4><pre>{
   &quot;image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/planet/data/houston4/houston4.tif&quot;
 }</pre><h4>实际返回</h4><pre>{
   &quot;tool&quot;: &quot;seg.building_lowres&quot;,
@@ -22,7 +22,7 @@
     &quot;lock_wait_ms&quot;: 0.0,
     &quot;forward_ms&quot;: 5689.45
   }
-}</pre></details><details><summary>02　ras_grid_windows(image_path, n)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>02　ras_grid_windows(image_path, n)</summary><p class="muted">工具内容：把栅格切成n×n均匀网格并返回各格像素窗口；行列不整除时末行/末列扩展到影像边界。</p><h4>实际参数</h4><pre>{
   &quot;image_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/houston4_planet__planet_planet_executed__r004_task0/building_planet_07e879.png&quot;,
   &quot;n&quot;: 4
 }</pre><h4>实际返回</h4><pre>{
@@ -135,7 +135,7 @@
   ],
   &quot;count&quot;: 16,
   &quot;note&quot;: &quot;Row-major; last row/col expanded to image boundary.&quot;
-}</pre></details><details><summary>03　ras_count_pixels(mask_path, classes)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>03　ras_count_pixels(mask_path, classes)</summary><p class="muted">工具内容：统计掩膜指定类别的像素数；返回每类counts与total。</p><h4>实际参数</h4><pre>{
   &quot;mask_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/Results/典型样例_20261208/agent_run/t3_operational_planning/workers/w0/tmp/houston4_planet__planet_planet_executed__r004_task0/building_planet_07e879.png&quot;,
   &quot;classes&quot;: [
     255
@@ -149,7 +149,7 @@
   &quot;classes&quot;: [
     255
   ]
-}</pre></details><details><summary>04　tool_loop(calls, loop_over, return_all)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>04　tool_loop(calls, loop_over, return_all)</summary><p class="muted">工具内容：对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</p><h4>实际参数</h4><pre>{
   &quot;calls&quot;: [
     {
       &quot;tool&quot;: &quot;ras.count_pixels&quot;,
@@ -191,7 +191,7 @@
       }
     }
   ]
-}</pre></details><details><summary>05　tool_loop(calls, loop_over)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>05　tool_loop(calls, loop_over)</summary><p class="muted">工具内容：对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</p><h4>实际参数</h4><pre>{
   &quot;calls&quot;: [
     {
       &quot;tool&quot;: &quot;ras.crop&quot;,
@@ -240,7 +240,7 @@
     &quot;grid_n&quot;: null
   },
   &quot;error&quot;: &quot;&#x27;tool.loop: tool not found: ras.crop&#x27;&quot;
-}</pre></details><details><summary>06　tool_loop(calls, loop_over, bind, grid_n, return_all)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>06　tool_loop(calls, loop_over, bind, grid_n, return_all)</summary><p class="muted">工具内容：对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</p><h4>实际参数</h4><pre>{
   &quot;calls&quot;: [
     {
       &quot;tool&quot;: &quot;ras.count_pixels&quot;,
@@ -315,7 +315,7 @@
       }
     }
   ]
-}</pre></details><details><summary>07　tool_loop(calls, loop_over)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>07　tool_loop(calls, loop_over)</summary><p class="muted">工具内容：对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</p><h4>实际参数</h4><pre>{
   &quot;calls&quot;: [
     {
       &quot;tool&quot;: &quot;ras.window_stats&quot;,
@@ -370,7 +370,7 @@
     &quot;grid_n&quot;: null
   },
   &quot;error&quot;: &quot;&#x27;tool.loop: tool not found: ras.window_stats&#x27;&quot;
-}</pre></details><details><summary>08　tool_loop(calls, loop_over)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>08　tool_loop(calls, loop_over)</summary><p class="muted">工具内容：对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</p><h4>实际参数</h4><pre>{
   &quot;calls&quot;: [
     {
       &quot;tool&quot;: &quot;ras.zonal_stats&quot;,
@@ -425,7 +425,7 @@
     &quot;grid_n&quot;: null
   },
   &quot;error&quot;: &quot;&#x27;tool.loop: tool not found: ras.zonal_stats&#x27;&quot;
-}</pre></details><details><summary>09　tool_loop(calls, loop_over)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>09　tool_loop(calls, loop_over)</summary><p class="muted">工具内容：对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</p><h4>实际参数</h4><pre>{
   &quot;calls&quot;: [
     {
       &quot;tool&quot;: &quot;ras.count_pixels_window&quot;,
@@ -480,7 +480,7 @@
     &quot;grid_n&quot;: null
   },
   &quot;error&quot;: &quot;&#x27;tool.loop: tool not found: ras.count_pixels_window&#x27;&quot;
-}</pre></details><details><summary>10　tool_loop(calls, loop_over)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>10　tool_loop(calls, loop_over)</summary><p class="muted">工具内容：对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</p><h4>实际参数</h4><pre>{
   &quot;calls&quot;: [
     {
       &quot;tool&quot;: &quot;ras.histogram&quot;,
@@ -529,7 +529,7 @@
     &quot;grid_n&quot;: null
   },
   &quot;error&quot;: &quot;&#x27;tool.loop: tool not found: ras.histogram&#x27;&quot;
-}</pre></details><details><summary>11　tool_loop(calls, loop_over)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>11　tool_loop(calls, loop_over)</summary><p class="muted">工具内容：对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</p><h4>实际参数</h4><pre>{
   &quot;calls&quot;: [
     {
       &quot;args&quot;: {
@@ -564,7 +564,7 @@
       }
     }
   ]
-}</pre></details><details><summary>12　tool_loop(calls, loop_over)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>12　tool_loop(calls, loop_over)</summary><p class="muted">工具内容：对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</p><h4>实际参数</h4><pre>{
   &quot;calls&quot;: [
     {
       &quot;args&quot;: {
@@ -599,7 +599,7 @@
       }
     }
   ]
-}</pre></details><details><summary>13　tool_loop(calls, loop_over)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>13　tool_loop(calls, loop_over)</summary><p class="muted">工具内容：对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</p><h4>实际参数</h4><pre>{
   &quot;calls&quot;: [
     {
       &quot;args&quot;: {
@@ -634,7 +634,7 @@
       }
     }
   ]
-}</pre></details><details><summary>14　tool_loop(calls, loop_over, return_all)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>14　tool_loop(calls, loop_over, return_all)</summary><p class="muted">工具内容：对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</p><h4>实际参数</h4><pre>{
   &quot;calls&quot;: [],
   &quot;loop_over&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/planet/data/houston4/osm/buildings.shp&quot;,
   &quot;return_all&quot;: true
@@ -1128,7 +1128,7 @@
       &quot;last_obs&quot;: null
     }
   ]
-}</pre></details><details><summary>15　tool_loop(calls, grid_n, loop_over, return_all)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>15　tool_loop(calls, grid_n, loop_over, return_all)</summary><p class="muted">工具内容：对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</p><h4>实际参数</h4><pre>{
   &quot;calls&quot;: [
     {
       &quot;args&quot;: {
@@ -1564,7 +1564,7 @@
       }
     }
   ]
-}</pre></details><details><summary>16　tool_reduce(values, field, mode)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>16　tool_reduce(values, field, mode)</summary><p class="muted">工具内容：对dict列表按数值字段取max/min/mean；返回best_value/best_index/best_item或mean_value。</p><h4>实际参数</h4><pre>{
   &quot;values&quot;: [
     {
       &quot;item&quot;: {
@@ -1848,7 +1848,7 @@
   },
   &quot;row_idx&quot;: 0,
   &quot;col_idx&quot;: 0
-}</pre></details><details><summary>17　vec_pixel_to_world(raster_path, pixel_row, pixel_col)</summary><h4>实际参数</h4><pre>{
+}</pre></details><details><summary>17　vec_pixel_to_world(raster_path, pixel_row, pixel_col)</summary><p class="muted">工具内容：用参考GeoTIFF把像素坐标(row,col)转为WGS84经纬度。</p><h4>实际参数</h4><pre>{
   &quot;raster_path&quot;: &quot;/mnt/d/Shanghai_PJ_LAB/毕设/DORA/data/images/planet/data/houston4/houston4.tif&quot;,
   &quot;pixel_row&quot;: 127,
   &quot;pixel_col&quot;: 145

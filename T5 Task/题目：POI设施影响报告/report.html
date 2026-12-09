@@ -1,0 +1,2115 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>POI设施影响报告 · T5 实跑报告</title>
+<style>:root{--paper:#f7fafc;--ink:#172c40;--muted:#647789;--green:#087f67;--gold:#e4a527;--red:#bb455d;--line:rgba(23,44,64,.13)}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:26px}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;font-size:15px;line-height:1.8}a{color:var(--green);text-underline-offset:4px}img{max-width:100%;height:auto;display:block}pre,code,.mono{font-family:"Cascadia Code",Consolas,monospace}code{font-size:.9em;overflow-wrap:anywhere}pre{margin:12px 0;padding:16px;background:#edf2f6;overflow:auto;font-size:12px;line-height:1.7;border-radius:6px;max-height:480px;white-space:pre-wrap;overflow-wrap:anywhere}h1,h2,h3,p{margin-top:0}h1,h2{font-family:Georgia,"Noto Serif CJK SC","Songti SC",serif}h1{font-size:clamp(30px,3.2vw,44px);font-weight:650;line-height:1.3;letter-spacing:-.02em;margin-bottom:16px}h2{font-size:27px;line-height:1.45;margin-bottom:16px}h3{font-size:17px;margin-bottom:10px}p{margin-bottom:13px}.subtle,.muted{color:var(--muted)}.eyebrow{font:12px/1.5 Consolas,monospace;letter-spacing:.08em;color:var(--muted);margin-bottom:14px;overflow-wrap:anywhere}.shell{display:grid;grid-template-columns:210px minmax(0,1fr);max-width:1550px;margin:auto}.sidebar{padding:36px 24px;border-right:1px solid var(--line)}.side-inner{position:sticky;top:30px}.brand{font-family:Georgia,serif;font-size:32px;letter-spacing:.06em;line-height:1}.brand span{font:12px/1.5 system-ui;color:var(--muted);display:block;margin:10px 0 26px}.toc a{display:block;text-decoration:none;color:var(--muted);font-size:13px;padding:8px 0}.toc a:hover{color:var(--green)}.toc b{font:11px Consolas,monospace;margin-right:8px;color:var(--green)}.side-note{font-size:11px;color:var(--muted);margin-top:32px;line-height:1.8}.main{padding:44px clamp(22px,4vw,62px) 60px;min-width:0}.intro{max-width:920px;margin-bottom:24px}.status{display:inline-block;padding:6px 14px;border-radius:6px;font-size:13px;font-weight:600;margin-top:6px}.status.ok{background:#e2eeea;color:var(--green)}.status.warn{background:#faf3df;color:#9a6b0f}.status.bad{background:#f6e3e8;color:var(--red)}.result-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-block:1px solid var(--line);padding:20px 0;margin:24px 0}.metric small{color:var(--muted);font-size:12px}.metric strong{display:block;font:600 30px/1.4 Consolas,monospace}.metric strong em{font-size:15px;font-style:normal;color:var(--muted)}.metric em{display:block;font-size:12px;color:var(--muted);font-style:normal}.section{border-top:1px solid var(--line);padding-top:26px;margin-top:42px}.section-number{font:12px/1.5 Consolas,monospace;letter-spacing:.1em;color:var(--green);margin-bottom:10px}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:28px}.fact-list{display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px 14px;font-size:13px;margin:0}.fact-list dt{color:var(--muted)}.fact-list dd{margin:0;overflow-wrap:anywhere}.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));border:1px solid var(--line);border-radius:8px;background:white;margin:18px 0;overflow:hidden}.flow-item{padding:14px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.flow-item .order{font:11px Consolas,monospace;color:var(--green);letter-spacing:.06em}.flow-item strong{display:block;font-size:14px;margin:4px 0}.flow-item small{color:var(--muted);font-size:12px;display:block;overflow-wrap:anywhere}.table-scroll{overflow:auto;margin:16px 0}table{border-collapse:collapse;width:100%;background:white;font-size:13px}td,th{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:11px;overflow-wrap:anywhere}thead th{background:#edf3f6;white-space:nowrap}tbody th{background:#f6f9fa;font-weight:600;white-space:nowrap}.pass{color:var(--green);font-weight:600}.fail{color:var(--red);font-weight:600}.warn{color:#9a6b0f;font-weight:600}.finding{border-left:4px solid var(--gold);background:#faf3df;padding:14px 18px;border-radius:0 6px 6px 0;margin:16px 0}.note{border-left:3px solid var(--gold);padding:12px 16px;background:#faf3df;margin:16px 0;font-size:13px}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:16px;margin:18px 0}.gallery figure{margin:0}.gallery img{border:1px solid var(--line);border-radius:6px;background:white}.gallery figcaption{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.6}.gallery figure.wide{grid-column:1/-1}.pair-images{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}.pair-images figure{margin:0}.pair-images img{border:1px solid var(--line);border-radius:6px}.pair-images figcaption{font-size:12px;color:var(--muted);margin-top:6px}.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:10px;margin:16px 0}.files a{display:block;background:white;border:1px solid var(--line);border-radius:6px;padding:10px 12px;text-decoration:none}.files a strong{display:block;color:var(--green);font-size:13px}.files a span{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.download-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0;font-size:13px}.caption{font-size:12px;color:var(--muted)}details{padding:9px 0;border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:600;font-size:14px}details details{margin-left:14px}footer{font-size:13px;color:var(--muted);margin-top:44px;border-top:1px solid var(--line);padding-top:18px}@media(max-width:1150px){.shell{grid-template-columns:175px minmax(0,1fr)}}@media(max-width:850px){.shell{display:block}.sidebar{border-right:0;border-bottom:1px solid var(--line);padding:20px 22px}.side-inner{position:static}.toc{display:flex;flex-wrap:wrap;gap:2px 15px}.side-note{display:none}.two-col{grid-template-columns:1fr}.result-strip{gap:14px}.metric strong{font-size:23px}}@media(max-width:600px){.main{padding:26px 16px 40px}.result-strip{grid-template-columns:1fr 1fr}.pair-images{grid-template-columns:1fr}h2{font-size:23px}}</style></head>
+<body><div class="shell">
+<aside class="sidebar"><div class="side-inner"><div class="brand">DORA<span>T5 多模态报告 · 实跑报告</span></div>
+<nav class="toc" aria-label="报告目录"><a href="#result"><b>结果</b> 答案与交付</a><a href="#task"><b>01</b> 题目与输入</a><a href="#pipeline"><b>02</b> 工具执行过程</a><a href="#viz"><b>03</b> 可视化中间过程</a><a href="#audit"><b>04</b> 独立复核与交付</a><a href="#reading"><b>05</b> 结果解读</a><a href="#evaluation"><b>06</b> 评分怎样理解</a><a href="#files"><b>07</b> 文件与复现</a></nav>
+<p class="side-note">beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0<br><br>模型：DeepSeek V4.1 Flash Max · IF<br>摘要：同一DeepSeek · 结构化证据文本<br><br>本页在本地打开即可使用，图片均指向本轮附件。</p></div></aside>
+<main class="main">
+<header class="intro" id="result"><div class="eyebrow">beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0</div><h1>POI设施影响报告</h1><p>商业POI损毁筛选、证据抽取、地图和图表的完整设施报告。本次运行 60 次调用、17 种工具，用时 428.3 秒；已提交结构化答案，官方答案分 0.333。</p><div class="status warn">已提交结构化答案</div></header>
+<div class="result-strip"><div class="metric"><small>官方单题答案分</small><strong>0.333 <em>/ 1</em></strong><em>3 个计分字段取平均</em></div><div class="metric"><small>工具调用</small><strong>60 <em>次</em></strong><em>17 种工具</em></div><div class="metric"><small>运行用时</small><strong>428.3 <em>s</em></strong><em>已提交结构化答案</em></div></div>
+<section class="section" id="task"><div class="section-number">01 / 题目与输入</div><h2>这道题要求做什么</h2>
+<div class="two-col"><div><p lang="en">Create a one-page Beirut Port disaster report that summarizes building damage, road disruption, and damaged commercial facilities. Use POI screening and evidence extraction to support the final map board and written report.</p><p>商业POI损毁筛选、证据抽取、地图和图表的完整设施报告。</p></div>
+<dl class="fact-list"><dt>题目ID</dt><dd><code>beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0</code></dd><dt>题型</dt><dd>POI设施影响报告（T5 多模态报告综合）</dd><dt>运行模式</dt><dd>IF · DeepSeek V4.1 Flash Max · 单worker串行</dd><dt>像素尺度</dt><dd><code>0.5 m/px</code>（取自实际调用参数）</dd><dt>预期工具链</dt><dd>18 个工具（含可选可视化/摘要）</dd><dt>输入文件</dt><dd>beriut_explosion_osm_poi.geojson<br>beriut_explosion_post.tif<br>beriut_explosion_pre.tif</dd></dl></div>
+
+<details><summary>预期工具链与题目元数据</summary><pre>[
+  &quot;seg.building_damage&quot;,
+  &quot;seg.road_damage&quot;,
+  &quot;ras.area&quot;,
+  &quot;ras.area&quot;,
+  &quot;report.extract_evidence&quot;,
+  &quot;poi.world_to_pixel&quot;,
+  &quot;tool.loop&quot;,
+  &quot;poi.filter_by_damage&quot;,
+  &quot;…（共18项，完整见 report_data.json）&quot;
+]</pre><p class="subtle">预期工具链来自题目构造器，实际调用以轨迹为准；ignore 字段不计分。</p></details></section>
+<section class="section" id="pipeline"><div class="section-number">02 / 工具执行过程</div><h2>模型实际调用了哪些工具，各做了什么</h2>
+<p class="method">IF 模式给出工具名称与顺序，模型自行绑定路径、类别与数值参数。本次运行用时 <strong>428.3 秒</strong>，共 <strong>60 次调用、17 种工具</strong>。下表先说明每种工具的内容（输入→输出），再给出本题关键参数与结果；逐调用完整参数与返回可展开。</p>
+<div class="flow"><div class="flow-item"><span class="order">1 / PERCEIVE</span><strong>建筑损毁分割</strong><small>1次 · seg_building_damage_mask_ea556a.tif</small></div><div class="flow-item"><span class="order">2 / PERCEIVE</span><strong>道路损伤分割</strong><small>1次 · seg_road_damage_mask_ea556a.tif</small></div><div class="flow-item"><span class="order">3 / MEASURE</span><strong>栅格面积统计</strong><small>6次 · area_m2=305441.75 · pixel_count=1221767</small></div><div class="flow-item"><span class="order">4 / EVIDENCE</span><strong>结构化证据抽取</strong><small>1次 · total_evidence_items=2</small></div><div class="flow-item"><span class="order">5 / VECTORIZE</span><strong>POI坐标转像素</strong><small>1次 · poi_pixel_coords_beriut_explosion_o_0b9f1b.geojson</small></div><div class="flow-item"><span class="order">6 / EVIDENCE</span><strong>逐项循环调用</strong><small>3次 · error='&lt;' not supported between instances of 'str' and 'int'</small></div><div class="flow-item"><span class="order">7 / MEASURE</span><strong>像素采样</strong><small>35次 · row=2976 · col=535</small></div><div class="flow-item"><span class="order">8 / EVIDENCE</span><strong>受损POI筛选</strong><small>1次 · total_input=35 · total_damaged=7</small></div><div class="flow-item"><span class="order">9 / EVIDENCE</span><strong>POI属性筛选</strong><small>1次 · total_input=7</small></div><div class="flow-item"><span class="order">10 / EVIDENCE</span><strong>POI分组统计</strong><small>2次 · group_field=fclass · total_items=5</small></div><div class="flow-item"><span class="order">11 / EVIDENCE</span><strong>图表数据整理</strong><small>1次 · source_count=7 · kept_count=7</small></div><div class="flow-item"><span class="order">12 / VISUALIZE</span><strong>灾前后对比面板</strong><small>1次 · before_after_panel_150b5f83.png</small></div><div class="flow-item"><span class="order">…</span><strong>其余 5 种工具</strong><small>见下表与调用日志</small></div></div>
+<div class="table-scroll"><table><thead><tr><th>工具</th><th>工具内容（输入→输出）</th><th>本题关键参数与结果</th></tr></thead><tbody><tr><th><code>seg.building_damage</code></th><td>输入灾前/灾后光学影像，基于变化检测输出建筑损毁掩膜：1=完好、2=部分损毁、3=完全损毁；标称分辨率0.8 m。</td><td>pre_image_path=beriut_explosion_pre.tif, post_image_path=beriut_explosion_post.tif → seg_building_damage_mask_ea556a.tif</td></tr><tr><th><code>seg.road_damage</code></th><td>输入灾前/灾后光学影像，输出道路损伤掩膜：1=完好、2=淹没、3=碎屑阻断；标称分辨率0.5–1.0 m。</td><td>pre_image_path=beriut_explosion_pre.tif, post_image_path=beriut_explosion_post.tif → seg_road_damage_mask_ea556a.tif</td></tr><tr><th><code>ras.area</code></th><td>统计掩膜中指定类别的像素数并按pixel_size_m换算面积；返回area_m2与pixel_count；仅支持像素掩膜。</td><td>mask_path=seg_building_damage_mask_ea556a.tif, pixel_size_m=0.5, classes={…} → area_m2=305441.75 · pixel_count=1221767（共6次调用，参数多次变化，见调用日志）</td></tr><tr><th><code>report.extract_evidence</code></th><td>从轨迹中间掩膜输出抽取结构化证据（evidence_items、tool_rollup、timeline、trend等）；可按pixel_size_m计算面积。</td><td>trajectory=[8项], pixel_size_m=0.5 → total_evidence_items=2</td></tr><tr><th><code>poi.world_to_pixel</code></th><td>把WGS84 POI坐标转为参考栅格像素坐标（pixel_row/pixel_col及utm_x/utm_y）；影像范围外的点被过滤。</td><td>geojson_path=beriut_explosion_osm_poi.geojson, raster_path=beriut_explosion_post.tif → poi_pixel_coords_beriut_explosion_o_0b9f1b.geojson</td></tr><tr><th><code>tool.loop</code></th><td>对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</td><td>calls={…}, loop_over=poi_pixel_coords_beriut_explosion_o_0b9f1b.geojson, bind={…}, return_all=true → error='&lt;' not supported between instances of 'str' and 'int' · error=&quot;'&lt;' not supported between instances of 'str' and 'int'&quot; · note=&quot;Replace this stub with a real model backend.&quot;</td></tr><tr><th><code>ras.sample_point</code></th><td>读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</td><td>image_path=seg_building_damage_mask_ea556a.tif, row=2976, col=535 → row=2976 · col=535（共35次调用，参数多次变化，见调用日志）</td></tr><tr><th><code>poi.filter_by_damage</code></th><td>从tool.loop结果保留位于受损建筑（默认damage_class≥2）的POI。</td><td>data=[35项], min_damage_class=2 → total_input=35 · total_damaged=7</td></tr><tr><th><code>poi.filter_by_attribute</code></th><td>按属性允许值列表筛选POI结果（如餐厅、咖啡馆、银行等商业设施）。</td><td>attribute_name=&quot;fclass&quot;, allowed_values={…}, data=[7项] → total_input=7</td></tr><tr><th><code>poi.group_by</code></th><td>对dict列表按字段分组并统计（计数/求和，可返回组内明细）。</td><td>data={…}, group_field=&quot;fclass&quot;, return_item_details=true → group_field=fclass · total_items=5</td></tr><tr><th><code>tool.chart_data</code></th><td>把记录列表/dict整理为图表键值数据（value_field/label_field），供vis.bar_chart/vis.line_chart使用。</td><td>label_field=&quot;item.name&quot;, sort_by=&quot;last_obs.pixel_values.1&quot;, value_field=&quot;last_obs.pixel_values.1&quot;, values=[7项] → source_count=7 · kept_count=7</td></tr><tr><th><code>vis.before_after_panel</code></th><td>生成灾前/灾后对比面板图；返回output_path。</td><td>pre_image_path=beriut_explosion_pre.tif, post_image_path=beriut_explosion_post.tif, title=&quot;Beirut Port Explosion — Pre vs Post (04 Aug 2020)&quot; → before_after_panel_150b5f83.png</td></tr><tr><th><code>vis.damage_map</code></th><td>生成标准损毁评估地图（底图+损毁掩膜叠加+图例）；返回output_path。</td><td>alpha=0.45, base_image_path=beriut_explosion_post.tif, class_labels={…}, overlay_mask_path=seg_building_damage_mask_ea556a.tif → damage_map_7f0611ab.png</td></tr><tr><th><code>vis.temporal_panel</code></th><td>由多个影像路径生成多时相面板图；返回output_path。</td><td>columns=3, image_paths={…}, labels={…}, title=&quot;Beirut Port Explosion — Temporal &amp; Damag…&quot; → temporal_panel_5f5097a4.png</td></tr><tr><th><code>vis.bar_chart</code></th><td>由类别统计生成柱状图PNG；返回output_path。</td><td>data={…}, title=&quot;Beirut Port — Building &amp; Road Damage by Class (m²)&quot; → bar_chart_5c9f7631.png</td></tr><tr><th><code>model.summarize</code></th><td>调用LLM基于任务问题与工具轨迹生成灾情摘要；本实验仅传入结构化证据文本，不直接读取图像像素。</td><td>task_question=&quot;Create a one-page Beirut Port disaster r…&quot;, trajectory=[10项], image_paths={…} → summary=Beirut Port explosion damage is extensive by mappe · confidence=medium</td></tr><tr><th><code>vis.report_page</code></th><td>把地图、图表、摘要与统计合成一页式灾情报告图；返回output_path。</td><td>chart_image_path=bar_chart_5c9f7631.png, key_statistics={…}, map_image_path=damage_map_7f0611ab.png, summary_text=Mar Mikhael arc around the port basin. Evidence extraction confirmed 2 segmentation evidence layers (209 building damage components; 79 road damage components) used for this board. Note: the POI loop tool was unavailable, so POI counts are screening estimates rather than a full census. → report_page_299ae55b.png</td></tr></tbody></table></div>
+<div class="table-scroll"><table><thead><tr><th>#</th><th>工具</th><th>关键参数</th><th>关键返回/产物</th></tr></thead><tbody><tr><td>1</td><td><code>seg.building_damage</code></td><td>pre_image_path=beriut_explosion_pre.tif, post_image_path=beriut_explosion_post.tif</td><td>seg_building_damage_mask_ea556a.tif</td></tr><tr><td>2</td><td><code>seg.road_damage</code></td><td>pre_image_path=beriut_explosion_pre.tif, post_image_path=beriut_explosion_post.tif</td><td>seg_road_damage_mask_ea556a.tif</td></tr><tr><td>3</td><td><code>ras.area</code></td><td>mask_path=seg_building_damage_mask_ea556a.tif, pixel_size_m=0.5, classes={…}</td><td>area_m2=305441.75 · pixel_count=1221767</td></tr><tr><td>4</td><td><code>ras.area</code></td><td>mask_path=seg_road_damage_mask_ea556a.tif, pixel_size_m=0.5, classes={…}</td><td>area_m2=21045.25 · pixel_count=84181</td></tr><tr><td>5</td><td><code>ras.area</code></td><td>mask_path=seg_building_damage_mask_ea556a.tif, pixel_size_m=0.5, classes={…}</td><td>area_m2=172443.25 · pixel_count=689773</td></tr><tr><td>6</td><td><code>ras.area</code></td><td>mask_path=seg_building_damage_mask_ea556a.tif, pixel_size_m=0.5, classes={…}</td><td>area_m2=132998.5 · pixel_count=531994</td></tr><tr><td>7</td><td><code>ras.area</code></td><td>mask_path=seg_road_damage_mask_ea556a.tif, pixel_size_m=0.5, classes={…}</td><td>area_m2=2886.5 · pixel_count=11546</td></tr><tr><td>8</td><td><code>ras.area</code></td><td>mask_path=seg_road_damage_mask_ea556a.tif, pixel_size_m=0.5, classes={…}</td><td>area_m2=18158.75 · pixel_count=72635</td></tr><tr><td>9</td><td><code>report.extract_evidence</code></td><td>trajectory=[8项], pixel_size_m=0.5</td><td>total_evidence_items=2</td></tr><tr><td>10</td><td><code>poi.world_to_pixel</code></td><td>geojson_path=beriut_explosion_osm_poi.geojson, raster_path=beriut_explosion_post.tif</td><td>poi_pixel_coords_beriut_explosion_o_0b9f1b.geojson</td></tr><tr><td>11</td><td><code>tool.loop</code></td><td>calls={…}, loop_over=poi_pixel_coords_beriut_explosion_o_0b9f1b.geojson, bind={…}, return_all=true</td><td>error='&lt;' not supported between instances of 'str' and 'int' · error=&quot;'&lt;' not supported between instances of 'str' and 'int'&quot; · note=&quot;Replace this stu</td></tr><tr><td>12</td><td><code>tool.loop</code></td><td>calls={…}, loop_over={…}, bind={…}, return_all=true</td><td>error=ras_sample_point() missing 2 required positional arguments: 'row' and 'col' · error=&quot;ras_sample_point() missing 2 required positional arguments:</td></tr><tr><td>13</td><td><code>tool.loop</code></td><td>calls={…}, loop_over={…}, return_all=true</td><td>error='&lt;' not supported between instances of 'str' and 'int' · error=&quot;'&lt;' not supported between instances of 'str' and 'int'&quot; · note=&quot;Replace this stu</td></tr><tr><td>14</td><td><code>ras.sample_point</code></td><td>image_path=seg_building_damage_mask_ea556a.tif, row=2976, col=535</td><td>row=2976 · col=535</td></tr><tr><td>15</td><td><code>ras.sample_point</code></td><td>image_path=seg_building_damage_mask_ea556a.tif, row=2949, col=720</td><td>row=2949 · col=720</td></tr><tr><td>16</td><td><code>ras.sample_point</code></td><td>image_path=seg_building_damage_mask_ea556a.tif, row=3208, col=434</td><td>row=3208 · col=434</td></tr><tr><td>17</td><td><code>ras.sample_point</code></td><td>image_path=seg_building_damage_mask_ea556a.tif, row=3112, col=555</td><td>row=3112 · col=555</td></tr><tr><td>18</td><td><code>ras.sample_point</code></td><td>image_path=seg_building_damage_mask_ea556a.tif, row=2995, col=452</td><td>row=2995 · col=452</td></tr><tr><td>19</td><td><code>ras.sample_point</code></td><td>image_path=seg_building_damage_mask_ea556a.tif, row=3008, col=465</td><td>row=3008 · col=465</td></tr><tr><td>20</td><td><code>ras.sample_point</code></td><td>image_path=seg_building_damage_mask_ea556a.tif, row=2958, col=1306</td><td>row=2958 · col=1306</td></tr><tr><td>21</td><td><code>ras.sample_point</code></td><td>image_path=seg_building_damage_mask_ea556a.tif, row=2984, col=1752</td><td>row=2984 · col=1752</td></tr><tr><td>22</td><td><code>ras.sample_point</code></td><td>image_path=seg_building_damage_mask_ea556a.tif, row=3185, col=855</td><td>row=3185 · col=855</td></tr><tr><td>23</td><td><code>ras.sample_point</code></td><td>image_path=seg_building_damage_mask_ea556a.tif, row=3106, col=859</td><td>row=3106 · col=859</td></tr><tr><td>24</td><td><code>ras.sample_point</code></td><td>image_path=seg_building_damage_mask_ea556a.tif, row=3039, col=1115</td><td>row=3039 · col=1115</td></tr><tr><td>25</td><td><code>ras.sample_point</code></td><td>image_path=seg_building_damage_mask_ea556a.tif, row=3054, col=1210</td><td>row=3054 · col=1210</td></tr><tr><td>26</td><td><code>ras.sample_point</code></td><td>image_path=seg_building_damage_mask_ea556a.tif, row=2949, col=2336</td><td>row=2949 · col=2336</td></tr><tr><td>27</td><td><code>ras.sample_point</code></td><td>image_path=seg_building_damage_mask_ea556a.tif, row=2785, col=2416</td><td>row=2785 · col=2416</td></tr><tr><td>28</td><td><code>ras.sample_point</code></td><td>image_path=seg_building_damage_mask_ea556a.tif, row=3077, col=1835</td><td>row=3077 · col=1835</td></tr><tr><td>29</td><td><code>ras.sample_point</code></td><td>col=944, image_path=seg_building_damage_mask_ea556a.tif, row=2739</td><td>row=2739 · col=944</td></tr><tr><td>30</td><td><code>ras.sample_point</code></td><td>col=2000, image_path=seg_building_damage_mask_ea556a.tif, row=2965</td><td>row=2965 · col=2000</td></tr><tr><td>31</td><td><code>ras.sample_point</code></td><td>col=2020, image_path=seg_building_damage_mask_ea556a.tif, row=2964</td><td>row=2964 · col=2020</td></tr><tr><td>32</td><td><code>ras.sample_point</code></td><td>col=2978, image_path=seg_building_damage_mask_ea556a.tif, row=2931</td><td>row=2931 · col=2978</td></tr><tr><td>33</td><td><code>ras.sample_point</code></td><td>col=2765, image_path=seg_building_damage_mask_ea556a.tif, row=2918</td><td>row=2918 · col=2765</td></tr><tr><td>34</td><td><code>ras.sample_point</code></td><td>col=520, image_path=seg_building_damage_mask_ea556a.tif, row=3027</td><td>row=3027 · col=520</td></tr><tr><td>35</td><td><code>ras.sample_point</code></td><td>col=1394, image_path=seg_building_damage_mask_ea556a.tif, row=2732</td><td>row=2732 · col=1394</td></tr><tr><td>36</td><td><code>ras.sample_point</code></td><td>col=1020, image_path=seg_building_damage_mask_ea556a.tif, row=2632</td><td>row=2632 · col=1020</td></tr><tr><td>37</td><td><code>ras.sample_point</code></td><td>col=2309, image_path=seg_building_damage_mask_ea556a.tif, row=1625</td><td>row=1625 · col=2309</td></tr><tr><td>38</td><td><code>ras.sample_point</code></td><td>col=1748, image_path=seg_building_damage_mask_ea556a.tif, row=2837</td><td>row=2837 · col=1748</td></tr><tr><td>39</td><td><code>ras.sample_point</code></td><td>col=805, image_path=seg_building_damage_mask_ea556a.tif, row=3085</td><td>row=3085 · col=805</td></tr><tr><td>40</td><td><code>ras.sample_point</code></td><td>col=1154, image_path=seg_building_damage_mask_ea556a.tif, row=2981</td><td>row=2981 · col=1154</td></tr><tr><td>41</td><td><code>ras.sample_point</code></td><td>col=2488, image_path=seg_building_damage_mask_ea556a.tif, row=3185</td><td>row=3185 · col=2488</td></tr><tr><td>42</td><td><code>ras.sample_point</code></td><td>col=2654, image_path=seg_building_damage_mask_ea556a.tif, row=2851</td><td>row=2851 · col=2654</td></tr><tr><td>43</td><td><code>ras.sample_point</code></td><td>col=3124, image_path=seg_building_damage_mask_ea556a.tif, row=2634</td><td>row=2634 · col=3124</td></tr><tr><td>44</td><td><code>ras.sample_point</code></td><td>col=3014, image_path=seg_building_damage_mask_ea556a.tif, row=2474</td><td>row=2474 · col=3014</td></tr><tr><td>45</td><td><code>ras.sample_point</code></td><td>col=1896, image_path=seg_building_damage_mask_ea556a.tif, row=2753</td><td>row=2753 · col=1896</td></tr><tr><td>46</td><td><code>ras.sample_point</code></td><td>col=1911, image_path=seg_building_damage_mask_ea556a.tif, row=2669</td><td>row=2669 · col=1911</td></tr><tr><td>47</td><td><code>ras.sample_point</code></td><td>col=196, image_path=seg_building_damage_mask_ea556a.tif, row=2498</td><td>row=2498 · col=196</td></tr><tr><td>48</td><td><code>ras.sample_point</code></td><td>col=2539, image_path=seg_building_damage_mask_ea556a.tif, row=3189</td><td>row=3189 · col=2539</td></tr><tr><td>49</td><td><code>poi.filter_by_damage</code></td><td>data=[35项], min_damage_class=2</td><td>total_input=35 · total_damaged=7</td></tr><tr><td>50</td><td><code>poi.filter_by_attribute</code></td><td>attribute_name=&quot;fclass&quot;, allowed_values={…}, data=[7项]</td><td>total_input=7</td></tr><tr><td>51</td><td><code>poi.group_by</code></td><td>data={…}, group_field=&quot;fclass&quot;, return_item_details=true</td><td>group_field=fclass · total_items=5</td></tr><tr><td>52</td><td><code>tool.chart_data</code></td><td>label_field=&quot;item.name&quot;, sort_by=&quot;last_obs.pixel_values.1&quot;, value_field=&quot;last_obs.pixel_values.1&quot;, values=[7项]</td><td>source_count=7 · kept_count=7</td></tr><tr><td>53</td><td><code>poi.group_by</code></td><td>data={…}, group_field=&quot;fclass&quot;, return_item_details=true</td><td>group_field=fclass · total_items=5</td></tr><tr><td>54</td><td><code>vis.before_after_panel</code></td><td>pre_image_path=beriut_explosion_pre.tif, post_image_path=beriut_explosion_post.tif, title=&quot;Beirut Port Explosion — Pre vs Post (04 Aug 2020)&quot;</td><td>before_after_panel_150b5f83.png</td></tr><tr><td>55</td><td><code>vis.damage_map</code></td><td>alpha=0.45, base_image_path=beriut_explosion_post.tif, class_labels={…}, overlay_mask_path=seg_building_damage_mask_ea556a.tif</td><td>damage_map_7f0611ab.png</td></tr><tr><td>56</td><td><code>vis.damage_map</code></td><td>alpha=0.45, base_image_path=beriut_explosion_post.tif, class_labels={…}, overlay_mask_path=seg_road_damage_mask_ea556a.tif</td><td>damage_map_c2baffa1.png</td></tr><tr><td>57</td><td><code>vis.temporal_panel</code></td><td>columns=3, image_paths={…}, labels={…}, title=&quot;Beirut Port Explosion — Temporal &amp; Damag…&quot;</td><td>temporal_panel_5f5097a4.png</td></tr><tr><td>58</td><td><code>vis.bar_chart</code></td><td>data={…}, title=&quot;Beirut Port — Building &amp; Road Damage by Class (m²)&quot;</td><td>bar_chart_5c9f7631.png</td></tr><tr><td>59</td><td><code>model.summarize</code></td><td>task_question=&quot;Create a one-page Beirut Port disaster r…&quot;, trajectory=[10项], image_paths={…}</td><td>summary=Beirut Port explosion damage is extensive by mappe · confidence=medium</td></tr><tr><td>60</td><td><code>vis.report_page</code></td><td>chart_image_path=bar_chart_5c9f7631.png, key_statistics={…}, map_image_path=damage_map_7f0611ab.png, summary_text=Mar Mikhael arc around the port basi</td><td>report_page_299ae55b.png</td></tr></tbody></table></div>
+<details><summary>展开逐调用实际参数与返回摘要（60次，每次均注明工具内容）</summary><details><summary>01　seg_building_damage(pre_image_path, post_image_path)</summary><p class="muted">工具内容：输入灾前/灾后光学影像，基于变化检测输出建筑损毁掩膜：1=完好、2=部分损毁、3=完全损毁；标称分辨率0.8 m。</p><h4>实际参数</h4><pre>{
+  &quot;pre_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_pre.tif&quot;,
+  &quot;post_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_post.tif&quot;
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;seg.building_damage&quot;,
+  &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_building_damage_mask_ea556a.tif&quot;,
+  &quot;classes&quot;: {
+    &quot;1&quot;: &quot;intact&quot;,
+    &quot;2&quot;: &quot;partially damaged&quot;,
+    &quot;3&quot;: &quot;totally destroyed&quot;
+  },
+  &quot;_meta&quot;: {
+    &quot;question_id&quot;: &quot;beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0&quot;,
+    &quot;worker_id&quot;: 0,
+    &quot;pid&quot;: 12723,
+    &quot;gpu_slot&quot;: 0,
+    &quot;lock_wait_ms&quot;: 0,
+    &quot;forward_ms&quot;: 23192.71
+  }
+}</pre></details><details><summary>02　seg_road_damage(pre_image_path, post_image_path)</summary><p class="muted">工具内容：输入灾前/灾后光学影像，输出道路损伤掩膜：1=完好、2=淹没、3=碎屑阻断；标称分辨率0.5–1.0 m。</p><h4>实际参数</h4><pre>{
+  &quot;pre_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_pre.tif&quot;,
+  &quot;post_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_post.tif&quot;
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;seg.road_damage&quot;,
+  &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_road_damage_mask_ea556a.tif&quot;,
+  &quot;classes&quot;: {
+    &quot;1&quot;: &quot;intact&quot;,
+    &quot;2&quot;: &quot;flooded&quot;,
+    &quot;3&quot;: &quot;debris blocked&quot;
+  },
+  &quot;_meta&quot;: {
+    &quot;question_id&quot;: &quot;beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0&quot;,
+    &quot;worker_id&quot;: 0,
+    &quot;pid&quot;: 12875,
+    &quot;gpu_slot&quot;: 0,
+    &quot;lock_wait_ms&quot;: 0,
+    &quot;forward_ms&quot;: 25451.14
+  }
+}</pre></details><details><summary>03　ras_area(mask_path, pixel_size_m, classes)</summary><p class="muted">工具内容：统计掩膜中指定类别的像素数并按pixel_size_m换算面积；返回area_m2与pixel_count；仅支持像素掩膜。</p><h4>实际参数</h4><pre>{
+  &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_building_damage_mask_ea556a.tif&quot;,
+  &quot;pixel_size_m&quot;: 0.5,
+  &quot;classes&quot;: [
+    2,
+    3
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.area&quot;,
+  &quot;area_m2&quot;: 305441.75,
+  &quot;pixel_count&quot;: 1221767,
+  &quot;pixel_size_m&quot;: 0.5
+}</pre></details><details><summary>04　ras_area(mask_path, pixel_size_m, classes)</summary><p class="muted">工具内容：统计掩膜中指定类别的像素数并按pixel_size_m换算面积；返回area_m2与pixel_count；仅支持像素掩膜。</p><h4>实际参数</h4><pre>{
+  &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_road_damage_mask_ea556a.tif&quot;,
+  &quot;pixel_size_m&quot;: 0.5,
+  &quot;classes&quot;: [
+    2,
+    3
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.area&quot;,
+  &quot;area_m2&quot;: 21045.25,
+  &quot;pixel_count&quot;: 84181,
+  &quot;pixel_size_m&quot;: 0.5
+}</pre></details><details><summary>05　ras_area(mask_path, pixel_size_m, classes)</summary><p class="muted">工具内容：统计掩膜中指定类别的像素数并按pixel_size_m换算面积；返回area_m2与pixel_count；仅支持像素掩膜。</p><h4>实际参数</h4><pre>{
+  &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_building_damage_mask_ea556a.tif&quot;,
+  &quot;pixel_size_m&quot;: 0.5,
+  &quot;classes&quot;: [
+    2
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.area&quot;,
+  &quot;area_m2&quot;: 172443.25,
+  &quot;pixel_count&quot;: 689773,
+  &quot;pixel_size_m&quot;: 0.5
+}</pre></details><details><summary>06　ras_area(mask_path, pixel_size_m, classes)</summary><p class="muted">工具内容：统计掩膜中指定类别的像素数并按pixel_size_m换算面积；返回area_m2与pixel_count；仅支持像素掩膜。</p><h4>实际参数</h4><pre>{
+  &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_building_damage_mask_ea556a.tif&quot;,
+  &quot;pixel_size_m&quot;: 0.5,
+  &quot;classes&quot;: [
+    3
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.area&quot;,
+  &quot;area_m2&quot;: 132998.5,
+  &quot;pixel_count&quot;: 531994,
+  &quot;pixel_size_m&quot;: 0.5
+}</pre></details><details><summary>07　ras_area(mask_path, pixel_size_m, classes)</summary><p class="muted">工具内容：统计掩膜中指定类别的像素数并按pixel_size_m换算面积；返回area_m2与pixel_count；仅支持像素掩膜。</p><h4>实际参数</h4><pre>{
+  &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_road_damage_mask_ea556a.tif&quot;,
+  &quot;pixel_size_m&quot;: 0.5,
+  &quot;classes&quot;: [
+    2
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.area&quot;,
+  &quot;area_m2&quot;: 2886.5,
+  &quot;pixel_count&quot;: 11546,
+  &quot;pixel_size_m&quot;: 0.5
+}</pre></details><details><summary>08　ras_area(mask_path, pixel_size_m, classes)</summary><p class="muted">工具内容：统计掩膜中指定类别的像素数并按pixel_size_m换算面积；返回area_m2与pixel_count；仅支持像素掩膜。</p><h4>实际参数</h4><pre>{
+  &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_road_damage_mask_ea556a.tif&quot;,
+  &quot;pixel_size_m&quot;: 0.5,
+  &quot;classes&quot;: [
+    3
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.area&quot;,
+  &quot;area_m2&quot;: 18158.75,
+  &quot;pixel_count&quot;: 72635,
+  &quot;pixel_size_m&quot;: 0.5
+}</pre></details><details><summary>09　report_extract_evidence(trajectory, pixel_size_m)</summary><p class="muted">工具内容：从轨迹中间掩膜输出抽取结构化证据（evidence_items、tool_rollup、timeline、trend等）；可按pixel_size_m计算面积。</p><h4>实际参数</h4><pre>{
+  &quot;trajectory&quot;: [
+    {
+      &quot;step&quot;: 1,
+      &quot;tool&quot;: &quot;seg.building_damage&quot;,
+      &quot;args&quot;: {
+        &quot;pre_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_pre.tif&quot;,
+        &quot;post_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_post.tif&quot;
+      },
+      &quot;obs&quot;: {
+        &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/…&quot;,
+        &quot;classes&quot;: &quot;{…}&quot;
+      }
+    },
+    {
+      &quot;step&quot;: 2,
+      &quot;tool&quot;: &quot;seg.road_damage&quot;,
+      &quot;args&quot;: {
+        &quot;pre_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_pre.tif&quot;,
+        &quot;post_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_post.tif&quot;
+      },
+      &quot;obs&quot;: {
+        &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/…&quot;,
+        &quot;classes&quot;: &quot;{…}&quot;
+      }
+    },
+    {
+      &quot;step&quot;: 3,
+      &quot;tool&quot;: &quot;ras.area&quot;,
+      &quot;args&quot;: {
+        &quot;mask_path&quot;: &quot;seg_building_damage_mask_ea556a.tif&quot;,
+        &quot;pixel_size_m&quot;: 0.5,
+        &quot;classes&quot;: &quot;[…2项]&quot;
+      },
+      &quot;obs&quot;: {
+        &quot;area_m2&quot;: 305441.75,
+        &quot;pixel_count&quot;: 1221767
+      }
+    },
+    {
+      &quot;step&quot;: 4,
+      &quot;tool&quot;: &quot;ras.area&quot;,
+      &quot;args&quot;: {
+        &quot;mask_path&quot;: &quot;seg_road_damage_mask_ea556a.tif&quot;,
+        &quot;pixel_size_m&quot;: 0.5,
+        &quot;classes&quot;: &quot;[…2项]&quot;
+      },
+      &quot;obs&quot;: {
+        &quot;area_m2&quot;: 21045.25,
+        &quot;pixel_count&quot;: 84181
+      }
+    },
+    {
+      &quot;step&quot;: 5,
+      &quot;tool&quot;: &quot;ras.area&quot;,
+      &quot;args&quot;: {
+        &quot;mask_path&quot;: &quot;seg_building_damage_mask_ea556a.tif&quot;,
+        &quot;pixel_size_m&quot;: 0.5,
+        &quot;classes&quot;: &quot;[…1项]&quot;
+      },
+      &quot;obs&quot;: {
+        &quot;area_m2&quot;: 172443.25,
+        &quot;pixel_count&quot;: 689773
+      }
+    },
+    {
+      &quot;step&quot;: 6,
+      &quot;tool&quot;: &quot;ras.area&quot;,
+      &quot;args&quot;: {
+        &quot;mask_path&quot;: &quot;seg_building_damage_mask_ea556a.tif&quot;,
+        &quot;pixel_size_m&quot;: 0.5,
+        &quot;classes&quot;: &quot;[…1项]&quot;
+      },
+      &quot;obs&quot;: {
+        &quot;area_m2&quot;: 132998.5,
+        &quot;pixel_count&quot;: 531994
+      }
+    },
+    {
+      &quot;step&quot;: 7,
+      &quot;tool&quot;: &quot;ras.area&quot;,
+      &quot;args&quot;: {
+        &quot;mask_path&quot;: &quot;seg_road_damage_mask_ea556a.tif&quot;,
+        &quot;pixel_size_m&quot;: 0.5,
+        &quot;classes&quot;: &quot;[…1项]&quot;
+      },
+      &quot;obs&quot;: {
+        &quot;area_m2&quot;: 2886.5,
+        &quot;pixel_count&quot;: 11546
+      }
+    },
+    {
+      &quot;step&quot;: 8,
+      &quot;tool&quot;: &quot;ras.area&quot;,
+      &quot;args&quot;: {
+        &quot;mask_path&quot;: &quot;seg_road_damage_mask_ea556a.tif&quot;,
+        &quot;pixel_size_m&quot;: 0.5,
+        &quot;classes&quot;: &quot;[…1项]&quot;
+      },
+      &quot;obs&quot;: {
+        &quot;area_m2&quot;: 18158.75,
+        &quot;pixel_count&quot;: 72635
+      }
+    }
+  ],
+  &quot;pixel_size_m&quot;: 0.5
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;report.extract_evidence&quot;,
+  &quot;total_evidence_items&quot;: 2,
+  &quot;evidence_items&quot;: [
+    {
+      &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_building_damage_mask_ea556a.tif&quot;,
+      &quot;shape&quot;: [
+        3220,
+        3220
+      ],
+      &quot;nonzero_pixel_count&quot;: 2005428,
+      &quot;nonzero_area_m2&quot;: 501357,
+      &quot;connected_components&quot;: 209,
+      &quot;bbox&quot;: {
+        &quot;row_min&quot;: 365,
+        &quot;row_max&quot;: 3219,
+        &quot;col_min&quot;: 1,
+        &quot;col_max&quot;: 3219
+      },
+      &quot;centroid&quot;: {
+        &quot;row&quot;: 2336.4389636526466,
+        &quot;col&quot;: 1645.793286021737
+      },
+      &quot;dominant_region&quot;: &quot;southeast&quot;,
+      &quot;classes&quot;: {
+        &quot;1&quot;: &quot;intact&quot;,
+        &quot;2&quot;: &quot;partially damaged&quot;,
+        &quot;3&quot;: &quot;totally destroyed&quot;
+      },
+      &quot;target_classes&quot;: null,
+      &quot;class_statistics&quot;: {
+        &quot;1&quot;: &quot;{…}&quot;,
+        &quot;2&quot;: &quot;{…}&quot;,
+        &quot;3&quot;: &quot;{…}&quot;
+      },
+      &quot;step_index&quot;: 0,
+      &quot;source_tool&quot;: &quot;seg.building_damage&quot;,
+      &quot;source_key&quot;: &quot;mask_path&quot;
+    },
+    {
+      &quot;mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_road_damage_mask_ea556a.tif&quot;,
+      &quot;shape&quot;: [
+        3220,
+        3220
+      ],
+      &quot;nonzero_pixel_count&quot;: 1418061,
+      &quot;nonzero_area_m2&quot;: 354515.25,
+      &quot;connected_components&quot;: 79,
+      &quot;bbox&quot;: {
+        &quot;row_min&quot;: 1,
+        &quot;row_max&quot;: 3219,
+        &quot;col_min&quot;: 0,
+        &quot;col_max&quot;: 3219
+      },
+      &quot;centroid&quot;: {
+        &quot;row&quot;: 1904.5618933177063,
+        &quot;col&quot;: 1536.7356672244705
+      },
+      &quot;dominant_region&quot;: &quot;southwest&quot;,
+      &quot;classes&quot;: {
+        &quot;1&quot;: &quot;intact&quot;,
+        &quot;2&quot;: &quot;flooded&quot;,
+        &quot;3&quot;: &quot;debris blocked&quot;
+      },
+      &quot;target_classes&quot;: null,
+      &quot;class_statistics&quot;: {
+        &quot;1&quot;: &quot;{…}&quot;,
+        &quot;2&quot;: &quot;{…}&quot;,
+        &quot;3&quot;: &quot;{…}&quot;
+      },
+      &quot;step_index&quot;: 1,
+      &quot;source_tool&quot;: &quot;seg.road_damage&quot;,
+      &quot;source_key&quot;: &quot;mask_path&quot;
+    }
+  ],
+  &quot;tool_rollup&quot;: {
+    &quot;seg.building_damage&quot;: {
+      &quot;mask_count&quot;: 1,
+      &quot;total_nonzero_pixels&quot;: 2005428,
+      &quot;total_nonzero_area_m2&quot;: 501357,
+      &quot;dominant_regions&quot;: [
+        &quot;southeast&quot;
+      ]
+    },
+    &quot;seg.road_damage&quot;: {
+      &quot;mask_count&quot;: 1,
+      &quot;total_nonzero_pixels&quot;: 1418061,
+      &quot;total_nonzero_area_m2&quot;: 354515.25,
+      &quot;dominant_regions&quot;: [
+        &quot;southwest&quot;
+      ]
+    }
+  },
+  &quot;timeline&quot;: null,
+  &quot;peak_timestamp&quot;: null,
+  &quot;trend&quot;: null,
+  &quot;errors&quot;: []
+}</pre></details><details><summary>10　poi_world_to_pixel(geojson_path, raster_path)</summary><p class="muted">工具内容：把WGS84 POI坐标转为参考栅格像素坐标（pixel_row/pixel_col及utm_x/utm_y）；影像范围外的点被过滤。</p><h4>实际参数</h4><pre>{
+  &quot;geojson_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_osm_poi.geojson&quot;,
+  &quot;raster_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_post.tif&quot;
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;poi.world_to_pixel&quot;,
+  &quot;features&quot;: [
+    {
+      &quot;type&quot;: &quot;Feature&quot;,
+      &quot;properties&quot;: {
+        &quot;name&quot;: &quot;Burgundy Restaurant&quot;,
+        &quot;fclass&quot;: &quot;restaurant&quot;,
+        &quot;pixel_row&quot;: 2976,
+        &quot;pixel_col&quot;: 535,
+        &quot;latitude&quot;: 33.8950467,
+        &quot;longitude&quot;: 35.5085065,
+        &quot;utm_x&quot;: 731967.8863459865,
+        &quot;utm_y&quot;: 3753352.000269912,
+        &quot;pixel_size_m&quot;: 0.8
+      },
+      &quot;geometry&quot;: {
+        &quot;type&quot;: &quot;Point&quot;,
+        &quot;coordinates&quot;: &quot;[…2项]&quot;
+      }
+    },
+    {
+      &quot;type&quot;: &quot;Feature&quot;,
+      &quot;properties&quot;: {
+        &quot;name&quot;: &quot;Paul&quot;,
+        &quot;fclass&quot;: &quot;bakery, restaurant&quot;,
+        &quot;pixel_row&quot;: 2949,
+        &quot;pixel_col&quot;: 720,
+        &quot;latitude&quot;: 33.8951499,
+        &quot;longitude&quot;: 35.5095073,
+        &quot;utm_x&quot;: 732060.1755961141,
+        &quot;utm_y&quot;: 3753365.7089328314,
+        &quot;pixel_size_m&quot;: 0.8
+      },
+      &quot;geometry&quot;: {
+        &quot;type&quot;: &quot;Point&quot;,
+        &quot;coordinates&quot;: &quot;[…2项]&quot;
+      }
+    },
+    {
+      &quot;type&quot;: &quot;Feature&quot;,
+      &quot;properties&quot;: {
+        &quot;name&quot;: &quot;Zulü Beirut&quot;,
+        &quot;fclass&quot;: &quot;restaurant&quot;,
+        &quot;pixel_row&quot;: 3208,
+        &quot;pixel_col&quot;: 434,
+        &quot;latitude&quot;: 33.8940158,
+        &quot;longitude&quot;: 35.5079315,
+        &quot;utm_x&quot;: 731917.494650088,
+        &quot;utm_y&quot;: 3753236.357126557,
+        &quot;pixel_size_m&quot;: 0.8
+      },
+      &quot;geometry&quot;: {
+        &quot;type&quot;: &quot;Point&quot;,
+        &quot;coordinates&quot;: &quot;[…2项]&quot;
+      }
+    },
+    {
+      &quot;type&quot;: &quot;Feature&quot;,
+      &quot;properties&quot;: {
+        &quot;name&quot;: &quot;Villa Clara&quot;,
+        &quot;fclass&quot;: &quot;cafe, bar, restaurant&quot;,
+        &quot;pixel_row&quot;: 3112,
+        &quot;pixel_col&quot;: 555,
+        &quot;latitude&quot;: 33.8944328,
+        &quot;longitude&quot;: 35.5085952,
+        &quot;utm_x&quot;: 731977.7542919104,
+        &quot;utm_y&quot;: 3753284.109013559,
+        &quot;pixel_size_m&quot;: 0.8
+      },
+      &quot;geometry&quot;: {
+        &quot;type&quot;: &quot;Point&quot;,
+        &quot;coordinates&quot;: &quot;[…2项]&quot;
+      }
+    },
+    {
+      &quot;type&quot;: &quot;Feature&quot;,
+      &quot;properties&quot;: {
+        &quot;name&quot;: &quot;BUCO&quot;,
+        &quot;fclass&quot;: &quot;restaurant&quot;,
+        &quot;pixel_row&quot;: 2995,
+        &quot;pixel_col&quot;: 452,
+        &quot;latitude&quot;: 33.8949706,
+        &quot;longitude&quot;: 35.5080539,
+        &quot;utm_x&quot;: 731926.2292903645,
+        &quot;utm_y&quot;: 3753342.53682161,
+        &quot;pixel_size_m&quot;: 0.8
+      },
+      &quot;geometry&quot;: {
+        &quot;type&quot;: &quot;Point&quot;,
+        &quot;coordinates&quot;: &quot;[…2项]&quot;
+      }
+    },
+    {
+      &quot;type&quot;: &quot;Feature&quot;,
+      &quot;properties&quot;: {
+        &quot;name&quot;: &quot;Vicoli Saifi&quot;,
+        &quot;fclass&quot;: &quot;restaurant&quot;,
+        &quot;pixel_row&quot;: 3008,
+        &quot;pixel_col&quot;: 465,
+        &quot;latitude&quot;: 33.8949139,
+        &quot;longitude&quot;: 35.508122,
+        &quot;utm_x&quot;: 731932.6818314538,
+        &quot;utm_y&quot;: 3753336.4017175934,
+        &quot;pixel_size_m&quot;: 0.8
+      },
+      &quot;geometry&quot;: {
+        &quot;type&quot;: &quot;Point&quot;,
+        &quot;coordinates&quot;: &quot;[…2项]&quot;
+      }
+    },
+    {
+      &quot;type&quot;: &quot;Feature&quot;,
+      &quot;properties&quot;: {
+        &quot;name&quot;: &quot;Albé Beirut&quot;,
+        &quot;fclass&quot;: &quot;restaurant&quot;,
+        &quot;pixel_row&quot;: 2985,
+        &quot;pixel_col&quot;: 488,
+        &quot;latitude&quot;: 33.8950115,
+        &quot;longitude&quot;: 35.5082493,
+        &quot;utm_x&quot;: 731944.1920075719,
+        &quot;utm_y&quot;: 3753347.514813453,
+        &quot;pixel_size_m&quot;: 0.8
+      },
+      &quot;geometry&quot;: {
+        &quot;type&quot;: &quot;Point&quot;,
+        &quot;coordinates&quot;: &quot;[…2项]&quot;
+      }
+    },
+    {
+      &quot;type&quot;: &quot;Feature&quot;,
+      &quot;properties&quot;: {
+        &quot;name&quot;: &quot;Julienne x Au Vieux Quartier&quot;,
+        &quot;fclass&quot;: &quot;restaurant&quot;,
+        &quot;pixel_row&quot;: 2985,
+        &quot;pixel_col&quot;: 488,
+        &quot;latitude&quot;: 33.8950135,
+        &quot;longitude&quot;: 35.5082504,
+        &quot;utm_x&quot;: 731944.2883329275,
+        &quot;utm_y&quot;: 3753347.73913218,
+        &quot;pixel_size_m&quot;: 0.8
+      },
+      &quot;geometry&quot;: {
+        &quot;type&quot;: &quot;Point&quot;,
+        &quot;coordinates&quot;: &quot;[…2项]&quot;
+      }
+    },
+    &quot;…（共534项，完整见 report_data.json）&quot;
+  ],
+  &quot;output_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/poi_pixel_coords_beriut_explosion_o_0b9f1b.geojson&quot;,
+  &quot;total_points&quot;: 1471,
+  &quot;valid_points&quot;: 534,
+  &quot;filtered_points&quot;: 937,
+  &quot;image_bounds&quot;: {
+    &quot;left&quot;: 731700,
+    &quot;right&quot;: 733310,
+    &quot;bottom&quot;: 3753230.5,
+    &quot;top&quot;: 3754840.5
+  },
+  &quot;image_size&quot;: [
+    3220,
+    3220
+  ],
+  &quot;source_crs&quot;: &quot;EPSG:4326&quot;,
+  &quot;target_crs&quot;: &quot;EPSG:32636&quot;
+}</pre></details><details><summary>11　tool_loop(calls, loop_over, bind, return_all)</summary><p class="muted">工具内容：对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</p><h4>实际参数</h4><pre>{
+  &quot;calls&quot;: [
+    {
+      &quot;tool&quot;: &quot;ras_sample_point&quot;,
+      &quot;args&quot;: {
+        &quot;image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/…&quot;,
+        &quot;row&quot;: &quot;{pixel_row}&quot;,
+        &quot;col&quot;: &quot;{pixel_col}&quot;
+      }
+    }
+  ],
+  &quot;loop_over&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/poi_pixel_coords_beriut_explosion_o_0b9f1b.geojson&quot;,
+  &quot;bind&quot;: {
+    &quot;row&quot;: &quot;pixel_row&quot;,
+    &quot;col&quot;: &quot;pixel_col&quot;
+  },
+  &quot;return_all&quot;: true
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;tool.loop&quot;,
+  &quot;status&quot;: &quot;stub&quot;,
+  &quot;note&quot;: &quot;Replace this stub with a real model backend.&quot;,
+  &quot;inputs&quot;: {
+    &quot;error&quot;: &quot;'&lt;' not supported between instances of 'str' and 'int'&quot;,
+    &quot;calls&quot;: [
+      {
+        &quot;tool&quot;: &quot;ras_sample_point&quot;,
+        &quot;args&quot;: &quot;{…}&quot;
+      }
+    ],
+    &quot;loop_over&quot;: [
+      {
+        &quot;type&quot;: &quot;Feature&quot;,
+        &quot;properties&quot;: &quot;{…}&quot;,
+        &quot;geometry&quot;: &quot;{…}&quot;
+      },
+      {
+        &quot;type&quot;: &quot;Feature&quot;,
+        &quot;properties&quot;: &quot;{…}&quot;,
+        &quot;geometry&quot;: &quot;{…}&quot;
+      },
+      {
+        &quot;type&quot;: &quot;Feature&quot;,
+        &quot;properties&quot;: &quot;{…}&quot;,
+        &quot;geometry&quot;: &quot;{…}&quot;
+      },
+      {
+        &quot;type&quot;: &quot;Feature&quot;,
+        &quot;properties&quot;: &quot;{…}&quot;,
+        &quot;geometry&quot;: &quot;{…}&quot;
+      },
+      {
+        &quot;type&quot;: &quot;Feature&quot;,
+        &quot;properties&quot;: &quot;{…}&quot;,
+        &quot;geometry&quot;: &quot;{…}&quot;
+      },
+      {
+        &quot;type&quot;: &quot;Feature&quot;,
+        &quot;properties&quot;: &quot;{…}&quot;,
+        &quot;geometry&quot;: &quot;{…}&quot;
+      },
+      {
+        &quot;type&quot;: &quot;Feature&quot;,
+        &quot;properties&quot;: &quot;{…}&quot;,
+        &quot;geometry&quot;: &quot;{…}&quot;
+      },
+      {
+        &quot;type&quot;: &quot;Feature&quot;,
+        &quot;properties&quot;: &quot;{…}&quot;,
+        &quot;geometry&quot;: &quot;{…}&quot;
+      },
+      &quot;…（共534项，完整见 report_data.json）&quot;
+    ],
+    &quot;bind&quot;: {
+      &quot;row&quot;: &quot;pixel_row&quot;,
+      &quot;col&quot;: &quot;pixel_col&quot;
+    },
+    &quot;grid_n&quot;: null
+  },
+  &quot;error&quot;: &quot;'&lt;' not supported between instances of 'str' and 'int'&quot;
+}</pre></details><details><summary>12　tool_loop(calls, loop_over, bind, return_all)</summary><p class="muted">工具内容：对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</p><h4>实际参数</h4><pre>{
+  &quot;calls&quot;: [
+    {
+      &quot;args&quot;: {
+        &quot;image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/…&quot;
+      },
+      &quot;tool&quot;: &quot;ras_sample_point&quot;
+    }
+  ],
+  &quot;loop_over&quot;: [
+    {
+      &quot;pixel_col&quot;: 535,
+      &quot;pixel_row&quot;: 2976
+    },
+    {
+      &quot;pixel_col&quot;: 720,
+      &quot;pixel_row&quot;: 2949
+    },
+    {
+      &quot;pixel_col&quot;: 434,
+      &quot;pixel_row&quot;: 3208
+    }
+  ],
+  &quot;bind&quot;: {
+    &quot;col&quot;: &quot;pixel_col&quot;,
+    &quot;row&quot;: &quot;pixel_row&quot;
+  },
+  &quot;return_all&quot;: true
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;tool.loop&quot;,
+  &quot;status&quot;: &quot;stub&quot;,
+  &quot;note&quot;: &quot;Replace this stub with a real model backend.&quot;,
+  &quot;inputs&quot;: {
+    &quot;error&quot;: &quot;ras_sample_point() missing 2 required positional arguments: 'row' and 'col'&quot;,
+    &quot;calls&quot;: [
+      {
+        &quot;args&quot;: &quot;{…}&quot;,
+        &quot;tool&quot;: &quot;ras_sample_point&quot;
+      }
+    ],
+    &quot;loop_over&quot;: [
+      {
+        &quot;pixel_col&quot;: 535,
+        &quot;pixel_row&quot;: 2976
+      },
+      {
+        &quot;pixel_col&quot;: 720,
+        &quot;pixel_row&quot;: 2949
+      },
+      {
+        &quot;pixel_col&quot;: 434,
+        &quot;pixel_row&quot;: 3208
+      }
+    ],
+    &quot;bind&quot;: {
+      &quot;col&quot;: &quot;pixel_col&quot;,
+      &quot;row&quot;: &quot;pixel_row&quot;
+    },
+    &quot;grid_n&quot;: null
+  },
+  &quot;error&quot;: &quot;ras_sample_point() missing 2 required positional arguments: 'row' and 'col'&quot;
+}</pre></details><details><summary>13　tool_loop(calls, loop_over, return_all)</summary><p class="muted">工具内容：对列表逐项执行一组子工具调用；支持把item字段绑定到参数、引用前步结果。</p><h4>实际参数</h4><pre>{
+  &quot;calls&quot;: [
+    {
+      &quot;args&quot;: {
+        &quot;col&quot;: &quot;{pixel_col}&quot;,
+        &quot;image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/…&quot;,
+        &quot;row&quot;: &quot;{pixel_row}&quot;
+      },
+      &quot;tool&quot;: &quot;ras_sample_point&quot;
+    }
+  ],
+  &quot;loop_over&quot;: [
+    {
+      &quot;pixel_col&quot;: 535,
+      &quot;pixel_row&quot;: 2976
+    },
+    {
+      &quot;pixel_col&quot;: 720,
+      &quot;pixel_row&quot;: 2949
+    },
+    {
+      &quot;pixel_col&quot;: 434,
+      &quot;pixel_row&quot;: 3208
+    }
+  ],
+  &quot;return_all&quot;: true
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;tool.loop&quot;,
+  &quot;status&quot;: &quot;stub&quot;,
+  &quot;note&quot;: &quot;Replace this stub with a real model backend.&quot;,
+  &quot;inputs&quot;: {
+    &quot;error&quot;: &quot;'&lt;' not supported between instances of 'str' and 'int'&quot;,
+    &quot;calls&quot;: [
+      {
+        &quot;args&quot;: &quot;{…}&quot;,
+        &quot;tool&quot;: &quot;ras_sample_point&quot;
+      }
+    ],
+    &quot;loop_over&quot;: [
+      {
+        &quot;pixel_col&quot;: 535,
+        &quot;pixel_row&quot;: 2976
+      },
+      {
+        &quot;pixel_col&quot;: 720,
+        &quot;pixel_row&quot;: 2949
+      },
+      {
+        &quot;pixel_col&quot;: 434,
+        &quot;pixel_row&quot;: 3208
+      }
+    ],
+    &quot;bind&quot;: {},
+    &quot;grid_n&quot;: null
+  },
+  &quot;error&quot;: &quot;'&lt;' not supported between instances of 'str' and 'int'&quot;
+}</pre></details><details><summary>14　ras_sample_point(image_path, row, col)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
+  &quot;image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_building_damage_mask_ea556a.tif&quot;,
+  &quot;row&quot;: 2976,
+  &quot;col&quot;: 535
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.sample_point&quot;,
+  &quot;row&quot;: 2976,
+  &quot;col&quot;: 535,
+  &quot;pixel_values&quot;: {
+    &quot;1&quot;: 1
+  },
+  &quot;is_inside&quot;: true
+}</pre></details><details><summary>15　ras_sample_point(image_path, row, col)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
+  &quot;image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_building_damage_mask_ea556a.tif&quot;,
+  &quot;row&quot;: 2949,
+  &quot;col&quot;: 720
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.sample_point&quot;,
+  &quot;row&quot;: 2949,
+  &quot;col&quot;: 720,
+  &quot;pixel_values&quot;: {
+    &quot;1&quot;: 0
+  },
+  &quot;is_inside&quot;: true
+}</pre></details><details><summary>16　ras_sample_point(image_path, row, col)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
+  &quot;image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_building_damage_mask_ea556a.tif&quot;,
+  &quot;row&quot;: 3208,
+  &quot;col&quot;: 434
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.sample_point&quot;,
+  &quot;row&quot;: 3208,
+  &quot;col&quot;: 434,
+  &quot;pixel_values&quot;: {
+    &quot;1&quot;: 1
+  },
+  &quot;is_inside&quot;: true
+}</pre></details><details><summary>17　ras_sample_point(image_path, row, col)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
+  &quot;image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_building_damage_mask_ea556a.tif&quot;,
+  &quot;row&quot;: 3112,
+  &quot;col&quot;: 555
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.sample_point&quot;,
+  &quot;row&quot;: 3112,
+  &quot;col&quot;: 555,
+  &quot;pixel_values&quot;: {
+    &quot;1&quot;: 1
+  },
+  &quot;is_inside&quot;: true
+}</pre></details><details><summary>18　ras_sample_point(image_path, row, col)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
+  &quot;image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_building_damage_mask_ea556a.tif&quot;,
+  &quot;row&quot;: 2995,
+  &quot;col&quot;: 452
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.sample_point&quot;,
+  &quot;row&quot;: 2995,
+  &quot;col&quot;: 452,
+  &quot;pixel_values&quot;: {
+    &quot;1&quot;: 0
+  },
+  &quot;is_inside&quot;: true
+}</pre></details><details><summary>19　ras_sample_point(image_path, row, col)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
+  &quot;image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_building_damage_mask_ea556a.tif&quot;,
+  &quot;row&quot;: 3008,
+  &quot;col&quot;: 465
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.sample_point&quot;,
+  &quot;row&quot;: 3008,
+  &quot;col&quot;: 465,
+  &quot;pixel_values&quot;: {
+    &quot;1&quot;: 0
+  },
+  &quot;is_inside&quot;: true
+}</pre></details><details><summary>20　ras_sample_point(image_path, row, col)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
+  &quot;image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_building_damage_mask_ea556a.tif&quot;,
+  &quot;row&quot;: 2958,
+  &quot;col&quot;: 1306
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.sample_point&quot;,
+  &quot;row&quot;: 2958,
+  &quot;col&quot;: 1306,
+  &quot;pixel_values&quot;: {
+    &quot;1&quot;: 2
+  },
+  &quot;is_inside&quot;: true
+}</pre></details><details><summary>21　ras_sample_point(image_path, row, col)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
+  &quot;image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_building_damage_mask_ea556a.tif&quot;,
+  &quot;row&quot;: 2984,
+  &quot;col&quot;: 1752
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.sample_point&quot;,
+  &quot;row&quot;: 2984,
+  &quot;col&quot;: 1752,
+  &quot;pixel_values&quot;: {
+    &quot;1&quot;: 1
+  },
+  &quot;is_inside&quot;: true
+}</pre></details><details><summary>22　ras_sample_point(image_path, row, col)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
+  &quot;image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_building_damage_mask_ea556a.tif&quot;,
+  &quot;row&quot;: 3185,
+  &quot;col&quot;: 855
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.sample_point&quot;,
+  &quot;row&quot;: 3185,
+  &quot;col&quot;: 855,
+  &quot;pixel_values&quot;: {
+    &quot;1&quot;: 1
+  },
+  &quot;is_inside&quot;: true
+}</pre></details><details><summary>23　ras_sample_point(image_path, row, col)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
+  &quot;image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_building_damage_mask_ea556a.tif&quot;,
+  &quot;row&quot;: 3106,
+  &quot;col&quot;: 859
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.sample_point&quot;,
+  &quot;row&quot;: 3106,
+  &quot;col&quot;: 859,
+  &quot;pixel_values&quot;: {
+    &quot;1&quot;: 1
+  },
+  &quot;is_inside&quot;: true
+}</pre></details><details><summary>24　ras_sample_point(image_path, row, col)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
+  &quot;image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_building_damage_mask_ea556a.tif&quot;,
+  &quot;row&quot;: 3039,
+  &quot;col&quot;: 1115
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.sample_point&quot;,
+  &quot;row&quot;: 3039,
+  &quot;col&quot;: 1115,
+  &quot;pixel_values&quot;: {
+    &quot;1&quot;: 1
+  },
+  &quot;is_inside&quot;: true
+}</pre></details><details><summary>25　ras_sample_point(image_path, row, col)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
+  &quot;image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_building_damage_mask_ea556a.tif&quot;,
+  &quot;row&quot;: 3054,
+  &quot;col&quot;: 1210
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.sample_point&quot;,
+  &quot;row&quot;: 3054,
+  &quot;col&quot;: 1210,
+  &quot;pixel_values&quot;: {
+    &quot;1&quot;: 1
+  },
+  &quot;is_inside&quot;: true
+}</pre></details><details><summary>26　ras_sample_point(image_path, row, col)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
+  &quot;image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_building_damage_mask_ea556a.tif&quot;,
+  &quot;row&quot;: 2949,
+  &quot;col&quot;: 2336
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.sample_point&quot;,
+  &quot;row&quot;: 2949,
+  &quot;col&quot;: 2336,
+  &quot;pixel_values&quot;: {
+    &quot;1&quot;: 1
+  },
+  &quot;is_inside&quot;: true
+}</pre></details><details><summary>27　ras_sample_point(image_path, row, col)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
+  &quot;image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_building_damage_mask_ea556a.tif&quot;,
+  &quot;row&quot;: 2785,
+  &quot;col&quot;: 2416
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.sample_point&quot;,
+  &quot;row&quot;: 2785,
+  &quot;col&quot;: 2416,
+  &quot;pixel_values&quot;: {
+    &quot;1&quot;: 2
+  },
+  &quot;is_inside&quot;: true
+}</pre></details><details><summary>28　ras_sample_point(image_path, row, col)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
+  &quot;image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_building_damage_mask_ea556a.tif&quot;,
+  &quot;row&quot;: 3077,
+  &quot;col&quot;: 1835
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.sample_point&quot;,
+  &quot;row&quot;: 3077,
+  &quot;col&quot;: 1835,
+  &quot;pixel_values&quot;: {
+    &quot;1&quot;: 1
+  },
+  &quot;is_inside&quot;: true
+}</pre></details><details><summary>29　ras_sample_point(col, image_path, row)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
+  &quot;col&quot;: 944,
+  &quot;image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_building_damage_mask_ea556a.tif&quot;,
+  &quot;row&quot;: 2739
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.sample_point&quot;,
+  &quot;row&quot;: 2739,
+  &quot;col&quot;: 944,
+  &quot;pixel_values&quot;: {
+    &quot;1&quot;: 0
+  },
+  &quot;is_inside&quot;: true
+}</pre></details><details><summary>30　ras_sample_point(col, image_path, row)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
+  &quot;col&quot;: 2000,
+  &quot;image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_building_damage_mask_ea556a.tif&quot;,
+  &quot;row&quot;: 2965
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.sample_point&quot;,
+  &quot;row&quot;: 2965,
+  &quot;col&quot;: 2000,
+  &quot;pixel_values&quot;: {
+    &quot;1&quot;: 1
+  },
+  &quot;is_inside&quot;: true
+}</pre></details><details><summary>31　ras_sample_point(col, image_path, row)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
+  &quot;col&quot;: 2020,
+  &quot;image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_building_damage_mask_ea556a.tif&quot;,
+  &quot;row&quot;: 2964
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.sample_point&quot;,
+  &quot;row&quot;: 2964,
+  &quot;col&quot;: 2020,
+  &quot;pixel_values&quot;: {
+    &quot;1&quot;: 1
+  },
+  &quot;is_inside&quot;: true
+}</pre></details><details><summary>32　ras_sample_point(col, image_path, row)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
+  &quot;col&quot;: 2978,
+  &quot;image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_building_damage_mask_ea556a.tif&quot;,
+  &quot;row&quot;: 2931
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.sample_point&quot;,
+  &quot;row&quot;: 2931,
+  &quot;col&quot;: 2978,
+  &quot;pixel_values&quot;: {
+    &quot;1&quot;: 1
+  },
+  &quot;is_inside&quot;: true
+}</pre></details><details><summary>33　ras_sample_point(col, image_path, row)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
+  &quot;col&quot;: 2765,
+  &quot;image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_building_damage_mask_ea556a.tif&quot;,
+  &quot;row&quot;: 2918
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.sample_point&quot;,
+  &quot;row&quot;: 2918,
+  &quot;col&quot;: 2765,
+  &quot;pixel_values&quot;: {
+    &quot;1&quot;: 1
+  },
+  &quot;is_inside&quot;: true
+}</pre></details><details><summary>34　ras_sample_point(col, image_path, row)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
+  &quot;col&quot;: 520,
+  &quot;image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_building_damage_mask_ea556a.tif&quot;,
+  &quot;row&quot;: 3027
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.sample_point&quot;,
+  &quot;row&quot;: 3027,
+  &quot;col&quot;: 520,
+  &quot;pixel_values&quot;: {
+    &quot;1&quot;: 1
+  },
+  &quot;is_inside&quot;: true
+}</pre></details><details><summary>35　ras_sample_point(col, image_path, row)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
+  &quot;col&quot;: 1394,
+  &quot;image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_building_damage_mask_ea556a.tif&quot;,
+  &quot;row&quot;: 2732
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.sample_point&quot;,
+  &quot;row&quot;: 2732,
+  &quot;col&quot;: 1394,
+  &quot;pixel_values&quot;: {
+    &quot;1&quot;: 2
+  },
+  &quot;is_inside&quot;: true
+}</pre></details><details><summary>36　ras_sample_point(col, image_path, row)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
+  &quot;col&quot;: 1020,
+  &quot;image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_building_damage_mask_ea556a.tif&quot;,
+  &quot;row&quot;: 2632
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.sample_point&quot;,
+  &quot;row&quot;: 2632,
+  &quot;col&quot;: 1020,
+  &quot;pixel_values&quot;: {
+    &quot;1&quot;: 2
+  },
+  &quot;is_inside&quot;: true
+}</pre></details><details><summary>37　ras_sample_point(col, image_path, row)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
+  &quot;col&quot;: 2309,
+  &quot;image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_building_damage_mask_ea556a.tif&quot;,
+  &quot;row&quot;: 1625
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.sample_point&quot;,
+  &quot;row&quot;: 1625,
+  &quot;col&quot;: 2309,
+  &quot;pixel_values&quot;: {
+    &quot;1&quot;: 3
+  },
+  &quot;is_inside&quot;: true
+}</pre></details><details><summary>38　ras_sample_point(col, image_path, row)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
+  &quot;col&quot;: 1748,
+  &quot;image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_building_damage_mask_ea556a.tif&quot;,
+  &quot;row&quot;: 2837
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.sample_point&quot;,
+  &quot;row&quot;: 2837,
+  &quot;col&quot;: 1748,
+  &quot;pixel_values&quot;: {
+    &quot;1&quot;: 2
+  },
+  &quot;is_inside&quot;: true
+}</pre></details><details><summary>39　ras_sample_point(col, image_path, row)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
+  &quot;col&quot;: 805,
+  &quot;image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_building_damage_mask_ea556a.tif&quot;,
+  &quot;row&quot;: 3085
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.sample_point&quot;,
+  &quot;row&quot;: 3085,
+  &quot;col&quot;: 805,
+  &quot;pixel_values&quot;: {
+    &quot;1&quot;: 0
+  },
+  &quot;is_inside&quot;: true
+}</pre></details><details><summary>40　ras_sample_point(col, image_path, row)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
+  &quot;col&quot;: 1154,
+  &quot;image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_building_damage_mask_ea556a.tif&quot;,
+  &quot;row&quot;: 2981
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.sample_point&quot;,
+  &quot;row&quot;: 2981,
+  &quot;col&quot;: 1154,
+  &quot;pixel_values&quot;: {
+    &quot;1&quot;: 0
+  },
+  &quot;is_inside&quot;: true
+}</pre></details><details><summary>41　ras_sample_point(col, image_path, row)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
+  &quot;col&quot;: 2488,
+  &quot;image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_building_damage_mask_ea556a.tif&quot;,
+  &quot;row&quot;: 3185
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.sample_point&quot;,
+  &quot;row&quot;: 3185,
+  &quot;col&quot;: 2488,
+  &quot;pixel_values&quot;: {
+    &quot;1&quot;: 1
+  },
+  &quot;is_inside&quot;: true
+}</pre></details><details><summary>42　ras_sample_point(col, image_path, row)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
+  &quot;col&quot;: 2654,
+  &quot;image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_building_damage_mask_ea556a.tif&quot;,
+  &quot;row&quot;: 2851
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.sample_point&quot;,
+  &quot;row&quot;: 2851,
+  &quot;col&quot;: 2654,
+  &quot;pixel_values&quot;: {
+    &quot;1&quot;: 2
+  },
+  &quot;is_inside&quot;: true
+}</pre></details><details><summary>43　ras_sample_point(col, image_path, row)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
+  &quot;col&quot;: 3124,
+  &quot;image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_building_damage_mask_ea556a.tif&quot;,
+  &quot;row&quot;: 2634
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.sample_point&quot;,
+  &quot;row&quot;: 2634,
+  &quot;col&quot;: 3124,
+  &quot;pixel_values&quot;: {
+    &quot;1&quot;: 0
+  },
+  &quot;is_inside&quot;: true
+}</pre></details><details><summary>44　ras_sample_point(col, image_path, row)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
+  &quot;col&quot;: 3014,
+  &quot;image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_building_damage_mask_ea556a.tif&quot;,
+  &quot;row&quot;: 2474
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.sample_point&quot;,
+  &quot;row&quot;: 2474,
+  &quot;col&quot;: 3014,
+  &quot;pixel_values&quot;: {
+    &quot;1&quot;: 0
+  },
+  &quot;is_inside&quot;: true
+}</pre></details><details><summary>45　ras_sample_point(col, image_path, row)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
+  &quot;col&quot;: 1896,
+  &quot;image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_building_damage_mask_ea556a.tif&quot;,
+  &quot;row&quot;: 2753
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.sample_point&quot;,
+  &quot;row&quot;: 2753,
+  &quot;col&quot;: 1896,
+  &quot;pixel_values&quot;: {
+    &quot;1&quot;: 0
+  },
+  &quot;is_inside&quot;: true
+}</pre></details><details><summary>46　ras_sample_point(col, image_path, row)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
+  &quot;col&quot;: 1911,
+  &quot;image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_building_damage_mask_ea556a.tif&quot;,
+  &quot;row&quot;: 2669
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.sample_point&quot;,
+  &quot;row&quot;: 2669,
+  &quot;col&quot;: 1911,
+  &quot;pixel_values&quot;: {
+    &quot;1&quot;: 0
+  },
+  &quot;is_inside&quot;: true
+}</pre></details><details><summary>47　ras_sample_point(col, image_path, row)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
+  &quot;col&quot;: 196,
+  &quot;image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_building_damage_mask_ea556a.tif&quot;,
+  &quot;row&quot;: 2498
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.sample_point&quot;,
+  &quot;row&quot;: 2498,
+  &quot;col&quot;: 196,
+  &quot;pixel_values&quot;: {
+    &quot;1&quot;: 1
+  },
+  &quot;is_inside&quot;: true
+}</pre></details><details><summary>48　ras_sample_point(col, image_path, row)</summary><p class="muted">工具内容：读取栅格指定(row,col)处各波段像素值；返回pixel_values与is_inside（是否在影像内）。</p><h4>实际参数</h4><pre>{
+  &quot;col&quot;: 2539,
+  &quot;image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_building_damage_mask_ea556a.tif&quot;,
+  &quot;row&quot;: 3189
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;ras.sample_point&quot;,
+  &quot;row&quot;: 3189,
+  &quot;col&quot;: 2539,
+  &quot;pixel_values&quot;: {
+    &quot;1&quot;: 0
+  },
+  &quot;is_inside&quot;: true
+}</pre></details><details><summary>49　poi_filter_by_damage(data, min_damage_class)</summary><p class="muted">工具内容：从tool.loop结果保留位于受损建筑（默认damage_class≥2）的POI。</p><h4>实际参数</h4><pre>{
+  &quot;data&quot;: [
+    {
+      &quot;item&quot;: {
+        &quot;name&quot;: &quot;Burgundy Restaurant&quot;,
+        &quot;fclass&quot;: &quot;restaurant&quot;,
+        &quot;row&quot;: 2976,
+        &quot;col&quot;: 535
+      },
+      &quot;last_obs&quot;: {
+        &quot;pixel_values&quot;: &quot;{…}&quot;,
+        &quot;is_inside&quot;: true
+      }
+    },
+    {
+      &quot;item&quot;: {
+        &quot;name&quot;: &quot;Paul&quot;,
+        &quot;fclass&quot;: &quot;bakery, restaurant&quot;,
+        &quot;row&quot;: 2949,
+        &quot;col&quot;: 720
+      },
+      &quot;last_obs&quot;: {
+        &quot;pixel_values&quot;: &quot;{…}&quot;,
+        &quot;is_inside&quot;: true
+      }
+    },
+    {
+      &quot;item&quot;: {
+        &quot;name&quot;: &quot;Zulü Beirut&quot;,
+        &quot;fclass&quot;: &quot;restaurant&quot;,
+        &quot;row&quot;: 3208,
+        &quot;col&quot;: 434
+      },
+      &quot;last_obs&quot;: {
+        &quot;pixel_values&quot;: &quot;{…}&quot;,
+        &quot;is_inside&quot;: true
+      }
+    },
+    {
+      &quot;item&quot;: {
+        &quot;name&quot;: &quot;Villa Clara&quot;,
+        &quot;fclass&quot;: &quot;cafe, bar, restaurant&quot;,
+        &quot;row&quot;: 3112,
+        &quot;col&quot;: 555
+      },
+      &quot;last_obs&quot;: {
+        &quot;pixel_values&quot;: &quot;{…}&quot;,
+        &quot;is_inside&quot;: true
+      }
+    },
+    {
+      &quot;item&quot;: {
+        &quot;name&quot;: &quot;BUCO&quot;,
+        &quot;fclass&quot;: &quot;restaurant&quot;,
+        &quot;row&quot;: 2995,
+        &quot;col&quot;: 452
+      },
+      &quot;last_obs&quot;: {
+        &quot;pixel_values&quot;: &quot;{…}&quot;,
+        &quot;is_inside&quot;: true
+      }
+    },
+    {
+      &quot;item&quot;: {
+        &quot;name&quot;: &quot;Vicoli Saifi&quot;,
+        &quot;fclass&quot;: &quot;restaurant&quot;,
+        &quot;row&quot;: 3008,
+        &quot;col&quot;: 465
+      },
+      &quot;last_obs&quot;: {
+        &quot;pixel_values&quot;: &quot;{…}&quot;,
+        &quot;is_inside&quot;: true
+      }
+    },
+    {
+      &quot;item&quot;: {
+        &quot;name&quot;: &quot;Swiss Butter&quot;,
+        &quot;fclass&quot;: &quot;restaurant&quot;,
+        &quot;row&quot;: 2958,
+        &quot;col&quot;: 1306
+      },
+      &quot;last_obs&quot;: {
+        &quot;pixel_values&quot;: &quot;{…}&quot;,
+        &quot;is_inside&quot;: true
+      }
+    },
+    {
+      &quot;item&quot;: {
+        &quot;name&quot;: &quot;Le Chef&quot;,
+        &quot;fclass&quot;: &quot;restaurant&quot;,
+        &quot;row&quot;: 2984,
+        &quot;col&quot;: 1752
+      },
+      &quot;last_obs&quot;: {
+        &quot;pixel_values&quot;: &quot;{…}&quot;,
+        &quot;is_inside&quot;: true
+      }
+    },
+    &quot;…（共35项，完整见 report_data.json）&quot;
+  ],
+  &quot;min_damage_class&quot;: 2
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;poi.filter_by_damage&quot;,
+  &quot;total_input&quot;: 35,
+  &quot;total_filtered&quot;: 7,
+  &quot;total_damaged&quot;: 7,
+  &quot;filtered_results&quot;: [
+    {
+      &quot;item&quot;: {
+        &quot;name&quot;: &quot;Swiss Butter&quot;,
+        &quot;fclass&quot;: &quot;restaurant&quot;,
+        &quot;row&quot;: 2958,
+        &quot;col&quot;: 1306
+      },
+      &quot;last_obs&quot;: {
+        &quot;pixel_values&quot;: &quot;{…}&quot;,
+        &quot;is_inside&quot;: true
+      }
+    },
+    {
+      &quot;item&quot;: {
+        &quot;name&quot;: &quot;Mayrig&quot;,
+        &quot;fclass&quot;: &quot;restaurant&quot;,
+        &quot;row&quot;: 2785,
+        &quot;col&quot;: 2416
+      },
+      &quot;last_obs&quot;: {
+        &quot;pixel_values&quot;: &quot;{…}&quot;,
+        &quot;is_inside&quot;: true
+      }
+    },
+    {
+      &quot;item&quot;: {
+        &quot;name&quot;: &quot;Saradar Bank&quot;,
+        &quot;fclass&quot;: &quot;bank&quot;,
+        &quot;row&quot;: 2732,
+        &quot;col&quot;: 1394
+      },
+      &quot;last_obs&quot;: {
+        &quot;pixel_values&quot;: &quot;{…}&quot;,
+        &quot;is_inside&quot;: true
+      }
+    },
+    {
+      &quot;item&quot;: {
+        &quot;name&quot;: &quot;Blom - Jemayzeh&quot;,
+        &quot;fclass&quot;: &quot;bank&quot;,
+        &quot;row&quot;: 2632,
+        &quot;col&quot;: 1020
+      },
+      &quot;last_obs&quot;: {
+        &quot;pixel_values&quot;: &quot;{…}&quot;,
+        &quot;is_inside&quot;: true
+      }
+    },
+    {
+      &quot;item&quot;: {
+        &quot;name&quot;: &quot;Beirut Port Grain Silos&quot;,
+        &quot;fclass&quot;: &quot;landmark&quot;,
+        &quot;row&quot;: 1625,
+        &quot;col&quot;: 2309
+      },
+      &quot;last_obs&quot;: {
+        &quot;pixel_values&quot;: &quot;{…}&quot;,
+        &quot;is_inside&quot;: true
+      }
+    },
+    {
+      &quot;item&quot;: {
+        &quot;name&quot;: &quot;National Breast Care Center&quot;,
+        &quot;fclass&quot;: &quot;hospital&quot;,
+        &quot;row&quot;: 2837,
+        &quot;col&quot;: 1748
+      },
+      &quot;last_obs&quot;: {
+        &quot;pixel_values&quot;: &quot;{…}&quot;,
+        &quot;is_inside&quot;: true
+      }
+    },
+    {
+      &quot;item&quot;: {
+        &quot;name&quot;: &quot;Cafe Mate - Gemmayze&quot;,
+        &quot;fclass&quot;: &quot;cafe&quot;,
+        &quot;row&quot;: 2851,
+        &quot;col&quot;: 2654
+      },
+      &quot;last_obs&quot;: {
+        &quot;pixel_values&quot;: &quot;{…}&quot;,
+        &quot;is_inside&quot;: true
+      }
+    }
+  ]
+}</pre></details><details><summary>50　poi_filter_by_attribute(attribute_name, allowed_values, data)</summary><p class="muted">工具内容：按属性允许值列表筛选POI结果（如餐厅、咖啡馆、银行等商业设施）。</p><h4>实际参数</h4><pre>{
+  &quot;attribute_name&quot;: &quot;fclass&quot;,
+  &quot;allowed_values&quot;: [
+    &quot;restaurant&quot;,
+    &quot;bank&quot;,
+    &quot;cafe&quot;,
+    &quot;bar, restaurant&quot;
+  ],
+  &quot;data&quot;: [
+    {
+      &quot;item&quot;: {
+        &quot;col&quot;: 1306,
+        &quot;fclass&quot;: &quot;restaurant&quot;,
+        &quot;name&quot;: &quot;Swiss Butter&quot;,
+        &quot;row&quot;: 2958
+      },
+      &quot;last_obs&quot;: {
+        &quot;pixel_values&quot;: &quot;{…}&quot;
+      }
+    },
+    {
+      &quot;item&quot;: {
+        &quot;col&quot;: 2416,
+        &quot;fclass&quot;: &quot;restaurant&quot;,
+        &quot;name&quot;: &quot;Mayrig&quot;,
+        &quot;row&quot;: 2785
+      },
+      &quot;last_obs&quot;: {
+        &quot;pixel_values&quot;: &quot;{…}&quot;
+      }
+    },
+    {
+      &quot;item&quot;: {
+        &quot;col&quot;: 1394,
+        &quot;fclass&quot;: &quot;bank&quot;,
+        &quot;name&quot;: &quot;Saradar Bank&quot;,
+        &quot;row&quot;: 2732
+      },
+      &quot;last_obs&quot;: {
+        &quot;pixel_values&quot;: &quot;{…}&quot;
+      }
+    },
+    {
+      &quot;item&quot;: {
+        &quot;col&quot;: 1020,
+        &quot;fclass&quot;: &quot;bank&quot;,
+        &quot;name&quot;: &quot;Blom - Jemayzeh&quot;,
+        &quot;row&quot;: 2632
+      },
+      &quot;last_obs&quot;: {
+        &quot;pixel_values&quot;: &quot;{…}&quot;
+      }
+    },
+    {
+      &quot;item&quot;: {
+        &quot;col&quot;: 2309,
+        &quot;fclass&quot;: &quot;landmark&quot;,
+        &quot;name&quot;: &quot;Beirut Port Grain Silos&quot;,
+        &quot;row&quot;: 1625
+      },
+      &quot;last_obs&quot;: {
+        &quot;pixel_values&quot;: &quot;{…}&quot;
+      }
+    },
+    {
+      &quot;item&quot;: {
+        &quot;col&quot;: 1748,
+        &quot;fclass&quot;: &quot;hospital&quot;,
+        &quot;name&quot;: &quot;National Breast Care Center&quot;,
+        &quot;row&quot;: 2837
+      },
+      &quot;last_obs&quot;: {
+        &quot;pixel_values&quot;: &quot;{…}&quot;
+      }
+    },
+    {
+      &quot;item&quot;: {
+        &quot;col&quot;: 2654,
+        &quot;fclass&quot;: &quot;cafe&quot;,
+        &quot;name&quot;: &quot;Cafe Mate - Gemmayze&quot;,
+        &quot;row&quot;: 2851
+      },
+      &quot;last_obs&quot;: {
+        &quot;pixel_values&quot;: &quot;{…}&quot;
+      }
+    }
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;poi.filter_by_attribute&quot;,
+  &quot;total_input&quot;: 7,
+  &quot;total_filtered&quot;: 5,
+  &quot;attribute_name&quot;: &quot;fclass&quot;,
+  &quot;allowed_values&quot;: [
+    &quot;restaurant&quot;,
+    &quot;bank&quot;,
+    &quot;cafe&quot;,
+    &quot;bar, restaurant&quot;
+  ],
+  &quot;filtered_results&quot;: [
+    {
+      &quot;item&quot;: {
+        &quot;col&quot;: 1306,
+        &quot;fclass&quot;: &quot;restaurant&quot;,
+        &quot;name&quot;: &quot;Swiss Butter&quot;,
+        &quot;row&quot;: 2958
+      },
+      &quot;last_obs&quot;: {
+        &quot;pixel_values&quot;: &quot;{…}&quot;
+      }
+    },
+    {
+      &quot;item&quot;: {
+        &quot;col&quot;: 2416,
+        &quot;fclass&quot;: &quot;restaurant&quot;,
+        &quot;name&quot;: &quot;Mayrig&quot;,
+        &quot;row&quot;: 2785
+      },
+      &quot;last_obs&quot;: {
+        &quot;pixel_values&quot;: &quot;{…}&quot;
+      }
+    },
+    {
+      &quot;item&quot;: {
+        &quot;col&quot;: 1394,
+        &quot;fclass&quot;: &quot;bank&quot;,
+        &quot;name&quot;: &quot;Saradar Bank&quot;,
+        &quot;row&quot;: 2732
+      },
+      &quot;last_obs&quot;: {
+        &quot;pixel_values&quot;: &quot;{…}&quot;
+      }
+    },
+    {
+      &quot;item&quot;: {
+        &quot;col&quot;: 1020,
+        &quot;fclass&quot;: &quot;bank&quot;,
+        &quot;name&quot;: &quot;Blom - Jemayzeh&quot;,
+        &quot;row&quot;: 2632
+      },
+      &quot;last_obs&quot;: {
+        &quot;pixel_values&quot;: &quot;{…}&quot;
+      }
+    },
+    {
+      &quot;item&quot;: {
+        &quot;col&quot;: 2654,
+        &quot;fclass&quot;: &quot;cafe&quot;,
+        &quot;name&quot;: &quot;Cafe Mate - Gemmayze&quot;,
+        &quot;row&quot;: 2851
+      },
+      &quot;last_obs&quot;: {
+        &quot;pixel_values&quot;: &quot;{…}&quot;
+      }
+    }
+  ]
+}</pre></details><details><summary>51　poi_group_by(data, group_field, return_item_details)</summary><p class="muted">工具内容：对dict列表按字段分组并统计（计数/求和，可返回组内明细）。</p><h4>实际参数</h4><pre>{
+  &quot;data&quot;: [
+    {
+      &quot;item&quot;: {
+        &quot;col&quot;: 1306,
+        &quot;fclass&quot;: &quot;restaurant&quot;,
+        &quot;name&quot;: &quot;Swiss Butter&quot;,
+        &quot;row&quot;: 2958
+      },
+      &quot;last_obs&quot;: {
+        &quot;pixel_values&quot;: &quot;{…}&quot;
+      }
+    },
+    {
+      &quot;item&quot;: {
+        &quot;col&quot;: 2416,
+        &quot;fclass&quot;: &quot;restaurant&quot;,
+        &quot;name&quot;: &quot;Mayrig&quot;,
+        &quot;row&quot;: 2785
+      },
+      &quot;last_obs&quot;: {
+        &quot;pixel_values&quot;: &quot;{…}&quot;
+      }
+    },
+    {
+      &quot;item&quot;: {
+        &quot;col&quot;: 1394,
+        &quot;fclass&quot;: &quot;bank&quot;,
+        &quot;name&quot;: &quot;Saradar Bank&quot;,
+        &quot;row&quot;: 2732
+      },
+      &quot;last_obs&quot;: {
+        &quot;pixel_values&quot;: &quot;{…}&quot;
+      }
+    },
+    {
+      &quot;item&quot;: {
+        &quot;col&quot;: 1020,
+        &quot;fclass&quot;: &quot;bank&quot;,
+        &quot;name&quot;: &quot;Blom - Jemayzeh&quot;,
+        &quot;row&quot;: 2632
+      },
+      &quot;last_obs&quot;: {
+        &quot;pixel_values&quot;: &quot;{…}&quot;
+      }
+    },
+    {
+      &quot;item&quot;: {
+        &quot;col&quot;: 2654,
+        &quot;fclass&quot;: &quot;cafe&quot;,
+        &quot;name&quot;: &quot;Cafe Mate - Gemmayze&quot;,
+        &quot;row&quot;: 2851
+      },
+      &quot;last_obs&quot;: {
+        &quot;pixel_values&quot;: &quot;{…}&quot;
+      }
+    }
+  ],
+  &quot;group_field&quot;: &quot;fclass&quot;,
+  &quot;return_item_details&quot;: true
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;poi.group_by&quot;,
+  &quot;group_field&quot;: &quot;fclass&quot;,
+  &quot;count_field&quot;: null,
+  &quot;return_item_details&quot;: true,
+  &quot;return_sum&quot;: false,
+  &quot;total_items&quot;: 5,
+  &quot;total_groups&quot;: 0,
+  &quot;groups&quot;: {}
+}</pre></details><details><summary>52　tool_chart_data(label_field, sort_by, value_field, values)</summary><p class="muted">工具内容：把记录列表/dict整理为图表键值数据（value_field/label_field），供vis.bar_chart/vis.line_chart使用。</p><h4>实际参数</h4><pre>{
+  &quot;label_field&quot;: &quot;item.name&quot;,
+  &quot;sort_by&quot;: &quot;last_obs.pixel_values.1&quot;,
+  &quot;value_field&quot;: &quot;last_obs.pixel_values.1&quot;,
+  &quot;values&quot;: [
+    {
+      &quot;item&quot;: {
+        &quot;col&quot;: 2309,
+        &quot;fclass&quot;: &quot;landmark&quot;,
+        &quot;name&quot;: &quot;Beirut Port Grain Silos&quot;,
+        &quot;row&quot;: 1625
+      },
+      &quot;last_obs&quot;: {
+        &quot;pixel_values&quot;: &quot;{…}&quot;
+      }
+    },
+    {
+      &quot;item&quot;: {
+        &quot;col&quot;: 1306,
+        &quot;fclass&quot;: &quot;restaurant&quot;,
+        &quot;name&quot;: &quot;Swiss Butter&quot;,
+        &quot;row&quot;: 2958
+      },
+      &quot;last_obs&quot;: {
+        &quot;pixel_values&quot;: &quot;{…}&quot;
+      }
+    },
+    {
+      &quot;item&quot;: {
+        &quot;col&quot;: 2416,
+        &quot;fclass&quot;: &quot;restaurant&quot;,
+        &quot;name&quot;: &quot;Mayrig&quot;,
+        &quot;row&quot;: 2785
+      },
+      &quot;last_obs&quot;: {
+        &quot;pixel_values&quot;: &quot;{…}&quot;
+      }
+    },
+    {
+      &quot;item&quot;: {
+        &quot;col&quot;: 1394,
+        &quot;fclass&quot;: &quot;bank&quot;,
+        &quot;name&quot;: &quot;Saradar Bank&quot;,
+        &quot;row&quot;: 2732
+      },
+      &quot;last_obs&quot;: {
+        &quot;pixel_values&quot;: &quot;{…}&quot;
+      }
+    },
+    {
+      &quot;item&quot;: {
+        &quot;col&quot;: 1020,
+        &quot;fclass&quot;: &quot;bank&quot;,
+        &quot;name&quot;: &quot;Blom - Jemayzeh&quot;,
+        &quot;row&quot;: 2632
+      },
+      &quot;last_obs&quot;: {
+        &quot;pixel_values&quot;: &quot;{…}&quot;
+      }
+    },
+    {
+      &quot;item&quot;: {
+        &quot;col&quot;: 1748,
+        &quot;fclass&quot;: &quot;hospital&quot;,
+        &quot;name&quot;: &quot;National Breast Care Center&quot;,
+        &quot;row&quot;: 2837
+      },
+      &quot;last_obs&quot;: {
+        &quot;pixel_values&quot;: &quot;{…}&quot;
+      }
+    },
+    {
+      &quot;item&quot;: {
+        &quot;col&quot;: 2654,
+        &quot;fclass&quot;: &quot;cafe&quot;,
+        &quot;name&quot;: &quot;Cafe Mate - Gemmayze&quot;,
+        &quot;row&quot;: 2851
+      },
+      &quot;last_obs&quot;: {
+        &quot;pixel_values&quot;: &quot;{…}&quot;
+      }
+    }
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;tool.chart_data&quot;,
+  &quot;data&quot;: {
+    &quot;Beirut Port Grain Silos&quot;: 3,
+    &quot;Swiss Butter&quot;: 2,
+    &quot;Mayrig&quot;: 2,
+    &quot;Saradar Bank&quot;: 2,
+    &quot;Blom - Jemayzeh&quot;: 2,
+    &quot;National Breast Care Center&quot;: 2,
+    &quot;Cafe Mate - Gemmayze&quot;: 2
+  },
+  &quot;records&quot;: [
+    {
+      &quot;rank&quot;: 1,
+      &quot;label&quot;: &quot;Beirut Port Grain Silos&quot;,
+      &quot;value&quot;: 3,
+      &quot;source_index&quot;: 0
+    },
+    {
+      &quot;rank&quot;: 2,
+      &quot;label&quot;: &quot;Swiss Butter&quot;,
+      &quot;value&quot;: 2,
+      &quot;source_index&quot;: 1
+    },
+    {
+      &quot;rank&quot;: 3,
+      &quot;label&quot;: &quot;Mayrig&quot;,
+      &quot;value&quot;: 2,
+      &quot;source_index&quot;: 2
+    },
+    {
+      &quot;rank&quot;: 4,
+      &quot;label&quot;: &quot;Saradar Bank&quot;,
+      &quot;value&quot;: 2,
+      &quot;source_index&quot;: 3
+    },
+    {
+      &quot;rank&quot;: 5,
+      &quot;label&quot;: &quot;Blom - Jemayzeh&quot;,
+      &quot;value&quot;: 2,
+      &quot;source_index&quot;: 4
+    },
+    {
+      &quot;rank&quot;: 6,
+      &quot;label&quot;: &quot;National Breast Care Center&quot;,
+      &quot;value&quot;: 2,
+      &quot;source_index&quot;: 5
+    },
+    {
+      &quot;rank&quot;: 7,
+      &quot;label&quot;: &quot;Cafe Mate - Gemmayze&quot;,
+      &quot;value&quot;: 2,
+      &quot;source_index&quot;: 6
+    }
+  ],
+  &quot;source_count&quot;: 7,
+  &quot;kept_count&quot;: 7,
+  &quot;value_field&quot;: &quot;last_obs.pixel_values.1&quot;,
+  &quot;sort_by&quot;: &quot;last_obs.pixel_values.1&quot;,
+  &quot;descending&quot;: true
+}</pre></details><details><summary>53　poi_group_by(data, group_field, return_item_details)</summary><p class="muted">工具内容：对dict列表按字段分组并统计（计数/求和，可返回组内明细）。</p><h4>实际参数</h4><pre>{
+  &quot;data&quot;: [
+    {
+      &quot;fclass&quot;: &quot;restaurant&quot;,
+      &quot;name&quot;: &quot;Swiss Butter&quot;
+    },
+    {
+      &quot;fclass&quot;: &quot;restaurant&quot;,
+      &quot;name&quot;: &quot;Mayrig&quot;
+    },
+    {
+      &quot;fclass&quot;: &quot;bank&quot;,
+      &quot;name&quot;: &quot;Saradar Bank&quot;
+    },
+    {
+      &quot;fclass&quot;: &quot;bank&quot;,
+      &quot;name&quot;: &quot;Blom - Jemayzeh&quot;
+    },
+    {
+      &quot;fclass&quot;: &quot;cafe&quot;,
+      &quot;name&quot;: &quot;Cafe Mate - Gemmayze&quot;
+    }
+  ],
+  &quot;group_field&quot;: &quot;fclass&quot;,
+  &quot;return_item_details&quot;: true
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;poi.group_by&quot;,
+  &quot;group_field&quot;: &quot;fclass&quot;,
+  &quot;count_field&quot;: null,
+  &quot;return_item_details&quot;: true,
+  &quot;return_sum&quot;: false,
+  &quot;total_items&quot;: 5,
+  &quot;total_groups&quot;: 3,
+  &quot;groups&quot;: {
+    &quot;restaurant&quot;: {
+      &quot;count&quot;: 2,
+      &quot;items&quot;: [
+        &quot;{…}&quot;,
+        &quot;{…}&quot;
+      ]
+    },
+    &quot;bank&quot;: {
+      &quot;count&quot;: 2,
+      &quot;items&quot;: [
+        &quot;{…}&quot;,
+        &quot;{…}&quot;
+      ]
+    },
+    &quot;cafe&quot;: {
+      &quot;count&quot;: 1,
+      &quot;items&quot;: [
+        &quot;{…}&quot;
+      ]
+    }
+  }
+}</pre></details><details><summary>54　vis_before_after_panel(pre_image_path, post_image_path, title)</summary><p class="muted">工具内容：生成灾前/灾后对比面板图；返回output_path。</p><h4>实际参数</h4><pre>{
+  &quot;pre_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_pre.tif&quot;,
+  &quot;post_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_post.tif&quot;,
+  &quot;title&quot;: &quot;Beirut Port Explosion — Pre vs Post (04 Aug 2020)&quot;
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vis.before_after_panel&quot;,
+  &quot;output_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/before_after_panel_150b5f83.png&quot;,
+  &quot;title&quot;: &quot;Beirut Port Explosion — Pre vs Post (04 Aug 2020)&quot;
+}</pre></details><details><summary>55　vis_damage_map(alpha, base_image_path, class_labels, overlay_mask_path, pixel_size_m, title)</summary><p class="muted">工具内容：生成标准损毁评估地图（底图+损毁掩膜叠加+图例）；返回output_path。</p><h4>实际参数</h4><pre>{
+  &quot;alpha&quot;: 0.45,
+  &quot;base_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_post.tif&quot;,
+  &quot;class_labels&quot;: {
+    &quot;1&quot;: &quot;Intact&quot;,
+    &quot;2&quot;: &quot;Partially damaged&quot;,
+    &quot;3&quot;: &quot;Totally destroyed&quot;
+  },
+  &quot;overlay_mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_building_damage_mask_ea556a.tif&quot;,
+  &quot;pixel_size_m&quot;: 0.5,
+  &quot;title&quot;: &quot;Beirut Port — Building Damage Assessment&quot;
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vis.damage_map&quot;,
+  &quot;output_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/damage_map_7f0611ab.png&quot;,
+  &quot;title&quot;: &quot;Beirut Port — Building Damage Assessment&quot;,
+  &quot;has_legend&quot;: true,
+  &quot;legend_alpha&quot;: 0.45,
+  &quot;point_marker_count&quot;: 0,
+  &quot;point_marker_labels&quot;: [],
+  &quot;north_arrow&quot;: true,
+  &quot;scale_bar&quot;: true,
+  &quot;layers&quot;: [
+    &quot;base_image&quot;,
+    &quot;overlay_mask&quot;
+  ]
+}</pre></details><details><summary>56　vis_damage_map(alpha, base_image_path, class_labels, overlay_mask_path, pixel_size_m, title)</summary><p class="muted">工具内容：生成标准损毁评估地图（底图+损毁掩膜叠加+图例）；返回output_path。</p><h4>实际参数</h4><pre>{
+  &quot;alpha&quot;: 0.45,
+  &quot;base_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_post.tif&quot;,
+  &quot;class_labels&quot;: {
+    &quot;1&quot;: &quot;Intact&quot;,
+    &quot;2&quot;: &quot;Flooded&quot;,
+    &quot;3&quot;: &quot;Debris blocked&quot;
+  },
+  &quot;overlay_mask_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/seg_road_damage_mask_ea556a.tif&quot;,
+  &quot;pixel_size_m&quot;: 0.5,
+  &quot;title&quot;: &quot;Beirut Port — Road Disruption Assessment&quot;
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vis.damage_map&quot;,
+  &quot;output_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/damage_map_c2baffa1.png&quot;,
+  &quot;title&quot;: &quot;Beirut Port — Road Disruption Assessment&quot;,
+  &quot;has_legend&quot;: true,
+  &quot;legend_alpha&quot;: 0.45,
+  &quot;point_marker_count&quot;: 0,
+  &quot;point_marker_labels&quot;: [],
+  &quot;north_arrow&quot;: true,
+  &quot;scale_bar&quot;: true,
+  &quot;layers&quot;: [
+    &quot;base_image&quot;,
+    &quot;overlay_mask&quot;
+  ]
+}</pre></details><details><summary>57　vis_temporal_panel(columns, image_paths, labels, title)</summary><p class="muted">工具内容：由多个影像路径生成多时相面板图；返回output_path。</p><h4>实际参数</h4><pre>{
+  &quot;columns&quot;: 3,
+  &quot;image_paths&quot;: [
+    &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_pre.tif&quot;,
+    &quot;/mnt/d/shanghai_pj_lab/毕设/DORA/data/images/disasterm3/beriut_explosion_agent1/beriut_explosion_post.tif&quot;,
+    &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/damage_map_7f0611ab.png&quot;
+  ],
+  &quot;labels&quot;: [
+    &quot;Pre-disaster&quot;,
+    &quot;Post-disaster&quot;,
+    &quot;Building damage classification&quot;
+  ],
+  &quot;title&quot;: &quot;Beirut Port Explosion — Temporal &amp; Damage Progression&quot;
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vis.temporal_panel&quot;,
+  &quot;output_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/temporal_panel_5f5097a4.png&quot;,
+  &quot;labels&quot;: [
+    &quot;Pre-disaster&quot;,
+    &quot;Post-disaster&quot;,
+    &quot;Building damage classification&quot;
+  ],
+  &quot;title&quot;: &quot;Beirut Port Explosion — Temporal &amp; Damage Progression&quot;
+}</pre></details><details><summary>58　vis_bar_chart(data, title)</summary><p class="muted">工具内容：由类别统计生成柱状图PNG；返回output_path。</p><h4>实际参数</h4><pre>{
+  &quot;data&quot;: {
+    &quot;Debris-blocked road&quot;: 18158.75,
+    &quot;Flooded road&quot;: 2886.5,
+    &quot;Intact building&quot;: 195915.25,
+    &quot;Partially damaged building&quot;: 172443.25,
+    &quot;Totally destroyed building&quot;: 132998.5
+  },
+  &quot;title&quot;: &quot;Beirut Port — Building &amp; Road Damage by Class (m²)&quot;
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vis.bar_chart&quot;,
+  &quot;output_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/bar_chart_5c9f7631.png&quot;,
+  &quot;chart_type&quot;: &quot;bar&quot;,
+  &quot;statistics&quot;: {
+    &quot;Debris-blocked road&quot;: 18158.75,
+    &quot;Flooded road&quot;: 2886.5,
+    &quot;Intact building&quot;: 195915.25,
+    &quot;Partially damaged building&quot;: 172443.25,
+    &quot;Totally destroyed building&quot;: 132998.5
+  },
+  &quot;title&quot;: &quot;Beirut Port — Building &amp; Road Damage by Class (m²)&quot;
+}</pre></details><details><summary>59　model_summarize(task_question, trajectory, image_paths)</summary><p class="muted">工具内容：调用LLM基于任务问题与工具轨迹生成灾情摘要；本实验仅传入结构化证据文本，不直接读取图像像素。</p><h4>实际参数</h4><pre>{
+  &quot;task_question&quot;: &quot;Create a one-page Beirut Port disaster report that summarizes building damage, road disruption, and damaged commercial facilities. Use POI screening and evidence extraction to support the final map board and written report.&quot;,
+  &quot;trajectory&quot;: [
+    {
+      &quot;obs&quot;: {
+        &quot;classes&quot;: &quot;{…}&quot;,
+        &quot;mask_path&quot;: &quot;seg_building_damage_mask_ea556a.tif&quot;
+      },
+      &quot;tool&quot;: &quot;seg.building_damage&quot;
+    },
+    {
+      &quot;obs&quot;: {
+        &quot;classes&quot;: &quot;{…}&quot;,
+        &quot;mask_path&quot;: &quot;seg_road_damage_mask_ea556a.tif&quot;
+      },
+      &quot;tool&quot;: &quot;seg.road_damage&quot;
+    },
+    {
+      &quot;obs&quot;: {
+        &quot;area_m2&quot;: 305441.75,
+        &quot;pixel_count&quot;: 1221767,
+        &quot;target&quot;: &quot;building classes 2+3&quot;
+      },
+      &quot;tool&quot;: &quot;ras.area&quot;
+    },
+    {
+      &quot;obs&quot;: {
+        &quot;area_m2&quot;: 21045.25,
+        &quot;pixel_count&quot;: 84181,
+        &quot;target&quot;: &quot;road classes 2+3&quot;
+      },
+      &quot;tool&quot;: &quot;ras.area&quot;
+    },
+    {
+      &quot;obs&quot;: {
+        &quot;building&quot;: &quot;{…}&quot;,
+        &quot;road&quot;: &quot;{…}&quot;
+      },
+      &quot;tool&quot;: &quot;report.extract_evidence&quot;
+    },
+    {
+      &quot;obs&quot;: {
+        &quot;filtered_points&quot;: 937,
+        &quot;output_path&quot;: &quot;poi_pixel_coords_beriut_explosion_o_0b9f1b.geojson&quot;,
+        &quot;total_points&quot;: 1471,
+        &quot;valid_points&quot;: 534
+      },
+      &quot;tool&quot;: &quot;poi.world_to_pixel&quot;
+    },
+    {
+      &quot;obs&quot;: {
+        &quot;sampled_pois&quot;: 35,
+        &quot;tool_loop_status&quot;: &quot;unavailable_stub_fallback_to_direct_sampling&quot;
+      },
+      &quot;tool&quot;: &quot;tool.loop&quot;
+    },
+    {
+      &quot;obs&quot;: {
+        &quot;damaged_pois&quot;: &quot;[…7项]&quot;,
+        &quot;total_damaged&quot;: 7,
+        &quot;total_input&quot;: 35
+      },
+      &quot;tool&quot;: &quot;poi.filter_by_damage&quot;
+    },
+    {
+      &quot;obs&quot;: {
+        &quot;commercial_damaged&quot;: 5,
+        &quot;total_filtered&quot;: 5
+      },
+      &quot;tool&quot;: &quot;poi.filter_by_attribute&quot;
+    },
+    {
+      &quot;obs&quot;: {
+        &quot;bank&quot;: 2,
+        &quot;cafe&quot;: 1,
+        &quot;restaurant&quot;: 2,
+        &quot;total_groups&quot;: 3
+      },
+      &quot;tool&quot;: &quot;poi.group_by&quot;
+    }
+  ],
+  &quot;image_paths&quot;: [
+    &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/before_after_panel_150b5f83.png&quot;,
+    &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/damage_map_7f0611ab.png&quot;,
+    &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/damage_map_c2baffa1.png&quot;,
+    &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/bar_chart_5c9f7631.png&quot;
+  ]
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;summary&quot;: &quot;Beirut Port explosion damage is extensive by mapped building area: 305,441.75 m² is damaged (60.9% of 501,357 m² assessed), split into 172,443.25 m² partially damaged and 132,998.5 m² totally destroye…（截断展示）&quot;,
+  &quot;image_observations&quot;: [
+    &quot;Before/after panel (reference only): not pixel-inspected; used only as the pre/post visual reference for the reported damage statistics.&quot;,
+    &quot;Damage map 1 (reference only): represents building damage classes; classes 2+3 sum to 305,441.75 m².&quot;,
+    &quot;Damage map 2 (reference only): represents road damage classes; classes 2+3 sum to 21,045.25 m².&quot;,
+    &quot;Bar chart (reference only): not independently read; quantitative values in this report come from the trajectory, not chart extraction.&quot;
+  ],
+  &quot;key_findings&quot;: [
+    &quot;Building damage totals 305,441.75 m², or 60.9% of the assessed building footprint; 132,998.5 m² is totally destroyed (26.5% of assessed footprint) and 172,443.25 m² is partially damaged (34.4%).&quot;,
+    &quot;Road disruption totals 21,045.25 m², or 5.9% of assessed road area; debris blockage accounts for 86.3% of disrupted road area (18,158.75 m²), with 2,886.5 m² flooded.&quot;,
+    &quot;POI screening: 1,471 total points, 534 valid after filtering, 35 sampled; 7 damaged POIs were found, of which 5 are commercial.&quot;,
+    &quot;Damaged commercial POIs comprise 2 banks, 2 restaurants, and 1 cafe, representing 71.4% of damaged sampled POIs and 14.3% of the sample.&quot;,
+    &quot;The POI loop tool was unavailable and fell back to direct sampling, so commercial counts are screening estimates, not a full census.&quot;
+  ],
+  &quot;statistics&quot;: {
+    &quot;report.extract_evidence.building.partially_damaged_m2&quot;: 172443.25,
+    &quot;report.extract_evidence.building.totally_destroyed_m2&quot;: 132998.5,
+    &quot;report.extract_evidence.building.intact_m2&quot;: 195915.25,
+    &quot;derived.building_damaged_m2&quot;: 305441.75,
+    &quot;derived.building_total_assessed_m2&quot;: 501357,
+    &quot;derived.building_damaged_share_pct&quot;: 60.92,
+    &quot;report.extract_evidence.road.flooded_m2&quot;: 2886.5,
+    &quot;report.extract_evidence.road.debris_blocked_m2&quot;: 18158.75,
+    &quot;report.extract_evidence.road.intact_m2&quot;: 333470,
+    &quot;derived.road_disrupted_m2&quot;: 21045.25,
+    &quot;derived.road_total_assessed_m2&quot;: 354515.25,
+    &quot;derived.road_disrupted_share_pct&quot;: 5.94,
+    &quot;derived.road_debris_share_of_disrupted_pct&quot;: 86.3,
+    &quot;poi.world_to_pixel.total_points&quot;: 1471,
+    &quot;poi.world_to_pixel.filtered_points&quot;: 937,
+    &quot;poi.world_to_pixel.valid_points&quot;: 534,
+    &quot;poi.filter_by_damage.total_input&quot;: 35,
+    &quot;poi.filter_by_damage.damaged_pois_count&quot;: 7,
+    &quot;poi.filter_by_attribute.commercial_damaged&quot;: 5,
+    &quot;poi.group_by.bank&quot;: 2,
+    &quot;poi.group_by.cafe&quot;: 1,
+    &quot;poi.group_by.restaurant&quot;: 2,
+    &quot;derived.damaged_poi_share_of_sample_pct&quot;: 20,
+    &quot;derived.commercial_damaged_pct_of_damaged&quot;: 71.43
+  },
+  &quot;recommendations&quot;: [
+    &quot;Prioritize structural triage and search in totally destroyed and partially damaged building footprints, using the map board to mark collapse-risk zones and commercial blocks.&quot;,
+    &quot;Clear debris-blocked road segments first, then address flooded segments, to restore access around the 5 flagged commercial facilities.&quot;,
+    &quot;Validate the 5 commercial damage flags against the full POI dataset and field/imagery checks because only 35 points were sampled and the POI loop used a fallback.&quot;,
+    &quot;Publish the one-page map board with building partial/total damage, road blocked/flooded status, and commercial POI labels, explicitly noting that pixel-level visual confirmation is pending.&quot;
+  ],
+  &quot;confidence&quot;: &quot;medium&quot;,
+  &quot;tool&quot;: &quot;model.summarize&quot;,
+  &quot;model&quot;: &quot;deepseek-v4.1-flash&quot;,
+  &quot;image_input_count&quot;: 0,
+  &quot;image_source_count&quot;: 4,
+  &quot;summary_input_mode&quot;: &quot;structured_tool_evidence_text&quot;,
+  &quot;runtime_adapter&quot;: &quot;external_deepseek_t5_20261209&quot;
+}</pre></details><details><summary>60　vis_report_page(chart_image_path, key_statistics, map_image_path, summary_text, title)</summary><p class="muted">工具内容：把地图、图表、摘要与统计合成一页式灾情报告图；返回output_path。</p><h4>实际参数</h4><pre>{
+  &quot;chart_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/bar_chart_5c9f7631.png&quot;,
+  &quot;key_statistics&quot;: {
+    &quot;building_damaged_share_pct&quot;: 60.92,
+    &quot;damaged_building_area_m2&quot;: 305441.75,
+    &quot;damaged_commercial_facilities&quot;: 5,
+    &quot;damaged_road_area_m2&quot;: 21045.25,
+    &quot;damaged_road_share_pct&quot;: 5.94,
+    &quot;debris_blocked_road_m2&quot;: 18158.75,
+    &quot;evidence_items_extracted&quot;: 2,
+    &quot;flooded_road_m2&quot;: 2886.5,
+    &quot;partially_damaged_building_m2&quot;: 172443.25,
+    &quot;poi_total&quot;: 1471,
+    &quot;poi_valid_on_image&quot;: 534,
+    &quot;road_debris_share_pct&quot;: 86.3,
+    &quot;sampled_pois&quot;: 35,
+    &quot;totally_destroyed_building_m2&quot;: 132998.5
+  },
+  &quot;map_image_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/damage_map_7f0611ab.png&quot;,
+  &quot;summary_text&quot;: &quot;Beirut Port explosion damage is extensive by mapped building area: 305,441.75 m² is damaged (60.9% of 501,357 m² assessed), split into 172,443.25 m² partially damaged and 132,998.50 m² totally destroy…（截断展示）&quot;,
+  &quot;title&quot;: &quot;Beirut Port Explosion — One-Page Disaster Situation Report&quot;
+}</pre><h4>返回摘要</h4><pre>{
+  &quot;tool&quot;: &quot;vis.report_page&quot;,
+  &quot;output_path&quot;: &quot;/mnt/d/shanghai_pj_lab/毕设/典型样例_T5_20261209/agent_run/t5_multi_modal_report_synthesis/workers/w0/tmp/beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0/report_page_299ae55b.png&quot;,
+  &quot;title&quot;: &quot;Beirut Port Explosion — One-Page Disaster Situation Report&quot;,
+  &quot;components&quot;: {
+    &quot;map&quot;: true,
+    &quot;chart&quot;: true,
+    &quot;summary_text&quot;: true,
+    &quot;key_statistics&quot;: true
+  }
+}</pre></details></details>
+<p class="caption">参数与返回为截断展示，完整记录见 report_data.json；每次调用均注明工具内容。</p>
+</section>
+<section class="section" id="viz"><div class="section-number">03 / 可视化中间过程</div><h2>从掩膜到报告页，每一步的图像证据</h2>
+<p>以下按实际调用顺序展示本轮生成的图像产物：感知掩膜 → 叠加/损毁图 → 图表 → 一页式报告页。每张图注明产生它的调用序号与工具；附件以 SHA256 核对复制自本轮 agent_run，不借用参考轨迹历史图像。逐调用快照。</p>
+<div class="gallery"><figure><a href="attachments/79ddb702ed_before_after_panel_150b5f83.png"><img loading="lazy" src="attachments/79ddb702ed_before_after_panel_150b5f83.png" alt="79ddb702ed_before_after_panel_150b5f83.png"></a><figcaption>第54次调用 · <code>vis.before_after_panel</code> · 灾前/灾后对比面板<br><span class="mono">79ddb702ed_before_after_panel_150b5f83.png</span></figcaption></figure><figure><a href="attachments/f15eec2840_damage_map_7f0611ab.png"><img loading="lazy" src="attachments/f15eec2840_damage_map_7f0611ab.png" alt="f15eec2840_damage_map_7f0611ab.png"></a><figcaption>第55次调用 · <code>vis.damage_map</code> · 损毁评估地图： 叠加于 beriut_explosion_post.tif<br><span class="mono">f15eec2840_damage_map_7f0611ab.png</span></figcaption></figure><figure><a href="attachments/7b43a4f5bd_damage_map_c2baffa1.png"><img loading="lazy" src="attachments/7b43a4f5bd_damage_map_c2baffa1.png" alt="7b43a4f5bd_damage_map_c2baffa1.png"></a><figcaption>第56次调用 · <code>vis.damage_map</code> · 损毁评估地图： 叠加于 beriut_explosion_post.tif<br><span class="mono">7b43a4f5bd_damage_map_c2baffa1.png</span></figcaption></figure><figure><a href="attachments/a626d6f466_temporal_panel_5f5097a4.png"><img loading="lazy" src="attachments/a626d6f466_temporal_panel_5f5097a4.png" alt="a626d6f466_temporal_panel_5f5097a4.png"></a><figcaption>第57次调用 · <code>vis.temporal_panel</code> · 多时相面板（3 张）<br><span class="mono">a626d6f466_temporal_panel_5f5097a4.png</span></figcaption></figure><figure><a href="attachments/eccc7c3ac6_bar_chart_5c9f7631.png"><img loading="lazy" src="attachments/eccc7c3ac6_bar_chart_5c9f7631.png" alt="eccc7c3ac6_bar_chart_5c9f7631.png"></a><figcaption>第58次调用 · <code>vis.bar_chart</code> · 柱状图：类别统计对比<br><span class="mono">eccc7c3ac6_bar_chart_5c9f7631.png</span></figcaption></figure><figure class="wide"><a href="attachments/77f7c81e35_report_page_299ae55b.png"><img loading="lazy" src="attachments/77f7c81e35_report_page_299ae55b.png" alt="77f7c81e35_report_page_299ae55b.png"></a><figcaption>第60次调用 · <code>vis.report_page</code> · 一页式报告页：地图+图表+摘要+统计合成<br><span class="mono">77f7c81e35_report_page_299ae55b.png</span></figcaption></figure></div>
+<h3>矢量与表格中间产物</h3><div class="files"><a href="attachments/f87caae164_seg_building_damage_mask_ea556a.tif"><strong>第1次 · seg.building_damage</strong><span>f87caae164_seg_building_damage_mask_ea556a.tif</span></a><a href="attachments/fd6c0fdb7a_seg_road_damage_mask_ea556a.tif"><strong>第2次 · seg.road_damage</strong><span>fd6c0fdb7a_seg_road_damage_mask_ea556a.tif</span></a><a href="attachments/bb5c5c594c_poi_pixel_coords_beriut_explosion_o_0b9f1b.geojson"><strong>第10次 · poi.world_to_pixel</strong><span>bb5c5c594c_poi_pixel_coords_beriut_explosion_o_0b9f1b.geojson</span></a></div>
+<p class="caption">点击任意图片可打开原图；GeoJSON/GraphML/CSV 为对应步骤的矢量与表格证据。</p></section>
+<section class="section" id="audit"><div class="section-number">04 / 独立复核与交付检查</div><h2>答案之外，还核对过什么</h2>
+<div class="table-scroll"><table><thead><tr><th>检查项</th><th>期望</th><th>实际</th><th>结果</th></tr></thead><tbody><tr><td>mask_pixel_count</td><td>1221767</td><td>1221767</td><td><span class="pass">通过</span></td></tr><tr><td>mask_area_m2</td><td>305441.75</td><td>305441.75</td><td><span class="pass">通过</span></td></tr><tr><td>mask_pixel_count</td><td>84181</td><td>84181</td><td><span class="pass">通过</span></td></tr><tr><td>mask_area_m2</td><td>21045.25</td><td>21045.25</td><td><span class="pass">通过</span></td></tr><tr><td>mask_pixel_count</td><td>689773</td><td>689773</td><td><span class="pass">通过</span></td></tr><tr><td>mask_area_m2</td><td>172443.25</td><td>172443.25</td><td><span class="pass">通过</span></td></tr><tr><td>mask_pixel_count</td><td>531994</td><td>531994</td><td><span class="pass">通过</span></td></tr><tr><td>mask_area_m2</td><td>132998.5</td><td>132998.5</td><td><span class="pass">通过</span></td></tr><tr><td>mask_pixel_count</td><td>11546</td><td>11546</td><td><span class="pass">通过</span></td></tr><tr><td>mask_area_m2</td><td>2886.5</td><td>2886.5</td><td><span class="pass">通过</span></td></tr><tr><td>mask_pixel_count</td><td>72635</td><td>72635</td><td><span class="pass">通过</span></td></tr><tr><td>mask_area_m2</td><td>18158.75</td><td>18158.75</td><td><span class="pass">通过</span></td></tr></tbody></table></div><p class="subtle">独立复核直接读取本轮文件复算像素、面积与算术，检验本轮自洽性，不等于与参考答案一致或感知精度验证。</p>
+<h3>最终答案字段与文件交付</h3>
+<div class="table-scroll"><table><thead><tr><th>字段</th><th>最终答案提交值</th><th>原提示要求</th><th>文件存在</th><th>复制校验</th></tr></thead><tbody><tr><td><code>map_image_path</code></td><td>未提交</td><td>否（ignore）</td><td>无</td><td>—</td></tr><tr><td><code>chart_image_path</code></td><td>未提交</td><td>否（ignore）</td><td>无</td><td>—</td></tr><tr><td><code>report_image_path</code></td><td>未提交</td><td>否（ignore）</td><td>无</td><td>—</td></tr></tbody></table></div>
+<h3>工具异常与摘要来源</h3>
+<p>原始轨迹工具异常/降级记录：3 条；诊断日志异常：0 条。无顶层异常不代表全部子工具成功。</p>
+<pre>[
+  {
+    &quot;step&quot;: 11,
+    &quot;call&quot;: &quot;tool_loop(calls, loop_over, bind, return_all)&quot;,
+    &quot;observation_path&quot;: &quot;obs&quot;,
+    &quot;observation&quot;: {
+      &quot;tool&quot;: &quot;tool.loop&quot;,
+      &quot;status&quot;: &quot;stub&quot;,
+      &quot;note&quot;: &quot;Replace this stub with a real model backend.&quot;,
+      &quot;inputs&quot;: {
+        &quot;error&quot;: &quot;'&lt;' not supported between instances of 'str' and 'int'&quot;,
+        &quot;calls&quot;: &quot;[…1项]&quot;,
+        &quot;loop_over&quot;: &quot;[…534项]&quot;,
+        &quot;bind&quot;: &quot;{…}&quot;,
+        &quot;grid_n&quot;: null
+      },
+      &quot;error&quot;: &quot;'&lt;' not supported between instances of 'str' and 'int'&quot;
+    }
+  },
+  {
+    &quot;step&quot;: 12,
+    &quot;call&quot;: &quot;tool_loop(calls, loop_over, bind, return_all)&quot;,
+    &quot;observation_path&quot;: &quot;obs&quot;,
+    &quot;observation&quot;: {
+      &quot;tool&quot;: &quot;tool.loop&quot;,
+      &quot;status&quot;: &quot;stub&quot;,
+      &quot;note&quot;: &quot;Replace this stub with a real model backend.&quot;,
+      &quot;inputs&quot;: {
+        &quot;error&quot;: &quot;ras_sample_point() missing 2 required positional arguments: 'row' and 'col'&quot;,
+        &quot;calls&quot;: &quot;[…1项]&quot;,
+        &quot;loop_over&quot;: &quot;[…3项]&quot;,
+        &quot;bind&quot;: &quot;{…}&quot;,
+        &quot;grid_n&quot;: null
+      },
+      &quot;error&quot;: &quot;ras_sample_point() missing 2 required positional arguments: 'row' and 'col'&quot;
+    }
+  },
+  {
+    &quot;step&quot;: 13,
+    &quot;call&quot;: &quot;tool_loop(calls, loop_over, return_all)&quot;,
+    &quot;observation_path&quot;: &quot;obs&quot;,
+    &quot;observation&quot;: {
+      &quot;tool&quot;: &quot;tool.loop&quot;,
+      &quot;status&quot;: &quot;stub&quot;,
+      &quot;note&quot;: &quot;Replace this stub with a real model backend.&quot;,
+      &quot;inputs&quot;: {
+        &quot;error&quot;: &quot;'&lt;' not supported between instances of 'str' and 'int'&quot;,
+        &quot;calls&quot;: &quot;[…1项]&quot;,
+        &quot;loop_over&quot;: &quot;[…3项]&quot;,
+        &quot;bind&quot;: &quot;{…}&quot;,
+        &quot;grid_n&quot;: null
+      },
+      &quot;error&quot;: &quot;'&lt;' not supported between instances of 'str' and 'int'&quot;
+    }
+  }
+]</pre>
+<div class="table-scroll"><table><thead><tr><th>摘要模型</th><th>输入模式</th><th>图像输入</th><th>状态</th></tr></thead><tbody><tr><td>deepseek-v4.1-flash</td><td>structured_tool_evidence_text</td><td>0（来源4）</td><td>正常返回</td></tr></tbody></table></div>
+<p class="subtle">文件来源口径：逐调用快照</p></section>
+<section class="section" id="reading"><div class="section-number">05 / 结果解读</div><h2>这个数字和这份交付意味着什么</h2>
+<div class="finding"><p>共60次工具调用，答案分1/3。受损建筑305441.75平方米，对比参考212570.75平方米；受损道路21045.25平方米，对比参考16922平方米，两者均超出官方容差。证据条数2与参考一致。独立像素复算与本轮面积输出相符，说明失分不是乘法算术错误，而是本轮掩膜与参考结果的差异。</p></div>
+<p>GeoTIFF实际分辨率为0.5米，智能体面积计算也使用0.5米；不要把POI属性里遗留的pixel_size_m=0.8当作该栅格的真实分辨率。本题面积与真实仿射变换使用的尺度一致。</p><p>三次tool.loop失败，分别涉及未解析的字符串行列坐标和缺失row/col参数。之后改为35次独立采样，得出7个受损点、5个商业设施。但世界坐标转换实际得到534个影像内POI（原始1471个，937个在范围外），手动仅覆盖35/534，约6.55%。5个商业设施是这份子集的结果，不能作为全场景受损商业设施总数。</p><p>POI输出有234个缺失fclass属性以NaN表示，报告展示层将其转为null，不填0或虚构类别；原始benchmark和逐调用快照保留。最终完成了对比图、建筑与道路损毁图、组合看板、柱状图、DeepSeek摘要及报告页。官方分数未验证POI筛选覆盖率或报告内容完整性。</p></section>
+<section class="section" id="evaluation"><div class="section-number">06 / 评分怎样理解</div><h2>官方按字段计分，不验证报告内容</h2>
+<p>官方对每个计分字段按规则给 0/1 分后取平均。连续量默认规则：<code>|预测 − 参考| ≤ 1.0 + 0.2 × |参考|</code>；<code>ignore</code> 字段不计分。本题计分字段 3 个，ignore 字段：<code>narrative_summary</code>、<code>map_image_path</code>、<code>chart_image_path</code>、<code>report_image_path</code>。</p>
+<div class="table-scroll"><table><thead><tr><th>字段</th><th>计分类型</th><th>本次答案</th><th>参考答案</th><th>得分</th></tr></thead><tbody><tr><td><code>damaged_building_area_m2</code></td><td>scalar_continuous</td><td>305441.75</td><td>212570.75</td><td>0</td></tr><tr><td><code>damaged_road_area_m2</code></td><td>scalar_continuous</td><td>21045.25</td><td>16922</td><td>0</td></tr><tr><td><code>total_evidence_items</code></td><td>scalar_count</td><td>2</td><td>2</td><td>1</td></tr></tbody></table></div>
+<p class="subtle">参考答案来自数据集；本次答案来自实际运行日志。官方字段评分不读取路线几何、报告页内容或叙述质量；工具产物存在与最终交付完成是两个独立检查项。</p>
+<details><summary>完整最终答案与评分规格</summary><h4>最终答案（原样）</h4><pre>{
+  &quot;damaged_building_area_m2&quot;: 305441.75,
+  &quot;damaged_road_area_m2&quot;: 21045.25,
+  &quot;total_evidence_items&quot;: 2
+}</pre><h4>eval_spec</h4><pre>{
+  &quot;damaged_building_area_m2&quot;: &quot;scalar_continuous&quot;,
+  &quot;damaged_road_area_m2&quot;: &quot;scalar_continuous&quot;,
+  &quot;total_evidence_items&quot;: &quot;scalar_count&quot;,
+  &quot;narrative_summary&quot;: &quot;ignore&quot;,
+  &quot;map_image_path&quot;: &quot;ignore&quot;,
+  &quot;chart_image_path&quot;: &quot;ignore&quot;,
+  &quot;report_image_path&quot;: &quot;ignore&quot;
+}</pre><h4>trajectory_metrics</h4><pre>{
+  &quot;t_any&quot;: 1,
+  &quot;t_ord&quot;: 0.9411764705882353,
+  &quot;t_em&quot;: 0.23529411764705882,
+  &quot;par_acc&quot;: 0.23529411764705882,
+  &quot;eff&quot;: 0.2982456140350877
+}</pre></details></section>
+<section class="section" id="files"><div class="section-number">07 / 文件与复现</div><h2>每一步都可以追到实际文件</h2>
+<div class="files"><a href="attachments/f87caae164_seg_building_damage_mask_ea556a.tif"><strong>seg.building_damage</strong><span>f87caae164_seg_building_damage_mask_ea556a.tif</span></a><a href="attachments/fd6c0fdb7a_seg_road_damage_mask_ea556a.tif"><strong>seg.road_damage</strong><span>fd6c0fdb7a_seg_road_damage_mask_ea556a.tif</span></a><a href="attachments/bb5c5c594c_poi_pixel_coords_beriut_explosion_o_0b9f1b.geojson"><strong>poi.world_to_pixel</strong><span>bb5c5c594c_poi_pixel_coords_beriut_explosion_o_0b9f1b.geojson</span></a><a href="attachments/79ddb702ed_before_after_panel_150b5f83.png"><strong>vis.before_after_panel</strong><span>79ddb702ed_before_after_panel_150b5f83.png</span></a><a href="attachments/f15eec2840_damage_map_7f0611ab.png"><strong>vis.damage_map</strong><span>f15eec2840_damage_map_7f0611ab.png</span></a><a href="attachments/7b43a4f5bd_damage_map_c2baffa1.png"><strong>vis.damage_map</strong><span>7b43a4f5bd_damage_map_c2baffa1.png</span></a><a href="attachments/a626d6f466_temporal_panel_5f5097a4.png"><strong>vis.temporal_panel</strong><span>a626d6f466_temporal_panel_5f5097a4.png</span></a><a href="attachments/eccc7c3ac6_bar_chart_5c9f7631.png"><strong>vis.bar_chart</strong><span>eccc7c3ac6_bar_chart_5c9f7631.png</span></a><a href="attachments/77f7c81e35_report_page_299ae55b.png"><strong>vis.report_page</strong><span>77f7c81e35_report_page_299ae55b.png</span></a></div>
+<div class="download-links"><a href="report_data.json">完整结果与检查 JSON</a><a href="agent_trajectory.json">原始轨迹 JSON</a><a href="selected_question.json">运行前固定选题</a><span title="本地保留，不随报告提交">逐调用工具日志 JSONL（工作区留存）</span></div>
+<p class="subtle">本页由 report_data.json 等原始运行记录按 T3 报告格式重构，仅修改报告内容；典型样例_T5_20261209/make_reports.py 未改动，重新运行该脚本会覆盖本页。</p></section>
+<footer><a href="../典型样例总览/report.html">返回 T5 总报告</a> · <a href="../../index.html">Results 首页</a><br>DORA · T5 · beirut_explosion_00000001__disasterm3_disasterm3_report_vis_executed__r001_task0 · 本地实际推理 / IF · 附件以 SHA256 核对。</footer>
+</main></div></body></html>
